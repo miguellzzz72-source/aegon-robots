@@ -3,7 +3,7 @@ package robot
 import (
 	"fmt"
 
-	"github.com/echolabsinc/robotcore/arm"
+	"github.com/aegonrobotics/robotcore/arm"
 )
 
 type dummyGripper struct {

@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/echolabsinc/robotcore/lidar"
-	"github.com/echolabsinc/robotcore/utils"
+	"github.com/aegonrobotics/robotcore/lidar"
+	"github.com/aegonrobotics/robotcore/utils"
 )
 
 const LidarDeviceType = "fake"

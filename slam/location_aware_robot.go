@@ -8,10 +8,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/echolabsinc/robotcore/base"
-	"github.com/echolabsinc/robotcore/lidar"
-	"github.com/echolabsinc/robotcore/robots/fake"
-	"github.com/echolabsinc/robotcore/utils"
+	"github.com/aegonrobotics/robotcore/base"
+	"github.com/aegonrobotics/robotcore/lidar"
+	"github.com/aegonrobotics/robotcore/robots/fake"
+	"github.com/aegonrobotics/robotcore/utils"
 
 	"github.com/edaniels/golog"
 )

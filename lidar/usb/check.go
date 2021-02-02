@@ -1,8 +1,8 @@
 package usb
 
 import (
-	"github.com/echolabsinc/robotcore/lidar"
-	"github.com/echolabsinc/robotcore/lidar/rplidar"
+	"github.com/aegonrobotics/robotcore/lidar"
+	"github.com/aegonrobotics/robotcore/lidar/rplidar"
 )
 
 func checkProductDeviceIDs(vendorID, productID int) lidar.DeviceType {

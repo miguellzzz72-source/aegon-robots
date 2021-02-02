@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/echolabsinc/robotcore/arm"
-	"github.com/echolabsinc/robotcore/base"
-	"github.com/echolabsinc/robotcore/gripper"
-	"github.com/echolabsinc/robotcore/lidar"
-	"github.com/echolabsinc/robotcore/vision"
+	"github.com/aegonrobotics/robotcore/arm"
+	"github.com/aegonrobotics/robotcore/base"
+	"github.com/aegonrobotics/robotcore/gripper"
+	"github.com/aegonrobotics/robotcore/lidar"
+	"github.com/aegonrobotics/robotcore/vision"
 
 	"github.com/edaniels/golog"
 )

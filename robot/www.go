@@ -21,8 +21,8 @@ import (
 	"github.com/edaniels/gostream"
 	"github.com/edaniels/gostream/codec/vpx"
 
-	"github.com/echolabsinc/robotcore/base"
-	"github.com/echolabsinc/robotcore/lidar"
+	"github.com/aegonrobotics/robotcore/base"
+	"github.com/aegonrobotics/robotcore/lidar"
 )
 
 type robotWebApp struct {
