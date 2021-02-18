@@ -1,8 +1,8 @@
 package mdl
 
 import (
-	"github.com/aegonrobotics/robotcore/kinematics/go-kin/kinmath"
-	"github.com/aegonrobotics/robotcore/kinematics/go-kin/kinmath/spatial"
+	"github.com/aegonrobotics/robotcore/kinematics/kinmath"
+	"github.com/aegonrobotics/robotcore/kinematics/kinmath/spatial"
 	//~ "gonum.org/v1/gonum/graph/simple"
 )
 
