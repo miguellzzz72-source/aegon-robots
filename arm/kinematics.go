@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/aegonrobotics/robotcore/kinematics"
 	"github.com/aegonrobotics/robotcore/kinematics/kinmath"
+	"github.com/aegonrobotics/robotcore/kinematics"
 )
 
 type Kinematics struct {
