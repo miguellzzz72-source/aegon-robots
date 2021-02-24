@@ -21,14 +21,17 @@ jobs:
 
     - name: Build
       run: |
+        export GOPRIVATE=github.com/aegonrobotics/*
         make -j$(nproc) build
 
     - name: Lint
       run: |
+        export GOPRIVATE=github.com/aegonrobotics/*
         make lint
 
     - name: Test
       run: |
+       export GOPRIVATE=github.com/aegonrobotics/*
        make test
 
     - name: Upload coverage to Codecov
