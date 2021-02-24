@@ -7,6 +7,7 @@ import (
 
 	"github.com/aegonrobotics/robotcore/arm"
 	"github.com/aegonrobotics/robotcore/base"
+	"github.com/aegonrobotics/robotcore/board"
 	"github.com/aegonrobotics/robotcore/gripper"
 	"github.com/aegonrobotics/robotcore/lidar"
 	"github.com/aegonrobotics/robotcore/lidar/rplidar"
@@ -20,6 +21,8 @@ import (
 )
 
 type Robot struct {
+	Boards []board.Board
+
 	Arms         []arm.Arm
 	Grippers     []gripper.Gripper
 	Cameras      []vision.ImageDepthSource
@@ -176,6 +179,14 @@ func NewRobot(cfg Config) (*Robot, error) {
 		logger = golog.Global
 	}
 
+	for _, c := range cfg.Boards {
+		b, err := board.NewBoard(c)
+		if err != nil {
+			return nil, err
+		}
+		r.Boards = append(r.Boards, b)
+	}
+
 	for _, c := range cfg.Components {
 		switch c.Type {
 		case ComponentTypeProvider:
@@ -312,7 +323,10 @@ func (r *Robot) newGripper(config Component, logger golog.Logger) (gripper.Gripp
 
 		return gripper.NewSerialGripper(device)
 	case "aegn":
-		return gripper.NewAegonGripperFromConfig(config.Attributes)
+		if len(r.Boards) != 1 {
+			return nil, fmt.Errorf("aegn gripper requires exactly 1 board")
+		}
+		return gripper.NewAegonGripper(r.Boards[0])
 	case fake.ModelName:
 		return &fake.Gripper{}, nil
 	default:
