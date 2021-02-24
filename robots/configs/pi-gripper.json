@@ -19,21 +19,12 @@
                 "pin" : "7"
               }
           ]
-              
         }
     ],
     "components" : [
         { "name" : "vg1",
 		  "type": "gripper",
-		  "model": "aegn",
-		  "attributes" : {
-			  "board" : "pi",
-              "motorA" : "40",
-              "motorB" : "38",
-              "pwm": "11",
-              "potentiometer" : "0",
-              "pressure": "7"
-		  }
+		  "model": "aegn"
         },
         { "name" : "gripper-cam",
           "type" : "camera",
