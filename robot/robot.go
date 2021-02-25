@@ -17,10 +17,9 @@ import (
 	"github.com/aegonrobotics/robotcore/robots/minirover2"
 	"github.com/aegonrobotics/robotcore/serial"
 	"github.com/aegonrobotics/robotcore/vision"
+	"github.com/aegonrobotics/rplidar"
 
-	// "github.com/aegonrobotics/rplidar"
-
-	// _ "github.com/aegonrobotics/rplidar/ws" // registration
+	_ "github.com/aegonrobotics/rplidar/ws" // registration
 
 	"github.com/edaniels/golog"
 )
@@ -403,12 +402,12 @@ func (r *Robot) newCameraLL(config Component) (vision.ImageDepthSource, error) {
 // TODO(erd): prefer registration pattern
 func (r *Robot) newLidar(ctx context.Context, config Component) (lidar.Device, error) {
 	switch config.Model {
-	// case rplidar.ModelName:
-	// 	return lidar.CreateDevice(ctx, lidar.DeviceDescription{
-	// 		Type: rplidar.DeviceType,
-	// 		Host: config.Host,
-	// 		Port: config.Port,
-	// 	})
+	case rplidar.ModelName:
+		return lidar.CreateDevice(ctx, lidar.DeviceDescription{
+			Type: rplidar.DeviceType,
+			Host: config.Host,
+			Port: config.Port,
+		})
 	case fake.ModelName:
 		return fake.NewLidar(), nil
 	default:
