@@ -7,7 +7,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/aegonrobotics/rplidar"
 	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/arm"
 	"go.aegonrobots.com/robotcore/base"
@@ -19,8 +18,6 @@ import (
 	"go.aegonrobots.com/robotcore/robots/minirover2"
 	"go.aegonrobots.com/robotcore/serial"
 	"go.aegonrobots.com/robotcore/vision"
-
-	_ "github.com/aegonrobotics/rplidar/ws" // registration
 
 	"github.com/edaniels/golog"
 )
@@ -425,9 +422,9 @@ func (r *Robot) newCameraLL(config Component) (vision.ImageDepthSource, error) {
 // TODO(erd): prefer registration pattern
 func (r *Robot) newLidar(ctx context.Context, config Component) (lidar.Device, error) {
 	switch config.Model {
-	case rplidar.ModelName:
+	case lidar.ModelNameWS:
 		return lidar.CreateDevice(ctx, lidar.DeviceDescription{
-			Type: rplidar.DeviceType,
+			Type: lidar.DeviceTypeWS,
 			Host: config.Host,
 			Port: config.Port,
 		})
