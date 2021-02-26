@@ -8,9 +8,9 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/aegonrobotics/robotcore/lidar"
-	"github.com/aegonrobotics/robotcore/sensor/compass"
-	"github.com/aegonrobotics/robotcore/utils"
+	"go.aegonrobots.com/robotcore/lidar"
+	"go.aegonrobots.com/robotcore/sensor/compass"
+	"go.aegonrobots.com/robotcore/utils"
 
 	"gonum.org/v1/gonum/mat"
 )

@@ -5,7 +5,7 @@ import (
 	"image"
 	"image/color"
 
-	"github.com/aegonrobotics/robotcore/utils"
+	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/fogleman/gg"
 	"gonum.org/v1/gonum/mat"

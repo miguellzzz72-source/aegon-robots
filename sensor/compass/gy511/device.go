@@ -9,8 +9,8 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/aegonrobotics/robotcore/sensor/compass"
-	"github.com/aegonrobotics/robotcore/serial"
+	"go.aegonrobots.com/robotcore/sensor/compass"
+	"go.aegonrobots.com/robotcore/serial"
 
 	movingaverage "github.com/RobinUS2/golang-moving-average"
 	"github.com/edaniels/golog"

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"image"
 
-	"github.com/aegonrobotics/robotcore/vision"
+	"go.aegonrobots.com/robotcore/vision"
 )
 
 var (

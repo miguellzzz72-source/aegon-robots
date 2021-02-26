@@ -6,8 +6,8 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"github.com/aegonrobotics/robotcore/board"
-	"github.com/aegonrobotics/robotcore/utils"
+	"go.aegonrobots.com/robotcore/board"
+	"go.aegonrobots.com/robotcore/utils"
 )
 
 type AegonGripper struct {

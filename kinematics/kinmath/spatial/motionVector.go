@@ -1,7 +1,7 @@
 package spatial
 
 import (
-	//~ "github.com/aegonrobotics/robotcore/kinematics/go-kin/kinmath"
+	//~ "go.aegonrobots.com/robotcore/kinematics/go-kin/kinmath"
 	"github.com/go-gl/mathgl/mgl64"
 )
 

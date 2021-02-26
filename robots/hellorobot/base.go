@@ -4,7 +4,7 @@ import (
 	"math"
 	"time"
 
-	"github.com/aegonrobotics/robotcore/utils"
+	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
 	"github.com/sbinet/go-python"

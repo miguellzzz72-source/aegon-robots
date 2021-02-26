@@ -3,7 +3,7 @@ package fake
 import (
 	"fmt"
 
-	"github.com/aegonrobotics/robotcore/arm"
+	"go.aegonrobots.com/robotcore/arm"
 )
 
 type Arm struct {

@@ -2,7 +2,7 @@ package spatial
 
 import (
 	"github.com/go-gl/mathgl/mgl64"
-	//~ "github.com/aegonrobotics/robotcore/kinematics/go-kin/kinmath"
+	//~ "go.aegonrobots.com/robotcore/kinematics/go-kin/kinmath"
 )
 
 type PlueckerTransform struct {

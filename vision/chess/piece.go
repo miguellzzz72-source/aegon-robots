@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"image/color"
 
-	"github.com/aegonrobotics/robotcore/ml"
+	"go.aegonrobots.com/robotcore/ml"
 )
 
 const (

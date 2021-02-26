@@ -5,7 +5,7 @@ import (
 	"image"
 	"testing"
 
-	"github.com/aegonrobotics/robotcore/utils"
+	"go.aegonrobots.com/robotcore/utils"
 )
 
 func TestRotateSource(t *testing.T) {

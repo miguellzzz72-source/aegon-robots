@@ -1,7 +1,7 @@
 package pc
 
 import (
-	"github.com/aegonrobotics/robotcore/utils"
+	"go.aegonrobots.com/robotcore/utils"
 
 	"gonum.org/v1/gonum/mat"
 )

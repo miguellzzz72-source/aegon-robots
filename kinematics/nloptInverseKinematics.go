@@ -3,7 +3,7 @@ package kinematics
 import (
 	//~ "math"
 
-	"github.com/aegonrobotics/robotcore/kinematics/kinmath"
+	"go.aegonrobots.com/robotcore/kinematics/kinmath"
 	//~ "github.com/go-nlopt/nlopt"
 )
 

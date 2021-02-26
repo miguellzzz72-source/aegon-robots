@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"github.com/edaniels/golog"
-	//~ "github.com/aegonrobotics/robotcore/utils"
+	//~ "go.aegonrobots.com/robotcore/utils"
 )
 
 type evaData struct {

@@ -21,11 +21,11 @@ import (
 	"github.com/edaniels/gostream"
 	"github.com/edaniels/gostream/codec/vpx"
 
-	"github.com/aegonrobotics/robotcore/base"
-	"github.com/aegonrobotics/robotcore/board"
-	"github.com/aegonrobotics/robotcore/lidar"
-	"github.com/aegonrobotics/robotcore/robot"
-	"github.com/aegonrobotics/robotcore/robot/actions"
+	"go.aegonrobots.com/robotcore/base"
+	"go.aegonrobots.com/robotcore/board"
+	"go.aegonrobots.com/robotcore/lidar"
+	"go.aegonrobots.com/robotcore/robot"
+	"go.aegonrobots.com/robotcore/robot/actions"
 )
 
 type robotWebApp struct {

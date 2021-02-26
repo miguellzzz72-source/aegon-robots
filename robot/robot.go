@@ -7,17 +7,17 @@ import (
 	"sync"
 	"time"
 
-	"github.com/aegonrobotics/robotcore/arm"
-	"github.com/aegonrobotics/robotcore/base"
-	"github.com/aegonrobotics/robotcore/board"
-	"github.com/aegonrobotics/robotcore/gripper"
-	"github.com/aegonrobotics/robotcore/lidar"
-	"github.com/aegonrobotics/robotcore/robots/fake"
-	"github.com/aegonrobotics/robotcore/robots/hellorobot"
-	"github.com/aegonrobotics/robotcore/robots/minirover2"
-	"github.com/aegonrobotics/robotcore/serial"
-	"github.com/aegonrobotics/robotcore/vision"
 	"github.com/aegonrobotics/rplidar"
+	"go.aegonrobots.com/robotcore/arm"
+	"go.aegonrobots.com/robotcore/base"
+	"go.aegonrobots.com/robotcore/board"
+	"go.aegonrobots.com/robotcore/gripper"
+	"go.aegonrobots.com/robotcore/lidar"
+	"go.aegonrobots.com/robotcore/robots/fake"
+	"go.aegonrobots.com/robotcore/robots/hellorobot"
+	"go.aegonrobots.com/robotcore/robots/minirover2"
+	"go.aegonrobots.com/robotcore/serial"
+	"go.aegonrobots.com/robotcore/vision"
 
 	_ "github.com/aegonrobotics/rplidar/ws" // registration
 

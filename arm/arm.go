@@ -3,7 +3,7 @@ package arm
 import (
 	"fmt"
 
-	"github.com/aegonrobotics/robotcore/utils"
+	"go.aegonrobots.com/robotcore/utils"
 )
 
 type Position struct {

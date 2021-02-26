@@ -1,4 +1,4 @@
-module github.com/aegonrobotics/robotcore
+module go.aegonrobots.com/robotcore
 
 go 1.16
 

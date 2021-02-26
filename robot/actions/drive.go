@@ -7,9 +7,9 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"github.com/aegonrobotics/robotcore/robot"
-	"github.com/aegonrobotics/robotcore/utils"
-	"github.com/aegonrobotics/robotcore/vision"
+	"go.aegonrobots.com/robotcore/robot"
+	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/robotcore/vision"
 )
 
 func randomWalkIncrement(theRobot *robot.Robot) error {

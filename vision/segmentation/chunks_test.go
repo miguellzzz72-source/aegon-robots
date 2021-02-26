@@ -4,7 +4,7 @@ import (
 	"image"
 	"testing"
 
-	"github.com/aegonrobotics/robotcore/vision"
+	"go.aegonrobots.com/robotcore/vision"
 )
 
 type chunkImageDebug struct {

@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/edaniels/test"
-	"github.com/aegonrobotics/robotcore/testutils"
+	"go.aegonrobots.com/robotcore/testutils"
 )
 
 // This should test all of the kinematics functions

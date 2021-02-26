@@ -3,7 +3,7 @@ package kinematics
 import (
 	//~ "fmt"
 	"github.com/go-gl/mathgl/mgl64"
-	"github.com/aegonrobotics/robotcore/kinematics/kinmath"
+	"go.aegonrobots.com/robotcore/kinematics/kinmath"
 )
 
 type JacobianIK struct {

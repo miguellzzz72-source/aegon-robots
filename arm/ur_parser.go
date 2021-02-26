@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/aegonrobotics/robotcore/utils"
+	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
 )

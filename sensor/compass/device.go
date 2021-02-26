@@ -3,8 +3,8 @@ package compass
 import (
 	"context"
 
-	"github.com/aegonrobotics/robotcore/sensor"
-	"github.com/aegonrobotics/robotcore/utils"
+	"go.aegonrobots.com/robotcore/sensor"
+	"go.aegonrobots.com/robotcore/utils"
 )
 
 type Device interface {

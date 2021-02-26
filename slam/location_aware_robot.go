@@ -8,11 +8,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/aegonrobotics/robotcore/base"
-	"github.com/aegonrobotics/robotcore/lidar"
-	"github.com/aegonrobotics/robotcore/robots/fake"
-	"github.com/aegonrobotics/robotcore/sensor/compass"
-	"github.com/aegonrobotics/robotcore/utils"
+	"go.aegonrobots.com/robotcore/base"
+	"go.aegonrobots.com/robotcore/lidar"
+	"go.aegonrobots.com/robotcore/robots/fake"
+	"go.aegonrobots.com/robotcore/sensor/compass"
+	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
 )

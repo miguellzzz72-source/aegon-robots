@@ -4,9 +4,9 @@ import (
 	"image"
 	"testing"
 
-	"github.com/aegonrobotics/robotcore/utils"
-	"github.com/aegonrobotics/robotcore/vision"
-	"github.com/aegonrobotics/robotcore/vision/segmentation"
+	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/robotcore/vision"
+	"go.aegonrobots.com/robotcore/vision/segmentation"
 )
 
 type P func(vision.Image) (image.Image, []image.Point, error)

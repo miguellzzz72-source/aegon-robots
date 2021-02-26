@@ -2,7 +2,7 @@ package kinematics
 
 import (
 	//~ "github.com/go-gl/mathgl/mgl64"
-	"github.com/aegonrobotics/robotcore/kinematics/kinmath"
+	"go.aegonrobots.com/robotcore/kinematics/kinmath"
 )
 
 type Goal struct {

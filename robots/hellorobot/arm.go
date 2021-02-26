@@ -5,7 +5,7 @@ import (
 	"math"
 	"time"
 
-	"github.com/aegonrobotics/robotcore/arm"
+	"go.aegonrobots.com/robotcore/arm"
 
 	"github.com/sbinet/go-python"
 )

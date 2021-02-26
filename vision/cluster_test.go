@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/aegonrobotics/robotcore/utils"
+	"go.aegonrobots.com/robotcore/utils"
 )
 
 func doTest(t *testing.T, fn string, numClusters int) {

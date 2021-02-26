@@ -4,7 +4,7 @@ import (
 	"image"
 	"image/color"
 
-	"github.com/aegonrobotics/robotcore/vision"
+	"go.aegonrobots.com/robotcore/vision"
 
 	"github.com/lucasb-eyer/go-colorful"
 )

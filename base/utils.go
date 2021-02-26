@@ -5,8 +5,8 @@ import (
 	"math"
 	"time"
 
-	"github.com/aegonrobotics/robotcore/sensor/compass"
-	"github.com/aegonrobotics/robotcore/utils"
+	"go.aegonrobots.com/robotcore/sensor/compass"
+	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
 )

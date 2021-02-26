@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/aegonrobotics/robotcore/usb"
+	"go.aegonrobots.com/robotcore/usb"
 )
 
 func searchUSB(filter SearchFilter) ([]DeviceDescription, error) {

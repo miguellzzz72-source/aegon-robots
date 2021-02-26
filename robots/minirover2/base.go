@@ -5,10 +5,10 @@ import (
 	"math"
 	"time"
 
-	"github.com/aegonrobotics/robotcore/base"
-	"github.com/aegonrobotics/robotcore/board"
-	"github.com/aegonrobotics/robotcore/utils"
 	"go.uber.org/multierr"
+	"go.aegonrobots.com/robotcore/base"
+	"go.aegonrobots.com/robotcore/board"
+	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
 )

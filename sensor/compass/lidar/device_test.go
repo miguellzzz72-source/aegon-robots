@@ -8,11 +8,11 @@ import (
 	"math"
 	"testing"
 
-	"github.com/aegonrobotics/robotcore/lidar"
-	"github.com/aegonrobotics/robotcore/pc"
-	"github.com/aegonrobotics/robotcore/sensor/compass"
-	"github.com/aegonrobotics/robotcore/testutils"
-	"github.com/aegonrobotics/robotcore/utils"
+	"go.aegonrobots.com/robotcore/lidar"
+	"go.aegonrobots.com/robotcore/pc"
+	"go.aegonrobots.com/robotcore/sensor/compass"
+	"go.aegonrobots.com/robotcore/testutils"
+	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/test"
 	"gonum.org/v1/gonum/mat"

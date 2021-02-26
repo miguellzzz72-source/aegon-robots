@@ -6,8 +6,8 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/aegonrobotics/robotcore/usb"
 	"go.uber.org/multierr"
+	"go.aegonrobots.com/robotcore/usb"
 )
 
 var registrations = map[DeviceType]DeviceTypeRegistration{}

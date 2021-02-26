@@ -6,7 +6,7 @@ import (
 
 	"github.com/edaniels/test"
 	"github.com/go-gl/mathgl/mgl64"
-	"github.com/aegonrobotics/robotcore/testutils"
+	"go.aegonrobots.com/robotcore/testutils"
 )
 
 // Tests orientation setting

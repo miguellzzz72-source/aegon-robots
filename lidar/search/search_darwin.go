@@ -3,8 +3,8 @@
 package search
 
 import (
-	"github.com/aegonrobotics/robotcore/lidar"
-	"github.com/aegonrobotics/robotcore/usb"
+	"go.aegonrobots.com/robotcore/lidar"
+	"go.aegonrobots.com/robotcore/usb"
 )
 
 func Devices() ([]lidar.DeviceDescription, error) {

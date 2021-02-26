@@ -6,7 +6,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/aegonrobotics/robotcore/sensor/compass"
+	"go.aegonrobots.com/robotcore/sensor/compass"
 
 	"github.com/edaniels/test"
 )

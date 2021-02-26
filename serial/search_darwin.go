@@ -3,7 +3,7 @@
 package serial
 
 import (
-	"github.com/aegonrobotics/robotcore/usb"
+	"go.aegonrobots.com/robotcore/usb"
 )
 
 func SearchDevices(filter SearchFilter) ([]DeviceDescription, error) {

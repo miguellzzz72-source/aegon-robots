@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/aegonrobotics/robotcore/base"
-	"github.com/aegonrobotics/robotcore/robots/fake"
-	"github.com/aegonrobotics/robotcore/utils"
+	"go.aegonrobots.com/robotcore/base"
+	"go.aegonrobots.com/robotcore/robots/fake"
+	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"

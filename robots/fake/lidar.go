@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/aegonrobotics/robotcore/lidar"
+	"go.aegonrobots.com/robotcore/lidar"
 )
 
 const LidarDeviceType = "fake"

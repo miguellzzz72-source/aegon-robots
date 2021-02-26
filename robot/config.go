@@ -6,7 +6,7 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"github.com/aegonrobotics/robotcore/board"
+	"go.aegonrobots.com/robotcore/board"
 )
 
 type ComponentType string

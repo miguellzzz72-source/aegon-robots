@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/aegonrobotics/robotcore/vision"
-	"github.com/aegonrobotics/robotcore/vision/segmentation"
+	"go.aegonrobots.com/robotcore/vision"
+	"go.aegonrobots.com/robotcore/vision/segmentation"
 
 	"github.com/disintegration/imaging"
 )
