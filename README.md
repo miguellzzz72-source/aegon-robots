@@ -21,7 +21,7 @@
 
 Make sure the following is in your shell configuration:
 ```
-export GOPRIVATE=github.com/aegonrobotics/*
+export GOPRIVATE=github.com/aegonrobotics/*,go.aegonrobots.com/*
 ```
 
 Also run `git config --global url.ssh://git@github.com/.insteadOf https://github.com/`
