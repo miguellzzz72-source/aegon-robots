@@ -1,4 +1,4 @@
-package pc
+package pointcloud
 
 import (
 	"go.aegonrobots.com/robotcore/utils"

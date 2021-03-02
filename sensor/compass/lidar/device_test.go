@@ -8,7 +8,7 @@ import (
 	"testing"
 
 	"go.aegonrobots.com/robotcore/lidar"
-	"go.aegonrobots.com/robotcore/pc"
+	"go.aegonrobots.com/robotcore/pointcloud"
 	"go.aegonrobots.com/robotcore/sensor/compass"
 	"go.aegonrobots.com/robotcore/testutils"
 	"go.aegonrobots.com/robotcore/testutils/inject"
@@ -162,7 +162,7 @@ func TestHeading(t *testing.T) {
 	})
 
 	t.Run("with mark", func(t *testing.T) {
-		pointCloud, err := pc.NewPointCloudFromFile(testutils.ResolveFile("pc/data/test.las"))
+		pointCloud, err := pointcloud.NewFromFile(testutils.ResolveFile("pc/data/test.las"))
 		test.That(t, err, test.ShouldBeNil)
 
 		mat2 := pointCloud.ToVec2Matrix()
