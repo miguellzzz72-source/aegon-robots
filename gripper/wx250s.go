@@ -3,9 +3,9 @@ package gripper
 import (
 	"github.com/edaniels/golog"
 	"github.com/jacobsa/go-serial/serial"
-	"github.com/aegonrobotics/dynamixel/network"
-	"github.com/aegonrobotics/dynamixel/servo"
-	"github.com/aegonrobotics/dynamixel/servo/s_model"
+	"go.aegonrobots.com/dynamixel/network"
+	"go.aegonrobots.com/dynamixel/servo"
+	"go.aegonrobots.com/dynamixel/servo/s_model"
 
 	"strconv"
 	"sync"
