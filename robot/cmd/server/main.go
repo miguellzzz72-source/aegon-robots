@@ -10,6 +10,7 @@ import (
 	"github.com/erh/egoutil"
 	"go.opencensus.io/trace"
 
+	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/robot"
 	"go.aegonrobots.com/robotcore/robot/web"
 )
@@ -47,7 +48,7 @@ func mainReal() error {
 	}
 
 	cfgFile := flag.Arg(0)
-	cfg, err := robot.ReadConfig(cfgFile)
+	cfg, err := api.ReadConfig(cfgFile)
 	if err != nil {
 		return err
 	}
