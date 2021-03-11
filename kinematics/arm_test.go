@@ -1,4 +1,4 @@
-package arm
+package kinematics
 
 import (
 	"fmt"
@@ -6,7 +6,6 @@ import (
 
 	"github.com/edaniels/test"
 	"go.aegonrobots.com/robotcore/api"
-	"go.aegonrobots.com/robotcore/kinematics"
 	"go.aegonrobots.com/robotcore/kinematics/kinmath"
 	"go.aegonrobots.com/robotcore/testutils"
 )
