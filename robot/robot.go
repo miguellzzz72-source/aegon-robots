@@ -13,6 +13,7 @@ import (
 	"go.aegonrobots.com/robotcore/robots/fake"
 	"go.aegonrobots.com/robotcore/robots/hellorobot"
 	"go.aegonrobots.com/robotcore/robots/robotiq"
+	"go.aegonrobots.com/robotcore/robots/universalrobots"
 	"go.aegonrobots.com/robotcore/robots/vgripper"
 	"go.aegonrobots.com/robotcore/robots/wx250s"
 
@@ -297,7 +298,7 @@ func (r *Robot) newBase(config api.Component) (api.Base, error) {
 func (r *Robot) newArm(config api.Component) (api.Arm, error) {
 	switch config.Model {
 	case "ur":
-		return arm.URArmConnect(config.Host)
+		return universalrobots.URArmConnect(config.Host)
 	case "eva":
 		return arm.NewEva(config.Host, config.Attributes)
 	case "wx250s":
