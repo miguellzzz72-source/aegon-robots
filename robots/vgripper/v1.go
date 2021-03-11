@@ -1,4 +1,4 @@
-package gripper
+package vgripper
 
 import (
 	"fmt"
@@ -10,7 +10,7 @@ import (
 	"go.aegonrobots.com/robotcore/utils"
 )
 
-type AegonGripper struct {
+type GripperV1 struct {
 	motor         board.Motor
 	potentiometer board.AnalogReader
 	pressure      board.AnalogReader
@@ -23,9 +23,9 @@ type AegonGripper struct {
 	closeDirection, openDirection board.Direction
 }
 
-func NewAegonGripper(theBoard board.Board) (*AegonGripper, error) {
+func NewGripperV1(theBoard board.Board) (*GripperV1, error) {
 
-	vg := &AegonGripper{
+	vg := &GripperV1{
 		motor:         theBoard.Motor("g"),
 		potentiometer: theBoard.AnalogReader("potentiometer"),
 		pressure:      theBoard.AnalogReader("pressure"),
@@ -70,7 +70,7 @@ func NewAegonGripper(theBoard board.Board) (*AegonGripper, error) {
 	return vg, vg.Open()
 }
 
-func (vg *AegonGripper) Open() error {
+func (vg *GripperV1) Open() error {
 	err := vg.motor.Go(vg.openDirection, vg.defaultSpeed)
 	if err != nil {
 		return err
@@ -97,7 +97,7 @@ func (vg *AegonGripper) Open() error {
 
 }
 
-func (vg *AegonGripper) Grab() (bool, error) {
+func (vg *GripperV1) Grab() (bool, error) {
 	err := vg.motor.Go(vg.closeDirection, vg.defaultSpeed)
 	if err != nil {
 		return false, err
@@ -143,32 +143,32 @@ func (vg *AegonGripper) Grab() (bool, error) {
 
 }
 
-func (vg *AegonGripper) Close() error {
+func (vg *GripperV1) Close() error {
 	return vg.Stop()
 }
 
-func (vg *AegonGripper) Stop() error {
+func (vg *GripperV1) Stop() error {
 	return vg.motor.Off()
 }
 
-func (vg *AegonGripper) readPotentiometer() (int, error) {
+func (vg *GripperV1) readPotentiometer() (int, error) {
 	return vg.potentiometer.Read()
 }
 
-func (vg *AegonGripper) potentiometerSame(a, b int) bool {
+func (vg *GripperV1) potentiometerSame(a, b int) bool {
 	return utils.AbsInt(b-a) < 5
 }
 
-func (vg *AegonGripper) readPressure() (int, error) {
+func (vg *GripperV1) readPressure() (int, error) {
 	return vg.pressure.Read()
 }
 
-func (vg *AegonGripper) hasPressure() (bool, error) {
+func (vg *GripperV1) hasPressure() (bool, error) {
 	p, err := vg.readPressure()
 	return p < 1000, err
 }
 
-func (vg *AegonGripper) moveInDirectionTillWontMoveMore(dir board.Direction) (int, bool, error) {
+func (vg *GripperV1) moveInDirectionTillWontMoveMore(dir board.Direction) (int, bool, error) {
 	defer func() {
 		err := vg.Stop()
 		if err != nil {

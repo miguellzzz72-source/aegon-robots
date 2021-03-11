@@ -8,12 +8,12 @@ import (
 	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/arm"
 	"go.aegonrobots.com/robotcore/board"
-	"go.aegonrobots.com/robotcore/gripper"
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/rimage"
 	"go.aegonrobots.com/robotcore/robots/fake"
 	"go.aegonrobots.com/robotcore/robots/hellorobot"
 	"go.aegonrobots.com/robotcore/robots/robotiq"
+	"go.aegonrobots.com/robotcore/robots/vgripper"
 	"go.aegonrobots.com/robotcore/robots/wx250s"
 
 	"github.com/edaniels/golog"
@@ -340,7 +340,7 @@ func (r *Robot) newGripper(config api.Component, logger golog.Logger) (api.Gripp
 		if len(r.Boards) != 1 {
 			return nil, fmt.Errorf("aegn gripper requires exactly 1 board")
 		}
-		return gripper.NewAegonGripper(r.Boards[0])
+		return vgripper.NewGripperV1(r.Boards[0])
 	case fake.ModelName:
 		return &fake.Gripper{}, nil
 	default:
