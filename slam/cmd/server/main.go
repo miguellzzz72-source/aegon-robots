@@ -15,7 +15,6 @@ import (
 
 	"go.uber.org/multierr"
 	"go.aegonrobots.com/robotcore/api"
-	"go.aegonrobots.com/robotcore/base/augment"
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/lidar/search"
 	"go.aegonrobots.com/robotcore/robots/fake"
@@ -227,7 +226,7 @@ func runSlam(params runParams) (err error) {
 	}
 
 	if compassSensor != nil {
-		baseDevice = augment.Device(baseDevice, compassSensor)
+		baseDevice = compass.BaseWithCompass(baseDevice, compassSensor)
 	}
 
 	lar, err := slam.NewLocationAwareRobot(

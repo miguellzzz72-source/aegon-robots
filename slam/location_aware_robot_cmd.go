@@ -9,8 +9,8 @@ import (
 	"strings"
 
 	"go.uber.org/multierr"
-	"go.aegonrobots.com/robotcore/base/augment"
 	"go.aegonrobots.com/robotcore/robots/fake"
+	"go.aegonrobots.com/robotcore/sensor/compass"
 	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
@@ -73,7 +73,7 @@ func (lar *LocationAwareRobot) RegisterCommands(registry gostream.CommandRegistr
 		}()
 		step := 10.0
 		for i := 0.0; i < 360; i += step {
-			if err := augment.ReduceDevice(lar.baseDevice).Spin(context.TODO(), step, 0, true); err != nil {
+			if err := compass.ReduceBase(lar.baseDevice).Spin(context.TODO(), step, 0, true); err != nil {
 				return nil, err
 			}
 		}
