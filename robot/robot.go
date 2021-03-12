@@ -6,10 +6,10 @@ import (
 	"sync"
 
 	"go.aegonrobots.com/robotcore/api"
-	"go.aegonrobots.com/robotcore/arm"
 	"go.aegonrobots.com/robotcore/board"
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/rimage"
+	"go.aegonrobots.com/robotcore/robots/eva"
 	"go.aegonrobots.com/robotcore/robots/fake"
 	"go.aegonrobots.com/robotcore/robots/hellorobot"
 	"go.aegonrobots.com/robotcore/robots/robotiq"
@@ -300,7 +300,7 @@ func (r *Robot) newArm(config api.Component) (api.Arm, error) {
 	case "ur":
 		return universalrobots.URArmConnect(config.Host)
 	case "eva":
-		return arm.NewEva(config.Host, config.Attributes)
+		return eva.NewEva(config.Host, config.Attributes)
 	case "wx250s":
 		mutex := &sync.Mutex{}
 		for _, grip := range r.Grippers {
@@ -309,7 +309,7 @@ func (r *Robot) newArm(config api.Component) (api.Arm, error) {
 				mutex = sGrip.GetMoveLock()
 			}
 		}
-		return arm.NewWx250s(config.Attributes, mutex)
+		return wx250s.NewArm(config.Attributes, mutex)
 	case fake.ModelName:
 		return &fake.Arm{}, nil
 	case hellorobot.ModelName:
@@ -332,7 +332,7 @@ func (r *Robot) newGripper(config api.Component, logger golog.Logger) (api.Gripp
 		mutex := &sync.Mutex{}
 		for _, thisArm := range r.Arms {
 			switch sArm := thisArm.(type) {
-			case *arm.Wx250s:
+			case *wx250s.Arm:
 				mutex = sArm.GetMoveLock()
 			}
 		}
