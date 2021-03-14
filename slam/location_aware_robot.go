@@ -9,7 +9,6 @@ import (
 	"sync"
 	"time"
 
-	"go.uber.org/multierr"
 	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/robots/fake"
@@ -17,6 +16,7 @@ import (
 	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
+	"go.uber.org/multierr"
 )
 
 // relative to first device

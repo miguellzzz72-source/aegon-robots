@@ -13,7 +13,6 @@ import (
 	"strings"
 	"syscall"
 
-	"go.uber.org/multierr"
 	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/lidar/search"
@@ -27,6 +26,7 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"
 	"github.com/edaniels/gostream/codec/x264"
+	"go.uber.org/multierr"
 )
 
 const fakeDev = "fake"

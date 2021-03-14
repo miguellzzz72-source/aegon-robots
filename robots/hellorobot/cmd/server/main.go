@@ -9,7 +9,6 @@ import (
 	"syscall"
 	"time"
 
-	"go.uber.org/multierr"
 	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/rimage"
@@ -18,6 +17,7 @@ import (
 	"go.aegonrobots.com/robotcore/robots/hellorobot"
 
 	"github.com/edaniels/golog"
+	"go.uber.org/multierr"
 )
 
 func main() {

@@ -8,13 +8,13 @@ import (
 	"strconv"
 	"strings"
 
-	"go.uber.org/multierr"
 	"go.aegonrobots.com/robotcore/robots/fake"
 	"go.aegonrobots.com/robotcore/sensor/compass"
 	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"
+	"go.uber.org/multierr"
 )
 
 const (
