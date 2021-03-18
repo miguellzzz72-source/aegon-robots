@@ -6,9 +6,20 @@ import (
 
 	"github.com/edaniels/golog"
 
+	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/board"
 	"go.aegonrobots.com/robotcore/utils"
 )
+
+func init() {
+	api.RegisterGripper("aegn", func(r api.Robot, config api.Component) (api.Gripper, error) {
+		b := r.BoardByName("local")
+		if b == nil {
+			return nil, fmt.Errorf("aegn gripper requires a board called local")
+		}
+		return NewGripperV1(b)
+	})
+}
 
 type GripperV1 struct {
 	motor       board.Motor
