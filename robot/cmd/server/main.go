@@ -10,6 +10,14 @@ import (
 	"github.com/erh/egoutil"
 	"go.opencensus.io/trace"
 
+	// These are the robot pieces we want by default
+	_ "go.aegonrobots.com/robotcore/robots/eva" // for eva
+	_ "go.aegonrobots.com/robotcore/robots/hellorobot"
+	_ "go.aegonrobots.com/robotcore/robots/robotiq"         // for a gripper
+	_ "go.aegonrobots.com/robotcore/robots/universalrobots" // for an arm
+	_ "go.aegonrobots.com/robotcore/robots/vgripper"        // for a gripper
+	_ "go.aegonrobots.com/robotcore/robots/wx250s"          // for arm and gripper
+
 	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/robot"
 	"go.aegonrobots.com/robotcore/robot/web"

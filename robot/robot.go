@@ -9,15 +9,9 @@ import (
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/robots/fake"
 
-	// TODO(erh): move these elsewhere
-	_ "go.aegonrobots.com/robotcore/rimage"     // this is for the core camera types
-	_ "go.aegonrobots.com/robotcore/robots/eva" // for eva
-	_ "go.aegonrobots.com/robotcore/robots/hellorobot"
-	_ "go.aegonrobots.com/robotcore/robots/robotiq"         // for a gripper
-	_ "go.aegonrobots.com/robotcore/robots/universalrobots" // for an arm
-	_ "go.aegonrobots.com/robotcore/robots/vgripper"        // for a gripper
-	_ "go.aegonrobots.com/robotcore/robots/wx250s"          // for arm and gripper
-	_ "go.aegonrobots.com/robotcore/vision"                 // this is for interesting camera types, depth, etc...
+	// these are the core image things we always want
+	_ "go.aegonrobots.com/robotcore/rimage" // this is for the core camera types
+	_ "go.aegonrobots.com/robotcore/vision" // this is for interesting camera types, depth, etc...
 
 	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"
