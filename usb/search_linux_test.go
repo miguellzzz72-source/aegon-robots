@@ -1,6 +1,7 @@
 package usb
 
 import (
+	"fmt"
 	"io/ioutil"
 	"os"
 	"path"
@@ -18,9 +19,9 @@ func TestSearchDevices(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	defer os.RemoveAll(tempDir2) // clean up
 
-	prevSysPaths := sysPaths
+	prevSysPaths := SysPaths
 	defer func() {
-		sysPaths = prevSysPaths
+		SysPaths = prevSysPaths
 	}()
 
 	dev1Root, err := ioutil.TempDir(tempDir1, "")
@@ -47,7 +48,7 @@ func TestSearchDevices(t *testing.T) {
 	test.That(t, os.Symlink(dev1, path.Join(tempDir2, filepath.Base(dev1))), test.ShouldBeNil)
 	test.That(t, os.Symlink(dev3, path.Join(tempDir2, filepath.Base(dev2))), test.ShouldBeNil)
 
-	for _, tc := range []struct {
+	for i, tc := range []struct {
 		IncludeDevice func(vendorID, productID int) bool
 		Paths         []string
 		Expected      []DeviceDescription
@@ -70,16 +71,18 @@ func TestSearchDevices(t *testing.T) {
 			return false
 		}, []string{tempDir2}, nil},
 	} {
-		sysPaths = tc.Paths
-		result := SearchDevices(SearchFilter{}, tc.IncludeDevice)
-		test.That(t, result, test.ShouldHaveLength, len(tc.Expected))
-		expectedM := map[DeviceDescription]struct{}{}
-		for _, e := range tc.Expected {
-			expectedM[e] = struct{}{}
-		}
-		for _, desc := range result {
-			delete(expectedM, desc)
-		}
-		test.That(t, expectedM, test.ShouldBeEmpty)
+		t.Run(fmt.Sprintf("%d", i), func(t *testing.T) {
+			SysPaths = tc.Paths
+			result := SearchDevices(SearchFilter{}, tc.IncludeDevice)
+			test.That(t, result, test.ShouldHaveLength, len(tc.Expected))
+			expectedM := map[DeviceDescription]struct{}{}
+			for _, e := range tc.Expected {
+				expectedM[e] = struct{}{}
+			}
+			for _, desc := range result {
+				delete(expectedM, desc)
+			}
+			test.That(t, expectedM, test.ShouldBeEmpty)
+		})
 	}
 }

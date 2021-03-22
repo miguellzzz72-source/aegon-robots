@@ -1,13 +1,14 @@
 package usb
 
 import (
+	"fmt"
 	"testing"
 
 	"github.com/edaniels/test"
 )
 
 func TestSearchDevices(t *testing.T) {
-	for _, tc := range []struct {
+	for i, tc := range []struct {
 		Filter        SearchFilter
 		IncludeDevice func(vendorID, productID int) bool
 		Output        string
@@ -34,16 +35,18 @@ func TestSearchDevices(t *testing.T) {
 			return true
 		}, out1, nil},
 	} {
-		prevSearchCmd := searchCmd
-		defer func() {
-			searchCmd = prevSearchCmd
-		}()
-		searchCmd = func(ioObjectClass string) []byte {
-			test.That(t, ioObjectClass, test.ShouldEqual, tc.Filter.ioObjectClass)
-			return []byte(tc.Output)
-		}
-		result := SearchDevices(tc.Filter, tc.IncludeDevice)
-		test.That(t, result, test.ShouldResemble, tc.Expected)
+		t.Run(fmt.Sprintf("%d", i), func(t *testing.T) {
+			prevSearchCmd := SearchCmd
+			defer func() {
+				SearchCmd = prevSearchCmd
+			}()
+			SearchCmd = func(ioObjectClass string) []byte {
+				test.That(t, ioObjectClass, test.ShouldEqual, tc.Filter.ioObjectClass)
+				return []byte(tc.Output)
+			}
+			result := SearchDevices(tc.Filter, tc.IncludeDevice)
+			test.That(t, result, test.ShouldResemble, tc.Expected)
+		})
 	}
 }
 
