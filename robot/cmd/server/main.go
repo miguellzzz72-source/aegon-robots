@@ -14,6 +14,7 @@ import (
 
 	// These are the robot pieces we want by default
 	_ "go.aegonrobots.com/robotcore/board/detector"
+	_ "go.aegonrobots.com/robotcore/rimage/imagesource"
 	_ "go.aegonrobots.com/robotcore/robots/eva" // for eva
 	_ "go.aegonrobots.com/robotcore/robots/hellorobot"
 	_ "go.aegonrobots.com/robotcore/robots/robotiq"         // for a gripper
