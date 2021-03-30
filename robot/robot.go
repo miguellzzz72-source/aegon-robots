@@ -7,6 +7,7 @@ import (
 	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/board"
 	"go.aegonrobots.com/robotcore/lidar"
+	pb "go.aegonrobots.com/robotcore/proto/api/v1"
 	"go.aegonrobots.com/robotcore/robots/fake"
 
 	// these are the core image things we always want
@@ -187,7 +188,7 @@ func (r *Robot) GetConfig() api.Config {
 	return r.config
 }
 
-func (r *Robot) Status() (api.Status, error) {
+func (r *Robot) Status() (*pb.Status, error) {
 	return api.CreateStatus(r)
 }
 
