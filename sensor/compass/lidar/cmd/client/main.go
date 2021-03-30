@@ -9,7 +9,6 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/lidar/search"
-	"go.aegonrobots.com/robotcore/rlog"
 	"go.aegonrobots.com/robotcore/sensor/compass"
 	compasslidar "go.aegonrobots.com/robotcore/sensor/compass/lidar"
 	"go.aegonrobots.com/robotcore/utils"
@@ -18,7 +17,7 @@ import (
 	"gonum.org/v1/gonum/stat"
 )
 
-var logger = rlog.Logger.Named("lidar_client")
+var logger = golog.NewDevelopmentLogger("lidar_client")
 
 func main() {
 	utils.ContextualMainQuit(mainWithArgs, logger)

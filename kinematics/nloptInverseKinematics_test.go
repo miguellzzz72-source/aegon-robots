@@ -3,10 +3,11 @@ package kinematics
 import (
 	"testing"
 
+	"go.aegonrobots.com/robotcore/utils"
+
 	"github.com/edaniels/golog"
 	"github.com/edaniels/test"
 	"go.aegonrobots.com/robotcore/kinematics/kinmath"
-	"go.aegonrobots.com/robotcore/testutils"
 )
 
 type Position struct {
@@ -17,7 +18,7 @@ type Position struct {
 
 func TestCreateIKSolver(t *testing.T) {
 	logger := golog.NewTestLogger(t)
-	m, err := ParseJSONFile(testutils.ResolveFile("kinematics/models/mdl/wx250s_test.json"), logger)
+	m, err := ParseJSONFile(utils.ResolveFile("kinematics/models/mdl/wx250s_test.json"), logger)
 	test.That(t, err, test.ShouldBeNil)
 	ik := CreateNloptIKSolver(m, logger)
 

@@ -11,7 +11,6 @@ import (
 	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/lidar/search"
-	"go.aegonrobots.com/robotcore/rlog"
 	"go.aegonrobots.com/robotcore/robots/fake"
 	"go.aegonrobots.com/robotcore/robots/hellorobot"
 	"go.aegonrobots.com/robotcore/sensor/compass"
@@ -33,7 +32,7 @@ func main() {
 
 var (
 	defaultPort = 5555
-	logger      = rlog.Logger.Named("slam_server")
+	logger      = golog.NewDevelopmentLogger("slam_server")
 )
 
 // Arguments for the command.
@@ -134,7 +133,7 @@ func runSlam(ctx context.Context, args Arguments, logger golog.Logger) (err erro
 
 	var compassSensor compass.Device
 	if args.Compass != "" {
-		sensor, err := compass.NewWSDevice(ctx, args.Compass)
+		sensor, err := compass.NewClient(ctx, args.Compass)
 		if err != nil {
 			return err
 		}

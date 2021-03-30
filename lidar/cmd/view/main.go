@@ -8,7 +8,6 @@ import (
 
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/lidar/search"
-	"go.aegonrobots.com/robotcore/rlog"
 	"go.aegonrobots.com/robotcore/robots/fake"
 	"go.aegonrobots.com/robotcore/sensor/compass"
 	compasslidar "go.aegonrobots.com/robotcore/sensor/compass/lidar"
@@ -34,7 +33,7 @@ var (
 	areaSizeMeters = 50
 	unitsPerMeter  = 100 // cm
 
-	logger = rlog.Logger.Named("lidar_view")
+	logger = golog.NewDevelopmentLogger("lidar_view")
 )
 
 // Arguments for the command.

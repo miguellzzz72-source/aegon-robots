@@ -5,7 +5,6 @@ import (
 
 	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/rimage/imagesource"
-	"go.aegonrobots.com/robotcore/rlog"
 	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
@@ -19,7 +18,7 @@ func main() {
 }
 
 var (
-	logger = rlog.Logger.Named("stream_camera")
+	logger = golog.NewDevelopmentLogger("stream_camera")
 )
 
 // Arguments for the command.
