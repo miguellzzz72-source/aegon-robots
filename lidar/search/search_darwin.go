@@ -3,23 +3,25 @@
 package search
 
 import (
+	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/usb"
 )
 
-func Devices() []lidar.DeviceDescription {
+func Devices() []api.Component {
 	usbDevices := usb.SearchDevices(
 		usb.NewSearchFilter("IOUserSerial", "usbserial-"),
 		func(vendorID, productID int) bool {
 			return lidar.CheckProductDeviceIDs(vendorID, productID) != lidar.DeviceTypeUnknown
 		})
-	var lidarDeviceDescs []lidar.DeviceDescription
+	var lidarComponents []api.Component
 	for _, dev := range usbDevices {
 		devType := lidar.CheckProductDeviceIDs(dev.ID.Vendor, dev.ID.Product)
-		lidarDeviceDescs = append(lidarDeviceDescs, lidar.DeviceDescription{
-			Type: devType,
-			Path: dev.Path,
+		lidarComponents = append(lidarComponents, api.Component{
+			Type:  api.ComponentTypeLidar,
+			Host:  dev.Path,
+			Model: string(devType),
 		})
 	}
-	return lidarDeviceDescs
+	return lidarComponents
 }

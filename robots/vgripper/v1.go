@@ -14,7 +14,7 @@ import (
 )
 
 func init() {
-	api.RegisterGripper("aegn", func(r api.Robot, config api.Component, logger golog.Logger) (api.Gripper, error) {
+	api.RegisterGripper("aegn", func(ctx context.Context, r api.Robot, config api.Component, logger golog.Logger) (api.Gripper, error) {
 		b := r.BoardByName("local")
 		if b == nil {
 			return nil, fmt.Errorf("aegn gripper requires a board called local")

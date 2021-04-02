@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"math"
 
+	"go.aegonrobots.com/robotcore/api"
 	pb "go.aegonrobots.com/robotcore/proto/slam/v1"
 	"go.aegonrobots.com/robotcore/robots/fake"
-	"go.aegonrobots.com/robotcore/sensor/compass"
 	"go.aegonrobots.com/robotcore/utils"
 
 	"go.uber.org/multierr"
@@ -57,7 +57,7 @@ func (s *LocationAwareRobotServer) Calibrate(ctx context.Context, _ *pb.Calibrat
 	}()
 	step := 10.0
 	for i := 0.0; i < 360; i += step {
-		if err := compass.ReduceBase(s.lar.baseDevice).Spin(ctx, step, 0, true); err != nil {
+		if err := api.ReduceBase(s.lar.baseDevice).Spin(ctx, step, 0, true); err != nil {
 			return nil, err
 		}
 	}
