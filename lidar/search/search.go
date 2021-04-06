@@ -2,10 +2,8 @@
 
 package search
 
-import (
-	"go.aegonrobots.com/robotcore/lidar"
-)
+import "go.aegonrobots.com/robotcore/api"
 
-func Devices() ([]lidar.DeviceDescription, error) {
-	return nil, nil
+func Devices() []api.Component {
+	return nil
 }
