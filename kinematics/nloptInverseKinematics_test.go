@@ -1,9 +1,8 @@
 package kinematics
 
 import (
-	"testing"
-	//~ "fmt"
 	"math"
+	"testing"
 
 	"go.aegonrobots.com/robotcore/utils"
 
