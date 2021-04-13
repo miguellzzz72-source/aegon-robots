@@ -7,16 +7,16 @@ import (
 
 	"github.com/edaniels/golog"
 
+	"go.aegonrobots.com/robotcore/artifact"
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/rimage"
-	"go.aegonrobots.com/robotcore/testutils"
 	"go.aegonrobots.com/robotcore/utils"
 )
 
 // http://ais.informatik.uni-freiburg.de/slamevaluation/index.php
 
 func TestAcesCLF(t *testing.T) {
-	fn := testutils.LargeFileTestPath("slam/aces.clf")
+	fn := artifact.MustPath("slam/aces.clf")
 	f, err := os.Open(fn)
 	if err != nil {
 		t.Fatal(err)
