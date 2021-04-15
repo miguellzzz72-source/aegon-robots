@@ -25,6 +25,7 @@ import (
 	_ "go.aegonrobots.com/robotcore/robots/universalrobots" // for an arm
 	_ "go.aegonrobots.com/robotcore/robots/vgripper"        // for a gripper
 	_ "go.aegonrobots.com/robotcore/robots/wx250s"          // for arm and gripper
+	_ "go.aegonrobots.com/robotcore/robots/vx300s"          // for arm and gripper
 
 	"github.com/edaniels/golog"
 	"github.com/erh/egoutil"
