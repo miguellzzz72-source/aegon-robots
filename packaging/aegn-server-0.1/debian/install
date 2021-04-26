@@ -1,0 +1,3 @@
+usr/bin/aegn-server
+usr/share/aegn/*
+lib/systemd/system/aegn-server.service
