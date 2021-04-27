@@ -24,6 +24,7 @@ import (
 	_ "go.aegonrobots.com/robotcore/robots/eva" // for eva
 	_ "go.aegonrobots.com/robotcore/robots/hellorobot"
 	_ "go.aegonrobots.com/robotcore/robots/robotiq"         // for a gripper
+	_ "go.aegonrobots.com/robotcore/robots/softrobotics"    // for a gripper
 	_ "go.aegonrobots.com/robotcore/robots/universalrobots" // for an arm
 	_ "go.aegonrobots.com/robotcore/robots/vgripper"        // for a gripper
 	_ "go.aegonrobots.com/robotcore/robots/vx300s"          // for arm and gripper
