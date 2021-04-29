@@ -11,7 +11,7 @@ Type=simple
 Restart=always
 RestartSec=1
 User=root
-ExecStart=/usr/bin/aegn-server -templatedir /usr/share/aegn /etc/aegn.json
+ExecStart=/usr/bin/aegn-server /etc/aegn.json
 
 [Install]
 WantedBy=multi-user.target
