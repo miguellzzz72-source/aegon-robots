@@ -14,6 +14,7 @@ import (
 	"go.aegonrobots.com/robotcore/board"
 	"go.aegonrobots.com/robotcore/lidar"
 	pb "go.aegonrobots.com/robotcore/proto/api/v1"
+	"go.aegonrobots.com/robotcore/rexec"
 	"go.aegonrobots.com/robotcore/rpc"
 	"go.aegonrobots.com/robotcore/sensor"
 	"go.aegonrobots.com/robotcore/sensor/compass"
@@ -148,7 +149,7 @@ func (rc *RobotClient) getCachedStatus() *pb.Status {
 	return rc.cachedStatus
 }
 
-func (rc *RobotClient) RemoteByName(name string) api.RemoteRobot {
+func (rc *RobotClient) RemoteByName(name string) api.Robot {
 	debug.PrintStack()
 	panic(errUnimplemented)
 }
@@ -190,6 +191,7 @@ func (rc *RobotClient) SensorByName(name string) sensor.Device {
 	}
 }
 
+// TODO(https://github.com/aegonrobotics/robotcore/issues/57) - do not use status
 func (rc *RobotClient) Refresh(ctx context.Context) error {
 	status, err := rc.status(ctx)
 	if err != nil {
@@ -305,6 +307,10 @@ func (rc *RobotClient) SensorNames() []string {
 	rc.namesMu.Lock()
 	defer rc.namesMu.Unlock()
 	return copyStringSlice(rc.sensorNames)
+}
+
+func (rc *RobotClient) ProcessManager() rexec.ProcessManager {
+	return rexec.NoopProcessManager
 }
 
 func (rc *RobotClient) GetConfig(ctx context.Context) (*api.Config, error) {
