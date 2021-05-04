@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestWaitSuccessfulDial(t *testing.T) {

@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func nowNanosTest() uint64 {

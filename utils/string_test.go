@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestRandomAlphaString(t *testing.T) {

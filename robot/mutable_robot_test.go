@@ -18,7 +18,7 @@ import (
 	_ "go.aegonrobots.com/robotcore/rimage/imagesource"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestConfig1(t *testing.T) {

@@ -10,7 +10,7 @@ import (
 	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 type alignTestHelper struct {

@@ -9,7 +9,7 @@ import (
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/testutils/inject"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestBestAngularResolution(t *testing.T) {

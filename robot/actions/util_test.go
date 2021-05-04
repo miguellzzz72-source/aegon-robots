@@ -9,7 +9,7 @@ import (
 	"go.aegonrobots.com/robotcore/vision/segmentation"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 type MyDebug struct {

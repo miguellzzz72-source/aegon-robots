@@ -5,7 +5,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 	"github.com/golang/geo/r2"
 )
 

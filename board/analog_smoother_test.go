@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/robotcore/utils"
 )
 

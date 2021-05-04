@@ -5,7 +5,7 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 	"gonum.org/v1/gonum/mat"
 )
 

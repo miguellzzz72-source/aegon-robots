@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 	"go.uber.org/multierr"
 )
 

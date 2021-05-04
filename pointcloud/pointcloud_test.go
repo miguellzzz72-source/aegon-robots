@@ -3,7 +3,7 @@ package pointcloud
 import (
 	"testing"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestPointCloudBasic(t *testing.T) {

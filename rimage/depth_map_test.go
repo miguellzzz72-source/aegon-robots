@@ -10,7 +10,7 @@ import (
 
 	"go.aegonrobots.com/robotcore/artifact"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestDepthMap1(t *testing.T) {

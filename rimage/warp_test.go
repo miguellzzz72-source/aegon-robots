@@ -6,7 +6,7 @@ import (
 
 	"go.aegonrobots.com/robotcore/artifact"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 	"gonum.org/v1/gonum/mat"
 )
 

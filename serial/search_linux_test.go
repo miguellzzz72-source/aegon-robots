@@ -10,7 +10,7 @@ import (
 	"go.aegonrobots.com/robotcore/testutils"
 	"go.aegonrobots.com/robotcore/usb"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestSearchDevices(t *testing.T) {

@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestFakeRegistry(t *testing.T) {

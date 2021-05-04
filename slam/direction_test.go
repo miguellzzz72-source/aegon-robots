@@ -6,7 +6,7 @@ import (
 
 	pb "go.aegonrobots.com/robotcore/proto/slam/v1"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestDirectionFromXY(t *testing.T) {

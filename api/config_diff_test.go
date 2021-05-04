@@ -3,7 +3,7 @@ package api
 import (
 	"testing"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/robotcore/board"
 	"go.aegonrobots.com/robotcore/rexec"
 )

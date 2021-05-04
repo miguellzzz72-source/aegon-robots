@@ -3,7 +3,7 @@ package ml
 import (
 	"testing"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func _makeSimpleTest() ([][]float64, []int) {

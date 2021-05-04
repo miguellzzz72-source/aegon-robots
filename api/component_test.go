@@ -5,7 +5,7 @@ import (
 
 	"go.aegonrobots.com/robotcore/utils"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestComponentConfigValidate(t *testing.T) {

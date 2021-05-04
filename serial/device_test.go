@@ -3,7 +3,7 @@ package serial
 import (
 	"testing"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestOpenDevice(t *testing.T) {

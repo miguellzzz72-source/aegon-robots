@@ -8,7 +8,7 @@ import (
 	pb "go.aegonrobots.com/robotcore/proto/api/v1"
 	"go.aegonrobots.com/robotcore/utils"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestCreateJacIKSolver(t *testing.T) {

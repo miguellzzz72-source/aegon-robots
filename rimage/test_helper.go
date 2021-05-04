@@ -16,7 +16,7 @@ import (
 	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/robotcore/artifact"
 	"go.aegonrobots.com/robotcore/testutils"
 )

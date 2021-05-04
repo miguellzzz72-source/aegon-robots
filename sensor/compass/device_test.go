@@ -8,7 +8,7 @@ import (
 	"go.aegonrobots.com/robotcore/sensor/compass"
 	"go.aegonrobots.com/robotcore/testutils/inject"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestMedianHeading(t *testing.T) {

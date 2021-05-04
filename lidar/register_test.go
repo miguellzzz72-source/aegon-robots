@@ -6,7 +6,7 @@ import (
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/usb"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestRegistration(t *testing.T) {

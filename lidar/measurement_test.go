@@ -6,7 +6,7 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/robotcore/utils"
 	"gonum.org/v1/gonum/mat"
 )

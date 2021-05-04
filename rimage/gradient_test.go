@@ -7,7 +7,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/robotcore/artifact"
 )
 

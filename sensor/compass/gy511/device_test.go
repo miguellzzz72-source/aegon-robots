@@ -12,7 +12,7 @@ import (
 	"go.aegonrobots.com/robotcore/testutils/inject"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestDevice(t *testing.T) {

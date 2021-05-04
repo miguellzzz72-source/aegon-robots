@@ -8,7 +8,7 @@ import (
 	"go.aegonrobots.com/robotcore/testutils"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestBothMain(t *testing.T) {

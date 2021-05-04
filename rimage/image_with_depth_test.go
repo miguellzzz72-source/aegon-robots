@@ -5,7 +5,7 @@ import (
 
 	"go.aegonrobots.com/robotcore/artifact"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestPCRoundTrip(t *testing.T) {

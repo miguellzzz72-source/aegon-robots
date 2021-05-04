@@ -17,7 +17,7 @@ import (
 	"go.aegonrobots.com/robotcore/testutils"
 	"go.aegonrobots.com/robotcore/utils"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestRobotNext(t *testing.T) {

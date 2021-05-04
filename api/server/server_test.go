@@ -22,7 +22,7 @@ import (
 	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/gostream"
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 	"github.com/golang/geo/r2"
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/durationpb"

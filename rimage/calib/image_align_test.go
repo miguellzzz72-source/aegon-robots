@@ -7,7 +7,7 @@ import (
 	"go.aegonrobots.com/robotcore/rimage"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 type alignImageHelper struct {

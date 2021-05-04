@@ -9,7 +9,7 @@ import (
 	"go.aegonrobots.com/robotcore/rimage"
 
 	"github.com/edaniels/gostream"
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 )
 
 func TestHTTPSourceNoDepth(t *testing.T) {

@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/testutils/inject"
 )

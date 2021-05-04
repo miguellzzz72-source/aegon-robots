@@ -3,7 +3,7 @@ package board
 import (
 	"testing"
 
-	"github.com/edaniels/test"
+	"go.aegonrobots.com/test"
 	pb "go.aegonrobots.com/robotcore/proto/api/v1"
 )
 
