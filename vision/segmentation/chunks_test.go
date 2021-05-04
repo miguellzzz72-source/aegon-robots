@@ -5,8 +5,9 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
-	"go.aegonrobots.com/robotcore/rimage"
 	"go.aegonrobots.com/test"
+
+	"go.aegonrobots.com/robotcore/rimage"
 )
 
 type chunkImageDebug struct {

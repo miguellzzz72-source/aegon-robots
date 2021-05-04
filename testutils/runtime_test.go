@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"go.uber.org/zap/zaptest/observer"
+
 	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"

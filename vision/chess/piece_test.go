@@ -4,8 +4,9 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
-	"go.aegonrobots.com/robotcore/artifact"
 	"go.aegonrobots.com/test"
+
+	"go.aegonrobots.com/robotcore/artifact"
 )
 
 func _testPieceStatusHelper(t *testing.T, game *Game, board *Board, square, correct string) {

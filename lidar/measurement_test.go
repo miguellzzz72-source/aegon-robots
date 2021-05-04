@@ -6,9 +6,10 @@ import (
 	"sort"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/utils"
 	"go.aegonrobots.com/test"
 	"gonum.org/v1/gonum/mat"
+
+	"go.aegonrobots.com/robotcore/utils"
 )
 
 func TestMeasurement(t *testing.T) {

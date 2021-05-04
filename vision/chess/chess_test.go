@@ -5,9 +5,10 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
+	"go.aegonrobots.com/test"
+
 	"go.aegonrobots.com/robotcore/rimage"
 	"go.aegonrobots.com/robotcore/vision/segmentation"
-	"go.aegonrobots.com/test"
 )
 
 type P func(d *rimage.ImageWithDepth, logger golog.Logger) (image.Image, []image.Point, error)

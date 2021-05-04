@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"go.uber.org/zap/zaptest/observer"
+
 	"go.aegonrobots.com/robotcore/sensor/compass/gy511"
 	"go.aegonrobots.com/robotcore/serial"
 	"go.aegonrobots.com/robotcore/testutils"

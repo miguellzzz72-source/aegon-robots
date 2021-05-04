@@ -9,12 +9,13 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
+	"go.aegonrobots.com/test"
+
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/rimage"
 	"go.aegonrobots.com/robotcore/testutils"
 	"go.aegonrobots.com/robotcore/testutils/inject"
 	"go.aegonrobots.com/robotcore/utils"
-	"go.aegonrobots.com/test"
 )
 
 func TestImageSource(t *testing.T) {

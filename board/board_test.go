@@ -3,8 +3,9 @@ package board
 import (
 	"testing"
 
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
 	"go.aegonrobots.com/test"
+
+	pb "go.aegonrobots.com/robotcore/proto/api/v1"
 )
 
 func TestFlipDirection(t *testing.T) {

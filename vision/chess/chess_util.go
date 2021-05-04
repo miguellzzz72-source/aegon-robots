@@ -5,6 +5,7 @@ import (
 	"image"
 
 	"github.com/edaniels/golog"
+
 	"go.aegonrobots.com/robotcore/rimage"
 )
 

@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"go.uber.org/multierr"
+
 	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/robot"
 	"go.aegonrobots.com/robotcore/robot/web"

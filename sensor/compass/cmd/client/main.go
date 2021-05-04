@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"go.uber.org/multierr"
+
 	"go.aegonrobots.com/robotcore/sensor/compass/client"
 	"go.aegonrobots.com/robotcore/utils"
 

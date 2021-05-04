@@ -6,6 +6,7 @@ import (
 	"sync"
 
 	"github.com/edaniels/golog"
+
 	"go.aegonrobots.com/robotcore/pointcloud"
 )
 

@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/edaniels/golog"
+
 	"go.aegonrobots.com/robotcore/sensor/compass"
 	"go.aegonrobots.com/robotcore/utils"
 )

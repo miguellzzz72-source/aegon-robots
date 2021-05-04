@@ -5,6 +5,7 @@ import (
 	"math"
 
 	"github.com/edaniels/golog"
+
 	"go.aegonrobots.com/robotcore/rimage"
 	"go.aegonrobots.com/robotcore/utils"
 )

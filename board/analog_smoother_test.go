@@ -8,8 +8,9 @@ import (
 	"time"
 
 	"github.com/edaniels/golog"
-	"go.aegonrobots.com/robotcore/utils"
 	"go.aegonrobots.com/test"
+
+	"go.aegonrobots.com/robotcore/utils"
 )
 
 type testReader struct {

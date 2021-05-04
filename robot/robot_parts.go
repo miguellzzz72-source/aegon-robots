@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"go.uber.org/multierr"
+
 	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/api/client"
 	"go.aegonrobots.com/robotcore/board"

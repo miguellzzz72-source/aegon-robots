@@ -12,14 +12,15 @@ import (
 	"sync"
 	"time"
 
+	"google.golang.org/genproto/googleapis/api/httpbody"
+	"google.golang.org/protobuf/types/known/structpb"
+
 	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/lidar"
 	pb "go.aegonrobots.com/robotcore/proto/api/v1"
 	"go.aegonrobots.com/robotcore/robot/actions"
 	"go.aegonrobots.com/robotcore/sensor/compass"
 	"go.aegonrobots.com/robotcore/utils"
-	"google.golang.org/genproto/googleapis/api/httpbody"
-	"google.golang.org/protobuf/types/known/structpb"
 )
 
 type Server struct {

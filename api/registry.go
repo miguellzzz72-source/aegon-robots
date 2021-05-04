@@ -6,6 +6,7 @@ import (
 
 	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"
+
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/sensor"
 )

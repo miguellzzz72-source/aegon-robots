@@ -11,6 +11,9 @@ import (
 	"os"
 	"time"
 
+	"golang.org/x/net/http2"
+	"golang.org/x/net/http2/h2c"
+
 	"go.aegonrobots.com/robotcore/api"
 	apiserver "go.aegonrobots.com/robotcore/api/server"
 	"go.aegonrobots.com/robotcore/lidar"
@@ -19,8 +22,6 @@ import (
 	"go.aegonrobots.com/robotcore/robot/actions"
 	"go.aegonrobots.com/robotcore/rpc"
 	"go.aegonrobots.com/robotcore/utils"
-	"golang.org/x/net/http2"
-	"golang.org/x/net/http2/h2c"
 
 	"github.com/Masterminds/sprig"
 	"github.com/edaniels/golog"

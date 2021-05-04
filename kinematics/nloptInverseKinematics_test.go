@@ -8,8 +8,9 @@ import (
 	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
-	"go.aegonrobots.com/robotcore/kinematics/kinmath"
 	"go.aegonrobots.com/test"
+
+	"go.aegonrobots.com/robotcore/kinematics/kinmath"
 )
 
 func TestCreateNloptIKSolver(t *testing.T) {

@@ -5,8 +5,9 @@ import (
 	"io"
 	"math"
 
-	"go.aegonrobots.com/robotcore/utils"
 	"gonum.org/v1/gonum/mat"
+
+	"go.aegonrobots.com/robotcore/utils"
 )
 
 type key Vec3

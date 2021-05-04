@@ -9,8 +9,9 @@ import (
 
 	"github.com/edaniels/golog"
 	"github.com/fsnotify/fsnotify"
-	"go.aegonrobots.com/robotcore/utils"
 	"go.aegonrobots.com/test"
+
+	"go.aegonrobots.com/robotcore/utils"
 )
 
 func TestProcessManagerProcessIDs(t *testing.T) {

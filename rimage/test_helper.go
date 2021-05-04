@@ -16,9 +16,10 @@ import (
 	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
+	"go.aegonrobots.com/test"
+
 	"go.aegonrobots.com/robotcore/artifact"
 	"go.aegonrobots.com/robotcore/testutils"
-	"go.aegonrobots.com/test"
 )
 
 type MultipleImageTestDebugger struct {

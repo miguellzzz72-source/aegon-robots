@@ -7,8 +7,9 @@ import (
 	"os"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/artifact"
 	"go.aegonrobots.com/test"
+
+	"go.aegonrobots.com/robotcore/artifact"
 )
 
 func writePicture(img image.Image, p string) error {

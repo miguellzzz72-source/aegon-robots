@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"github.com/edaniels/golog"
+
 	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/sensor"
 	"go.aegonrobots.com/robotcore/sensor/compass"
