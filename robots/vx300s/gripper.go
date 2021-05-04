@@ -14,6 +14,7 @@ import (
 	"go.aegonrobots.com/dynamixel/servo/s_model"
 
 	"go.aegonrobots.com/robotcore/api"
+	"go.aegonrobots.com/robotcore/utils"
 )
 
 func init() {
@@ -65,7 +66,9 @@ func (g *Gripper) Open(ctx context.Context) error {
 			return err
 		}
 		if pos < 2800 {
-			time.Sleep(50 * time.Millisecond)
+			if !utils.SelectContextOrWait(ctx, 50*time.Millisecond) {
+				return ctx.Err()
+			}
 		} else {
 			atPos = true
 		}
