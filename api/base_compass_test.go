@@ -7,9 +7,9 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
-	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/testutils/inject"
+	"go.aegonrobots.com/test"
 )
 
 func TestAugmentReduce(t *testing.T) {

@@ -3,10 +3,10 @@ package api
 import (
 	"testing"
 
-	"go.aegonrobots.com/test"
 	"github.com/mitchellh/mapstructure"
 	"go.aegonrobots.com/robotcore/board"
 	"go.aegonrobots.com/robotcore/rexec"
+	"go.aegonrobots.com/test"
 )
 
 func TestConfigRobot(t *testing.T) {

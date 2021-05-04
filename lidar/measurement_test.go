@@ -6,8 +6,8 @@ import (
 	"sort"
 	"testing"
 
-	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/test"
 	"gonum.org/v1/gonum/mat"
 )
 

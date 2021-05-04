@@ -4,8 +4,8 @@ import (
 	"errors"
 	"testing"
 
-	"go.aegonrobots.com/test"
 	"go.uber.org/multierr"
+	"go.aegonrobots.com/test"
 )
 
 func TestFilterOutError(t *testing.T) {

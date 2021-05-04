@@ -9,8 +9,8 @@ import (
 
 	"go.aegonrobots.com/robotcore/artifact"
 
-	"go.aegonrobots.com/test"
 	"github.com/lucasb-eyer/go-colorful"
+	"go.aegonrobots.com/test"
 )
 
 func _checkAllDifferent(t *testing.T, colors []Color) {

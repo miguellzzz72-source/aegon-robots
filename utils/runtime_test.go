@@ -8,8 +8,8 @@ import (
 	"time"
 
 	"github.com/edaniels/golog"
-	"go.aegonrobots.com/test"
 	"go.uber.org/multierr"
+	"go.aegonrobots.com/test"
 )
 
 func TestContextualMain(t *testing.T) {

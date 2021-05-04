@@ -7,9 +7,9 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
-	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/robotcore/artifact"
 	"go.aegonrobots.com/robotcore/rimage"
+	"go.aegonrobots.com/test"
 )
 
 var outDir string

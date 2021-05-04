@@ -22,8 +22,8 @@ import (
 	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/gostream"
-	"go.aegonrobots.com/test"
 	"github.com/golang/geo/r2"
+	"go.aegonrobots.com/test"
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/durationpb"
 )

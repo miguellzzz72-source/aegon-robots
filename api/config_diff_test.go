@@ -3,9 +3,9 @@ package api
 import (
 	"testing"
 
-	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/robotcore/board"
 	"go.aegonrobots.com/robotcore/rexec"
+	"go.aegonrobots.com/test"
 )
 
 func TestDiffConfigs(t *testing.T) {

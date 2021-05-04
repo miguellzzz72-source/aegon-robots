@@ -3,8 +3,8 @@ package rimage
 import (
 	"testing"
 
-	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/robotcore/artifact"
+	"go.aegonrobots.com/test"
 )
 
 func doTest(t *testing.T, fn string, numClusters int) {

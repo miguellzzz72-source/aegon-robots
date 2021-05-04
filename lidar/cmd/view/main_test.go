@@ -20,8 +20,8 @@ import (
 	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
-	"go.aegonrobots.com/test"
 	"github.com/golang/geo/r2"
+	"go.aegonrobots.com/test"
 )
 
 func TestMainMain(t *testing.T) {

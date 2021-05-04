@@ -20,9 +20,9 @@ import (
 	_ "go.aegonrobots.com/robotcore/lidar/client"
 
 	"github.com/edaniels/golog"
-	"go.aegonrobots.com/test"
 	"github.com/golang/geo/r2"
 	"go.uber.org/zap/zaptest/observer"
+	"go.aegonrobots.com/test"
 	"google.golang.org/grpc"
 )
 

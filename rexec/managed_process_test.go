@@ -9,8 +9,8 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
-	"go.aegonrobots.com/test"
 	"github.com/fsnotify/fsnotify"
+	"go.aegonrobots.com/test"
 )
 
 func TestManagedProcessID(t *testing.T) {

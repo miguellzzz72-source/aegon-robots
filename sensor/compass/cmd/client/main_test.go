@@ -16,9 +16,9 @@ import (
 	"go.aegonrobots.com/robotcore/testutils/inject"
 
 	"github.com/edaniels/golog"
-	"go.aegonrobots.com/test"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest/observer"
+	"go.aegonrobots.com/test"
 	"google.golang.org/grpc"
 )
 

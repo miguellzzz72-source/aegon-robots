@@ -12,8 +12,8 @@ import (
 	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
-	"go.aegonrobots.com/test"
 	"go.uber.org/zap/zaptest/observer"
+	"go.aegonrobots.com/test"
 )
 
 // ContextualMainExecution reflects the execution of a main function

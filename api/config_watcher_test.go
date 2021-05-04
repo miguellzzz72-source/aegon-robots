@@ -13,9 +13,9 @@ import (
 	"time"
 
 	"github.com/edaniels/golog"
-	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/robotcore/rexec"
 	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/test"
 )
 
 func TestNewConfigWatcherNoop(t *testing.T) {

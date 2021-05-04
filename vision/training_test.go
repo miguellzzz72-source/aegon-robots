@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/robotcore/artifact"
+	"go.aegonrobots.com/test"
 )
 
 func TestTraining1(t *testing.T) {

@@ -5,8 +5,8 @@ import (
 	"math"
 	"testing"
 
-	"go.aegonrobots.com/test"
 	"github.com/golang/geo/r2"
+	"go.aegonrobots.com/test"
 )
 
 func TestPointDistance(t *testing.T) {
