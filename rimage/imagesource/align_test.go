@@ -6,7 +6,7 @@ import (
 
 	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/rimage"
-	"go.aegonrobots.com/robotcore/rimage/calib"
+	"go.aegonrobots.com/robotcore/rimage/transform"
 	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
@@ -45,7 +45,7 @@ func (h *alignTestHelper) Process(t *testing.T, pCtx *rimage.ProcessorContext, f
 
 func TestAlignIntelWarp(t *testing.T) {
 	d := rimage.NewMultipleImageTestDebugger(t, "align/intel515_warp", "*.both.gz", false)
-	err := d.Process(t, &alignTestHelper{api.AttributeMap{"config": &calib.IntelConfig}})
+	err := d.Process(t, &alignTestHelper{api.AttributeMap{"config": &transform.IntelConfig}})
 	test.That(t, err, test.ShouldBeNil)
 }
 

@@ -16,7 +16,7 @@ import (
 	"go.aegonrobots.com/robotcore/board"
 	"go.aegonrobots.com/robotcore/lidar"
 	pb "go.aegonrobots.com/robotcore/proto/api/v1"
-	"go.aegonrobots.com/robotcore/robot/actions"
+	"go.aegonrobots.com/robotcore/robot/action"
 	"go.aegonrobots.com/robotcore/sensor"
 	"go.aegonrobots.com/robotcore/testutils/inject"
 	"go.aegonrobots.com/robotcore/utils"
@@ -171,7 +171,7 @@ func TestServer(t *testing.T) {
 
 		actionName := utils.RandomAlphaString(5)
 		called := make(chan api.Robot)
-		actions.RegisterAction(actionName, func(ctx context.Context, r api.Robot) {
+		action.RegisterAction(actionName, func(ctx context.Context, r api.Robot) {
 			called <- r
 		})
 
@@ -183,7 +183,7 @@ func TestServer(t *testing.T) {
 
 		actionName = utils.RandomAlphaString(5)
 		called = make(chan api.Robot)
-		actions.RegisterAction(actionName, func(ctx context.Context, r api.Robot) {
+		action.RegisterAction(actionName, func(ctx context.Context, r api.Robot) {
 			go utils.TryClose(server)
 			<-ctx.Done()
 			called <- r

@@ -1,3 +1,4 @@
+// Package web provides gRPC/REST/GUI APIs to control and monitor a robot.
 package web
 
 import (
@@ -19,7 +20,7 @@ import (
 	"go.aegonrobots.com/robotcore/lidar"
 	pb "go.aegonrobots.com/robotcore/proto/api/v1"
 	"go.aegonrobots.com/robotcore/rimage"
-	"go.aegonrobots.com/robotcore/robot/actions"
+	"go.aegonrobots.com/robotcore/robot/action"
 	"go.aegonrobots.com/robotcore/rpc"
 	"go.aegonrobots.com/robotcore/utils"
 
@@ -96,7 +97,7 @@ func (app *robotWebApp) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 
 	temp := Temp{
-		Actions: actions.AllActionNames(),
+		Actions: action.AllActionNames(),
 	}
 
 	for _, view := range app.views {

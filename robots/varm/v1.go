@@ -1,3 +1,4 @@
+// Package varm implements versions of the Aegon arm.
 package varm
 
 import (
