@@ -1,6 +1,9 @@
 # robotcore
 
-[![codecov](https://codecov.io/gh/aegonrobotics/robotcore/branch/master/graph/badge.svg?token=99YH0M8YOA)](https://codecov.io/gh/aegonrobotics/robotcore)
+<p align="center">
+  <a href="https://go.aegonrobots.com/pkg/go.aegonrobots.com/robotcore/"><img src="https://pkg.go.dev/badge/go.aegonrobots.com/robotcore" alt="PkgGoDev"></a>
+  <a href="https://codecov.io/gh/aegonrobotics/robotcore"><img src="https://codecov.io/gh/aegonrobotics/robotcore/branch/master/graph/badge.svg?token=99YH0M8YOA" alt="CodeCov"></a>
+</p>
 
 * [Packages](#packages)
 * [Programs](#programs)
