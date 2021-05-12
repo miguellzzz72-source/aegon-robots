@@ -6,11 +6,11 @@ import (
 	"io/ioutil"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/robotcore/artifact"
 	"go.aegonrobots.com/robotcore/rimage"
+	"go.aegonrobots.com/robotcore/rlog"
 )
 
 var outDir string
@@ -21,7 +21,7 @@ func init() {
 	if err != nil {
 		panic(err)
 	}
-	golog.Global.Debugf("out dir: %q", outDir)
+	rlog.Logger.Debugf("out dir: %q", outDir)
 }
 
 func TestRotateSource(t *testing.T) {

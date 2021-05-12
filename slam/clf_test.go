@@ -8,6 +8,7 @@ import (
 	"go.aegonrobots.com/robotcore/artifact"
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/rimage"
+	"go.aegonrobots.com/robotcore/rlog"
 	"go.aegonrobots.com/robotcore/testutils"
 	"go.aegonrobots.com/robotcore/utils"
 
@@ -25,7 +26,7 @@ func TestAcesCLF(t *testing.T) {
 
 	unitsPerMeter := 20.
 
-	area, err := NewSquareArea(200, unitsPerMeter, golog.Global)
+	area, err := NewSquareArea(200, unitsPerMeter, rlog.Logger)
 	test.That(t, err, test.ShouldBeNil)
 
 	clf := utils.NewCLFReader(f)
