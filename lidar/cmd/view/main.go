@@ -11,7 +11,7 @@ import (
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/lidar"
 	"go.aegonrobots.com/core/lidar/search"
-	builtinrobot "go.aegonrobots.com/core/robot/builtin"
+	robotimpl "go.aegonrobots.com/core/robot/impl"
 	"go.aegonrobots.com/core/robots/fake"
 	"go.aegonrobots.com/core/sensor/compass"
 	compasslidar "go.aegonrobots.com/core/sensor/compass/lidar"
@@ -87,7 +87,7 @@ func mainWithArgs(ctx context.Context, args []string, logger golog.Logger) error
 }
 
 func viewLidar(ctx context.Context, port int, components []config.Component, saveToDisk string, logger golog.Logger) (err error) {
-	r, err := builtinrobot.NewRobot(ctx, &config.Config{Components: components}, logger)
+	r, err := robotimpl.NewRobot(ctx, &config.Config{Components: components}, logger)
 	if err != nil {
 		return err
 	}

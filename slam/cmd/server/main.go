@@ -14,7 +14,7 @@ import (
 	"go.aegonrobots.com/core/lidar"
 	"go.aegonrobots.com/core/lidar/search"
 	pb "go.aegonrobots.com/core/proto/slam/v1"
-	builtinrobot "go.aegonrobots.com/core/robot/builtin"
+	robotimpl "go.aegonrobots.com/core/robot/impl"
 	"go.aegonrobots.com/core/robots/fake"
 	"go.aegonrobots.com/core/robots/hellorobot"
 	"go.aegonrobots.com/core/rpc"
@@ -154,7 +154,7 @@ func runSlam(ctx context.Context, args Arguments, logger golog.Logger) (err erro
 		components = append(components, args.Compass)
 	}
 
-	r, err := builtinrobot.NewRobot(ctx, &config.Config{Components: components}, logger)
+	r, err := robotimpl.NewRobot(ctx, &config.Config{Components: components}, logger)
 	if err != nil {
 		return err
 	}

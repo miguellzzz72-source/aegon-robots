@@ -13,7 +13,7 @@ import (
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/lidar"
 	"go.aegonrobots.com/core/lidar/search"
-	builtinrobot "go.aegonrobots.com/core/robot/builtin"
+	robotimpl "go.aegonrobots.com/core/robot/impl"
 	"go.aegonrobots.com/core/sensor/compass"
 	compasslidar "go.aegonrobots.com/core/sensor/compass/lidar"
 	"go.aegonrobots.com/core/utils"
@@ -66,7 +66,7 @@ func mainWithArgs(ctx context.Context, args []string, logger golog.Logger) error
 }
 
 func readCompass(ctx context.Context, lidarComponents []config.Component, logger golog.Logger) (err error) {
-	r, err := builtinrobot.NewRobot(ctx, &config.Config{Components: lidarComponents}, logger)
+	r, err := robotimpl.NewRobot(ctx, &config.Config{Components: lidarComponents}, logger)
 	if err != nil {
 		return err
 	}

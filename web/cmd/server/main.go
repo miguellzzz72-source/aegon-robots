@@ -17,7 +17,7 @@ import (
 
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/rlog"
-	builtinrobot "go.aegonrobots.com/core/robot/builtin"
+	robotimpl "go.aegonrobots.com/core/robot/impl"
 	"go.aegonrobots.com/core/rpc"
 	"go.aegonrobots.com/core/utils"
 	"go.aegonrobots.com/core/web"
@@ -250,7 +250,7 @@ func mainWithArgs(ctx context.Context, args []string, logger golog.Logger) (err 
 		err = multierr.Combine(err, rpcDialer.Close())
 	}()
 	ctx = rpc.ContextWithDialer(ctx, rpcDialer)
-	myRobot, err := builtinrobot.NewRobot(ctx, cfg, logger)
+	myRobot, err := robotimpl.NewRobot(ctx, cfg, logger)
 	if err != nil {
 		return err
 	}

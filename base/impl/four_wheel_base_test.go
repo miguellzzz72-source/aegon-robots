@@ -1,4 +1,4 @@
-package builtinbase
+package baseimpl
 
 import (
 	"context"
@@ -9,14 +9,14 @@ import (
 	"go.aegonrobots.com/core/config"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/rlog"
-	builtinrobot "go.aegonrobots.com/core/robot/builtin"
+	robotimpl "go.aegonrobots.com/core/robot/impl"
 
 	"go.aegonrobots.com/test"
 )
 
 func TestFourWheelBase1(t *testing.T) {
 	ctx := context.Background()
-	r, err := builtinrobot.NewRobot(ctx,
+	r, err := robotimpl.NewRobot(ctx,
 		&config.Config{
 			Boards: []board.Config{
 				{
