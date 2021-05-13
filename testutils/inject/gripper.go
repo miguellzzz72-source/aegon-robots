@@ -3,12 +3,12 @@ package inject
 import (
 	"context"
 
-	"go.aegonrobots.com/robotcore/api"
+	"go.aegonrobots.com/robotcore/gripper"
 	"go.aegonrobots.com/robotcore/utils"
 )
 
 type Gripper struct {
-	api.Gripper
+	gripper.Gripper
 	OpenFunc  func(ctx context.Context) error
 	GrabFunc  func(ctx context.Context) (bool, error)
 	CloseFunc func() error

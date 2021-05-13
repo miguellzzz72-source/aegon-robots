@@ -12,9 +12,11 @@ import (
 
 	"go.uber.org/zap/zaptest/observer"
 
-	"go.aegonrobots.com/robotcore/api"
+	"go.aegonrobots.com/robotcore/config"
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/pointcloud"
+	"go.aegonrobots.com/robotcore/registry"
+	"go.aegonrobots.com/robotcore/robot"
 	"go.aegonrobots.com/robotcore/robots/fake"
 	"go.aegonrobots.com/robotcore/testutils"
 	"go.aegonrobots.com/robotcore/testutils/inject"
@@ -26,36 +28,36 @@ import (
 )
 
 func TestMainMain(t *testing.T) {
-	api.RegisterLidar("fail_info", func(ctx context.Context, r api.Robot, config api.ComponentConfig, logger golog.Logger) (lidar.Device, error) {
-		dev := &inject.Lidar{Device: &fake.Lidar{}}
+	registry.RegisterLidar("fail_info", func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (lidar.Lidar, error) {
+		dev := &inject.Lidar{Lidar: &fake.Lidar{}}
 		dev.InfoFunc = func(ctx context.Context) (map[string]interface{}, error) {
 			return nil, errors.New("whoops")
 		}
 		return dev, nil
 	})
-	api.RegisterLidar("fail_width", func(ctx context.Context, r api.Robot, config api.ComponentConfig, logger golog.Logger) (lidar.Device, error) {
-		dev := &inject.Lidar{Device: &fake.Lidar{}}
+	registry.RegisterLidar("fail_width", func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (lidar.Lidar, error) {
+		dev := &inject.Lidar{Lidar: &fake.Lidar{}}
 		dev.BoundsFunc = func(ctx context.Context) (r2.Point, error) {
 			return r2.Point{}, errors.New("whoops")
 		}
 		return dev, nil
 	})
-	api.RegisterLidar("fail_ang", func(ctx context.Context, r api.Robot, config api.ComponentConfig, logger golog.Logger) (lidar.Device, error) {
-		dev := &inject.Lidar{Device: &fake.Lidar{}}
+	registry.RegisterLidar("fail_ang", func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (lidar.Lidar, error) {
+		dev := &inject.Lidar{Lidar: &fake.Lidar{}}
 		dev.AngularResolutionFunc = func(ctx context.Context) (float64, error) {
 			return math.NaN(), errors.New("whoops")
 		}
 		return dev, nil
 	})
-	api.RegisterLidar("fail_stop", func(ctx context.Context, r api.Robot, config api.ComponentConfig, logger golog.Logger) (lidar.Device, error) {
-		dev := &inject.Lidar{Device: &fake.Lidar{}}
+	registry.RegisterLidar("fail_stop", func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (lidar.Lidar, error) {
+		dev := &inject.Lidar{Lidar: &fake.Lidar{}}
 		dev.StopFunc = func(ctx context.Context) error {
 			return errors.New("whoops")
 		}
 		return dev, nil
 	})
-	api.RegisterLidar("fail_scan", func(ctx context.Context, r api.Robot, config api.ComponentConfig, logger golog.Logger) (lidar.Device, error) {
-		dev := &inject.Lidar{Device: &fake.Lidar{}}
+	registry.RegisterLidar("fail_scan", func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (lidar.Lidar, error) {
+		dev := &inject.Lidar{Lidar: &fake.Lidar{}}
 		var once bool
 		dev.ScanFunc = func(ctx context.Context, options lidar.ScanOptions) (lidar.Measurements, error) {
 			if once {

@@ -5,11 +5,12 @@ import (
 	"net"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/api"
-	"go.aegonrobots.com/robotcore/api/server"
+	"go.aegonrobots.com/robotcore/config"
+	"go.aegonrobots.com/robotcore/grpc/server"
 	"go.aegonrobots.com/robotcore/lidar"
 	"go.aegonrobots.com/robotcore/lidar/client"
 	pb "go.aegonrobots.com/robotcore/proto/api/v1"
+	"go.aegonrobots.com/robotcore/registry"
 	"go.aegonrobots.com/robotcore/testutils/inject"
 	"go.aegonrobots.com/robotcore/utils"
 
@@ -47,9 +48,9 @@ func TestClient(t *testing.T) {
 	go gServer2.Serve(listener2)
 	defer gServer2.Stop()
 
-	f := api.LidarLookup(client.ModelNameClient)
+	f := registry.LidarLookup(client.ModelNameClient)
 	test.That(t, f, test.ShouldNotBeNil)
-	_, err = f(context.Background(), nil, api.ComponentConfig{
+	_, err = f(context.Background(), nil, config.Component{
 		Host: listener1.Addr().(*net.TCPAddr).IP.String(),
 		Port: listener1.Addr().(*net.TCPAddr).Port,
 	}, logger)
@@ -61,11 +62,11 @@ func TestClient(t *testing.T) {
 	injectDev.InfoFunc = func(ctx context.Context) (map[string]interface{}, error) {
 		return infoM, nil
 	}
-	injectRobot2.LidarByNameFunc = func(name string) lidar.Device {
+	injectRobot2.LidarByNameFunc = func(name string) lidar.Lidar {
 		return injectDev
 	}
 
-	dev, err := f(context.Background(), nil, api.ComponentConfig{
+	dev, err := f(context.Background(), nil, config.Component{
 		Host: listener2.Addr().(*net.TCPAddr).IP.String(),
 		Port: listener2.Addr().(*net.TCPAddr).Port,
 	}, logger)

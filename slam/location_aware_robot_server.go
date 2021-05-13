@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"math"
 
-	"go.aegonrobots.com/robotcore/api"
+	"go.aegonrobots.com/robotcore/base"
 	pb "go.aegonrobots.com/robotcore/proto/slam/v1"
 	"go.aegonrobots.com/robotcore/robots/fake"
 	"go.aegonrobots.com/robotcore/utils"
@@ -57,7 +57,7 @@ func (s *LocationAwareRobotServer) Calibrate(ctx context.Context, _ *pb.Calibrat
 	}()
 	step := 10.0
 	for i := 0.0; i < 360; i += step {
-		if _, err := api.ReduceBase(s.lar.baseDevice).Spin(ctx, step, 0, true); err != nil {
+		if _, err := base.Reduce(s.lar.baseDevice).Spin(ctx, step, 0, true); err != nil {
 			return nil, err
 		}
 	}

@@ -8,9 +8,12 @@ import (
 	"math"
 	"time"
 
-	"go.aegonrobots.com/robotcore/api"
 	"go.aegonrobots.com/robotcore/board"
+	"go.aegonrobots.com/robotcore/config"
+	"go.aegonrobots.com/robotcore/gripper"
 	pb "go.aegonrobots.com/robotcore/proto/api/v1"
+	"go.aegonrobots.com/robotcore/registry"
+	"go.aegonrobots.com/robotcore/robot"
 	"go.aegonrobots.com/robotcore/utils"
 
 	"github.com/edaniels/golog"
@@ -18,7 +21,7 @@ import (
 )
 
 func init() {
-	api.RegisterGripper("aegn", func(ctx context.Context, r api.Robot, config api.ComponentConfig, logger golog.Logger) (api.Gripper, error) {
+	registry.RegisterGripper("aegn", func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (gripper.Gripper, error) {
 		b := r.BoardByName("local")
 		if b == nil {
 			return nil, errors.New("aegn gripper requires a board called local")
@@ -259,7 +262,7 @@ func (vg *GripperV1) moveInDirectionTillWontMoveMore(ctx context.Context, dir pb
 		if err != nil {
 			vg.logger.Warnf("couldn't stop motor %s", err)
 		}
-		vg.logger.Debugf("stopped")
+		vg.logger.Debug("stopped")
 	}()
 
 	vg.logger.Debugf("starting to move dir: %v", dir)

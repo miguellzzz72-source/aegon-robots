@@ -17,15 +17,18 @@ import (
 	"go.aegonrobots.com/dynamixel/servo"
 	"go.aegonrobots.com/dynamixel/servo/s_model"
 
-	"go.aegonrobots.com/robotcore/api"
+	"go.aegonrobots.com/robotcore/arm"
+	"go.aegonrobots.com/robotcore/config"
 	"go.aegonrobots.com/robotcore/kinematics"
 	pb "go.aegonrobots.com/robotcore/proto/api/v1"
+	"go.aegonrobots.com/robotcore/registry"
+	"go.aegonrobots.com/robotcore/robot"
 	"go.aegonrobots.com/robotcore/utils"
 )
 
 func init() {
-	api.RegisterArm("wx250s", func(ctx context.Context, r api.Robot, config api.ComponentConfig, logger golog.Logger) (api.Arm, error) {
-		mut, err := api.RobotAsMutable(r)
+	registry.RegisterArm("wx250s", func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (arm.Arm, error) {
+		mut, err := robot.AsMutable(r)
 		if err != nil {
 			return nil, err
 		}
@@ -70,7 +73,7 @@ func degreeToServoPos(pos float64) int {
 	return int(2048 + (pos/180)*2048)
 }
 
-func NewArm(attributes api.AttributeMap, mutex *sync.Mutex, logger golog.Logger) (api.Arm, error) {
+func NewArm(attributes config.AttributeMap, mutex *sync.Mutex, logger golog.Logger) (arm.Arm, error) {
 	servos, err := findServos(attributes.String("usbPort"), attributes.String("baudRate"), attributes.String("armServoCount"))
 	if err != nil {
 		return nil, err

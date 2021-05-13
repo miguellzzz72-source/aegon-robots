@@ -5,11 +5,14 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/robotcore/api"
+	"go.aegonrobots.com/robotcore/config"
+	"go.aegonrobots.com/robotcore/gripper"
+	"go.aegonrobots.com/robotcore/registry"
+	"go.aegonrobots.com/robotcore/robot"
 )
 
 func init() {
-	api.RegisterGripper(ModelName, func(ctx context.Context, r api.Robot, config api.ComponentConfig, logger golog.Logger) (api.Gripper, error) {
+	registry.RegisterGripper(ModelName, func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (gripper.Gripper, error) {
 		return &Gripper{Name: config.Name}, nil
 	})
 }

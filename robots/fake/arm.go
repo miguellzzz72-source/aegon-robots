@@ -4,14 +4,17 @@ import (
 	"context"
 	"errors"
 
-	"go.aegonrobots.com/robotcore/api"
+	"go.aegonrobots.com/robotcore/arm"
+	"go.aegonrobots.com/robotcore/config"
 	pb "go.aegonrobots.com/robotcore/proto/api/v1"
+	"go.aegonrobots.com/robotcore/registry"
+	"go.aegonrobots.com/robotcore/robot"
 
 	"github.com/edaniels/golog"
 )
 
 func init() {
-	api.RegisterArm("fake", func(ctx context.Context, r api.Robot, config api.ComponentConfig, logger golog.Logger) (api.Arm, error) {
+	registry.RegisterArm("fake", func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (arm.Arm, error) {
 		return NewArm(config.Name), nil
 	})
 }

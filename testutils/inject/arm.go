@@ -3,13 +3,13 @@ package inject
 import (
 	"context"
 
-	"go.aegonrobots.com/robotcore/api"
+	"go.aegonrobots.com/robotcore/arm"
 	pb "go.aegonrobots.com/robotcore/proto/api/v1"
 	"go.aegonrobots.com/robotcore/utils"
 )
 
 type Arm struct {
-	api.Arm
+	arm.Arm
 	CurrentPositionFunc       func(ctx context.Context) (*pb.ArmPosition, error)
 	MoveToPositionFunc        func(ctx context.Context, c *pb.ArmPosition) error
 	MoveToJointPositionsFunc  func(ctx context.Context, pos *pb.JointPositions) error

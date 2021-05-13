@@ -9,7 +9,7 @@ import (
 	"os"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/api"
+	"go.aegonrobots.com/robotcore/base"
 	pb "go.aegonrobots.com/robotcore/proto/slam/v1"
 	"go.aegonrobots.com/robotcore/robots/fake"
 	"go.aegonrobots.com/robotcore/testutils/inject"
@@ -97,7 +97,7 @@ func TestServer(t *testing.T) {
 			headingCount++
 			return math.NaN(), nil
 		}
-		baseWithCompass := api.AugmentBaseWithCompass(injectBase, theCompass, th.logger)
+		baseWithCompass := base.AugmentWithCompass(injectBase, theCompass, th.logger)
 		th.bot.baseDevice = baseWithCompass
 		injectBase.SpinFunc = func(ctx context.Context, angleDeg float64, degsPerSec float64, block bool) (float64, error) {
 			return angleDeg, nil
