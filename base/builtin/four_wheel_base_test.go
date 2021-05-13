@@ -5,11 +5,11 @@ import (
 	"testing"
 	"time"
 
-	"go.aegonrobots.com/robotcore/board"
-	"go.aegonrobots.com/robotcore/config"
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
-	"go.aegonrobots.com/robotcore/rlog"
-	builtinrobot "go.aegonrobots.com/robotcore/robot/builtin"
+	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/config"
+	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/rlog"
+	builtinrobot "go.aegonrobots.com/core/robot/builtin"
 
 	"go.aegonrobots.com/test"
 )

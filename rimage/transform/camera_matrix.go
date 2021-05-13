@@ -7,8 +7,8 @@ import (
 	"image/color"
 	"math"
 
-	"go.aegonrobots.com/robotcore/pointcloud"
-	"go.aegonrobots.com/robotcore/rimage"
+	"go.aegonrobots.com/core/pointcloud"
+	"go.aegonrobots.com/core/rimage"
 )
 
 // Function to take an unaligned ImageWithDepth and align it, returning a new ImageWithDepth.

@@ -14,12 +14,12 @@ import (
 
 	"go.uber.org/multierr"
 
-	"go.aegonrobots.com/robotcore/arm"
-	"go.aegonrobots.com/robotcore/config"
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
-	"go.aegonrobots.com/robotcore/registry"
-	"go.aegonrobots.com/robotcore/robot"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/arm"
+	"go.aegonrobots.com/core/config"
+	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/registry"
+	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 )

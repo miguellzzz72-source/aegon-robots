@@ -7,8 +7,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
-	"go.aegonrobots.com/robotcore/utils"
+	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 )

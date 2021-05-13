@@ -4,9 +4,9 @@ import (
 	"io/ioutil"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/artifact"
-	"go.aegonrobots.com/robotcore/rimage"
-	"go.aegonrobots.com/robotcore/rlog"
+	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/core/rlog"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

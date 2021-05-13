@@ -9,7 +9,7 @@ import (
 	"image"
 	"math"
 
-	"go.aegonrobots.com/robotcore/rimage"
+	"go.aegonrobots.com/core/rimage"
 
 	"github.com/edaniels/golog"
 )

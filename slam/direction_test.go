@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	pb "go.aegonrobots.com/robotcore/proto/slam/v1"
+	pb "go.aegonrobots.com/core/proto/slam/v1"
 
 	"go.aegonrobots.com/test"
 )

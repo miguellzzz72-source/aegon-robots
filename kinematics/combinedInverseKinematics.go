@@ -3,8 +3,8 @@ package kinematics
 import (
 	"sync"
 
-	"go.aegonrobots.com/robotcore/kinematics/kinmath"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/kinematics/kinmath"
+	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 )

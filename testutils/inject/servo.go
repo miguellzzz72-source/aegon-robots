@@ -3,7 +3,7 @@ package inject
 import (
 	"context"
 
-	"go.aegonrobots.com/robotcore/board"
+	"go.aegonrobots.com/core/board"
 )
 
 type Servo struct {

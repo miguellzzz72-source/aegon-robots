@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/artifact"
+	"go.aegonrobots.com/core/artifact"
 
 	"github.com/lucasb-eyer/go-colorful"
 	"go.aegonrobots.com/test"

@@ -8,7 +8,7 @@ import (
 	"os"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/artifact"
+	"go.aegonrobots.com/core/artifact"
 
 	"go.aegonrobots.com/test"
 )

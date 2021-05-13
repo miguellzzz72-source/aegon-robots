@@ -4,8 +4,8 @@ import (
 	"os"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/artifact"
-	"go.aegonrobots.com/robotcore/testutils"
+	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/core/testutils"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

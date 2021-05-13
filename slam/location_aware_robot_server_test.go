@@ -9,10 +9,10 @@ import (
 	"os"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/base"
-	pb "go.aegonrobots.com/robotcore/proto/slam/v1"
-	"go.aegonrobots.com/robotcore/robots/fake"
-	"go.aegonrobots.com/robotcore/testutils/inject"
+	"go.aegonrobots.com/core/base"
+	pb "go.aegonrobots.com/core/proto/slam/v1"
+	"go.aegonrobots.com/core/robots/fake"
+	"go.aegonrobots.com/core/testutils/inject"
 
 	"go.aegonrobots.com/test"
 )

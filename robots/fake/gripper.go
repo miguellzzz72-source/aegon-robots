@@ -5,10 +5,10 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/robotcore/config"
-	"go.aegonrobots.com/robotcore/gripper"
-	"go.aegonrobots.com/robotcore/registry"
-	"go.aegonrobots.com/robotcore/robot"
+	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/gripper"
+	"go.aegonrobots.com/core/registry"
+	"go.aegonrobots.com/core/robot"
 )
 
 func init() {

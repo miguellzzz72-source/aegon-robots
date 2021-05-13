@@ -9,13 +9,13 @@ import (
 	"os"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/artifact"
-	"go.aegonrobots.com/robotcore/lidar"
-	pb "go.aegonrobots.com/robotcore/proto/slam/v1"
-	"go.aegonrobots.com/robotcore/rimage"
-	"go.aegonrobots.com/robotcore/robots/fake"
-	"go.aegonrobots.com/robotcore/testutils"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/core/lidar"
+	pb "go.aegonrobots.com/core/proto/slam/v1"
+	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/core/robots/fake"
+	"go.aegonrobots.com/core/testutils"
+	"go.aegonrobots.com/core/utils"
 
 	"go.aegonrobots.com/test"
 )

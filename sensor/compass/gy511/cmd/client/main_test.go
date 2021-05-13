@@ -9,10 +9,10 @@ import (
 
 	"go.uber.org/zap/zaptest/observer"
 
-	"go.aegonrobots.com/robotcore/sensor/compass/gy511"
-	"go.aegonrobots.com/robotcore/serial"
-	"go.aegonrobots.com/robotcore/testutils"
-	"go.aegonrobots.com/robotcore/testutils/inject"
+	"go.aegonrobots.com/core/sensor/compass/gy511"
+	"go.aegonrobots.com/core/serial"
+	"go.aegonrobots.com/core/testutils"
+	"go.aegonrobots.com/core/testutils/inject"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

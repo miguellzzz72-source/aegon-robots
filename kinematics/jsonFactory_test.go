@@ -3,7 +3,7 @@ package kinematics
 import (
 	"testing"
 
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/utils"
 
 	"go.aegonrobots.com/test"
 )

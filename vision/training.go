@@ -12,7 +12,7 @@ import (
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 
-	"go.aegonrobots.com/robotcore/rimage"
+	"go.aegonrobots.com/core/rimage"
 )
 
 type TrainingImage struct {

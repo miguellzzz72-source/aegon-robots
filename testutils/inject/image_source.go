@@ -6,7 +6,7 @@ import (
 
 	"github.com/edaniels/gostream"
 
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/utils"
 )
 
 type ImageSource struct {

@@ -3,7 +3,7 @@ package rimage
 import (
 	"io/ioutil"
 
-	"go.aegonrobots.com/robotcore/rlog"
+	"go.aegonrobots.com/core/rlog"
 )
 
 var outDir string

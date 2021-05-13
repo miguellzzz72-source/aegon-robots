@@ -6,7 +6,7 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/robotcore/rlog"
+	"go.aegonrobots.com/core/rlog"
 )
 
 func TestFakeRegistry(t *testing.T) {

@@ -4,7 +4,7 @@ import (
 	"image"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/rimage"
+	"go.aegonrobots.com/core/rimage"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

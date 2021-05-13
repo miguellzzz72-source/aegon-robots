@@ -9,7 +9,7 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/utils"
 )
 
 var errStopReading = errors.New("stop reading")

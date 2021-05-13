@@ -5,8 +5,8 @@ import (
 	"reflect"
 	"sort"
 
-	"go.aegonrobots.com/robotcore/board"
-	"go.aegonrobots.com/robotcore/rexec"
+	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/rexec"
 
 	"github.com/sergi/go-diff/diffmatchpatch"
 )

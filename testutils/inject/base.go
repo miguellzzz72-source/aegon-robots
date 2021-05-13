@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"go.aegonrobots.com/robotcore/base"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/base"
+	"go.aegonrobots.com/core/utils"
 )
 
 type Base struct {

@@ -4,8 +4,8 @@ package arm
 import (
 	"context"
 
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
-	"go.aegonrobots.com/robotcore/utils"
+	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/utils"
 )
 
 // An Arm represents a physical robotic arm that exists in three-dimensional space.

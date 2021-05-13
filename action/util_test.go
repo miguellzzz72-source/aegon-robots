@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/rimage"
-	"go.aegonrobots.com/robotcore/vision/segmentation"
+	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/core/vision/segmentation"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

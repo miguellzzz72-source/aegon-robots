@@ -7,10 +7,10 @@ import (
 	"io/ioutil"
 	"math"
 
-	"go.aegonrobots.com/robotcore/arm"
-	"go.aegonrobots.com/robotcore/kinematics/kinmath"
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/arm"
+	"go.aegonrobots.com/core/kinematics/kinmath"
+	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 )

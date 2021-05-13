@@ -8,8 +8,8 @@ import (
 	"math"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/serial"
-	"go.aegonrobots.com/robotcore/testutils/inject"
+	"go.aegonrobots.com/core/serial"
+	"go.aegonrobots.com/core/testutils/inject"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

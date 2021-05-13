@@ -7,7 +7,7 @@ import (
 	"context"
 	"fmt"
 
-	"go.aegonrobots.com/robotcore/robot"
+	"go.aegonrobots.com/core/robot"
 )
 
 // An Action is some high-level process that is performed on a robot.

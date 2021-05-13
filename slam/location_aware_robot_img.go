@@ -7,9 +7,9 @@ import (
 	"image/color"
 	"math"
 
-	pb "go.aegonrobots.com/robotcore/proto/slam/v1"
-	"go.aegonrobots.com/robotcore/rimage"
-	"go.aegonrobots.com/robotcore/utils"
+	pb "go.aegonrobots.com/core/proto/slam/v1"
+	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/core/utils"
 
 	"github.com/fogleman/gg"
 	"github.com/golang/geo/r2"

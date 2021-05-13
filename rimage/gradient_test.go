@@ -9,7 +9,7 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/robotcore/artifact"
+	"go.aegonrobots.com/core/artifact"
 )
 
 func writePicture(img image.Image, p string) error {

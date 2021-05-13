@@ -10,7 +10,7 @@ import (
 	"syscall"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"go.uber.org/zap/zaptest/observer"

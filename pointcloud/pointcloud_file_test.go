@@ -9,7 +9,7 @@ import (
 	"os"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/artifact"
+	"go.aegonrobots.com/core/artifact"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

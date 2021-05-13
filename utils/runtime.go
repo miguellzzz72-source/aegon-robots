@@ -11,7 +11,7 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/robotcore/rlog"
+	"go.aegonrobots.com/core/rlog"
 )
 
 // ContextualMain calls a main entry point function with a cancellable

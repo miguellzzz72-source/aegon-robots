@@ -3,9 +3,9 @@ package inject
 import (
 	"context"
 
-	"go.aegonrobots.com/robotcore/sensor"
-	"go.aegonrobots.com/robotcore/sensor/compass"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/sensor"
+	"go.aegonrobots.com/core/sensor/compass"
+	"go.aegonrobots.com/core/utils"
 )
 
 type Compass struct {

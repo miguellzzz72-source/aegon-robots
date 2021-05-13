@@ -9,8 +9,8 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/robotcore/base"
-	"go.aegonrobots.com/robotcore/testutils/inject"
+	"go.aegonrobots.com/core/base"
+	"go.aegonrobots.com/core/testutils/inject"
 )
 
 func TestAugmentReduce(t *testing.T) {

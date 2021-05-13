@@ -8,7 +8,7 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/robotcore/artifact"
+	"go.aegonrobots.com/core/artifact"
 )
 
 func TestTraining1(t *testing.T) {

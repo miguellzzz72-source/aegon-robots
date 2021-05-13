@@ -11,7 +11,7 @@ import (
 	"github.com/fsnotify/fsnotify"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/utils"
 )
 
 func TestProcessManagerProcessIDs(t *testing.T) {

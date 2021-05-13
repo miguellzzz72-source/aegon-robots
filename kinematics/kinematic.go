@@ -8,7 +8,7 @@ import (
 
 	"github.com/go-gl/mathgl/mgl64"
 
-	"go.aegonrobots.com/robotcore/kinematics/kinmath"
+	"go.aegonrobots.com/core/kinematics/kinmath"
 
 	"gonum.org/v1/gonum/mat"
 	"gonum.org/v1/gonum/num/dualquat"

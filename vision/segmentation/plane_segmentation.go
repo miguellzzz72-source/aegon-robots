@@ -9,10 +9,10 @@ import (
 	"math/rand"
 	"sort"
 
-	pc "go.aegonrobots.com/robotcore/pointcloud"
-	"go.aegonrobots.com/robotcore/rimage"
-	"go.aegonrobots.com/robotcore/rimage/transform"
-	"go.aegonrobots.com/robotcore/utils"
+	pc "go.aegonrobots.com/core/pointcloud"
+	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/core/rimage/transform"
+	"go.aegonrobots.com/core/utils"
 
 	"github.com/golang/geo/r3"
 )

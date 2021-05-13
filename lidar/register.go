@@ -3,7 +3,7 @@ package lidar
 import (
 	"sync"
 
-	"go.aegonrobots.com/robotcore/usb"
+	"go.aegonrobots.com/core/usb"
 )
 
 var registrations = map[Type]TypeRegistration{}

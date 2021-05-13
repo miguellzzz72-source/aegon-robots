@@ -6,7 +6,7 @@ import (
 	"image"
 	"sort"
 
-	"go.aegonrobots.com/robotcore/ml"
+	"go.aegonrobots.com/core/ml"
 )
 
 type Game struct {

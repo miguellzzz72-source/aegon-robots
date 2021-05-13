@@ -6,12 +6,12 @@ import (
 	"errors"
 	"fmt"
 
-	"go.aegonrobots.com/robotcore/config"
-	"go.aegonrobots.com/robotcore/grpc/client"
-	apiclient "go.aegonrobots.com/robotcore/grpc/client"
-	"go.aegonrobots.com/robotcore/lidar"
-	"go.aegonrobots.com/robotcore/registry"
-	"go.aegonrobots.com/robotcore/robot"
+	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/grpc/client"
+	apiclient "go.aegonrobots.com/core/grpc/client"
+	"go.aegonrobots.com/core/lidar"
+	"go.aegonrobots.com/core/registry"
+	"go.aegonrobots.com/core/robot"
 
 	"github.com/edaniels/golog"
 	"go.uber.org/multierr"

@@ -1,7 +1,7 @@
 package serial
 
 import (
-	"go.aegonrobots.com/robotcore/usb"
+	"go.aegonrobots.com/core/usb"
 )
 
 // Search uses macOS io device APIs to find all applicable serial devices.

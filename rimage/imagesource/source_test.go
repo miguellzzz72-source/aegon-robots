@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/rimage"
+	"go.aegonrobots.com/core/rimage"
 
 	"github.com/edaniels/gostream"
 	"go.aegonrobots.com/test"

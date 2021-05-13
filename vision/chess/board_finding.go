@@ -3,7 +3,7 @@ package chess
 import (
 	"image"
 
-	"go.aegonrobots.com/robotcore/rimage"
+	"go.aegonrobots.com/core/rimage"
 
 	"github.com/edaniels/golog"
 	"github.com/fogleman/gg"

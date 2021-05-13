@@ -5,9 +5,9 @@ import (
 	"context"
 	"errors"
 
-	"go.aegonrobots.com/robotcore/grpc/client"
-	apiclient "go.aegonrobots.com/robotcore/grpc/client"
-	"go.aegonrobots.com/robotcore/sensor"
+	"go.aegonrobots.com/core/grpc/client"
+	apiclient "go.aegonrobots.com/core/grpc/client"
+	"go.aegonrobots.com/core/sensor"
 
 	"github.com/edaniels/golog"
 	"go.uber.org/multierr"

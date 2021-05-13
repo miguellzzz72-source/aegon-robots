@@ -5,5 +5,5 @@
 package detector
 
 import (
-	_ "go.aegonrobots.com/robotcore/board/pi"
+	_ "go.aegonrobots.com/core/board/pi"
 )

@@ -14,7 +14,7 @@ import (
 	"strconv"
 	"strings"
 
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/utils"
 )
 
 type Depth uint16

@@ -6,7 +6,7 @@ import (
 
 	"github.com/erh/scheme"
 
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/utils"
 )
 
 // ServoRollingAverageWindow is how many entries to average over for

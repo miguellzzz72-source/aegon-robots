@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"time"
 
-	"go.aegonrobots.com/robotcore/board"
-	"go.aegonrobots.com/robotcore/rexec"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/rexec"
+	"go.aegonrobots.com/core/utils"
 )
 
 // A Config describes the configuration of a robot.

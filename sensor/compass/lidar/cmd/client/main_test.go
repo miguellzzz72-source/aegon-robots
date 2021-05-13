@@ -8,18 +8,18 @@ import (
 	"net"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/config"
-	"go.aegonrobots.com/robotcore/grpc/server"
-	"go.aegonrobots.com/robotcore/lidar"
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
-	"go.aegonrobots.com/robotcore/registry"
-	"go.aegonrobots.com/robotcore/robot"
-	"go.aegonrobots.com/robotcore/robots/fake"
-	"go.aegonrobots.com/robotcore/testutils"
-	"go.aegonrobots.com/robotcore/testutils/inject"
+	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/grpc/server"
+	"go.aegonrobots.com/core/lidar"
+	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/registry"
+	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/core/robots/fake"
+	"go.aegonrobots.com/core/testutils"
+	"go.aegonrobots.com/core/testutils/inject"
 
 	// register
-	_ "go.aegonrobots.com/robotcore/lidar/client"
+	_ "go.aegonrobots.com/core/lidar/client"
 
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r2"

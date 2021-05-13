@@ -1,7 +1,7 @@
 # robotcore
 
 <p align="center">
-  <a href="https://go.aegonrobots.com/pkg/go.aegonrobots.com/robotcore/"><img src="https://pkg.go.dev/badge/go.aegonrobots.com/robotcore" alt="PkgGoDev"></a>
+  <a href="https://go.aegonrobots.com/pkg/go.aegonrobots.com/core/"><img src="https://pkg.go.dev/badge/go.aegonrobots.com/core" alt="PkgGoDev"></a>
   <a href="https://codecov.io/gh/aegonrobotics/robotcore"><img src="https://codecov.io/gh/aegonrobotics/robotcore/branch/master/graph/badge.svg?token=99YH0M8YOA" alt="CodeCov"></a>
 </p>
 
@@ -71,7 +71,7 @@ Let's assume big data is > 10KiB. This kind of data is annoying to slow to pull 
 
 ```
 # get GOOGLE_APPLICATION_CREDENTIALS by talking to Eliot or Eric
-go install go.aegonrobots.com/robotcore/artifact/cmd/artifact
+go install go.aegonrobots.com/core/artifact/cmd/artifact
 # place new artifacts in artifact_data
 artifact export
 git add .artifact.tree.json

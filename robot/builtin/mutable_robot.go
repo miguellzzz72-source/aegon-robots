@@ -9,29 +9,29 @@ import (
 	"fmt"
 	"sync"
 
-	"go.aegonrobots.com/robotcore/arm"
-	"go.aegonrobots.com/robotcore/base"
-	"go.aegonrobots.com/robotcore/board"
-	"go.aegonrobots.com/robotcore/config"
-	"go.aegonrobots.com/robotcore/gripper"
-	"go.aegonrobots.com/robotcore/lidar"
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
-	"go.aegonrobots.com/robotcore/registry"
-	"go.aegonrobots.com/robotcore/rexec"
-	"go.aegonrobots.com/robotcore/robot"
-	"go.aegonrobots.com/robotcore/sensor"
-	"go.aegonrobots.com/robotcore/status"
+	"go.aegonrobots.com/core/arm"
+	"go.aegonrobots.com/core/base"
+	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/gripper"
+	"go.aegonrobots.com/core/lidar"
+	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/registry"
+	"go.aegonrobots.com/core/rexec"
+	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/core/sensor"
+	"go.aegonrobots.com/core/status"
 
 	// registration
-	_ "go.aegonrobots.com/robotcore/lidar/client"
-	_ "go.aegonrobots.com/robotcore/robots/fake"
-	_ "go.aegonrobots.com/robotcore/sensor/compass/client"
-	_ "go.aegonrobots.com/robotcore/sensor/compass/gy511"
-	_ "go.aegonrobots.com/robotcore/sensor/compass/lidar"
+	_ "go.aegonrobots.com/core/lidar/client"
+	_ "go.aegonrobots.com/core/robots/fake"
+	_ "go.aegonrobots.com/core/sensor/compass/client"
+	_ "go.aegonrobots.com/core/sensor/compass/gy511"
+	_ "go.aegonrobots.com/core/sensor/compass/lidar"
 
 	// these are the core image things we always want
-	_ "go.aegonrobots.com/robotcore/rimage" // this is for the core camera types
-	_ "go.aegonrobots.com/robotcore/vision" // this is for interesting camera types, depth, etc...
+	_ "go.aegonrobots.com/core/rimage" // this is for the core camera types
+	_ "go.aegonrobots.com/core/vision" // this is for interesting camera types, depth, etc...
 
 	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"

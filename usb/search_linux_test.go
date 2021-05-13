@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/testutils"
+	"go.aegonrobots.com/core/testutils"
 
 	"go.aegonrobots.com/test"
 )

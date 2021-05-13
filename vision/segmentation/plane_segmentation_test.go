@@ -6,12 +6,12 @@ import (
 	"math"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/artifact"
-	"go.aegonrobots.com/robotcore/config"
-	pc "go.aegonrobots.com/robotcore/pointcloud"
-	"go.aegonrobots.com/robotcore/rimage"
-	"go.aegonrobots.com/robotcore/rimage/transform"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/core/config"
+	pc "go.aegonrobots.com/core/pointcloud"
+	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/core/rimage/transform"
+	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

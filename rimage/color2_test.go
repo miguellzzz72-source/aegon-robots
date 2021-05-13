@@ -7,8 +7,8 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/robotcore/artifact"
-	"go.aegonrobots.com/robotcore/testutils"
+	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/core/testutils"
 )
 
 func TestColorSegment1(t *testing.T) {

@@ -9,7 +9,7 @@ import (
 	"github.com/go-nlopt/nlopt"
 	"go.uber.org/multierr"
 
-	"go.aegonrobots.com/robotcore/kinematics/kinmath"
+	"go.aegonrobots.com/core/kinematics/kinmath"
 )
 
 type NloptIK struct {

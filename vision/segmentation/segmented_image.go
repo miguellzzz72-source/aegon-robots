@@ -4,7 +4,7 @@ import (
 	"image"
 	"image/color"
 
-	"go.aegonrobots.com/robotcore/rimage"
+	"go.aegonrobots.com/core/rimage"
 
 	"github.com/lucasb-eyer/go-colorful"
 )

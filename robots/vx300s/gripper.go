@@ -13,11 +13,11 @@ import (
 	"go.aegonrobots.com/dynamixel/servo"
 	"go.aegonrobots.com/dynamixel/servo/s_model"
 
-	"go.aegonrobots.com/robotcore/config"
-	"go.aegonrobots.com/robotcore/gripper"
-	"go.aegonrobots.com/robotcore/registry"
-	"go.aegonrobots.com/robotcore/robot"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/gripper"
+	"go.aegonrobots.com/core/registry"
+	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/core/utils"
 )
 
 func init() {

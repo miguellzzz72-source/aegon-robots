@@ -7,7 +7,7 @@ import (
 	"image"
 	"image/color"
 
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/utils"
 )
 
 type ImageWithDepth struct {

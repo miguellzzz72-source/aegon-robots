@@ -8,18 +8,18 @@ import (
 	"image"
 	"time"
 
-	"go.aegonrobots.com/robotcore/config"
-	"go.aegonrobots.com/robotcore/lidar"
-	"go.aegonrobots.com/robotcore/lidar/search"
-	builtinrobot "go.aegonrobots.com/robotcore/robot/builtin"
-	"go.aegonrobots.com/robotcore/robots/fake"
-	"go.aegonrobots.com/robotcore/sensor/compass"
-	compasslidar "go.aegonrobots.com/robotcore/sensor/compass/lidar"
-	"go.aegonrobots.com/robotcore/slam"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/lidar"
+	"go.aegonrobots.com/core/lidar/search"
+	builtinrobot "go.aegonrobots.com/core/robot/builtin"
+	"go.aegonrobots.com/core/robots/fake"
+	"go.aegonrobots.com/core/sensor/compass"
+	compasslidar "go.aegonrobots.com/core/sensor/compass/lidar"
+	"go.aegonrobots.com/core/slam"
+	"go.aegonrobots.com/core/utils"
 
 	// register
-	_ "go.aegonrobots.com/robotcore/lidar/client"
+	_ "go.aegonrobots.com/core/lidar/client"
 
 	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"

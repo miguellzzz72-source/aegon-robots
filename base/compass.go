@@ -7,8 +7,8 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/robotcore/sensor/compass"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/sensor/compass"
+	"go.aegonrobots.com/core/utils"
 )
 
 // AugmentWithCompass augments the given base with the given compass in order

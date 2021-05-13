@@ -8,7 +8,7 @@ import (
 	"math"
 	"os"
 
-	"go.aegonrobots.com/robotcore/config"
+	"go.aegonrobots.com/core/config"
 )
 
 type DistortionModel struct {

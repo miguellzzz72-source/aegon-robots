@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
+	pb "go.aegonrobots.com/core/proto/api/v1"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"go.aegonrobots.com/robotcore/board"
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
+	"go.aegonrobots.com/core/board"
+	pb "go.aegonrobots.com/core/proto/api/v1"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

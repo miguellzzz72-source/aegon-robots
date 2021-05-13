@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/utils"
 )
 
 // A ComponentType defines a type of component.

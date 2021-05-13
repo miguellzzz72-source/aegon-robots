@@ -1,7 +1,7 @@
 package tools
 
 import (
-	"go.aegonrobots.com/robotcore/artifact"
+	"go.aegonrobots.com/core/artifact"
 )
 
 // Clean cleans the global cache of any artifacts not present in the tree.

@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"go.aegonrobots.com/robotcore/artifact/tools"
-	"go.aegonrobots.com/robotcore/rlog"
+	"go.aegonrobots.com/core/artifact/tools"
+	"go.aegonrobots.com/core/rlog"
 )
 
 func main() {

@@ -1,7 +1,7 @@
 package kinematics
 
 import (
-	"go.aegonrobots.com/robotcore/kinematics/kinmath"
+	"go.aegonrobots.com/core/kinematics/kinmath"
 )
 
 type Goal struct {

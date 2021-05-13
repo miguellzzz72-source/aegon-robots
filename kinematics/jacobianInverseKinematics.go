@@ -1,8 +1,8 @@
 package kinematics
 
 import (
-	"go.aegonrobots.com/robotcore/kinematics/kinmath"
-	"go.aegonrobots.com/robotcore/rlog"
+	"go.aegonrobots.com/core/kinematics/kinmath"
+	"go.aegonrobots.com/core/rlog"
 
 	"github.com/edaniels/golog"
 	"github.com/go-gl/mathgl/mgl64"

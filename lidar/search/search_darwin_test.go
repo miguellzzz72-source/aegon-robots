@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/config"
-	"go.aegonrobots.com/robotcore/lidar"
-	"go.aegonrobots.com/robotcore/usb"
+	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/lidar"
+	"go.aegonrobots.com/core/usb"
 
 	"go.aegonrobots.com/test"
 )

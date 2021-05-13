@@ -6,8 +6,8 @@ import (
 	"github.com/edaniels/golog"
 	"go.uber.org/multierr"
 
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
-	"go.aegonrobots.com/robotcore/utils"
+	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/utils"
 )
 
 // init registers a fake board.

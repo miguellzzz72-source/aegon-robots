@@ -3,8 +3,8 @@ package chess
 import (
 	"fmt"
 
-	"go.aegonrobots.com/robotcore/ml"
-	"go.aegonrobots.com/robotcore/rimage"
+	"go.aegonrobots.com/core/ml"
+	"go.aegonrobots.com/core/rimage"
 )
 
 const (

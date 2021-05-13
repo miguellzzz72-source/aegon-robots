@@ -10,10 +10,10 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"
 
-	"go.aegonrobots.com/robotcore/config"
-	"go.aegonrobots.com/robotcore/registry"
-	"go.aegonrobots.com/robotcore/rimage"
-	"go.aegonrobots.com/robotcore/robot"
+	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/registry"
+	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/core/robot"
 )
 
 func init() {

@@ -8,7 +8,7 @@ import (
 
 	"github.com/fogleman/gg"
 
-	"go.aegonrobots.com/robotcore/rimage"
+	"go.aegonrobots.com/core/rimage"
 )
 
 // An ImageSource generates images from the most recent scan of a lidar.

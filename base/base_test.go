@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/base"
-	"go.aegonrobots.com/robotcore/testutils/inject"
+	"go.aegonrobots.com/core/base"
+	"go.aegonrobots.com/core/testutils/inject"
 
 	"go.aegonrobots.com/test"
 )

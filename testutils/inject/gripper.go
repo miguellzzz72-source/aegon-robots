@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"go.aegonrobots.com/robotcore/gripper"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/gripper"
+	"go.aegonrobots.com/core/utils"
 )
 
 type Gripper struct {

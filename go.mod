@@ -1,4 +1,4 @@
-module go.aegonrobots.com/robotcore
+module go.aegonrobots.com/core
 
 go 1.16
 

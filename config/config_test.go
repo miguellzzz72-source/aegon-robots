@@ -6,8 +6,8 @@ import (
 	"github.com/mitchellh/mapstructure"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/robotcore/board"
-	"go.aegonrobots.com/robotcore/rexec"
+	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/rexec"
 )
 
 func TestConfigRobot(t *testing.T) {

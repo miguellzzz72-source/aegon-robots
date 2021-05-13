@@ -3,7 +3,7 @@ package board
 import (
 	"fmt"
 
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/utils"
 )
 
 // A Config describes the configuration of a board and all of its connected parts.

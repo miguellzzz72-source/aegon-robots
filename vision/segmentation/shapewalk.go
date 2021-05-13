@@ -8,8 +8,8 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/robotcore/rimage"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/core/utils"
 )
 
 const (

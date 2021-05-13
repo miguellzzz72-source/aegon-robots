@@ -4,8 +4,8 @@ import (
 	"math"
 	"testing"
 
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
-	"go.aegonrobots.com/robotcore/utils"
+	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/utils"
 
 	"go.aegonrobots.com/test"
 )

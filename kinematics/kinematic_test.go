@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/utils"
 
 	"go.aegonrobots.com/test"
 	"gonum.org/v1/gonum/num/quat"

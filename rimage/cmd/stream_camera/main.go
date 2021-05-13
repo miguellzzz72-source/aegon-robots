@@ -4,9 +4,9 @@ package main
 import (
 	"context"
 
-	"go.aegonrobots.com/robotcore/config"
-	"go.aegonrobots.com/robotcore/rimage/imagesource"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/rimage/imagesource"
+	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"

@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"go.aegonrobots.com/robotcore/board"
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
+	"go.aegonrobots.com/core/board"
+	pb "go.aegonrobots.com/core/proto/api/v1"
 )
 
 type Motor struct {

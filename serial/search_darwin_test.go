@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/usb"
+	"go.aegonrobots.com/core/usb"
 
 	"go.aegonrobots.com/test"
 )

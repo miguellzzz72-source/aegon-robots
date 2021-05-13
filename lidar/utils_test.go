@@ -6,8 +6,8 @@ import (
 	"math"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/lidar"
-	"go.aegonrobots.com/robotcore/testutils/inject"
+	"go.aegonrobots.com/core/lidar"
+	"go.aegonrobots.com/core/testutils/inject"
 
 	"go.aegonrobots.com/test"
 )

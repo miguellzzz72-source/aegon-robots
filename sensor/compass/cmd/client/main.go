@@ -7,8 +7,8 @@ import (
 
 	"go.uber.org/multierr"
 
-	"go.aegonrobots.com/robotcore/sensor/compass/client"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/sensor/compass/client"
+	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 )

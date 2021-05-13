@@ -14,14 +14,14 @@ import (
 	"testing"
 	"time"
 
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/robotcore/artifact"
-	"go.aegonrobots.com/robotcore/pointcloud"
-	"go.aegonrobots.com/robotcore/testutils"
+	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/core/pointcloud"
+	"go.aegonrobots.com/core/testutils"
 )
 
 //go:embed test_helper.html

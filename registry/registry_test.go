@@ -4,12 +4,12 @@ import (
 	"context"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/arm"
-	"go.aegonrobots.com/robotcore/config"
-	"go.aegonrobots.com/robotcore/gripper"
-	"go.aegonrobots.com/robotcore/lidar"
-	"go.aegonrobots.com/robotcore/robot"
-	"go.aegonrobots.com/robotcore/sensor"
+	"go.aegonrobots.com/core/arm"
+	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/gripper"
+	"go.aegonrobots.com/core/lidar"
+	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/core/sensor"
 
 	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"

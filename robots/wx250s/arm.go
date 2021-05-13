@@ -17,13 +17,13 @@ import (
 	"go.aegonrobots.com/dynamixel/servo"
 	"go.aegonrobots.com/dynamixel/servo/s_model"
 
-	"go.aegonrobots.com/robotcore/arm"
-	"go.aegonrobots.com/robotcore/config"
-	"go.aegonrobots.com/robotcore/kinematics"
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
-	"go.aegonrobots.com/robotcore/registry"
-	"go.aegonrobots.com/robotcore/robot"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/arm"
+	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/kinematics"
+	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/registry"
+	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/core/utils"
 )
 
 func init() {

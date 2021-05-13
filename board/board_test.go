@@ -5,7 +5,7 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
+	pb "go.aegonrobots.com/core/proto/api/v1"
 )
 
 func TestFlipDirection(t *testing.T) {

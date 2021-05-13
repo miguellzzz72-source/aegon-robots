@@ -3,8 +3,8 @@ package wx250s
 import (
 	"sync"
 
-	"go.aegonrobots.com/robotcore/config"
-	"go.aegonrobots.com/robotcore/robot"
+	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/robot"
 )
 
 type Provider struct {

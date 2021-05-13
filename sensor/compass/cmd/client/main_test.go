@@ -8,12 +8,12 @@ import (
 	"net"
 	"testing"
 
-	"go.aegonrobots.com/robotcore/grpc/server"
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
-	"go.aegonrobots.com/robotcore/sensor"
-	"go.aegonrobots.com/robotcore/sensor/compass"
-	"go.aegonrobots.com/robotcore/testutils"
-	"go.aegonrobots.com/robotcore/testutils/inject"
+	"go.aegonrobots.com/core/grpc/server"
+	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/sensor"
+	"go.aegonrobots.com/core/sensor/compass"
+	"go.aegonrobots.com/core/testutils"
+	"go.aegonrobots.com/core/testutils/inject"
 
 	"github.com/edaniels/golog"
 	"go.uber.org/zap"

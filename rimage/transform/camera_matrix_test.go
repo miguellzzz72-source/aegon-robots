@@ -8,9 +8,9 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/robotcore/artifact"
-	"go.aegonrobots.com/robotcore/rimage"
-	"go.aegonrobots.com/robotcore/rlog"
+	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/core/rlog"
 )
 
 var outDir string

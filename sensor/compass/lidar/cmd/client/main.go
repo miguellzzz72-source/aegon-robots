@@ -10,16 +10,16 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/robotcore/config"
-	"go.aegonrobots.com/robotcore/lidar"
-	"go.aegonrobots.com/robotcore/lidar/search"
-	builtinrobot "go.aegonrobots.com/robotcore/robot/builtin"
-	"go.aegonrobots.com/robotcore/sensor/compass"
-	compasslidar "go.aegonrobots.com/robotcore/sensor/compass/lidar"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/lidar"
+	"go.aegonrobots.com/core/lidar/search"
+	builtinrobot "go.aegonrobots.com/core/robot/builtin"
+	"go.aegonrobots.com/core/sensor/compass"
+	compasslidar "go.aegonrobots.com/core/sensor/compass/lidar"
+	"go.aegonrobots.com/core/utils"
 
 	// register
-	_ "go.aegonrobots.com/robotcore/lidar/client"
+	_ "go.aegonrobots.com/core/lidar/client"
 
 	"go.uber.org/multierr"
 	"gonum.org/v1/gonum/stat"

@@ -3,7 +3,7 @@
 // Package search provides the ability to search for LiDARs on a system.
 package search
 
-import "go.aegonrobots.com/robotcore/config"
+import "go.aegonrobots.com/core/config"
 
 // Lidars returns nothing here for unsupported platforms.
 func Lidars() []config.Component {

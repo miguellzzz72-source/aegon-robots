@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"image"
 
-	"go.aegonrobots.com/robotcore/rimage"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"github.com/fogleman/gg"

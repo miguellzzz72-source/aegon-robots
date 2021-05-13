@@ -8,9 +8,9 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/robotcore/sensor/compass/gy511"
-	"go.aegonrobots.com/robotcore/serial"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/sensor/compass/gy511"
+	"go.aegonrobots.com/core/serial"
+	"go.aegonrobots.com/core/utils"
 
 	"go.uber.org/multierr"
 )

@@ -19,13 +19,13 @@ import (
 	"google.golang.org/genproto/googleapis/api/httpbody"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.aegonrobots.com/robotcore/action"
-	"go.aegonrobots.com/robotcore/lidar"
-	pb "go.aegonrobots.com/robotcore/proto/api/v1"
-	"go.aegonrobots.com/robotcore/rimage"
-	"go.aegonrobots.com/robotcore/robot"
-	"go.aegonrobots.com/robotcore/sensor/compass"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/action"
+	"go.aegonrobots.com/core/lidar"
+	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/core/sensor/compass"
+	"go.aegonrobots.com/core/utils"
 )
 
 // Server implements the contract from robot.proto that ultimately satisfies

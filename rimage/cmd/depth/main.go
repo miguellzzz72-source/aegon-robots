@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"go.aegonrobots.com/robotcore/rimage"
+	"go.aegonrobots.com/core/rimage"
 )
 
 func main() {

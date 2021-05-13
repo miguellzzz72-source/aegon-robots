@@ -4,7 +4,7 @@ import (
 	"errors"
 	"image/color"
 
-	"go.aegonrobots.com/robotcore/pointcloud"
+	"go.aegonrobots.com/core/pointcloud"
 )
 
 // A CameraSystem stores the system of camera models, the intrinsic parameters of each camera,

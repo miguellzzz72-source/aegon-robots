@@ -8,12 +8,12 @@ import (
 	"testing"
 	"time"
 
-	"go.aegonrobots.com/robotcore/lidar"
-	pb "go.aegonrobots.com/robotcore/proto/slam/v1"
-	"go.aegonrobots.com/robotcore/rimage"
-	"go.aegonrobots.com/robotcore/robots/fake"
-	"go.aegonrobots.com/robotcore/testutils/inject"
-	"go.aegonrobots.com/robotcore/utils"
+	"go.aegonrobots.com/core/lidar"
+	pb "go.aegonrobots.com/core/proto/slam/v1"
+	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/core/robots/fake"
+	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r2"

@@ -5,7 +5,7 @@
 // when configured.
 package rexec
 
-import "go.aegonrobots.com/robotcore/utils"
+import "go.aegonrobots.com/core/utils"
 
 // A ProcessConfig describes how to manage a system process.
 type ProcessConfig struct {

@@ -8,7 +8,7 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/robotcore/board"
+	"go.aegonrobots.com/core/board"
 )
 
 // init registers a failing pi board since this can only be compiled on non-pi systems.

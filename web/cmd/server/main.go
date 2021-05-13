@@ -15,25 +15,25 @@ import (
 
 	"go.uber.org/multierr"
 
-	"go.aegonrobots.com/robotcore/config"
-	"go.aegonrobots.com/robotcore/rlog"
-	builtinrobot "go.aegonrobots.com/robotcore/robot/builtin"
-	"go.aegonrobots.com/robotcore/rpc"
-	"go.aegonrobots.com/robotcore/utils"
-	"go.aegonrobots.com/robotcore/web"
+	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/rlog"
+	builtinrobot "go.aegonrobots.com/core/robot/builtin"
+	"go.aegonrobots.com/core/rpc"
+	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/core/web"
 
 	// These are the robot pieces we want by default
-	_ "go.aegonrobots.com/robotcore/board/detector"
-	_ "go.aegonrobots.com/robotcore/rimage/imagesource"
-	_ "go.aegonrobots.com/robotcore/robots/eva" // for eva
-	_ "go.aegonrobots.com/robotcore/robots/hellorobot"
-	_ "go.aegonrobots.com/robotcore/robots/robotiq"         // for a gripper
-	_ "go.aegonrobots.com/robotcore/robots/softrobotics"    // for a gripper
-	_ "go.aegonrobots.com/robotcore/robots/universalrobots" // for an arm
-	_ "go.aegonrobots.com/robotcore/robots/varm"            // for an arm
-	_ "go.aegonrobots.com/robotcore/robots/vgripper"        // for a gripper
-	_ "go.aegonrobots.com/robotcore/robots/vx300s"          // for arm and gripper
-	_ "go.aegonrobots.com/robotcore/robots/wx250s"          // for arm and gripper
+	_ "go.aegonrobots.com/core/board/detector"
+	_ "go.aegonrobots.com/core/rimage/imagesource"
+	_ "go.aegonrobots.com/core/robots/eva" // for eva
+	_ "go.aegonrobots.com/core/robots/hellorobot"
+	_ "go.aegonrobots.com/core/robots/robotiq"         // for a gripper
+	_ "go.aegonrobots.com/core/robots/softrobotics"    // for a gripper
+	_ "go.aegonrobots.com/core/robots/universalrobots" // for an arm
+	_ "go.aegonrobots.com/core/robots/varm"            // for an arm
+	_ "go.aegonrobots.com/core/robots/vgripper"        // for a gripper
+	_ "go.aegonrobots.com/core/robots/vx300s"          // for arm and gripper
+	_ "go.aegonrobots.com/core/robots/wx250s"          // for arm and gripper
 
 	"github.com/edaniels/golog"
 	"github.com/erh/egoutil"
