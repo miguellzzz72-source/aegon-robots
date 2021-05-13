@@ -16,7 +16,7 @@ import (
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/grpc/client"
-	apiserver "go.aegonrobots.com/core/grpc/server"
+	grpcserver "go.aegonrobots.com/core/grpc/server"
 	"go.aegonrobots.com/core/lidar"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/robot"
@@ -33,7 +33,7 @@ import (
 
 func newServer() (pb.RobotServiceServer, *inject.Robot) {
 	injectRobot := &inject.Robot{}
-	return apiserver.New(injectRobot), injectRobot
+	return grpcserver.New(injectRobot), injectRobot
 }
 
 var emptyStatus = &pb.StatusResponse{

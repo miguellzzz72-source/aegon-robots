@@ -8,7 +8,7 @@ import (
 
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/grpc/client"
-	apiclient "go.aegonrobots.com/core/grpc/client"
+	grpcclient "go.aegonrobots.com/core/grpc/client"
 	"go.aegonrobots.com/core/lidar"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
@@ -33,7 +33,7 @@ func init() {
 
 // NewClient returns a lidar backed by a gRPC client.
 func NewClient(ctx context.Context, address string, logger golog.Logger) (lidar.Lidar, error) {
-	robotClient, err := apiclient.NewRobotClient(ctx, address, logger)
+	robotClient, err := grpcclient.NewRobotClient(ctx, address, logger)
 	if err != nil {
 		return nil, fmt.Errorf("couldn't connect to lidar server (%s): %w", address, err)
 	}
