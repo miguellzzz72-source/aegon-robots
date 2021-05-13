@@ -1,8 +1,8 @@
-# robotcore
+# core
 
 <p align="center">
   <a href="https://go.aegonrobots.com/pkg/go.aegonrobots.com/core/"><img src="https://pkg.go.dev/badge/go.aegonrobots.com/core" alt="PkgGoDev"></a>
-  <a href="https://codecov.io/gh/aegonrobotics/robotcore"><img src="https://codecov.io/gh/aegonrobotics/robotcore/branch/master/graph/badge.svg?token=99YH0M8YOA" alt="CodeCov"></a>
+  <a href="https://codecov.io/gh/aegonrobotics/core"><img src="https://codecov.io/gh/aegonrobotics/core/branch/master/graph/badge.svg?token=99YH0M8YOA" alt="CodeCov"></a>
 </p>
 
 * [Packages](#packages)

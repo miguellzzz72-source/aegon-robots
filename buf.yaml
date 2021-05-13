@@ -1,5 +1,5 @@
 version: v1beta1
-name: buf.build/aegn/robotcore
+name: buf.build/aegn/core
 build:
   roots:
     - .
