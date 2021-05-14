@@ -3,8 +3,9 @@ package softrobotics
 
 import (
 	"context"
-	"errors"
 	"time"
+
+	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/config"

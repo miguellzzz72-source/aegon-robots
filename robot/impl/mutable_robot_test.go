@@ -2,11 +2,12 @@ package robotimpl_test
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"os"
 	"strings"
 	"testing"
+
+	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/config"

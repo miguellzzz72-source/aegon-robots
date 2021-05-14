@@ -2,8 +2,9 @@ package base_test
 
 import (
 	"context"
-	"errors"
 	"testing"
+
+	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/testutils/inject"

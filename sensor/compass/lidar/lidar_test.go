@@ -2,10 +2,11 @@ package lidar
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"math"
 	"testing"
+
+	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/core/artifact"
 	"go.aegonrobots.com/core/config"

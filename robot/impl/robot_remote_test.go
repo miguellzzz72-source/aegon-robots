@@ -2,10 +2,11 @@ package robotimpl
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"strings"
 	"testing"
+
+	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/base"

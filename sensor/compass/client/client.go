@@ -3,8 +3,9 @@ package client
 
 import (
 	"context"
-	"errors"
 	"fmt"
+
+	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/grpc/client"

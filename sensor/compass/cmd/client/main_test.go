@@ -2,11 +2,12 @@ package main
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"math"
 	"net"
 	"testing"
+
+	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/core/grpc/server"
 	pb "go.aegonrobots.com/core/proto/api/v1"

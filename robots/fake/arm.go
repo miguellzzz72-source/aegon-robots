@@ -2,7 +2,8 @@ package fake
 
 import (
 	"context"
-	"errors"
+
+	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/config"

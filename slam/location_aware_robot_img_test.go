@@ -2,12 +2,13 @@ package slam
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"image"
 	"image/color"
 	"os"
 	"testing"
+
+	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/core/artifact"
 	"go.aegonrobots.com/core/lidar"

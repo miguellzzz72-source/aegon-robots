@@ -2,9 +2,10 @@ package lidar_test
 
 import (
 	"context"
-	"errors"
 	"math"
 	"testing"
+
+	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/core/lidar"
 	"go.aegonrobots.com/core/testutils/inject"

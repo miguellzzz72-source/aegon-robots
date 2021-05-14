@@ -2,9 +2,10 @@ package imagesource
 
 import (
 	"context"
-	"errors"
 	"path/filepath"
 	"regexp"
+
+	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/registry"

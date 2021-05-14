@@ -2,8 +2,9 @@ package compass_test
 
 import (
 	"context"
-	"errors"
 	"testing"
+
+	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/core/sensor/compass"
 	"go.aegonrobots.com/core/testutils/inject"

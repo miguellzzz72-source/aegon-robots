@@ -2,8 +2,9 @@ package status_test
 
 import (
 	"context"
-	"errors"
 	"testing"
+
+	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/base"

@@ -2,9 +2,10 @@ package hellorobot
 
 import (
 	"context"
-	"errors"
 	"math"
 	"time"
+
+	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/config"
