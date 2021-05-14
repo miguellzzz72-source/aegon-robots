@@ -4,5 +4,8 @@
     {
         "type": "google_storage",
         "bucket": "aegn-artifacts"
-    }
+    },
+    "ignore": [
+        ".DS_Store"
+    ]
 }
