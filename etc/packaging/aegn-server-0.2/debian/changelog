@@ -1,0 +1,11 @@
+aegn-server (0.2) aegn; urgency=medium
+
+  * Added camera servers binaries
+
+ -- James Otting <james@aegn.com>  Thu, 13 May 2021 09:57:15 -0700
+
+aegn-server (0.1) aegn; urgency=medium
+
+  * Initial Release.
+
+ -- James Otting <james@aegn.com>  Tue, 20 Apr 2021 09:35:38 -0700
