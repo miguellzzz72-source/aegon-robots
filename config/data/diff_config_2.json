@@ -32,7 +32,7 @@
             [
                 {
                     "encoder": "encoder",
-                    "name": "h",
+                    "name": "g",
                     "pins":
                     {
                         "a": "2",
@@ -55,14 +55,20 @@
     "components":
     [
         {
-            "model": "fake2",
+            "model": "fake",
             "name": "arm1",
-            "type": "arm"
+            "type": "arm",
+            "attributes": {
+                "two": 2
+            }
         },
         {
-            "model": "fake2",
+            "model": "fake",
             "name": "base1",
-            "type": "base"
+            "type": "base",
+            "attributes": {
+                "three": 3
+            }
         }
     ],
     "processes":
