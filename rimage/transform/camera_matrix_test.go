@@ -1,7 +1,6 @@
 package transform
 
 import (
-	"io/ioutil"
 	"math"
 	"os"
 	"testing"
@@ -11,13 +10,14 @@ import (
 	"go.aegonrobots.com/core/artifact"
 	"go.aegonrobots.com/core/rimage"
 	"go.aegonrobots.com/core/rlog"
+	"go.aegonrobots.com/core/testutils"
 )
 
 var outDir string
 
 func init() {
 	var err error
-	outDir, err = ioutil.TempDir("", "rimage_calib")
+	outDir, err = testutils.TempDir("", "rimage_calib")
 	if err != nil {
 		panic(err)
 	}

@@ -9,6 +9,7 @@ import (
 	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/camera"
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/lidar"
 	pb "go.aegonrobots.com/core/proto/api/v1"
@@ -19,7 +20,6 @@ import (
 	"go.aegonrobots.com/core/testutils/inject"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/gostream"
 	"go.aegonrobots.com/test"
 )
 
@@ -60,7 +60,7 @@ func setupInjectRobotHelper(logger golog.Logger, withRemotes, refreshFail, isRem
 	injectRobot.GripperByNameFunc = func(name string) gripper.Gripper {
 		return &fake.Gripper{Name: name}
 	}
-	injectRobot.CameraByNameFunc = func(name string) gostream.ImageSource {
+	injectRobot.CameraByNameFunc = func(name string) camera.Camera {
 		return &fake.Camera{Name: name}
 	}
 	injectRobot.LidarByNameFunc = func(name string) lidar.Lidar {

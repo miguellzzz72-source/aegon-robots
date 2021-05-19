@@ -3,7 +3,6 @@ package imagesource
 import (
 	"context"
 	"image"
-	"io/ioutil"
 	"testing"
 
 	"go.aegonrobots.com/test"
@@ -11,13 +10,14 @@ import (
 	"go.aegonrobots.com/core/artifact"
 	"go.aegonrobots.com/core/rimage"
 	"go.aegonrobots.com/core/rlog"
+	"go.aegonrobots.com/core/testutils"
 )
 
 var outDir string
 
 func init() {
 	var err error
-	outDir, err = ioutil.TempDir("", "rimage_imagesource")
+	outDir, err = testutils.TempDir("", "rimage_imagesource")
 	if err != nil {
 		panic(err)
 	}

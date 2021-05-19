@@ -1,12 +1,12 @@
 package chess
 
 import (
-	"io/ioutil"
 	"testing"
 
 	"go.aegonrobots.com/core/artifact"
 	"go.aegonrobots.com/core/rimage"
 	"go.aegonrobots.com/core/rlog"
+	"go.aegonrobots.com/core/testutils"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
@@ -16,7 +16,7 @@ var outDir string
 
 func init() {
 	var err error
-	outDir, err = ioutil.TempDir("", "vision_chess")
+	outDir, err = testutils.TempDir("", "vision_chess")
 	if err != nil {
 		panic(err)
 	}

@@ -12,17 +12,18 @@ import (
 	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/camera"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/lidar"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/rexec"
+	"go.aegonrobots.com/core/rlog"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/gostream"
 )
 
 var errUnimplemented = errors.New("unimplemented")
@@ -62,6 +63,21 @@ func (rr *remoteRobot) Refresh(ctx context.Context) error {
 	}
 	rr.parts = partsForRemoteRobot(rr.robot)
 	return nil
+}
+
+// Reconfigure replaces this robot with the given robot.
+func (rr *remoteRobot) Reconfigure(newRobot robot.Robot, diff *config.Diff) {
+	rr.mu.Lock()
+	defer rr.mu.Unlock()
+
+	actual, ok := newRobot.(*remoteRobot)
+	if !ok {
+		panic(fmt.Errorf("expected new servo to be %T but got %T", actual, newRobot))
+	}
+
+	if err := rr.parts.Reconfigure(actual.parts, diff); err != nil {
+		rlog.Logger.Errorw("error during reconfiguration but proceeding", "error", err)
+	}
 }
 
 func (rr *remoteRobot) prefixName(name string) string {
@@ -167,7 +183,7 @@ func (rr *remoteRobot) GripperByName(name string) gripper.Gripper {
 	return rr.parts.GripperByName(rr.unprefixName(name))
 }
 
-func (rr *remoteRobot) CameraByName(name string) gostream.ImageSource {
+func (rr *remoteRobot) CameraByName(name string) camera.Camera {
 	rr.mu.Lock()
 	defer rr.mu.Unlock()
 	return rr.parts.CameraByName(rr.unprefixName(name))
