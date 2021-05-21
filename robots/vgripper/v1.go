@@ -3,7 +3,6 @@ package vgripper
 
 import (
 	"context"
-	"fmt"
 	"math"
 	"time"
 
@@ -14,7 +13,6 @@ import (
 	"go.aegonrobots.com/core/gripper"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/rlog"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/utils"
 
@@ -335,16 +333,4 @@ func (vg *GripperV1) moveInDirectionTillWontMoveMore(ctx context.Context, dir pb
 		}
 	}
 
-}
-
-// Reconfigure replaces this gripper with the given gripper.
-func (vg *GripperV1) Reconfigure(newGripper gripper.Gripper) {
-	actual, ok := newGripper.(*GripperV1)
-	if !ok {
-		panic(fmt.Errorf("expected new gripper to be %T but got %T", actual, newGripper))
-	}
-	if err := vg.Close(); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
-	}
-	*vg = *actual
 }

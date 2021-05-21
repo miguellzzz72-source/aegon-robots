@@ -2,14 +2,12 @@ package fake
 
 import (
 	"context"
-	"fmt"
 
 	"github.com/edaniels/golog"
 
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/rlog"
 	"go.aegonrobots.com/core/robot"
 )
 
@@ -21,9 +19,8 @@ func init() {
 
 // Base is a fake base that returns what it was provided in each method.
 type Base struct {
-	Name             string
-	CloseCount       int
-	ReconfigureCount int
+	Name       string
+	CloseCount int
 }
 
 // MoveStraight returns that it moved the given distance.
@@ -44,22 +41,6 @@ func (b *Base) WidthMillis(ctx context.Context) (int, error) {
 // Stop does nothing.
 func (b *Base) Stop(ctx context.Context) error {
 	return nil
-}
-
-// Reconfigure replaces this base with the given base.
-func (b *Base) Reconfigure(newBase base.Base) {
-	actual, ok := newBase.(*Base)
-	if !ok {
-		panic(fmt.Errorf("expected new base to be %T but got %T", actual, newBase))
-	}
-	if err := b.Close(); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
-	}
-	oldCloseCount := b.CloseCount
-	oldReconfigureCount := b.ReconfigureCount + 1
-	*b = *actual
-	b.CloseCount += oldCloseCount
-	b.ReconfigureCount += oldReconfigureCount
 }
 
 // Close does nothing.

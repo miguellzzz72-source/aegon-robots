@@ -22,7 +22,6 @@ import (
 	"go.aegonrobots.com/core/kinematics"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/rlog"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/utils"
 
@@ -122,18 +121,6 @@ func (e *eva) doMoveJoints(ctx context.Context, joints []float64) error {
 
 func (e *eva) JointMoveDelta(ctx context.Context, joint int, amountDegs float64) error {
 	return errors.New("not done yet")
-}
-
-// Reconfigure replaces this arm with the given arm.
-func (e *eva) Reconfigure(newArm arm.Arm) {
-	actual, ok := newArm.(*eva)
-	if !ok {
-		panic(fmt.Errorf("expected new arm to be %T but got %T", actual, newArm))
-	}
-	if err := e.Close(); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
-	}
-	*e = *actual
 }
 
 func (e *eva) Close() error {
