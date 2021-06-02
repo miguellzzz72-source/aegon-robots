@@ -23,7 +23,7 @@ import (
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/rimage"
 	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/rpc"
+	rpcserver "go.aegonrobots.com/core/rpc/server"
 	"go.aegonrobots.com/core/utils"
 
 	"github.com/Masterminds/sprig"
@@ -294,7 +294,7 @@ func RunWeb(ctx context.Context, theRobot robot.Robot, options Options, logger g
 		return err
 	}
 
-	rpcServer, err := rpc.NewServer()
+	rpcServer, err := rpcserver.New(logger)
 	if err != nil {
 		return err
 	}

@@ -18,6 +18,7 @@ import (
 	"go.aegonrobots.com/core/robots/fake"
 	"go.aegonrobots.com/core/robots/hellorobot"
 	"go.aegonrobots.com/core/rpc"
+	rpcserver "go.aegonrobots.com/core/rpc/server"
 	"go.aegonrobots.com/core/sensor/compass"
 	compasslidar "go.aegonrobots.com/core/sensor/compass/lidar"
 	"go.aegonrobots.com/core/slam"
@@ -237,7 +238,7 @@ func runSlam(ctx context.Context, args Arguments, logger golog.Logger) (err erro
 	clientWidth := 800
 	clientHeight := 600
 
-	rpcServer, err := rpc.NewServer()
+	rpcServer, err := rpcserver.New(logger)
 	if err != nil {
 		return err
 	}
