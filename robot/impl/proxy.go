@@ -14,6 +14,7 @@ import (
 	"go.aegonrobots.com/core/camera"
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/lidar"
+	"go.aegonrobots.com/core/pointcloud"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/rlog"
 	"go.aegonrobots.com/core/robot"
@@ -199,6 +200,12 @@ func (p *proxyCamera) Next(ctx context.Context) (image.Image, func(), error) {
 	p.mu.RLock()
 	defer p.mu.RUnlock()
 	return p.actual.Next(ctx)
+}
+
+func (p *proxyCamera) NextPointCloud(ctx context.Context) (pointcloud.PointCloud, error) {
+	p.mu.RLock()
+	defer p.mu.RUnlock()
+	return p.actual.NextPointCloud(ctx)
 }
 
 func (p *proxyCamera) Close() error {
