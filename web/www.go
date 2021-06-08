@@ -23,7 +23,9 @@ import (
 	grpcserver "go.aegonrobots.com/core/grpc/server"
 	"go.aegonrobots.com/core/lidar"
 	pb "go.aegonrobots.com/core/proto/api/v1"
+	echopb "go.aegonrobots.com/core/proto/rpc/examples/echo/v1"
 	"go.aegonrobots.com/core/robot"
+	echoserver "go.aegonrobots.com/core/rpc/examples/echo/server"
 	rpcserver "go.aegonrobots.com/core/rpc/server"
 	"go.aegonrobots.com/core/utils"
 
@@ -362,6 +364,17 @@ func RunWeb(ctx context.Context, theRobot robot.Robot, options Options, logger g
 		pb.RegisterRobotServiceHandlerFromEndpoint,
 	); err != nil {
 		return err
+	}
+
+	if options.Debug {
+		if err := rpcServer.RegisterServiceServer(
+			context.Background(),
+			&echopb.EchoService_ServiceDesc,
+			&echoserver.Server{},
+			echopb.RegisterEchoServiceHandlerFromEndpoint,
+		); err != nil {
+			return err
+		}
 	}
 
 	mux := goji.NewMux()
