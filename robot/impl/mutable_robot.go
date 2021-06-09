@@ -16,6 +16,7 @@ import (
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/lidar"
 	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/rexec"
 	"go.aegonrobots.com/core/robot"
@@ -178,6 +179,10 @@ func (r *mutableRobot) Config(ctx context.Context) (*config.Config, error) {
 // this.
 func (r *mutableRobot) Status(ctx context.Context) (*pb.Status, error) {
 	return status.Create(ctx, r)
+}
+
+func (r *mutableRobot) FrameLookup(ctx context.Context) (referenceframe.FrameLookup, error) {
+	return CreateReferenceFrameLookup(ctx, r)
 }
 
 // Logger returns the logger the robot is using.

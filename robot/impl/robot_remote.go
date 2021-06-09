@@ -17,6 +17,7 @@ import (
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/lidar"
 	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/rexec"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/sensor"
@@ -216,6 +217,10 @@ func (rr *remoteRobot) ProcessManager() rexec.ProcessManager {
 
 func (rr *remoteRobot) Config(ctx context.Context) (*config.Config, error) {
 	return rr.robot.Config(ctx)
+}
+
+func (rr *remoteRobot) FrameLookup(ctx context.Context) (referenceframe.FrameLookup, error) {
+	return nil, errors.New("remoteRobot FrameLookup not implemented, should it be?")
 }
 
 func (rr *remoteRobot) Status(ctx context.Context) (*pb.Status, error) {
