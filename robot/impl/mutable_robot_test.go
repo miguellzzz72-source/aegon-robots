@@ -18,6 +18,7 @@ import (
 	robotimpl "go.aegonrobots.com/core/robot/impl"
 	"go.aegonrobots.com/core/utils"
 	"go.aegonrobots.com/core/web"
+	webserver "go.aegonrobots.com/core/web/server"
 
 	_ "go.aegonrobots.com/core/rimage/imagesource"
 
@@ -73,7 +74,7 @@ func TestConfigRemote(t *testing.T) {
 
 	webDone := make(chan struct{})
 	go func() {
-		web.RunWeb(cancelCtx, r, options, logger)
+		webserver.RunWeb(cancelCtx, r, options, logger)
 		close(webDone)
 	}()
 
