@@ -79,7 +79,7 @@ deb-server: server cameras
 	install -D etc/camera_servers/intelrealserver etc/packaging/work/aegn-server-$(SERVER_DEB_VER)/usr/bin/intelrealserver
 	install -D etc/camera_servers/royaleserver etc/packaging/work/aegn-server-$(SERVER_DEB_VER)/usr/bin/royaleserver
 	install -m 644 -D web/runtime-shared/templates/* --target-directory=etc/packaging/work/aegn-server-$(SERVER_DEB_VER)/usr/share/aegn/templates/
-	install -m 644 -D web/runtime-shared/static/main.js etc/packaging/work/aegn-server-$(SERVER_DEB_VER)/usr/share/aegn/static/main.js
+	install -m 644 -D web/runtime-shared/static/control.js etc/packaging/work/aegn-server-$(SERVER_DEB_VER)/usr/share/aegn/static/control.js
 	install -m 644 -D web/runtime-shared/static/third-party/* --target-directory=etc/packaging/work/aegn-server-$(SERVER_DEB_VER)/usr/share/aegn/static/third-party
 	cd etc/packaging/work/aegn-server-$(SERVER_DEB_VER)/ \
 	&& dch -v $(SERVER_DEB_VER)+`date -u '+%Y%m%d%H%M'` "Auto-build from commit `git log --pretty=format:'%h' -n 1`" \
