@@ -9,7 +9,6 @@ import (
 
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/rimage"
 	"go.aegonrobots.com/core/robot"
 
 	"github.com/edaniels/golog"
@@ -77,13 +76,6 @@ func makeConstraints(attrs config.AttributeMap, debug bool, logger golog.Logger)
 			}
 		},
 	}
-}
-
-// An Aligner can align an image with color and depth.
-type Aligner interface {
-	// Align aligns the color and depth parts of an image together into a new
-	// image with depth.
-	Align(ctx context.Context, img *rimage.ImageWithDepth) (*rimage.ImageWithDepth, error)
 }
 
 // NewWebcamSource returns a new source based on a webcam discovered from the given attributes.
