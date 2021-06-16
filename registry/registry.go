@@ -5,11 +5,11 @@ import (
 	"context"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/gostream"
 	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/base"
+	"go.aegonrobots.com/core/camera"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/lidar"
@@ -22,7 +22,7 @@ type (
 	CreateProvider func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (robot.Provider, error)
 
 	// A CreateCamera creates a camera from a given config.
-	CreateCamera func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (gostream.ImageSource, error)
+	CreateCamera func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (camera.Camera, error)
 
 	// A CreateArm creates an arm from a given config.
 	CreateArm func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (arm.Arm, error)

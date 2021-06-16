@@ -7,17 +7,16 @@ import (
 
 	"github.com/edaniels/golog"
 
+	"go.aegonrobots.com/core/camera"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/pointcloud"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/rimage"
 	"go.aegonrobots.com/core/robot"
-
-	"github.com/edaniels/gostream"
 )
 
 func init() {
-	registry.RegisterCamera("fake", func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (gostream.ImageSource, error) {
+	registry.RegisterCamera("fake", func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (camera.Camera, error) {
 		return &Camera{Name: config.Name}, nil
 	})
 }

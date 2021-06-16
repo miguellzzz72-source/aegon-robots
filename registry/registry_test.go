@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"go.aegonrobots.com/core/arm"
+	"go.aegonrobots.com/core/camera"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/lidar"
@@ -12,7 +13,6 @@ import (
 	"go.aegonrobots.com/core/sensor"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/gostream"
 	"go.aegonrobots.com/test"
 )
 
@@ -25,7 +25,7 @@ func TestRegistry(t *testing.T) {
 		return nil, nil
 	}
 
-	cf := func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (gostream.ImageSource, error) {
+	cf := func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (camera.Camera, error) {
 		return nil, nil
 	}
 
