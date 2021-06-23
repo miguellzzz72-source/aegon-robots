@@ -24,10 +24,10 @@ import (
 	grpcserver "go.aegonrobots.com/core/grpc/server"
 	"go.aegonrobots.com/core/lidar"
 	pb "go.aegonrobots.com/core/proto/api/v1"
-	echopb "go.aegonrobots.com/core/proto/rpc/examples/echo/v1"
 	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/web"
+	echopb "go.aegonrobots.com/utils/proto/rpc/examples/echo/v1"
 
 	"github.com/Masterminds/sprig"
 	"github.com/edaniels/golog"
