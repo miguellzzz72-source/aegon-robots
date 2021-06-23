@@ -19,6 +19,8 @@ import (
 	echoserver "go.aegonrobots.com/utils/rpc/examples/echo/server"
 	rpcserver "go.aegonrobots.com/utils/rpc/server"
 
+	echopb "go.aegonrobots.com/utils/proto/rpc/examples/echo/v1"
+
 	"go.aegonrobots.com/core/action"
 	"go.aegonrobots.com/core/camera"
 	grpcserver "go.aegonrobots.com/core/grpc/server"
@@ -27,7 +29,6 @@ import (
 	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/web"
-	echopb "go.aegonrobots.com/utils/proto/rpc/examples/echo/v1"
 
 	"github.com/Masterminds/sprig"
 	"github.com/edaniels/golog"
