@@ -3,8 +3,9 @@ package inject
 import (
 	"context"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/base"
-	"go.aegonrobots.com/core/utils"
 )
 
 // Base is an injected base.

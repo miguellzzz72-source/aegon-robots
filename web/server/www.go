@@ -15,6 +15,10 @@ import (
 	"github.com/go-errors/errors"
 	"github.com/pion/webrtc/v3"
 
+	"go.aegonrobots.com/utils"
+	echoserver "go.aegonrobots.com/utils/rpc/examples/echo/server"
+	rpcserver "go.aegonrobots.com/utils/rpc/server"
+
 	"go.aegonrobots.com/core/action"
 	"go.aegonrobots.com/core/camera"
 	grpcserver "go.aegonrobots.com/core/grpc/server"
@@ -23,9 +27,6 @@ import (
 	echopb "go.aegonrobots.com/core/proto/rpc/examples/echo/v1"
 	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/robot"
-	echoserver "go.aegonrobots.com/core/rpc/examples/echo/server"
-	rpcserver "go.aegonrobots.com/core/rpc/server"
-	"go.aegonrobots.com/core/utils"
 	"go.aegonrobots.com/core/web"
 
 	"github.com/Masterminds/sprig"

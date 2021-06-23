@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/utils/artifact"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

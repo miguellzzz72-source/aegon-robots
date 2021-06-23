@@ -4,6 +4,9 @@ package inject
 import (
 	"context"
 
+	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/pexec"
+
 	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
@@ -12,10 +15,8 @@ import (
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/lidar"
 	pb "go.aegonrobots.com/core/proto/api/v1"
-	"go.aegonrobots.com/core/rexec"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 )
@@ -40,7 +41,7 @@ type Robot struct {
 	BaseNamesFunc      func() []string
 	BoardNamesFunc     func() []string
 	SensorNamesFunc    func() []string
-	ProcessManagerFunc func() rexec.ProcessManager
+	ProcessManagerFunc func() pexec.ProcessManager
 	ConfigFunc         func(ctx context.Context) (*config.Config, error)
 	StatusFunc         func(ctx context.Context) (*pb.Status, error)
 	LoggerFunc         func() golog.Logger
@@ -185,7 +186,7 @@ func (r *Robot) SensorNames() []string {
 }
 
 // ProcessManager calls the injected ProcessManager or the real version.
-func (r *Robot) ProcessManager() rexec.ProcessManager {
+func (r *Robot) ProcessManager() pexec.ProcessManager {
 	if r.ProcessManagerFunc == nil {
 		return r.Robot.ProcessManager()
 	}

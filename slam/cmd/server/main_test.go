@@ -9,6 +9,9 @@ import (
 
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/testutils"
+
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/grpc/server"
 	"go.aegonrobots.com/core/lidar"
@@ -18,9 +21,7 @@ import (
 	"go.aegonrobots.com/core/robots/fake"
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/sensor/compass"
-	"go.aegonrobots.com/core/testutils"
 	"go.aegonrobots.com/core/testutils/inject"
-	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r2"

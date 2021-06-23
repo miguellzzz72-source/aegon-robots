@@ -3,9 +3,10 @@ package inject
 import (
 	"context"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/board"
 	pb "go.aegonrobots.com/core/proto/api/v1"
-	"go.aegonrobots.com/core/utils"
 )
 
 // Board is an injected board.

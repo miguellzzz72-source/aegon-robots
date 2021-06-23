@@ -9,8 +9,9 @@ import (
 
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/utils"
+
 	pb "go.aegonrobots.com/core/proto/api/v1"
-	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"go.uber.org/multierr"

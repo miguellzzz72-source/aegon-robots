@@ -4,9 +4,10 @@ import (
 	"context"
 	"image"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/camera"
 	"go.aegonrobots.com/core/pointcloud"
-	"go.aegonrobots.com/core/utils"
 )
 
 // Camera is an injected camera.

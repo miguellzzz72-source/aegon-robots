@@ -5,6 +5,8 @@ import (
 	"net"
 	"testing"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/grpc/server"
 	"go.aegonrobots.com/core/lidar/client"
@@ -13,7 +15,6 @@ import (
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/sensor/compass"
 	"go.aegonrobots.com/core/testutils/inject"
-	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

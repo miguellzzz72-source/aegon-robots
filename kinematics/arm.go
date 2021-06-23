@@ -7,6 +7,8 @@ import (
 
 	"github.com/go-errors/errors"
 
+	goutils "go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/kinematics/kinmath"
 	pb "go.aegonrobots.com/core/proto/api/v1"
@@ -56,7 +58,7 @@ func NewArm(real arm.Arm, jsonData []byte, cores int, logger golog.Logger) (*Arm
 
 // Close attempts to close the real arm.
 func (k *Arm) Close() error {
-	return utils.TryClose(k.real) // TODO(erh): who owns this?
+	return goutils.TryClose(k.real) // TODO(erh): who owns this?
 }
 
 // GetForwardPosition returns the end effector's current Position

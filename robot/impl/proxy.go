@@ -8,6 +8,8 @@ import (
 
 	"github.com/golang/geo/r2"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
@@ -20,7 +22,6 @@ import (
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/sensor/compass"
-	"go.aegonrobots.com/core/utils"
 )
 
 type proxyProvider struct {

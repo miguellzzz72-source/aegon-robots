@@ -9,7 +9,8 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/utils/artifact"
+
 	"go.aegonrobots.com/core/rimage"
 	"go.aegonrobots.com/core/rimage/transform"
 )

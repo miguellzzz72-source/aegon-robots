@@ -9,6 +9,8 @@ import (
 
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/utils/testutils"
+
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/grpc/server"
 	"go.aegonrobots.com/core/lidar"
@@ -16,7 +18,6 @@ import (
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/robots/fake"
-	"go.aegonrobots.com/core/testutils"
 	"go.aegonrobots.com/core/testutils/inject"
 
 	// register

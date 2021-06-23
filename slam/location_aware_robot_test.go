@@ -9,12 +9,13 @@ import (
 
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/lidar"
 	pb "go.aegonrobots.com/core/proto/slam/v1"
 	"go.aegonrobots.com/core/rimage"
 	"go.aegonrobots.com/core/robots/fake"
 	"go.aegonrobots.com/core/testutils/inject"
-	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r2"

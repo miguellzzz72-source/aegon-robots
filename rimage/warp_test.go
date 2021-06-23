@@ -4,7 +4,7 @@ import (
 	"image"
 	"testing"
 
-	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/utils/artifact"
 
 	"go.aegonrobots.com/test"
 	"gonum.org/v1/gonum/mat"

@@ -19,9 +19,10 @@ import (
 	"github.com/edaniels/golog"
 	"go.uber.org/multierr"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/rlog"
-	"go.aegonrobots.com/core/utils"
 
 	pb "go.aegonrobots.com/core/proto/api/v1"
 )

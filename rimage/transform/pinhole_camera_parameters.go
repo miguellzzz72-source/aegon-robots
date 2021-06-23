@@ -8,8 +8,9 @@ import (
 
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/utils"
 )
 
 // DistortionModel TODO

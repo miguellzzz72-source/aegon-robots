@@ -11,6 +11,9 @@ import (
 
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/rpc/dialer"
+
 	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
@@ -22,11 +25,9 @@ import (
 	"go.aegonrobots.com/core/pointcloud"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/rimage"
-	"go.aegonrobots.com/core/rpc/dialer"
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/sensor/compass"
 	"go.aegonrobots.com/core/testutils/inject"
-	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r2"

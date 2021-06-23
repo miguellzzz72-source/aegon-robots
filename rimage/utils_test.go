@@ -1,8 +1,9 @@
 package rimage
 
 import (
+	"go.aegonrobots.com/utils/testutils"
+
 	"go.aegonrobots.com/core/rlog"
-	"go.aegonrobots.com/core/testutils"
 )
 
 var outDir string

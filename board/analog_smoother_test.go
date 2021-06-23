@@ -10,7 +10,7 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/utils"
 )
 
 type testReader struct {

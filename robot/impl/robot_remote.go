@@ -9,6 +9,9 @@ import (
 
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/pexec"
+
 	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
@@ -18,10 +21,8 @@ import (
 	"go.aegonrobots.com/core/lidar"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/referenceframe"
-	"go.aegonrobots.com/core/rexec"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 )
@@ -211,8 +212,8 @@ func (rr *remoteRobot) SensorByName(name string) sensor.Sensor {
 	return rr.parts.SensorByName(rr.unprefixName(name))
 }
 
-func (rr *remoteRobot) ProcessManager() rexec.ProcessManager {
-	return rexec.NoopProcessManager
+func (rr *remoteRobot) ProcessManager() pexec.ProcessManager {
+	return pexec.NoopProcessManager
 }
 
 func (rr *remoteRobot) Config(ctx context.Context) (*config.Config, error) {

@@ -15,11 +15,12 @@ import (
 
 	"go.uber.org/multierr"
 
+	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/rpc/dialer"
+
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/rlog"
 	robotimpl "go.aegonrobots.com/core/robot/impl"
-	"go.aegonrobots.com/core/rpc/dialer"
-	"go.aegonrobots.com/core/utils"
 	"go.aegonrobots.com/core/web"
 	webserver "go.aegonrobots.com/core/web/server"
 

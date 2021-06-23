@@ -4,6 +4,8 @@ package robot
 import (
 	"context"
 
+	"go.aegonrobots.com/utils/pexec"
+
 	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
@@ -13,7 +15,6 @@ import (
 	"go.aegonrobots.com/core/lidar"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/referenceframe"
-	"go.aegonrobots.com/core/rexec"
 	"go.aegonrobots.com/core/sensor"
 
 	"github.com/edaniels/golog"
@@ -84,7 +85,7 @@ type Robot interface {
 	SensorNames() []string
 
 	// ProcessManager returns the process manager for the robot.
-	ProcessManager() rexec.ProcessManager
+	ProcessManager() pexec.ProcessManager
 
 	// Config returns the config used to construct the robot.
 	// This is allowed to be partial or empty.

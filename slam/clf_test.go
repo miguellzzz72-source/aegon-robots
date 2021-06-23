@@ -4,11 +4,12 @@ import (
 	"os"
 	"testing"
 
-	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/utils/artifact"
+	"go.aegonrobots.com/utils/testutils"
+
 	"go.aegonrobots.com/core/lidar"
 	"go.aegonrobots.com/core/rimage"
 	"go.aegonrobots.com/core/rlog"
-	"go.aegonrobots.com/core/testutils"
 	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"

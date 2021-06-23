@@ -9,11 +9,12 @@ import (
 
 	"github.com/edaniels/gostream"
 
-	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/artifact"
+
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/rimage"
 	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/utils"
 )
 
 // init registers the RandomWalk action.

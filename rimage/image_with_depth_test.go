@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"testing"
 
-	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/utils/artifact"
 
 	"go.aegonrobots.com/test"
 )

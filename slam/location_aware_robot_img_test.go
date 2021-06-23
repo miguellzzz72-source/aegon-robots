@@ -10,13 +10,14 @@ import (
 
 	"github.com/go-errors/errors"
 
-	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/artifact"
+	"go.aegonrobots.com/utils/testutils"
+
 	"go.aegonrobots.com/core/lidar"
 	pb "go.aegonrobots.com/core/proto/slam/v1"
 	"go.aegonrobots.com/core/rimage"
 	"go.aegonrobots.com/core/robots/fake"
-	"go.aegonrobots.com/core/testutils"
-	"go.aegonrobots.com/core/utils"
 
 	"go.aegonrobots.com/test"
 )

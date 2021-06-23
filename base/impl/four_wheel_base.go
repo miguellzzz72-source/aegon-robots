@@ -8,13 +8,14 @@ import (
 
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/config"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"go.uber.org/multierr"

@@ -13,6 +13,11 @@ import (
 
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/pexec"
+	rpcclient "go.aegonrobots.com/utils/rpc/client"
+	"go.aegonrobots.com/utils/rpc/dialer"
+
 	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
@@ -24,14 +29,10 @@ import (
 	"go.aegonrobots.com/core/pointcloud"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/referenceframe"
-	"go.aegonrobots.com/core/rexec"
 	"go.aegonrobots.com/core/rimage"
 	"go.aegonrobots.com/core/robot"
-	rpcclient "go.aegonrobots.com/core/rpc/client"
-	"go.aegonrobots.com/core/rpc/dialer"
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/sensor/compass"
-	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r2"
@@ -453,8 +454,8 @@ func (rc *RobotClient) SensorNames() []string {
 // ProcessManager returns a useless process manager for the sake of
 // satisfying the robot.Robot interface. Maybe it should not be part
 // of the interface!
-func (rc *RobotClient) ProcessManager() rexec.ProcessManager {
-	return rexec.NoopProcessManager
+func (rc *RobotClient) ProcessManager() pexec.ProcessManager {
+	return pexec.NoopProcessManager
 }
 
 // FrameLookup not implemented for remote robots

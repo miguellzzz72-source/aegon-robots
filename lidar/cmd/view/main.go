@@ -8,6 +8,8 @@ import (
 
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/lidar"
 	"go.aegonrobots.com/core/lidar/search"
@@ -16,7 +18,6 @@ import (
 	"go.aegonrobots.com/core/sensor/compass"
 	compasslidar "go.aegonrobots.com/core/sensor/compass/lidar"
 	"go.aegonrobots.com/core/slam"
-	"go.aegonrobots.com/core/utils"
 
 	// register
 	_ "go.aegonrobots.com/core/lidar/client"

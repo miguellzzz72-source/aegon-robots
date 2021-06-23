@@ -9,6 +9,10 @@ import (
 
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/rpc"
+	rpcserver "go.aegonrobots.com/utils/rpc/server"
+
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/lidar"
@@ -17,12 +21,9 @@ import (
 	robotimpl "go.aegonrobots.com/core/robot/impl"
 	"go.aegonrobots.com/core/robots/fake"
 	"go.aegonrobots.com/core/robots/hellorobot"
-	"go.aegonrobots.com/core/rpc"
-	rpcserver "go.aegonrobots.com/core/rpc/server"
 	"go.aegonrobots.com/core/sensor/compass"
 	compasslidar "go.aegonrobots.com/core/sensor/compass/lidar"
 	"go.aegonrobots.com/core/slam"
-	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"

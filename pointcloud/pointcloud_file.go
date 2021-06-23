@@ -14,7 +14,7 @@ import (
 	"github.com/go-errors/errors"
 	"github.com/jblindsay/lidario"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/utils"
 
 	"go.uber.org/multierr"
 )

@@ -4,8 +4,9 @@ import (
 	"context"
 	"sync"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/lidar"
-	"go.aegonrobots.com/core/utils"
 
 	"github.com/golang/geo/r2"
 )

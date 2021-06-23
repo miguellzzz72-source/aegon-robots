@@ -12,13 +12,14 @@ import (
 
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/sensor/compass"
 	"go.aegonrobots.com/core/serial"
-	"go.aegonrobots.com/core/utils"
 
 	movingaverage "github.com/RobinUS2/golang-moving-average"
 	"github.com/edaniels/golog"

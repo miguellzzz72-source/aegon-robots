@@ -4,10 +4,11 @@ import (
 	"context"
 	"testing"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/robots/fake"
-	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

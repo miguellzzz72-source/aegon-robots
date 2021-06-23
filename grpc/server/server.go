@@ -19,6 +19,8 @@ import (
 	"google.golang.org/genproto/googleapis/api/httpbody"
 	"google.golang.org/protobuf/types/known/structpb"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/action"
 	"go.aegonrobots.com/core/grpc"
 	"go.aegonrobots.com/core/lidar"
@@ -26,7 +28,6 @@ import (
 	"go.aegonrobots.com/core/rimage"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/sensor/compass"
-	"go.aegonrobots.com/core/utils"
 )
 
 // Server implements the contract from robot.proto that ultimately satisfies

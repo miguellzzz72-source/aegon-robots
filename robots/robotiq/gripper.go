@@ -11,11 +11,12 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/utils"
 )
 
 func init() {

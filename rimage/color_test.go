@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"go.aegonrobots.com/core/artifact"
-	"go.aegonrobots.com/core/testutils"
+	"go.aegonrobots.com/utils/artifact"
+	"go.aegonrobots.com/utils/testutils"
 
 	"github.com/edaniels/golog"
 	"github.com/lucasb-eyer/go-colorful"

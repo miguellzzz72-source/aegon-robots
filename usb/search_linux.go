@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/utils"
 )
 
 // SysPaths are where we search for devices. This can be changed for tests.

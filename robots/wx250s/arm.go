@@ -18,13 +18,14 @@ import (
 	"go.aegonrobots.com/dynamixel/servo"
 	"go.aegonrobots.com/dynamixel/servo/s_model"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/kinematics"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/utils"
 )
 
 func init() {

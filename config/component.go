@@ -8,7 +8,7 @@ import (
 
 	"github.com/go-errors/errors"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/utils"
 )
 
 // A ComponentType defines a type of component.

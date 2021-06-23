@@ -3,8 +3,9 @@ package inject
 import (
 	"context"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/gripper"
-	"go.aegonrobots.com/core/utils"
 )
 
 // Gripper is an injected gripper.

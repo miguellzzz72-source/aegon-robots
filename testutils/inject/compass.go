@@ -3,9 +3,10 @@ package inject
 import (
 	"context"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/sensor/compass"
-	"go.aegonrobots.com/core/utils"
 )
 
 // Compass is an injected compass.

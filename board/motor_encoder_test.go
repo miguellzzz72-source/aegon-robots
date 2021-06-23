@@ -5,10 +5,11 @@ import (
 	"sync"
 	"testing"
 
+	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/testutils"
+
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/rlog"
-	"go.aegonrobots.com/core/testutils"
-	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

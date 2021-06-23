@@ -5,7 +5,7 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/utils/artifact"
 )
 
 func doTest(t *testing.T, fn string, numClusters int) {

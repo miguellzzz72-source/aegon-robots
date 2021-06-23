@@ -16,15 +16,15 @@ import (
 
 	"go.uber.org/multierr"
 
-	"go.aegonrobots.com/core/utils"
-
 	"github.com/edaniels/golog"
 	"github.com/go-errors/errors"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/artifact"
+	"go.aegonrobots.com/utils/testutils"
+
 	"go.aegonrobots.com/core/pointcloud"
-	"go.aegonrobots.com/core/testutils"
 )
 
 //go:embed test_helper.html

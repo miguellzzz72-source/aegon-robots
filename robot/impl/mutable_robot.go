@@ -8,6 +8,8 @@ import (
 	"context"
 	"sync"
 
+	"go.aegonrobots.com/utils/pexec"
+
 	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
@@ -18,7 +20,6 @@ import (
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/rexec"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/status"
@@ -159,7 +160,7 @@ func (r *mutableRobot) SensorNames() []string {
 }
 
 // ProcessManager returns the process manager for the robot.
-func (r *mutableRobot) ProcessManager() rexec.ProcessManager {
+func (r *mutableRobot) ProcessManager() pexec.ProcessManager {
 	return r.parts.processManager
 }
 

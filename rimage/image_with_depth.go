@@ -8,7 +8,7 @@ import (
 	"github.com/go-errors/errors"
 	"github.com/golang/geo/r3"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/utils"
 )
 
 // ImageWithDepth is an image of color that has depth associated

@@ -3,10 +3,11 @@ package chess
 import (
 	"testing"
 
-	"go.aegonrobots.com/core/artifact"
+	"go.aegonrobots.com/utils/artifact"
+	"go.aegonrobots.com/utils/testutils"
+
 	"go.aegonrobots.com/core/rimage"
 	"go.aegonrobots.com/core/rlog"
-	"go.aegonrobots.com/core/testutils"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

@@ -9,11 +9,12 @@ import (
 
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/utils/testutils"
+
 	"go.aegonrobots.com/core/grpc/server"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/sensor/compass"
-	"go.aegonrobots.com/core/testutils"
 	"go.aegonrobots.com/core/testutils/inject"
 
 	"github.com/edaniels/golog"

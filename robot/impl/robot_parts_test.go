@@ -4,13 +4,14 @@ import (
 	"context"
 	"testing"
 
+	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/pexec"
+
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/rexec"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/robots/fake"
 	"go.aegonrobots.com/core/testutils/inject"
-	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
@@ -820,7 +821,7 @@ func TestPartsFilterFromConfig(t *testing.T) {
 				Name: "what",
 			},
 		},
-		Processes: []rexec.ProcessConfig{
+		Processes: []pexec.ProcessConfig{
 			{
 				ID:   "what",
 				Name: "echo",
@@ -874,7 +875,7 @@ func TestPartsFilterFromConfig(t *testing.T) {
 				Name: "board2",
 			},
 		},
-		Processes: []rexec.ProcessConfig{
+		Processes: []pexec.ProcessConfig{
 			{
 				ID:   "2",
 				Name: "echo", // does not matter
@@ -930,7 +931,7 @@ func TestPartsFilterFromConfig(t *testing.T) {
 				Name: "board2",
 			},
 		},
-		Processes: []rexec.ProcessConfig{
+		Processes: []pexec.ProcessConfig{
 			{
 				ID:   "2",
 				Name: "echo", // does not matter
@@ -1046,7 +1047,7 @@ func TestPartsFilterFromConfig(t *testing.T) {
 				Name: "board3",
 			},
 		},
-		Processes: []rexec.ProcessConfig{
+		Processes: []pexec.ProcessConfig{
 			{
 				ID:   "1",
 				Name: "echo", // does not matter

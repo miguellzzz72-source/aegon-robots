@@ -11,6 +11,8 @@ import (
 
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/utils"
+
 	"go.aegonrobots.com/core/action"
 	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/base"
@@ -26,7 +28,6 @@ import (
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/testutils/inject"
-	"go.aegonrobots.com/core/utils"
 
 	"github.com/golang/geo/r2"
 	"go.aegonrobots.com/test"

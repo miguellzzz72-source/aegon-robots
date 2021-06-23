@@ -15,7 +15,7 @@ import (
 
 	"go.uber.org/multierr"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/utils"
 )
 
 // ReadBothFromBytes reads the given data as an image that contains depth. isAligned
