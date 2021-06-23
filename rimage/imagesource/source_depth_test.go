@@ -8,10 +8,9 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/utils"
-
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/core/utils"
 )
 
 type depthSourceTestHelper struct {

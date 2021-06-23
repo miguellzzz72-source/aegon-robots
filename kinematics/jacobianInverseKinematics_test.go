@@ -4,10 +4,9 @@ import (
 	"math"
 	"testing"
 
-	"go.aegonrobots.com/utils"
-
 	"go.aegonrobots.com/core/kinematics/kinmath"
 	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/utils"
 
 	"go.aegonrobots.com/test"
 )

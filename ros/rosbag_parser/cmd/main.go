@@ -12,12 +12,12 @@ import (
 	"github.com/go-errors/errors"
 
 	"github.com/edaniels/golog"
-
-	"go.aegonrobots.com/utils"
+	goutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/core/rimage"
 	"go.aegonrobots.com/core/rimage/transform"
 	"go.aegonrobots.com/core/ros"
+	"go.aegonrobots.com/core/utils"
 	"go.aegonrobots.com/core/vision/segmentation"
 )
 
@@ -29,7 +29,7 @@ type Arguments struct {
 }
 
 func main() {
-	utils.ContextualMain(mainWithArgs, logger)
+	goutils.ContextualMain(mainWithArgs, logger)
 }
 
 // saveImageAsPng saves image as png in current directory
@@ -83,7 +83,7 @@ func extractPlanes(imgWd *rimage.ImageWithDepth) (*segmentation.SegmentedImage, 
 func mainWithArgs(ctx context.Context, args []string, logger golog.Logger) error {
 	var argsParsed Arguments
 
-	if err := utils.ParseFlags(args, &argsParsed); err != nil {
+	if err := goutils.ParseFlags(args, &argsParsed); err != nil {
 		return err
 	}
 

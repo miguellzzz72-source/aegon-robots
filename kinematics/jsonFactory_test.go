@@ -3,9 +3,9 @@ package kinematics
 import (
 	"testing"
 
-	"go.aegonrobots.com/utils"
-
 	"go.aegonrobots.com/test"
+
+	"go.aegonrobots.com/core/utils"
 )
 
 // Tests that yml files are properly parsed and correctly loaded into the model
