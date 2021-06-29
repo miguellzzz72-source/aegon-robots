@@ -10,8 +10,8 @@ import (
 	goutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/core/arm"
-	"go.aegonrobots.com/core/kinematics/kinmath"
 	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/spatialmath"
 	"go.aegonrobots.com/core/utils"
 
 	"github.com/edaniels/golog"
@@ -74,7 +74,7 @@ func (k *Arm) GetForwardPosition() *pb.ArmPosition {
 // Uses ZYX Euler rotation order.
 // Takes degrees as input and converts to radians for kinematics use.
 func (k *Arm) SetForwardPosition(pos *pb.ArmPosition) error {
-	transform := kinmath.NewQuatTransFromArmPos(pos)
+	transform := spatialmath.NewDualQuaternionFromArmPos(pos)
 	// See: https://en.wikipedia.org/wiki/Dual_quaternion#More_on_spatial_displacements
 
 	k.ik.AddGoal(transform, k.effectorID)

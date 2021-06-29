@@ -1,18 +1,18 @@
 package kinematics
 
 import (
-	"go.aegonrobots.com/core/kinematics/kinmath"
+	"go.aegonrobots.com/core/spatialmath"
 )
 
 // Goal TODO
 type Goal struct {
-	GoalTransform *kinmath.QuatTrans
+	GoalTransform *spatialmath.DualQuaternion
 	EffectorID    int
 }
 
 // InverseKinematics TODO
 type InverseKinematics interface {
-	AddGoal(*kinmath.QuatTrans, int)
+	AddGoal(*spatialmath.DualQuaternion, int)
 	ClearGoals()
 	GetGoals() []Goal
 	Solve() bool
