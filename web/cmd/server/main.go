@@ -26,6 +26,7 @@ import (
 
 	// These are the robot pieces we want by default
 	_ "go.aegonrobots.com/core/base/impl"
+	_ "go.aegonrobots.com/core/board/arduino"
 	_ "go.aegonrobots.com/core/board/detector"
 	_ "go.aegonrobots.com/core/rimage/imagesource"
 	_ "go.aegonrobots.com/core/robots/eva" // for eva
