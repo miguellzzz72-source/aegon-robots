@@ -27,6 +27,7 @@ import (
 	_ "go.aegonrobots.com/core/board/detector"
 	_ "go.aegonrobots.com/core/rimage/imagesource"
 	_ "go.aegonrobots.com/core/robots/eva"             // for eva
+	_ "go.aegonrobots.com/core/robots/gopro"           // for a camera
 	_ "go.aegonrobots.com/core/robots/robotiq"         // for a gripper
 	_ "go.aegonrobots.com/core/robots/softrobotics"    // for a gripper
 	_ "go.aegonrobots.com/core/robots/universalrobots" // for an arm
