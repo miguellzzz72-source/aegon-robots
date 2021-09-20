@@ -7,13 +7,21 @@ import (
 
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/gripper"
+	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
+
+	"github.com/golang/geo/r3"
 )
 
 func init() {
-	registry.RegisterGripper(ModelName, func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (gripper.Gripper, error) {
-		return &Gripper{Name: config.Name}, nil
+	registry.RegisterGripper(ModelName, registry.Gripper{
+		Constructor: func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (gripper.Gripper, error) {
+			return &Gripper{Name: config.Name}, nil
+		},
+		Frame: func(name string) (referenceframe.Frame, error) {
+			return referenceframe.FrameFromPoint(name, r3.Vector{0, 0, 200})
+		},
 	})
 }
 

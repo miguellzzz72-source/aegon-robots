@@ -14,20 +14,28 @@ import (
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/gripper"
 	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
 
 	"github.com/edaniels/golog"
+	"github.com/golang/geo/r3"
 	"go.uber.org/multierr"
 )
 
 func init() {
-	registry.RegisterGripper("aegn", func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (gripper.Gripper, error) {
-		b, ok := r.BoardByName("local")
-		if !ok {
-			return nil, errors.New("aegn gripper requires a board called local")
-		}
-		return NewGripperV1(ctx, b, config.Attributes.Int("pressureLimit", 800), logger)
+	registry.RegisterGripper("aegn", registry.Gripper{
+		Constructor: func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (gripper.Gripper, error) {
+			b, ok := r.BoardByName("local")
+			if !ok {
+				return nil, errors.New("aegn gripper requires a board called local")
+			}
+			return NewGripperV1(ctx, b, config.Attributes.Int("pressureLimit", 800), logger)
+		},
+		Frame: func(name string) (referenceframe.Frame, error) {
+			// A aegn gripper is 220mm from mount point to center of gripper paddles
+			return referenceframe.FrameFromPoint(name, r3.Vector{0, 0, 220})
+		},
 	})
 }
 
