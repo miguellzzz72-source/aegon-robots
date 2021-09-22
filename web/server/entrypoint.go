@@ -17,6 +17,7 @@ import (
 	"go.aegonrobots.com/utils/rpc/dialer"
 
 	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/metadata/service"
 	"go.aegonrobots.com/core/rlog"
 	robotimpl "go.aegonrobots.com/core/robot/impl"
 	"go.aegonrobots.com/core/web"
@@ -314,6 +315,12 @@ func serveWeb(ctx context.Context, cfg *config.Config, argsParsed Arguments, log
 		err = multierr.Combine(err, rpcDialer.Close())
 	}()
 	ctx = dialer.ContextWithDialer(ctx, rpcDialer)
+
+	metadataSvc, err := service.New()
+	if err != nil {
+		return err
+	}
+	ctx = service.ContextWithService(ctx, metadataSvc)
 	myRobot, err := robotimpl.New(ctx, cfg, logger)
 	if err != nil {
 		return err
