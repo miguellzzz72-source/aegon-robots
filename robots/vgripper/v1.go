@@ -13,6 +13,7 @@ import (
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/gripper"
+	"go.aegonrobots.com/core/motor"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
@@ -30,7 +31,7 @@ func init() {
 			if !ok {
 				return nil, errors.New("aegn gripper requires a board called local")
 			}
-			return NewGripperV1(ctx, b, config.Attributes.Int("pressureLimit", 800), logger)
+			return NewGripperV1(ctx, r, b, config.Attributes.Int("pressureLimit", 800), logger)
 		},
 		Frame: func(name string) (referenceframe.Frame, error) {
 			// A aegn gripper is 220mm from mount point to center of gripper paddles
@@ -51,7 +52,7 @@ const (
 
 // GripperV1 represents a Aegon gripper
 type GripperV1 struct {
-	motor    board.Motor
+	motor    motor.Motor
 	current  board.AnalogReader
 	pressure board.AnalogReader
 
@@ -68,9 +69,9 @@ type GripperV1 struct {
 }
 
 // NewGripperV1 Returns a GripperV1
-func NewGripperV1(ctx context.Context, theBoard board.Board, pressureLimit int, logger golog.Logger) (*GripperV1, error) {
+func NewGripperV1(ctx context.Context, r robot.Robot, theBoard board.Board, pressureLimit int, logger golog.Logger) (*GripperV1, error) {
 
-	motor, ok := theBoard.MotorByName("g")
+	motor, ok := r.MotorByName("g")
 	if !ok {
 		return nil, errors.New("failed to find motor 'g'")
 	}

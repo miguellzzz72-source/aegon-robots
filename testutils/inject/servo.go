@@ -3,12 +3,12 @@ package inject
 import (
 	"context"
 
-	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/servo"
 )
 
 // Servo is an injected servo.
 type Servo struct {
-	board.Servo
+	servo.Servo
 	MoveFunc    func(ctx context.Context, angle uint8) error
 	CurrentFunc func(ctx context.Context) (uint8, error)
 }

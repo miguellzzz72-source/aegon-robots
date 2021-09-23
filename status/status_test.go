@@ -12,10 +12,12 @@ import (
 	"go.aegonrobots.com/core/camera"
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/lidar"
+	"go.aegonrobots.com/core/motor"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/robots/fake"
 	"go.aegonrobots.com/core/sensor"
+	"go.aegonrobots.com/core/servo"
 	"go.aegonrobots.com/core/status"
 	"go.aegonrobots.com/core/testutils/inject"
 
@@ -47,6 +49,12 @@ func setupInjectRobotHelper(logger golog.Logger, withRemotes, refreshFail, isRem
 	injectRobot.SensorNamesFunc = func() []string {
 		return []string{"sensor1", "sensor2"}
 	}
+	injectRobot.ServoNamesFunc = func() []string {
+		return []string{"servo1", "servo2"}
+	}
+	injectRobot.MotorNamesFunc = func() []string {
+		return []string{"motor1", "motor2"}
+	}
 	injectRobot.FunctionNamesFunc = func() []string {
 		return []string{"func1", "func2"}
 	}
@@ -70,10 +78,16 @@ func setupInjectRobotHelper(logger golog.Logger, withRemotes, refreshFail, isRem
 		return &fake.Lidar{Name: name}, true
 	}
 	injectRobot.BoardByNameFunc = func(name string) (board.Board, bool) {
-		return &board.FakeBoard{Name: name}, true
+		return &fake.Board{Name: name}, true
 	}
 	injectRobot.SensorByNameFunc = func(name string) (sensor.Sensor, bool) {
 		return &fake.Compass{Name: name}, true
+	}
+	injectRobot.ServoByNameFunc = func(name string) (servo.Servo, bool) {
+		return &fake.Servo{Name: name}, true
+	}
+	injectRobot.MotorByNameFunc = func(name string) (motor.Motor, bool) {
+		return &fake.Motor{Name: name}, true
 	}
 
 	if withRemotes {
@@ -151,6 +165,14 @@ func TestCreateStatus(t *testing.T) {
 					Type: "compass",
 				},
 			},
+			Servos: map[string]*pb.ServoStatus{
+				"servo1": {},
+				"servo2": {},
+			},
+			Motors: map[string]*pb.MotorStatus{
+				"motor1": {},
+				"motor2": {},
+			},
 			Functions: map[string]bool{
 				"func1": true,
 				"func2": true,
@@ -206,6 +228,14 @@ func TestCreateStatus(t *testing.T) {
 				"sensor2": {
 					Type: "compass",
 				},
+			},
+			Servos: map[string]*pb.ServoStatus{
+				"servo1": {},
+				"servo2": {},
+			},
+			Motors: map[string]*pb.MotorStatus{
+				"motor1": {},
+				"motor2": {},
 			},
 			Functions: map[string]bool{
 				"func1": true,
