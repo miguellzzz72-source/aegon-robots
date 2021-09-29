@@ -25,6 +25,7 @@ import (
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/kinematics"
 	pb "go.aegonrobots.com/core/proto/api/v1"
+	frame "go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
 )
@@ -139,11 +140,11 @@ func (a *Arm) MoveToPosition(ctx context.Context, pos *pb.ArmPosition) error {
 	if err != nil {
 		return err
 	}
-	solution, err := a.ik.Solve(ctx, pos, joints)
+	solution, err := a.ik.Solve(ctx, pos, frame.JointPosToInputs(joints))
 	if err != nil {
 		return err
 	}
-	return a.MoveToJointPositions(ctx, solution)
+	return a.MoveToJointPositions(ctx, frame.InputsToJointPos(solution))
 }
 
 // MoveToJointPositions takes a list of degrees and sets the corresponding joints to that position.

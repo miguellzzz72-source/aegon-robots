@@ -25,6 +25,7 @@ import (
 	"go.aegonrobots.com/core/kinematics"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/referenceframe"
+	frame "go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
 
@@ -103,11 +104,11 @@ func (e *eva) MoveToPosition(ctx context.Context, pos *pb.ArmPosition) error {
 	if err != nil {
 		return err
 	}
-	solution, err := e.ik.Solve(ctx, pos, joints)
+	solution, err := e.ik.Solve(ctx, pos, frame.JointPosToInputs(joints))
 	if err != nil {
 		return err
 	}
-	return e.MoveToJointPositions(ctx, solution)
+	return e.MoveToJointPositions(ctx, frame.InputsToJointPos(solution))
 }
 
 func (e *eva) MoveToJointPositions(ctx context.Context, newPositions *pb.JointPositions) error {
