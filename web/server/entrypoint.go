@@ -26,6 +26,7 @@ import (
 	_ "go.aegonrobots.com/core/base/impl"
 	_ "go.aegonrobots.com/core/board/arduino"
 	_ "go.aegonrobots.com/core/board/detector"
+	_ "go.aegonrobots.com/core/motor/gpiostepper"
 	_ "go.aegonrobots.com/core/rimage/imagesource"
 	_ "go.aegonrobots.com/core/robots/eva"             // for eva
 	_ "go.aegonrobots.com/core/robots/gopro"           // for a camera
