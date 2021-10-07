@@ -24,6 +24,7 @@ import (
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/sensor/compass"
 	"go.aegonrobots.com/core/sensor/gps"
+	"go.aegonrobots.com/core/sensor/imu"
 	"go.aegonrobots.com/core/servo"
 )
 
@@ -143,6 +144,8 @@ func (parts *robotParts) AddSensor(s sensor.Sensor, c config.Component) {
 		parts.sensors[c.Name] = newProxyRelativeCompass(pType.actual)
 	case *proxyGPS:
 		parts.sensors[c.Name] = newProxyGPS(pType.actual)
+	case *proxyIMU:
+		parts.sensors[c.Name] = newProxyIMU(pType.actual)
 	default:
 		if r, ok := s.(compass.RelativeCompass); ok {
 			parts.sensors[c.Name] = newProxyRelativeCompass(r)
@@ -150,6 +153,8 @@ func (parts *robotParts) AddSensor(s sensor.Sensor, c config.Component) {
 			parts.sensors[c.Name] = newProxyCompass(cc)
 		} else if cc, ok := s.(gps.GPS); ok {
 			parts.sensors[c.Name] = newProxyGPS(cc)
+		} else if cc, ok := s.(imu.IMU); ok {
+			parts.sensors[c.Name] = newProxyIMU(cc)
 		} else {
 			parts.sensors[c.Name] = &proxySensor{actual: s}
 		}
