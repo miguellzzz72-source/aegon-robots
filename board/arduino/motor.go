@@ -8,9 +8,9 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/go-errors/errors"
 
-	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/motor"
+	"go.aegonrobots.com/core/motor/gpio"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
@@ -77,7 +77,7 @@ func (b *arduinoBoard) configureMotor(config config.Component, motorConfig *moto
 		return nil, fmt.Errorf("got unknown response when configureMotor %s", res)
 	}
 
-	m, err := board.NewEncodedMotor(config, *motorConfig, &arduinoMotor{b, *motorConfig, config.Name}, &encoder{b, *motorConfig, config.Name}, b.logger)
+	m, err := gpio.NewEncodedMotor(config, *motorConfig, &arduinoMotor{b, *motorConfig, config.Name}, &encoder{b, *motorConfig, config.Name}, b.logger)
 	if err != nil {
 		return nil, err
 	}
