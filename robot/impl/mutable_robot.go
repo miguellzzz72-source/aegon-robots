@@ -29,9 +29,6 @@ import (
 	"go.aegonrobots.com/core/status"
 
 	// registration
-	_ "github.com/aegonrobotics/SensorExporter/go/iphone"
-
-	// registration
 	_ "go.aegonrobots.com/core/lidar/client"
 	_ "go.aegonrobots.com/core/robots/fake"
 	_ "go.aegonrobots.com/core/sensor/compass/client"
