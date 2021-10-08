@@ -38,7 +38,7 @@ if [ "$(uname)" == "Linux" ]; then
 		export AEGN_DEV_ENV=1
 		eval "\$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 		export LIBRARY_PATH=/home/linuxbrew/.linuxbrew/lib
-		export GOPRIVATE=github.com/aegonrobotics/*,github.com/aegonrobotics/SensorExporter/go/*,go.aegonrobots.com/*
+		export GOPRIVATE=github.com/aegonrobotics/*,go.aegonrobots.com/*
 	fi
 	EOS
 
@@ -59,7 +59,7 @@ elif [ "$(uname)" == "Darwin" ]; then
 			export AEGN_DEV_ENV=1
 			eval "\$(/opt/homebrew/bin/brew shellenv)"
 			export LIBRARY_PATH=/opt/homebrew/lib
-			export GOPRIVATE=github.com/aegonrobotics/*,github.com/aegonrobotics/SensorExporter/go/*,go.aegonrobots.com/*
+			export GOPRIVATE=github.com/aegonrobotics/*,go.aegonrobots.com/*
 		fi
 		EOS
 
@@ -70,7 +70,7 @@ elif [ "$(uname)" == "Darwin" ]; then
 			export AEGN_DEV_ENV=1
 			eval "\$(/usr/local/bin/brew shellenv)"
 			export LIBRARY_PATH=/usr/local/lib
-			export GOPRIVATE=github.com/aegonrobotics/*,github.com/aegonrobotics/SensorExporter/go/*,go.aegonrobots.com/*
+			export GOPRIVATE=github.com/aegonrobotics/*,go.aegonrobots.com/*
 		fi
 		EOS
 
