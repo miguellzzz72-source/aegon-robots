@@ -10,7 +10,7 @@ on:
       - '**/.github/workflows/docker.yml'
 
 env:
-  GOPRIVATE: "github.com/aegonrobotics/*,github.com/aegonrobotics/SensorExporter/go/*,go.aegonrobots.com/*"
+  GOPRIVATE: "github.com/aegonrobotics/*,go.aegonrobots.com/*"
 
 jobs:
   build_and_pack:
