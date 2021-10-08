@@ -29,7 +29,7 @@ import (
 	"go.aegonrobots.com/core/status"
 
 	// registration
-	_ "github.com/aegonrobotics/SensorExporter/go/iphone"
+	_ "github.com/aegonrobotics/SensorExporter/go"
 
 	// registration
 	_ "go.aegonrobots.com/core/lidar/client"
