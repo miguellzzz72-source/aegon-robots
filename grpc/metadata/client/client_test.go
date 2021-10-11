@@ -7,6 +7,7 @@ import (
 
 	"go.aegonrobots.com/utils/rpc/dialer"
 
+	"go.aegonrobots.com/core/component/arm"
 	"go.aegonrobots.com/core/grpc/metadata/client"
 	"go.aegonrobots.com/core/grpc/metadata/server"
 	"go.aegonrobots.com/core/metadata/service"
@@ -18,19 +19,19 @@ import (
 	"google.golang.org/grpc"
 )
 
-var newResource, _ = resource.New(
+var newResource = resource.NewName(
 	resource.ResourceNamespaceCore,
 	resource.ResourceTypeComponent,
-	resource.ResourceSubtypeArm,
+	arm.SubtypeName,
 	"",
 )
 
 var oneResourceResponse = []*pb.ResourceName{
 	{
 		Uuid:      newResource.UUID,
-		Namespace: newResource.Namespace,
-		Type:      newResource.Type,
-		Subtype:   newResource.Subtype,
+		Namespace: string(newResource.Namespace),
+		Type:      string(newResource.ResourceType),
+		Subtype:   string(newResource.ResourceSubtype),
 		Name:      newResource.Name,
 	},
 }

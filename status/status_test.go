@@ -6,10 +6,10 @@ import (
 
 	"github.com/go-errors/errors"
 
-	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/camera"
+	"go.aegonrobots.com/core/component/arm"
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/lidar"
 	"go.aegonrobots.com/core/motor"

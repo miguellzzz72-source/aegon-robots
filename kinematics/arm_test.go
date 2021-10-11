@@ -7,7 +7,7 @@ import (
 	"runtime"
 	"testing"
 
-	"go.aegonrobots.com/core/arm"
+	"go.aegonrobots.com/core/component/arm"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	frame "go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/utils"

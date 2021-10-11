@@ -4,15 +4,16 @@ import (
 	"context"
 	"testing"
 
-	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/camera"
+	"go.aegonrobots.com/core/component/arm"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/lidar"
 	"go.aegonrobots.com/core/motor"
 	"go.aegonrobots.com/core/referenceframe"
+	"go.aegonrobots.com/core/resource"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/servo"
@@ -22,10 +23,6 @@ import (
 )
 
 func TestRegistry(t *testing.T) {
-	af := func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (arm.Arm, error) {
-		return nil, nil
-	}
-
 	cf := func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (camera.Camera, error) {
 		return nil, nil
 	}
@@ -64,7 +61,6 @@ func TestRegistry(t *testing.T) {
 
 	// test panics
 	test.That(t, func() { RegisterCamera("x", Camera{}) }, test.ShouldPanic)
-	test.That(t, func() { RegisterArm("x", Arm{}) }, test.ShouldPanic)
 	test.That(t, func() { RegisterBase("x", Base{}) }, test.ShouldPanic)
 	test.That(t, func() { RegisterGripper("x", Gripper{}) }, test.ShouldPanic)
 	test.That(t, func() { RegisterLidar("x", Lidar{}) }, test.ShouldPanic)
@@ -76,7 +72,6 @@ func TestRegistry(t *testing.T) {
 	// test register
 	RegisterCamera("x", Camera{cf, ff})
 	RegisterBase("x", Base{Constructor: bf, Frame: ff})
-	RegisterArm("x", Arm{Constructor: af, Frame: ff})
 	RegisterGripper("x", Gripper{gf, ff})
 	RegisterLidar("x", Lidar{Constructor: lf})
 	RegisterSensor(sensor.Type("x"), "y", Sensor{Constructor: sf, Frame: ff})
@@ -96,20 +91,6 @@ func TestRegistry(t *testing.T) {
 	test.That(t, ok, test.ShouldEqual, true)
 	// look up a component that doesn't exist
 	comp = &config.Component{Type: config.ComponentTypeCamera, Model: "z"}
-	frameFunc, ok = FrameLookup(comp)
-	test.That(t, frameFunc, test.ShouldBeNil)
-	test.That(t, ok, test.ShouldEqual, false)
-
-	test.That(t, ArmLookup("x"), test.ShouldNotBeNil)
-	test.That(t, ArmLookup("z"), test.ShouldBeNil)
-	test.That(t, ArmLookup("x").Constructor, test.ShouldNotBeNil)
-	test.That(t, ArmLookup("x").Frame, test.ShouldNotBeNil)
-	comp = &config.Component{Type: config.ComponentTypeArm, Model: "x"}
-	frameFunc, ok = FrameLookup(comp)
-	test.That(t, frameFunc, test.ShouldEqual, ff)
-	test.That(t, ok, test.ShouldEqual, true)
-	// look up a component that doesn't exist
-	comp = &config.Component{Type: config.ComponentTypeArm, Model: "z"}
 	frameFunc, ok = FrameLookup(comp)
 	test.That(t, frameFunc, test.ShouldBeNil)
 	test.That(t, ok, test.ShouldEqual, false)
@@ -211,4 +192,48 @@ func TestRegistry(t *testing.T) {
 	frameFunc, ok = FrameLookup(comp)
 	test.That(t, frameFunc, test.ShouldBeNil)
 	test.That(t, ok, test.ShouldEqual, false)
+}
+
+func TestComponentRegistry(t *testing.T) {
+	af := func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (interface{}, error) {
+		return nil, nil
+	}
+	ff := func(name string) (referenceframe.Frame, error) {
+		return nil, nil
+	}
+	armResourceName := "x"
+	test.That(t, func() { RegisterComponent(arm.Subtype, armResourceName, Component{}) }, test.ShouldPanic)
+	RegisterComponent(arm.Subtype, armResourceName, Component{Constructor: af, Frame: ff})
+
+	creator := ComponentLookup(arm.Subtype, armResourceName)
+	test.That(t, creator, test.ShouldNotBeNil)
+	test.That(t, ComponentLookup(arm.Subtype, "z"), test.ShouldBeNil)
+	test.That(t, creator.Constructor, test.ShouldEqual, af)
+	test.That(t, creator.Frame, test.ShouldEqual, ff)
+
+	comp := &config.Component{Type: config.ComponentTypeArm, Model: armResourceName}
+	frameFunc, ok := FrameLookup(comp)
+	test.That(t, frameFunc, test.ShouldEqual, ff)
+	test.That(t, ok, test.ShouldEqual, true)
+	// look up a component that doesn't exist
+	comp = &config.Component{Type: config.ComponentTypeArm, Model: "z"}
+	frameFunc, ok = FrameLookup(comp)
+	test.That(t, frameFunc, test.ShouldBeNil)
+	test.That(t, ok, test.ShouldEqual, false)
+}
+
+func TestComponentSubtypeRegistry(t *testing.T) {
+	rf := func(r interface{}) (resource.Reconfigurable, error) {
+		return nil, nil
+	}
+	newSubtype := resource.NewSubtype(resource.Namespace("acme"), resource.ResourceTypeComponent, arm.SubtypeName)
+	test.That(t, func() { RegisterComponentSubtype(newSubtype, ComponentSubtype{}) }, test.ShouldPanic)
+
+	RegisterComponentSubtype(newSubtype, ComponentSubtype{rf})
+	creator := ComponentSubtypeLookup(newSubtype)
+	test.That(t, creator, test.ShouldNotBeNil)
+
+	subtype2 := resource.NewSubtype(resource.Namespace("acme2"), resource.ResourceTypeComponent, arm.SubtypeName)
+	test.That(t, ComponentSubtypeLookup(subtype2), test.ShouldBeNil)
+	test.That(t, creator.Reconfigurable, test.ShouldEqual, rf)
 }

@@ -9,7 +9,7 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/arm"
+	"go.aegonrobots.com/core/component/arm"
 	"go.aegonrobots.com/core/kinematics"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	frame "go.aegonrobots.com/core/referenceframe"

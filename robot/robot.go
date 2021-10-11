@@ -6,16 +6,17 @@ import (
 
 	"go.aegonrobots.com/utils/pexec"
 
-	"go.aegonrobots.com/core/arm"
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/camera"
+	"go.aegonrobots.com/core/component/arm"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/lidar"
 	"go.aegonrobots.com/core/motor"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/referenceframe"
+	"go.aegonrobots.com/core/resource"
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/servo"
 
@@ -60,6 +61,9 @@ type Robot interface {
 	// TODO(erd): refactor to service resource
 	ServiceByName(name string) (interface{}, bool)
 
+	// ResourceByName returns a resource by name
+	ResourceByName(name resource.Name) (interface{}, bool)
+
 	// RemoteNames returns the name of all known remote robots.
 	RemoteNames() []string
 
@@ -95,6 +99,9 @@ type Robot interface {
 
 	// ServiceNames returns the name of all known services.
 	ServiceNames() []string
+
+	// ResourceNames returns a list of all known resource names
+	ResourceNames() []resource.Name
 
 	// ProcessManager returns the process manager for the robot.
 	ProcessManager() pexec.ProcessManager

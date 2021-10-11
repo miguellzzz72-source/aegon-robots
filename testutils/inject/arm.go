@@ -5,7 +5,7 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/arm"
+	"go.aegonrobots.com/core/component/arm"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 )
 
