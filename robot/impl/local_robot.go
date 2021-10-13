@@ -30,6 +30,8 @@ import (
 
 	// registration
 	_ "go.aegonrobots.com/SensorExporter/go"
+
+	// registration
 	_ "go.aegonrobots.com/core/lidar/client"
 	_ "go.aegonrobots.com/core/robots/fake"
 	_ "go.aegonrobots.com/core/sensor/compass/client"
