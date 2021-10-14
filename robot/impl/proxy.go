@@ -22,6 +22,7 @@ import (
 	"go.aegonrobots.com/core/rlog"
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/sensor/compass"
+	"go.aegonrobots.com/core/sensor/forcematrix"
 	"go.aegonrobots.com/core/sensor/gps"
 	"go.aegonrobots.com/core/sensor/imu"
 	"go.aegonrobots.com/core/servo"
@@ -451,6 +452,35 @@ func (p *proxyIMU) Orientation(ctx context.Context) (spatialmath.Orientation, er
 	p.mu.RLock()
 	defer p.mu.RUnlock()
 	return p.actual.Orientation(ctx)
+}
+
+type proxyForceMatrix struct {
+	*proxySensor
+	mu     sync.RWMutex
+	actual forcematrix.ForceMatrix
+}
+
+func newProxyForceMatrix(actual forcematrix.ForceMatrix) *proxyForceMatrix {
+	return &proxyForceMatrix{proxySensor: &proxySensor{actual: actual}, actual: actual}
+}
+
+func (p *proxyForceMatrix) Matrix(ctx context.Context) ([][]int, error) {
+	p.mu.RLock()
+	defer p.mu.RUnlock()
+	return p.actual.Matrix(ctx)
+}
+
+func (p *proxyForceMatrix) replace(newSensor sensor.Sensor) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	actual, ok := newSensor.(*proxyForceMatrix)
+	if !ok {
+		panic(fmt.Errorf("expected new forcematrix to be %T but got %T", actual, newSensor))
+	}
+	if err := utils.TryClose(p.actual); err != nil {
+		rlog.Logger.Errorw("error closing old", "error", err)
+	}
+	p.actual = actual.actual
 }
 
 type proxyBoard struct {

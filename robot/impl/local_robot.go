@@ -39,6 +39,7 @@ import (
 	_ "go.aegonrobots.com/core/sensor/compass/client"
 	_ "go.aegonrobots.com/core/sensor/compass/gy511"
 	_ "go.aegonrobots.com/core/sensor/compass/lidar"
+	_ "go.aegonrobots.com/core/sensor/forcematrix"
 	_ "go.aegonrobots.com/core/sensor/gps/nmea"
 
 	// these are the core image things we always want
