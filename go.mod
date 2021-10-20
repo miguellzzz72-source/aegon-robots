@@ -52,7 +52,7 @@ require (
 	go.aegonrobots.com/SensorExporter v0.0.0-20211013205849-ef5a0ac22848
 	go.aegonrobots.com/dynamixel v0.0.0-20210415184230-4a447af034c4
 	go.aegonrobots.com/test v1.1.0
-	go.aegonrobots.com/utils v0.0.2-0.20210924214046-c5939f70b09d
+	go.aegonrobots.com/utils v0.0.2-0.20211020184701-10469dfbf127
 	goji.io v2.0.2+incompatible
 	golang.org/x/image v0.0.0-20210216034530-4410531fe030
 	golang.org/x/tools v0.1.3
