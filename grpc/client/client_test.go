@@ -14,6 +14,7 @@ import (
 	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/utils"
+	rpcclient "go.aegonrobots.com/utils/rpc/client"
 	"go.aegonrobots.com/utils/rpc/dialer"
 
 	"go.aegonrobots.com/core/base"
@@ -1207,7 +1208,7 @@ func TestClientReferesh(t *testing.T) {
 	client, err := NewClientWithOptions(
 		context.Background(),
 		listener.Addr().String(),
-		RobotClientOptions{RefreshEvery: dur, Insecure: true},
+		RobotClientOptions{RefreshEvery: dur, DialOptions: rpcclient.DialOptions{Insecure: true}},
 		logger,
 	)
 	test.That(t, err, test.ShouldBeNil)
@@ -1239,7 +1240,7 @@ func TestClientReferesh(t *testing.T) {
 	client, err = NewClientWithOptions(
 		context.Background(),
 		listener.Addr().String(),
-		RobotClientOptions{RefreshEvery: dur, Insecure: true},
+		RobotClientOptions{RefreshEvery: dur, DialOptions: rpcclient.DialOptions{Insecure: true}},
 		logger,
 	)
 	test.That(t, err, test.ShouldBeNil)

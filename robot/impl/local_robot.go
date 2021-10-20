@@ -34,9 +34,7 @@ import (
 	_ "go.aegonrobots.com/SensorExporter/go"
 
 	// registration
-	_ "go.aegonrobots.com/core/lidar/client"
 	_ "go.aegonrobots.com/core/robots/fake"
-	_ "go.aegonrobots.com/core/sensor/compass/client"
 	_ "go.aegonrobots.com/core/sensor/compass/gy511"
 	_ "go.aegonrobots.com/core/sensor/compass/lidar"
 	_ "go.aegonrobots.com/core/sensor/forcematrix"
