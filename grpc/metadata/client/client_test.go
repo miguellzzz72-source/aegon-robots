@@ -11,9 +11,9 @@ import (
 	"go.aegonrobots.com/core/component/arm"
 	"go.aegonrobots.com/core/grpc/metadata/client"
 	"go.aegonrobots.com/core/grpc/metadata/server"
-	"go.aegonrobots.com/core/metadata/service"
 	pb "go.aegonrobots.com/core/proto/api/service/v1"
 	"go.aegonrobots.com/core/resource"
+	"go.aegonrobots.com/core/testutils/inject"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
@@ -43,7 +43,7 @@ func TestClient(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, err, test.ShouldBeNil)
 	gServer1 := grpc.NewServer()
-	injectMetadata := &service.Service{}
+	injectMetadata := &inject.Metadata{}
 	pb.RegisterMetadataServiceServer(gServer1, server.New(injectMetadata))
 
 	go gServer1.Serve(listener1)
@@ -60,7 +60,9 @@ func TestClient(t *testing.T) {
 	client, err := client.NewClient(context.Background(), listener1.Addr().String(), rpcclient.DialOptions{Insecure: true}, logger)
 	test.That(t, err, test.ShouldBeNil)
 
-	injectMetadata.Add(newResource)
+	injectMetadata.AllFunc = func() []resource.Name {
+		return []resource.Name{newResource}
+	}
 	resource, err := client.Resources(context.Background())
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, resource, test.ShouldResemble, oneResourceResponse)
@@ -74,8 +76,7 @@ func TestClientDialerOption(t *testing.T) {
 	listener, err := net.Listen("tcp", "localhost:0")
 	test.That(t, err, test.ShouldBeNil)
 	gServer := grpc.NewServer()
-	injectMetadata, err := service.New()
-	test.That(t, err, test.ShouldBeNil)
+	injectMetadata := &inject.Metadata{}
 	pb.RegisterMetadataServiceServer(gServer, server.New(injectMetadata))
 
 	go gServer.Serve(listener)

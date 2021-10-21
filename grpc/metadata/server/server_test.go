@@ -6,16 +6,16 @@ import (
 
 	"go.aegonrobots.com/core/component/arm"
 	"go.aegonrobots.com/core/grpc/metadata/server"
-	"go.aegonrobots.com/core/metadata/service"
 	pb "go.aegonrobots.com/core/proto/api/service/v1"
 	"go.aegonrobots.com/core/resource"
+	"go.aegonrobots.com/core/testutils/inject"
 
 	"go.aegonrobots.com/test"
 )
 
-func newServer() (pb.MetadataServiceServer, *service.Service) {
-	injectMetadata := service.Service{}
-	return server.New(&injectMetadata), &injectMetadata
+func newServer() (pb.MetadataServiceServer, *inject.Metadata) {
+	injectMetadata := &inject.Metadata{}
+	return server.New(injectMetadata), injectMetadata
 }
 
 var emptyResources = &pb.ResourcesResponse{
@@ -42,12 +42,16 @@ var oneResourceResponse = []*pb.ResourceName{
 func TestServer(t *testing.T) {
 	t.Run("Metadata", func(t *testing.T) {
 		server, injectMetadata := newServer()
+		injectMetadata.AllFunc = func() []resource.Name {
+			return []resource.Name{}
+		}
 		resourceResp, err := server.Resources(context.Background(), &pb.ResourcesRequest{})
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, resourceResp, test.ShouldResemble, emptyResources)
 
-		err = injectMetadata.Add(newResource)
-		test.That(t, err, test.ShouldBeNil)
+		injectMetadata.AllFunc = func() []resource.Name {
+			return []resource.Name{newResource}
+		}
 		resourceResp, err = server.Resources(context.Background(), &pb.ResourcesRequest{})
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, resourceResp.Resources, test.ShouldResemble, oneResourceResponse)
