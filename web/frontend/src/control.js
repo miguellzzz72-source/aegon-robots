@@ -12,14 +12,7 @@ window.trackLib = require("three/examples/jsm/controls/TrackballControls.js")
 const rtcConfig = {
 	iceServers: [
 		{
-			urls: 'stun:stun.aegn.cloud'
-		},
-		{
-			urls: 'turn:stun.aegn.cloud',
-			// TODO(https://github.com/aegonrobotics/core/issues/101): needs real creds so as to not be abused
-			username: "username",
-			credentialType: "password",
-			credential: "password"
+			urls: 'stun:global.stun.twilio.com:3478?transport=udp'
 		}
 	]
 }
