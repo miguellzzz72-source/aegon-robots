@@ -6,7 +6,6 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/sensor/compass"
 	"go.aegonrobots.com/core/sensor/imu"
 	"go.aegonrobots.com/core/spatialmath"
 )
@@ -44,9 +43,9 @@ func (i *IMU) Orientation(ctx context.Context) (spatialmath.Orientation, error) 
 	return i.OrientationFunc(ctx)
 }
 
-// Desc calls the injected Desc or the real version.
+// Desc returns that this is an IMU.
 func (i *IMU) Desc() sensor.Description {
-	return sensor.Description{compass.Type, ""}
+	return sensor.Description{imu.Type, ""}
 }
 
 // Close calls the injected Close or the real version.
