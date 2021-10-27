@@ -32,9 +32,6 @@ import (
 	"go.aegonrobots.com/core/status"
 
 	// registration
-	_ "go.aegonrobots.com/SensorExporter/go"
-
-	// registration
 	_ "go.aegonrobots.com/core/camera/velodyne" // velodyne lidary
 	_ "go.aegonrobots.com/core/robots/fake"
 	_ "go.aegonrobots.com/core/sensor/compass/gy511"
