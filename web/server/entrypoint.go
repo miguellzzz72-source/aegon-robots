@@ -26,6 +26,7 @@ import (
 	_ "go.aegonrobots.com/core/base/impl"
 	_ "go.aegonrobots.com/core/board/arduino"
 	_ "go.aegonrobots.com/core/board/detector"
+	_ "go.aegonrobots.com/core/board/jetson"
 	_ "go.aegonrobots.com/core/input/gamepad" // xbox controller and similar
 	_ "go.aegonrobots.com/core/motor/gpio"
 	_ "go.aegonrobots.com/core/motor/gpiostepper"
