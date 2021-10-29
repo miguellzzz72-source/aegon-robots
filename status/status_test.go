@@ -15,6 +15,7 @@ import (
 	"go.aegonrobots.com/core/lidar"
 	"go.aegonrobots.com/core/motor"
 	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/resource"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/robots/fake"
 	"go.aegonrobots.com/core/sensor"
@@ -29,6 +30,9 @@ import (
 func setupInjectRobotHelper(logger golog.Logger, withRemotes, refreshFail, isRemote bool) *inject.Robot {
 	injectRobot := &inject.Robot{}
 
+	injectRobot.ResourceNamesFunc = func() []resource.Name {
+		return []resource.Name{arm.Named("arm1"), arm.Named("arm2")}
+	}
 	injectRobot.ArmNamesFunc = func() []string {
 		return []string{"arm1", "arm2"}
 	}
@@ -69,6 +73,9 @@ func setupInjectRobotHelper(logger golog.Logger, withRemotes, refreshFail, isRem
 		return logger
 	}
 
+	injectRobot.ResourceByNameFunc = func(name resource.Name) (interface{}, bool) {
+		return &fake.Arm{Name: name.Name}, true
+	}
 	injectRobot.ArmByNameFunc = func(name string) (arm.Arm, bool) {
 		return &fake.Arm{Name: name}, true
 	}
