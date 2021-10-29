@@ -12,6 +12,7 @@ import (
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/camera"
 	"go.aegonrobots.com/core/component/arm"
+	"go.aegonrobots.com/core/component/gantry"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/input"
@@ -498,4 +499,11 @@ func init() {
 			return arm.WrapWithReconfigurable(r)
 		},
 	})
+
+	RegisterComponentSubtype(gantry.Subtype, ComponentSubtype{
+		Reconfigurable: func(r interface{}) (resource.Reconfigurable, error) {
+			return gantry.WrapWithReconfigurable(r)
+		},
+	})
+
 }

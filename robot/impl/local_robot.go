@@ -36,6 +36,7 @@ import (
 
 	// registration
 	_ "go.aegonrobots.com/core/camera/velodyne" // velodyne lidary
+	_ "go.aegonrobots.com/core/component/gantry/simple"
 	_ "go.aegonrobots.com/core/robots/fake"
 	_ "go.aegonrobots.com/core/sensor/compass/gy511"
 	_ "go.aegonrobots.com/core/sensor/compass/lidar"
