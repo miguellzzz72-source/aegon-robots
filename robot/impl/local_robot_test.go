@@ -27,8 +27,6 @@ import (
 	"go.aegonrobots.com/core/web"
 	webserver "go.aegonrobots.com/core/web/server"
 
-	_ "go.aegonrobots.com/core/rimage/imagesource"
-
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 )

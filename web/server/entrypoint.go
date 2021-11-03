@@ -22,28 +22,6 @@ import (
 	robotimpl "go.aegonrobots.com/core/robot/impl"
 	"go.aegonrobots.com/core/web"
 
-	// These are the robot pieces we want by default
-	_ "go.aegonrobots.com/core/base/impl"
-	_ "go.aegonrobots.com/core/board/arduino"
-	_ "go.aegonrobots.com/core/board/detector"
-	_ "go.aegonrobots.com/core/board/jetson"
-	_ "go.aegonrobots.com/core/input/gamepad" // xbox controller and similar
-	_ "go.aegonrobots.com/core/motor/gpio"
-	_ "go.aegonrobots.com/core/motor/gpiostepper"
-	_ "go.aegonrobots.com/core/rimage/imagesource"
-	_ "go.aegonrobots.com/core/robots/eva"                     // for eva
-	_ "go.aegonrobots.com/core/robots/gopro"                   // for a camera
-	_ "go.aegonrobots.com/core/robots/robotiq"                 // for a gripper
-	_ "go.aegonrobots.com/core/robots/softrobotics"            // for a gripper
-	_ "go.aegonrobots.com/core/robots/universalrobots"         // for an arm
-	_ "go.aegonrobots.com/core/robots/varm"                    // for an arm
-	_ "go.aegonrobots.com/core/robots/vforcematrixtraditional" // for a traditional force matrix
-	_ "go.aegonrobots.com/core/robots/vforcematrixwithmux"     // for a force matrix built using a mux
-	_ "go.aegonrobots.com/core/robots/vgripper"                // for a gripper
-	_ "go.aegonrobots.com/core/robots/vx300s"                  // for arm and gripper
-	_ "go.aegonrobots.com/core/robots/wx250s"                  // for arm and gripper
-	_ "go.aegonrobots.com/core/robots/xarm"                    // for an arm
-
 	"github.com/edaniels/golog"
 	"github.com/erh/egoutil"
 	"github.com/go-errors/errors"

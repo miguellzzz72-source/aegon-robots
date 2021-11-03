@@ -46,9 +46,6 @@ import (
 	"go.aegonrobots.com/core/spatialmath"
 	coreutils "go.aegonrobots.com/core/utils"
 	"go.aegonrobots.com/core/vision/segmentation"
-
-	// Engines
-	_ "go.aegonrobots.com/core/function/vm/engines/javascript"
 )
 
 // Server implements the contract from robot.proto that ultimately satisfies

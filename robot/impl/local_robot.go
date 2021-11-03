@@ -31,26 +31,48 @@ import (
 	"go.aegonrobots.com/core/spatialmath"
 	"go.aegonrobots.com/core/status"
 
-	// registration
+	"github.com/edaniels/golog"
+	"github.com/go-errors/errors"
+	"github.com/golang/geo/r3"
+
+	// Engines
+	_ "go.aegonrobots.com/core/function/vm/engines/javascript"
+
+	// These are the robot pieces we want by default
 	_ "go.aegonrobots.com/SensorExporter/go"
 
-	// registration
+	// These are the robot pieces we want by default
+	_ "go.aegonrobots.com/core/base/impl"
+	_ "go.aegonrobots.com/core/board/arduino"
+	_ "go.aegonrobots.com/core/board/detector"
+	_ "go.aegonrobots.com/core/board/jetson"
 	_ "go.aegonrobots.com/core/camera/velodyne" // velodyne lidary
 	_ "go.aegonrobots.com/core/component/gantry/simple"
+	_ "go.aegonrobots.com/core/input/gamepad" // xbox controller and similar
+	_ "go.aegonrobots.com/core/motor/gpio"
+	_ "go.aegonrobots.com/core/motor/gpiostepper"
+	_ "go.aegonrobots.com/core/motor/tmcstepper"
+	_ "go.aegonrobots.com/core/rimage" // this is for the core camera types
+	_ "go.aegonrobots.com/core/rimage/imagesource"
+	_ "go.aegonrobots.com/core/robots/eva" // for eva
 	_ "go.aegonrobots.com/core/robots/fake"
+	_ "go.aegonrobots.com/core/robots/gopro"                   // for a camera
+	_ "go.aegonrobots.com/core/robots/robotiq"                 // for a gripper
+	_ "go.aegonrobots.com/core/robots/softrobotics"            // for a gripper
+	_ "go.aegonrobots.com/core/robots/universalrobots"         // for an arm
+	_ "go.aegonrobots.com/core/robots/varm"                    // for an arm
+	_ "go.aegonrobots.com/core/robots/vforcematrixtraditional" // for a traditional force matrix
+	_ "go.aegonrobots.com/core/robots/vforcematrixwithmux"     // for a force matrix built using a mux
+	_ "go.aegonrobots.com/core/robots/vgripper"                // for a gripper
+	_ "go.aegonrobots.com/core/robots/vx300s"                  // for arm and gripper
+	_ "go.aegonrobots.com/core/robots/wx250s"                  // for arm and gripper
+	_ "go.aegonrobots.com/core/robots/xarm"                    // for an arm
 	_ "go.aegonrobots.com/core/sensor/compass/gy511"
 	_ "go.aegonrobots.com/core/sensor/compass/lidar"
 	_ "go.aegonrobots.com/core/sensor/forcematrix"
 	_ "go.aegonrobots.com/core/sensor/gps/merge"
 	_ "go.aegonrobots.com/core/sensor/gps/nmea"
-
-	// these are the core image things we always want
-	_ "go.aegonrobots.com/core/rimage" // this is for the core camera types
 	_ "go.aegonrobots.com/core/vision" // this is for interesting camera types, depth, etc...
-
-	"github.com/edaniels/golog"
-	"github.com/go-errors/errors"
-	"github.com/golang/geo/r3"
 )
 
 var _ = robot.LocalRobot(&localRobot{})
