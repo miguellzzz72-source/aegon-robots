@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"os"
 	"runtime/pprof"
@@ -19,8 +18,9 @@ import (
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/metadata/service"
 	"go.aegonrobots.com/core/rlog"
+	"go.aegonrobots.com/core/robot"
 	robotimpl "go.aegonrobots.com/core/robot/impl"
-	"go.aegonrobots.com/core/web"
+	"go.aegonrobots.com/core/services/web"
 
 	"github.com/edaniels/golog"
 	"github.com/erh/egoutil"
@@ -309,6 +309,9 @@ func serveWeb(ctx context.Context, cfg *config.Config, argsParsed Arguments, log
 	if err != nil {
 		return err
 	}
+	defer func() {
+		err = multierr.Combine(err, myRobot.Close())
+	}()
 
 	// watch for and deliver changes to the robot
 	watcher, err := config.NewWatcher(cfg, logger)
@@ -358,11 +361,27 @@ func serveWeb(ctx context.Context, cfg *config.Config, argsParsed Arguments, log
 	} else {
 		options.Insecure = true
 	}
+	return RunWeb(ctx, myRobot, options, logger)
+}
 
-	err = RunWeb(ctx, myRobot, options, logger)
-	if err != nil {
-		cancel()
-		return fmt.Errorf("error running web: %w", err)
+// RunWeb starts the web server on the web service and blocks until we close it
+func RunWeb(ctx context.Context, r robot.Robot, o web.Options, logger golog.Logger) (err error) {
+	defer func() {
+		if err != nil {
+			err = utils.FilterOutError(err, context.Canceled)
+			if err != nil {
+				logger.Errorw("error running web", "error", err)
+			}
+		}
+		err = multierr.Combine(err, utils.TryClose(r))
+	}()
+	svc, ok := r.ServiceByName(robotimpl.WebSvcName)
+	if !ok {
+		return errors.New("robot has no web service")
 	}
-	return err
+	if err := svc.(web.Service).Start(ctx, o); err != nil {
+		return err
+	}
+	<-ctx.Done()
+	return ctx.Err()
 }

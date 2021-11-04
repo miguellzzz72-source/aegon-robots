@@ -13,6 +13,10 @@ import (
 	robotimpl "go.aegonrobots.com/core/robot/impl"
 
 	"go.aegonrobots.com/test"
+
+	// necessary hack because robotimpl is imported in web
+	// TODO: remove as part of #253
+	_ "go.aegonrobots.com/core/services/web"
 )
 
 func TestFourWheelBase1(t *testing.T) {
@@ -49,6 +53,7 @@ func TestFourWheelBase1(t *testing.T) {
 		rlog.Logger,
 	)
 	test.That(t, err, test.ShouldBeNil)
+	defer test.That(t, r.Close(), test.ShouldBeNil)
 
 	_, err = baseimpl.CreateFourWheelBase(context.Background(), r, config.Component{}, rlog.Logger)
 	test.That(t, err, test.ShouldNotBeNil)
