@@ -46,6 +46,7 @@ import (
 	_ "go.aegonrobots.com/core/board/arduino"
 	_ "go.aegonrobots.com/core/board/detector"
 	_ "go.aegonrobots.com/core/board/jetson"
+	_ "go.aegonrobots.com/core/board/numato"
 	_ "go.aegonrobots.com/core/camera/velodyne" // velodyne lidary
 	_ "go.aegonrobots.com/core/component/gantry/simple"
 	_ "go.aegonrobots.com/core/input/gamepad" // xbox controller and similar
