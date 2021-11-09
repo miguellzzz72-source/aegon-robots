@@ -3,6 +3,7 @@ package vgripper
 
 import (
 	"context"
+	_ "embed" // used to import model frame
 	"math"
 	"time"
 
@@ -15,14 +16,15 @@ import (
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/motor"
 	pb "go.aegonrobots.com/core/proto/api/v1"
-	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
 
 	"github.com/edaniels/golog"
-	"github.com/golang/geo/r3"
 	"go.uber.org/multierr"
 )
+
+//go:embed vgripper_model.json
+var vgripperjson []byte
 
 func init() {
 	registry.RegisterGripper("aegn", registry.Gripper{
@@ -31,11 +33,7 @@ func init() {
 			if !ok {
 				return nil, errors.New("aegn gripper requires a board called local")
 			}
-			return NewGripperV1(ctx, r, b, config.Attributes.Int("pressureLimit", 800), logger)
-		},
-		Frame: func(name string) (referenceframe.Frame, error) {
-			// A aegn gripper is 220mm from mount point to center of gripper paddles
-			return referenceframe.FrameFromPoint(name, r3.Vector{0, 0, 220})
+			return NewGripperV1(ctx, r, b, config, logger)
 		},
 	})
 }
@@ -65,12 +63,13 @@ type GripperV1 struct {
 	closeDirection, openDirection pb.DirectionRelative
 	logger                        golog.Logger
 
+	frameJSON             []byte
 	numBadCurrentReadings int
 }
 
 // NewGripperV1 Returns a GripperV1
-func NewGripperV1(ctx context.Context, r robot.Robot, theBoard board.Board, pressureLimit int, logger golog.Logger) (*GripperV1, error) {
-
+func NewGripperV1(ctx context.Context, r robot.Robot, theBoard board.Board, cfg config.Component, logger golog.Logger) (*GripperV1, error) {
+	pressureLimit := cfg.Attributes.Int("pressureLimit", 800)
 	motor, ok := r.MotorByName("g")
 	if !ok {
 		return nil, errors.New("failed to find motor 'g'")
@@ -83,7 +82,6 @@ func NewGripperV1(ctx context.Context, r robot.Robot, theBoard board.Board, pres
 	if !ok {
 		return nil, errors.New("failed to find analog reader 'pressure'")
 	}
-
 	vg := &GripperV1{
 		motor:           motor,
 		current:         current,
@@ -91,6 +89,7 @@ func NewGripperV1(ctx context.Context, r robot.Robot, theBoard board.Board, pres
 		holdingPressure: .5,
 		pressureLimit:   pressureLimit,
 		logger:          logger,
+		frameJSON:       vgripperjson,
 	}
 
 	if vg.motor == nil {
@@ -255,6 +254,11 @@ func NewGripperV1(ctx context.Context, r robot.Robot, theBoard board.Board, pres
 	}
 
 	return vg, vg.Open(ctx)
+}
+
+// ModelFrame returns the json bytes that describe the dynamic frame of the model
+func (vg *GripperV1) ModelFrame() []byte {
+	return vg.frameJSON
 }
 
 // Open opens the jaws

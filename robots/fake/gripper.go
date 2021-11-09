@@ -2,32 +2,36 @@ package fake
 
 import (
 	"context"
+	_ "embed" // for embedding model file
 
 	"github.com/edaniels/golog"
 
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/gripper"
-	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
-
-	"github.com/golang/geo/r3"
 )
+
+//go:embed gripper_model.json
+var gripperjson []byte
 
 func init() {
 	registry.RegisterGripper(ModelName, registry.Gripper{
 		Constructor: func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (gripper.Gripper, error) {
-			return &Gripper{Name: config.Name}, nil
-		},
-		Frame: func(name string) (referenceframe.Frame, error) {
-			return referenceframe.FrameFromPoint(name, r3.Vector{0, 0, 200})
+			return &Gripper{Name: config.Name, frameJSON: gripperjson}, nil
 		},
 	})
 }
 
 // Gripper is a fake gripper that can simply read and set properties.
 type Gripper struct {
-	Name string
+	Name      string
+	frameJSON []byte
+}
+
+// ModelFrame returns the json bytes that describe the dynamic frame of the model
+func (g *Gripper) ModelFrame() []byte {
+	return g.frameJSON
 }
 
 // Open does nothing.
