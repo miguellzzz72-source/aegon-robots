@@ -68,6 +68,7 @@ import (
 	_ "go.aegonrobots.com/core/robots/vx300s"                  // for arm and gripper
 	_ "go.aegonrobots.com/core/robots/wx250s"                  // for arm and gripper
 	_ "go.aegonrobots.com/core/robots/xarm"                    // for an arm
+	_ "go.aegonrobots.com/core/robots/yahboom"                 // for an arm
 	_ "go.aegonrobots.com/core/sensor/compass/gy511"
 	_ "go.aegonrobots.com/core/sensor/compass/lidar"
 	_ "go.aegonrobots.com/core/sensor/forcematrix"
