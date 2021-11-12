@@ -38,6 +38,7 @@ import (
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/sensor/compass"
 	"go.aegonrobots.com/core/sensor/imu"
+	servicepkg "go.aegonrobots.com/core/services"
 	"go.aegonrobots.com/core/servo"
 	"go.aegonrobots.com/core/spatialmath"
 	"go.aegonrobots.com/core/testutils/inject"
@@ -703,7 +704,7 @@ func TestClient(t *testing.T) {
 	}
 	injectRobot1.ServiceByNameFunc = func(name string) (interface{}, bool) {
 		services := make(map[string]interface{})
-		services["frame_system"] = fss
+		services[servicepkg.FrameSystemName] = fss
 		service, ok := services[name]
 		return service, ok
 	}
