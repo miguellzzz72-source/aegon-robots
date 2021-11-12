@@ -30,6 +30,7 @@ import (
 	"go.aegonrobots.com/core/grpc"
 	metadataclient "go.aegonrobots.com/core/grpc/metadata/client"
 	"go.aegonrobots.com/core/input"
+	"go.aegonrobots.com/core/kinematics"
 	"go.aegonrobots.com/core/lidar"
 	"go.aegonrobots.com/core/motor"
 	"go.aegonrobots.com/core/pointcloud"
@@ -792,6 +793,11 @@ func (ac *armClient) JointMoveDelta(ctx context.Context, joint int, amountDegs f
 		AmountDegs: amountDegs,
 	})
 	return err
+}
+
+func (ac *armClient) ModelFrame() *kinematics.Model {
+	// TODO(erh): this feels wrong
+	return nil
 }
 
 // gripperClient satisfies a gRPC based gripper.Gripper. Refer to the interface
