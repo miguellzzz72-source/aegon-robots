@@ -5,8 +5,8 @@ import (
 	"math"
 	"testing"
 
-	"go.aegonrobots.com/core/kinematics"
 	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/resource"
 
 	"go.aegonrobots.com/test"
@@ -117,7 +117,7 @@ func (m *mockArm) JointMoveDelta(ctx context.Context, joint int, amountDegs floa
 	return nil
 }
 
-func (m *mockArm) ModelFrame() *kinematics.Model {
+func (m *mockArm) ModelFrame() *referenceframe.Model {
 	return nil
 }
 

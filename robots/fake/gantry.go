@@ -7,7 +7,6 @@ import (
 
 	"go.aegonrobots.com/core/component/gantry"
 	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/kinematics"
 	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
@@ -46,7 +45,7 @@ func (g *fakeGantry) MoveToPosition(ctx context.Context, positions []float64) er
 	return nil
 }
 
-func (g *fakeGantry) ModelFrame() *kinematics.Model {
+func (g *fakeGantry) ModelFrame() *referenceframe.Model {
 	axes := []bool{}
 	limits := []referenceframe.Limit{}
 
@@ -63,7 +62,7 @@ func (g *fakeGantry) ModelFrame() *kinematics.Model {
 	if err != nil {
 		panic(err)
 	}
-	m := kinematics.NewModel()
+	m := referenceframe.NewModel()
 	m.OrdTransforms = append(m.OrdTransforms, f)
 	return m
 }

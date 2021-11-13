@@ -14,9 +14,9 @@ import (
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/gripper"
-	"go.aegonrobots.com/core/kinematics"
 	"go.aegonrobots.com/core/motor"
 	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
 
@@ -68,7 +68,7 @@ type GripperV1 struct {
 	closeDirection, openDirection pb.DirectionRelative
 	logger                        golog.Logger
 
-	model                 *kinematics.Model
+	model                 *referenceframe.Model
 	numBadCurrentReadings int
 }
 
@@ -88,7 +88,7 @@ func NewGripperV1(ctx context.Context, r robot.Robot, theBoard board.Board, cfg 
 		return nil, errors.New("failed to find analog reader 'pressure'")
 	}
 
-	model, err := kinematics.ParseJSON(vgripperv1json, "")
+	model, err := referenceframe.ParseJSON(vgripperv1json, "")
 	if err != nil {
 		return nil, err
 	}
@@ -268,7 +268,7 @@ func NewGripperV1(ctx context.Context, r robot.Robot, theBoard board.Board, cfg 
 }
 
 // ModelFrame returns the dynamic frame of the model
-func (vg *GripperV1) ModelFrame() *kinematics.Model {
+func (vg *GripperV1) ModelFrame() *referenceframe.Model {
 	return vg.model
 }
 

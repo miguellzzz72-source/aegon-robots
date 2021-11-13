@@ -13,7 +13,6 @@ import (
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/component/gantry"
 	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/kinematics"
 	"go.aegonrobots.com/core/motor"
 	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
@@ -202,8 +201,8 @@ func (g *oneAxis) MoveToPosition(ctx context.Context, positions []float64) error
 	return g.motor.GoTo(ctx, g.rpm, x)
 }
 
-func (g *oneAxis) ModelFrame() *kinematics.Model {
-	m := kinematics.NewModel()
+func (g *oneAxis) ModelFrame() *referenceframe.Model {
+	m := referenceframe.NewModel()
 	f, err := referenceframe.NewTranslationalFrame(
 		g.name,
 		[]bool{true},

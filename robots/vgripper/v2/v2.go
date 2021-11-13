@@ -14,9 +14,9 @@ import (
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/gripper"
-	"go.aegonrobots.com/core/kinematics"
 	"go.aegonrobots.com/core/motor"
 	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/sensor/forcematrix"
@@ -67,7 +67,7 @@ type GripperV2 struct {
 	closedDirection, openDirection pb.DirectionRelative
 	logger                         golog.Logger
 
-	model                 *kinematics.Model
+	model                 *referenceframe.Model
 	numBadCurrentReadings int
 }
 
@@ -113,7 +113,7 @@ func New(ctx context.Context, r robot.Robot, config config.Component, logger gol
 	pressureLimit := config.Attributes.Float64("pressureLimit", 30)
 	calibrationNoiseThreshold := config.Attributes.Float64("calibrationNoiseThreshold", 7)
 
-	model, err := kinematics.ParseJSON(vgripperv2json, "")
+	model, err := referenceframe.ParseJSON(vgripperv2json, "")
 	if err != nil {
 		return nil, err
 	}
@@ -230,7 +230,7 @@ func (vg *GripperV2) calibrate(ctx context.Context, logger golog.Logger) error {
 }
 
 // ModelFrame returns the dynamic frame of the model
-func (vg *GripperV2) ModelFrame() *kinematics.Model {
+func (vg *GripperV2) ModelFrame() *referenceframe.Model {
 	return vg.model
 }
 
