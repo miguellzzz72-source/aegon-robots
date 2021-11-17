@@ -24,7 +24,8 @@ import (
 	"go.aegonrobots.com/core/component/arm"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/kinematics"
-	pb "go.aegonrobots.com/core/proto/api/v1"
+	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
+	pb "go.aegonrobots.com/core/proto/api/component/v1"
 	frame "go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
@@ -131,7 +132,7 @@ func NewArm(ctx context.Context, attributes config.AttributeMap, logger golog.Lo
 }
 
 // CurrentPosition computes and returns the current cartesian position.
-func (a *Arm) CurrentPosition(ctx context.Context) (*pb.Pose, error) {
+func (a *Arm) CurrentPosition(ctx context.Context) (*commonpb.Pose, error) {
 	joints, err := a.CurrentJointPositions(ctx)
 	if err != nil {
 		return nil, err
@@ -140,7 +141,7 @@ func (a *Arm) CurrentPosition(ctx context.Context) (*pb.Pose, error) {
 }
 
 // MoveToPosition moves the arm to the specified cartesian position.
-func (a *Arm) MoveToPosition(ctx context.Context, pos *pb.Pose) error {
+func (a *Arm) MoveToPosition(ctx context.Context, pos *commonpb.Pose) error {
 	joints, err := a.CurrentJointPositions(ctx)
 	if err != nil {
 		return err
@@ -153,7 +154,7 @@ func (a *Arm) MoveToPosition(ctx context.Context, pos *pb.Pose) error {
 }
 
 // MoveToJointPositions takes a list of degrees and sets the corresponding joints to that position
-func (a *Arm) MoveToJointPositions(ctx context.Context, jp *pb.JointPositions) error {
+func (a *Arm) MoveToJointPositions(ctx context.Context, jp *pb.ArmJointPositions) error {
 	if len(jp.Degrees) > len(a.JointOrder()) {
 		return errors.New("passed in too many positions")
 	}
@@ -171,8 +172,8 @@ func (a *Arm) MoveToJointPositions(ctx context.Context, jp *pb.JointPositions) e
 }
 
 // CurrentJointPositions returns an empty struct, because the wx250s should use joint angles from kinematics
-func (a *Arm) CurrentJointPositions(ctx context.Context) (*pb.JointPositions, error) {
-	return &pb.JointPositions{}, nil
+func (a *Arm) CurrentJointPositions(ctx context.Context) (*pb.ArmJointPositions, error) {
+	return &pb.ArmJointPositions{}, nil
 }
 
 // JointMoveDelta TODO
