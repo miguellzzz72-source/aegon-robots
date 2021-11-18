@@ -79,6 +79,7 @@ import (
 	_ "go.aegonrobots.com/core/vision" // this is for interesting camera types, depth, etc...
 
 	// These are the services we want by default
+	_ "go.aegonrobots.com/core/services/baseremotecontrol"
 	_ "go.aegonrobots.com/core/services/navigation"
 )
 
