@@ -1,3 +1,10 @@
+aegn-server (0.5) aegn; urgency=medium
+
+  * Split camera servers to own repo and package
+  * Seperate pi and jetson builds
+
+ -- James Otting <james@aegn.com>  Thu, 19 Nov 2021 14:36:30 -0800
+
 aegn-server (0.4) aegn; urgency=medium
 
   * Move to embedded web filesystem
