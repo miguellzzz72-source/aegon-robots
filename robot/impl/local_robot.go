@@ -49,6 +49,7 @@ import (
 	_ "go.aegonrobots.com/core/board/jetson"
 	_ "go.aegonrobots.com/core/board/numato"
 	_ "go.aegonrobots.com/core/camera/velodyne" // velodyne lidary
+	_ "go.aegonrobots.com/core/component/gantry/fake"
 	_ "go.aegonrobots.com/core/component/gantry/simple"
 	_ "go.aegonrobots.com/core/input/gamepad" // xbox controller and similar
 	_ "go.aegonrobots.com/core/input/mux"
