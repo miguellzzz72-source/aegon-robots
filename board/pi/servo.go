@@ -15,21 +15,24 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/core/component/servo"
 	"go.aegonrobots.com/core/config"
+	piutils "go.aegonrobots.com/core/lib/pi"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/servo"
 )
+
+const modelName = "pi"
 
 // init registers a pi servo based on pigpio.
 func init() {
-	registry.RegisterServo(modelName, registry.Servo{Constructor: func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (servo.Servo, error) {
+	registry.RegisterComponent(servo.Subtype, modelName, registry.Component{Constructor: func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (interface{}, error) {
 		if !config.Attributes.Has("pin") {
 			return nil, errors.New("expected pin for servo")
 		}
 
 		pin := config.Attributes.String("pin")
-		bcom, have := piHWPinToBroadcom[pin]
+		bcom, have := piutils.BroadcomPinFromHardwareLabel(pin)
 		if !have {
 			return nil, errors.Errorf("no hw mapping for %s", pin)
 		}

@@ -15,6 +15,7 @@ import (
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/camera"
 	"go.aegonrobots.com/core/component/arm"
+	"go.aegonrobots.com/core/component/servo"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/input"
@@ -30,7 +31,6 @@ import (
 	"go.aegonrobots.com/core/services"
 	"go.aegonrobots.com/core/services/framesystem"
 	"go.aegonrobots.com/core/services/web"
-	"go.aegonrobots.com/core/servo"
 	"go.aegonrobots.com/core/status"
 
 	"github.com/edaniels/golog"
@@ -45,7 +45,6 @@ import (
 	// These are the robot pieces we want by default
 	_ "go.aegonrobots.com/core/base/impl"
 	_ "go.aegonrobots.com/core/board/arduino"
-	_ "go.aegonrobots.com/core/board/detector"
 	_ "go.aegonrobots.com/core/board/jetson"
 	_ "go.aegonrobots.com/core/board/numato"
 	_ "go.aegonrobots.com/core/camera/velodyne" // velodyne lidary
@@ -57,6 +56,7 @@ import (
 	_ "go.aegonrobots.com/core/motor/gpio"
 	_ "go.aegonrobots.com/core/motor/gpiostepper"
 	_ "go.aegonrobots.com/core/motor/tmcstepper"
+	_ "go.aegonrobots.com/core/platformdetector/pi"
 	_ "go.aegonrobots.com/core/rimage" // this is for the core camera types
 	_ "go.aegonrobots.com/core/rimage/imagesource"
 	_ "go.aegonrobots.com/core/robots/eva" // for eva
@@ -420,14 +420,6 @@ func (r *localRobot) newSensor(ctx context.Context, config config.Component, sen
 	f := registry.SensorLookup(sensorType, config.Model)
 	if f == nil {
 		return nil, errors.Errorf("unknown sensor model (type=%s): %s", sensorType, config.Model)
-	}
-	return f.Constructor(ctx, r, config, r.logger)
-}
-
-func (r *localRobot) newServo(ctx context.Context, config config.Component) (servo.Servo, error) {
-	f := registry.ServoLookup(config.Model)
-	if f == nil {
-		return nil, errors.Errorf("unknown servo model: %s", config.Model)
 	}
 	return f.Constructor(ctx, r, config, r.logger)
 }

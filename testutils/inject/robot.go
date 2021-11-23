@@ -11,6 +11,7 @@ import (
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/camera"
 	"go.aegonrobots.com/core/component/arm"
+	"go.aegonrobots.com/core/component/servo"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/input"
@@ -21,7 +22,6 @@ import (
 	"go.aegonrobots.com/core/resource"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/servo"
 
 	"github.com/edaniels/golog"
 )

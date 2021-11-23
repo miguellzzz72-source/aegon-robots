@@ -17,6 +17,7 @@ import (
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/camera"
+	"go.aegonrobots.com/core/component/servo"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/grpc/client"
@@ -30,7 +31,6 @@ import (
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/sensor"
 	servicepkg "go.aegonrobots.com/core/services"
-	"go.aegonrobots.com/core/servo"
 	"go.aegonrobots.com/core/spatialmath"
 	"go.aegonrobots.com/core/testutils/inject"
 
