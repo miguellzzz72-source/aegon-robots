@@ -10,9 +10,10 @@ import (
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/camera"
 	"go.aegonrobots.com/core/component/arm"
+	"go.aegonrobots.com/core/component/gripper"
+	fakegripper "go.aegonrobots.com/core/component/gripper/fake"
 	"go.aegonrobots.com/core/component/servo"
 	fakeservo "go.aegonrobots.com/core/component/servo/fake"
-	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/input"
 	"go.aegonrobots.com/core/lidar"
 	"go.aegonrobots.com/core/motor"
@@ -84,7 +85,7 @@ func setupInjectRobotHelper(logger golog.Logger, withRemotes, refreshFail, isRem
 		return &fake.Base{Name: name}, true
 	}
 	injectRobot.GripperByNameFunc = func(name string) (gripper.Gripper, bool) {
-		return &fake.Gripper{Name: name}, true
+		return &fakegripper.Gripper{Name: name}, true
 	}
 	injectRobot.CameraByNameFunc = func(name string) (camera.Camera, bool) {
 		return &fake.Camera{Name: name}, true

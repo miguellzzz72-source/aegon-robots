@@ -8,8 +8,8 @@ import (
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/core/component/arm"
+	"go.aegonrobots.com/core/component/gripper"
 	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/resource"
 	robotimpl "go.aegonrobots.com/core/robot/impl"
 	"go.aegonrobots.com/core/services/objectmanipulation"

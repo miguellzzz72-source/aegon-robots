@@ -13,7 +13,6 @@ import (
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/component/arm"
 	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/gripper"
 	"go.aegonrobots.com/core/kinematics"
 	"go.aegonrobots.com/core/motionplan"
 	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
@@ -21,7 +20,6 @@ import (
 	frame "go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/utils"
 
 	gutils "go.aegonrobots.com/utils"
 
@@ -72,27 +70,6 @@ func init() {
 			return newDofBot(ctx, r, config, logger)
 		},
 	})
-
-	registry.RegisterGripper("yahboom-dofbot", registry.Gripper{
-		Constructor: func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (gripper.Gripper, error) {
-			armName := config.Attributes.String("arm")
-			if armName == "" {
-				return nil, errors.New("yahboom-dofbot gripper needs an arm")
-			}
-			myArm, ok := r.ArmByName(armName)
-			if !ok {
-				return nil, errors.New("yahboom-dofbot gripper can't find arm")
-			}
-
-			goodArm, ok := utils.UnwrapProxy(myArm).(*dofBot)
-			if !ok {
-				return nil, fmt.Errorf("yahboom-dofbot gripper got not a dofbot arm, got %T", myArm)
-			}
-
-			return goodArm, nil
-		},
-	})
-
 }
 
 type dofBot struct {
