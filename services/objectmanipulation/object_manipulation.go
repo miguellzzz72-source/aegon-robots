@@ -10,7 +10,7 @@ import (
 	"github.com/golang/geo/r3"
 
 	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/kinematics"
+	"go.aegonrobots.com/core/motionplan"
 	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
@@ -85,7 +85,7 @@ func (mgs objectMService) moveGripper(ctx context.Context, gripperName, rootName
 	if err != nil {
 		return err
 	}
-	solver := kinematics.NewSolvableFrameSystem(frameSys, r.Logger())
+	solver := motionplan.NewSolvableFrameSystem(frameSys, r.Logger())
 	// get the initial inputs
 	input := referenceframe.StartPositions(solver)
 
@@ -146,16 +146,17 @@ func (mgs objectMService) moveGripper(ctx context.Context, gripperName, rootName
 		return err
 	}
 
-	// TODO(erh): what order? parallel?
-	for n, v := range output {
-		if len(v) == 0 {
-			continue
-		}
-		err := resources[n].GoToInputs(ctx, v)
-		if err != nil {
-			return err
+	for _, step := range output {
+		// TODO(erh): what order? parallel?
+		for n, v := range step {
+			if len(v) == 0 {
+				continue
+			}
+			err := resources[n].GoToInputs(ctx, v)
+			if err != nil {
+				return err
+			}
 		}
 	}
-
 	return nil
 }
