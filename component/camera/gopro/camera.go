@@ -14,7 +14,7 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/camera"
+	"go.aegonrobots.com/core/component/camera"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
@@ -26,14 +26,14 @@ import (
 const usbHost = "172.27.116.51"
 
 func init() {
-	registry.RegisterCamera("gopro", registry.Camera{
-		Constructor: func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (camera.Camera, error) {
+	registry.RegisterComponent(camera.Subtype, "gopro", registry.Component{
+		Constructor: func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (interface{}, error) {
 			gCam, err := newCamera(logger)
 			if err != nil {
 				return nil, err
 			}
 			gCam.start()
-			return &camera.ImageSource{gCam}, nil
+			return &camera.ImageSource{ImageSource: gCam}, nil
 		}})
 }
 

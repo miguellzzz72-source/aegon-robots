@@ -6,8 +6,8 @@ import (
 
 	"go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/core/component/camera/imagesource"
 	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/rimage/imagesource"
 
 	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"

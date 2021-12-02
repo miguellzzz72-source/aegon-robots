@@ -11,7 +11,7 @@ import (
 
 	"github.com/go-errors/errors"
 
-	"go.aegonrobots.com/core/camera"
+	"go.aegonrobots.com/core/component/camera"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/pointcloud"
 	"go.aegonrobots.com/core/registry"
@@ -72,7 +72,7 @@ var allProductData map[vlp16.ProductID]productConfig = map[vlp16.ProductID]produ
 }
 
 func init() {
-	registry.RegisterCamera("velodyne", registry.Camera{Constructor: func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (camera.Camera, error) {
+	registry.RegisterComponent(camera.Subtype, "velodyne", registry.Component{Constructor: func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (interface{}, error) {
 		port := config.Attributes.Int("port", 2368)
 		ttl := config.Attributes.Int("ttlMilliseconds", 0)
 		if ttl == 0 {

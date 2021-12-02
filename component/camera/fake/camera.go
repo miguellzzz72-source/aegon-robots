@@ -7,7 +7,7 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/core/camera"
+	"go.aegonrobots.com/core/component/camera"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/pointcloud"
 	"go.aegonrobots.com/core/registry"
@@ -16,7 +16,7 @@ import (
 )
 
 func init() {
-	registry.RegisterCamera("fake", registry.Camera{Constructor: func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (camera.Camera, error) {
+	registry.RegisterComponent(camera.Subtype, "fake", registry.Component{Constructor: func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (interface{}, error) {
 		return &Camera{Name: config.Name}, nil
 	}})
 }

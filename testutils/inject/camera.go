@@ -6,7 +6,7 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/camera"
+	"go.aegonrobots.com/core/component/camera"
 	"go.aegonrobots.com/core/pointcloud"
 )
 

@@ -21,6 +21,8 @@ import (
 	"go.aegonrobots.com/core/testutils/inject"
 
 	rpcclient "go.aegonrobots.com/utils/rpc/client"
+
+	_ "go.aegonrobots.com/core/component/arm/register"
 )
 
 var resources = []resource.Name{resource.NewName(resource.Namespace("acme"), resource.ResourceTypeComponent, arm.SubtypeName, "arm1")}

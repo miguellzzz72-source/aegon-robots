@@ -16,7 +16,7 @@ import (
 	"go.aegonrobots.com/core/action"
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
-	"go.aegonrobots.com/core/camera"
+	"go.aegonrobots.com/core/component/camera"
 	"go.aegonrobots.com/core/component/gripper"
 	"go.aegonrobots.com/core/component/servo"
 	"go.aegonrobots.com/core/config"
