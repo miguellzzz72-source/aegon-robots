@@ -26,6 +26,7 @@ import (
 	"go.aegonrobots.com/core/component/arm"
 	"go.aegonrobots.com/core/component/camera"
 	"go.aegonrobots.com/core/component/gripper"
+	"go.aegonrobots.com/core/component/imu"
 	"go.aegonrobots.com/core/component/servo"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/grpc"
@@ -44,7 +45,6 @@ import (
 	"go.aegonrobots.com/core/sensor/compass"
 	"go.aegonrobots.com/core/sensor/forcematrix"
 	"go.aegonrobots.com/core/sensor/gps"
-	"go.aegonrobots.com/core/sensor/imu"
 	"go.aegonrobots.com/core/spatialmath"
 
 	"github.com/edaniels/golog"
@@ -339,8 +339,6 @@ func (rc *RobotClient) SensorByName(name string) (sensor.Sensor, bool) {
 		return &compassClient{sc}, true
 	case compass.RelativeType:
 		return &relativeCompassClient{&compassClient{sc}}, true
-	case imu.Type:
-		return &imuClient{sc}, true
 	case gps.Type:
 		return &gpsClient{sc}, true
 	case forcematrix.Type:
@@ -387,6 +385,10 @@ func (rc *RobotClient) ServiceByName(name string) (interface{}, bool) {
 // ResourceByName returns resource by name.
 func (rc *RobotClient) ResourceByName(name resource.Name) (interface{}, bool) {
 	switch name.Subtype {
+	case imu.Subtype:
+		sensorType := rc.sensorTypes[name.Name]
+		sc := &sensorClient{rc, name.Name, sensorType}
+		return &imuClient{sc}, true
 	case gripper.Subtype:
 		return &gripperClient{rc: rc, name: name.Name}, true
 	case camera.Subtype:
@@ -1271,7 +1273,7 @@ func (ic *imuClient) Orientation(ctx context.Context) (spatialmath.Orientation, 
 }
 
 func (ic *imuClient) Desc() sensor.Description {
-	return sensor.Description{imu.Type, ""}
+	return sensor.Description{sensor.Type(imu.SubtypeName), ""}
 }
 
 // gpsClient satisfies a gRPC based gps.GPS. Refer to the interface

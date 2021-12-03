@@ -28,6 +28,7 @@ import (
 
 	"go.aegonrobots.com/core/action"
 	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/component/imu"
 	functionrobot "go.aegonrobots.com/core/function/robot"
 	functionvm "go.aegonrobots.com/core/function/vm"
 	"go.aegonrobots.com/core/grpc"
@@ -41,7 +42,6 @@ import (
 	"go.aegonrobots.com/core/sensor/compass"
 	"go.aegonrobots.com/core/sensor/forcematrix"
 	"go.aegonrobots.com/core/sensor/gps"
-	"go.aegonrobots.com/core/sensor/imu"
 	"go.aegonrobots.com/core/services"
 	"go.aegonrobots.com/core/services/framesystem"
 	"go.aegonrobots.com/core/services/navigation"
@@ -1299,11 +1299,11 @@ func (s *Server) ObjectManipulationServiceDoGrab(ctx context.Context, req *pb.Ob
 }
 
 func (s *Server) imuByName(name string) (imu.IMU, error) {
-	sensorDevice, ok := s.r.SensorByName(name)
+	imuDevice, ok := s.r.ResourceByName(imu.Named(name))
 	if !ok {
-		return nil, errors.Errorf("no sensor with name (%s)", name)
+		return nil, errors.Errorf("no IMU with name (%s)", name)
 	}
-	return sensorDevice.(imu.IMU), nil
+	return imuDevice.(imu.IMU), nil
 }
 
 // IMUAngularVelocity returns the most recent angular velocity reading from the given IMU.
