@@ -14,7 +14,6 @@ import (
 
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
-	"go.aegonrobots.com/core/component/gripper"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/input"
 	"go.aegonrobots.com/core/lidar"
@@ -24,16 +23,6 @@ import (
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/subtype"
 )
-
-// TODO: currently here because of import cycles. get rid of this block at conclusion of Core v2 migration.
-//these registrations should happen in the subtype's go package instead.
-func init() {
-	RegisterResourceSubtype(gripper.Subtype, ResourceSubtype{
-		Reconfigurable: func(r interface{}) (resource.Reconfigurable, error) {
-			return gripper.WrapWithReconfigurable(r)
-		},
-	})
-}
 
 type (
 	// A CreateBase creates a base from a given config.

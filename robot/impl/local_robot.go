@@ -44,20 +44,13 @@ import (
 	_ "go.aegonrobots.com/core/board/arduino"
 	_ "go.aegonrobots.com/core/board/jetson"
 	_ "go.aegonrobots.com/core/board/numato"
-	_ "go.aegonrobots.com/core/component/arm/register"         // for all arms TODO: #298
-	_ "go.aegonrobots.com/core/component/camera/register"      // for all cameras
-	_ "go.aegonrobots.com/core/component/gantry/register"      // for all gantries
-	_ "go.aegonrobots.com/core/component/gripper/fake"         // for a gripper
-	_ "go.aegonrobots.com/core/component/gripper/robotiq"      // for a gripper
-	_ "go.aegonrobots.com/core/component/gripper/softrobotics" // for a gripper
-	_ "go.aegonrobots.com/core/component/gripper/vgripper/v1"  // for a gripper with a single force sensor cell
-	_ "go.aegonrobots.com/core/component/gripper/vgripper/v2"  // for a gripper with a force matrix
-	_ "go.aegonrobots.com/core/component/gripper/vx300s"       // for a gripper
-	_ "go.aegonrobots.com/core/component/gripper/wx250s"       // for a gripper
-	_ "go.aegonrobots.com/core/component/gripper/yahboom"      // for a gripper
-	_ "go.aegonrobots.com/core/component/imu/register"         // for all IMU
-	_ "go.aegonrobots.com/core/component/servo/fake"           // for a servo
-	_ "go.aegonrobots.com/core/input/gamepad"                  // xbox controller and similar
+	_ "go.aegonrobots.com/core/component/arm/register"     // for all arms TODO: #298
+	_ "go.aegonrobots.com/core/component/camera/register"  // for all cameras
+	_ "go.aegonrobots.com/core/component/gantry/register"  // for all gantries
+	_ "go.aegonrobots.com/core/component/gripper/register" // for all grippers
+	_ "go.aegonrobots.com/core/component/imu/register"     // for all IMU
+	_ "go.aegonrobots.com/core/component/servo/fake"       // for a servo
+	_ "go.aegonrobots.com/core/input/gamepad"              // xbox controller and similar
 	_ "go.aegonrobots.com/core/input/mux"
 	_ "go.aegonrobots.com/core/input/webgamepad" // gamepads via webbrowser
 	_ "go.aegonrobots.com/core/motor/gpio"
