@@ -49,7 +49,7 @@ import (
 	_ "go.aegonrobots.com/core/component/gantry/register"  // for all gantries
 	_ "go.aegonrobots.com/core/component/gripper/register" // for all grippers
 	_ "go.aegonrobots.com/core/component/imu/register"     // for all IMU
-	_ "go.aegonrobots.com/core/component/servo/fake"       // for a servo
+	_ "go.aegonrobots.com/core/component/servo/register"   // for a servo
 	_ "go.aegonrobots.com/core/input/gamepad"              // xbox controller and similar
 	_ "go.aegonrobots.com/core/input/mux"
 	_ "go.aegonrobots.com/core/input/webgamepad" // gamepads via webbrowser
