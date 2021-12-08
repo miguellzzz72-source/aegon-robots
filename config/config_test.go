@@ -11,12 +11,13 @@ import (
 	"go.aegonrobots.com/utils/pexec"
 
 	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/component/motor"
 	"go.aegonrobots.com/core/config"
 	functionvm "go.aegonrobots.com/core/function/vm"
-	"go.aegonrobots.com/core/motor"
 	"go.aegonrobots.com/core/testutils/inject"
 
-	_ "go.aegonrobots.com/core/robots/fake" // attribute converters
+	_ "go.aegonrobots.com/core/component/motor/fake" // motor attribute converters
+	_ "go.aegonrobots.com/core/robots/fake"          // attribute converters
 )
 
 func TestConfigRobot(t *testing.T) {
@@ -72,7 +73,6 @@ func TestConfig3(t *testing.T) {
 			{Name: "encoder", Pin: "14"},
 		},
 	})
-
 	test.That(t, cfg.Components[2].ConvertedAttributes, test.ShouldResemble, &motor.Config{
 		Pins: map[string]string{
 			"dir": "io17",

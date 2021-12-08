@@ -12,10 +12,10 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/core/component/arm"
+	"go.aegonrobots.com/core/component/motor"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/kinematics"
 	"go.aegonrobots.com/core/motionplan"
-	"go.aegonrobots.com/core/motor"
 	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
 	componentpb "go.aegonrobots.com/core/proto/api/component/v1"
 	frame "go.aegonrobots.com/core/referenceframe"

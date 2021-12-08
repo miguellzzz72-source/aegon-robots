@@ -7,10 +7,10 @@ import (
 
 	"github.com/go-errors/errors"
 
+	"go.aegonrobots.com/core/component/motor"
+	"go.aegonrobots.com/core/component/motor/fake"
 	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/motor"
 	"go.aegonrobots.com/core/rlog"
-	"go.aegonrobots.com/core/robots/fake"
 	"go.aegonrobots.com/core/testutils/inject"
 
 	"go.aegonrobots.com/test"

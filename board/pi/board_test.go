@@ -9,9 +9,9 @@ import (
 	"time"
 
 	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/component/motor"
 	"go.aegonrobots.com/core/component/servo"
 	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/motor"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
 
@@ -123,7 +123,7 @@ func TestPiPigpio(t *testing.T) {
 		return pp, true
 	}
 
-	motorCtor := registry.MotorLookup(modelName)
+	motorCtor := registry.ComponentLookup(motor.Subtype, modelName)
 	motor1, err := motorCtor(ctx, &injectRobot, config.Component{Name: "motor1", ConvertedAttributes: &motor.Config{
 		Pins: map[string]string{
 			"a":   "13", // bcom 27

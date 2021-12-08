@@ -13,12 +13,12 @@ import (
 	"go.aegonrobots.com/core/action"
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/component/motor"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/grpc/client"
 	grpcserver "go.aegonrobots.com/core/grpc/server"
 	"go.aegonrobots.com/core/input"
 	"go.aegonrobots.com/core/lidar"
-	"go.aegonrobots.com/core/motor"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/resource"
@@ -1475,7 +1475,7 @@ func TestServer(t *testing.T) {
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, capArgs, test.ShouldResemble, []interface{}{-2.3, (func(context.Context) bool)(nil)})
 
-		injectMotor.ZeroFunc = func(ctx context.Context, offset float64) error {
+		injectMotor.SetToZeroPositionFunc = func(ctx context.Context, offset float64) error {
 			capArgs = []interface{}{offset}
 			return nil
 		}
@@ -1488,7 +1488,7 @@ func TestServer(t *testing.T) {
 
 		ctx := context.Background()
 
-		injectMotor.PowerFunc = func(ctx context.Context, powerPct float64) error {
+		injectMotor.SetPowerFunc = func(ctx context.Context, powerPct float64) error {
 			capArgs = []interface{}{ctx, powerPct}
 			return err1
 		}
@@ -1499,7 +1499,7 @@ func TestServer(t *testing.T) {
 		test.That(t, err, test.ShouldEqual, err1)
 		test.That(t, capArgs, test.ShouldResemble, []interface{}{ctx, float64(1.23)})
 
-		injectMotor.PowerFunc = func(ctx context.Context, powerPct float64) error {
+		injectMotor.SetPowerFunc = func(ctx context.Context, powerPct float64) error {
 			capArgs = []interface{}{ctx, powerPct}
 			return nil
 		}

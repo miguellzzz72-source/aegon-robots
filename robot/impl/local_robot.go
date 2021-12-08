@@ -16,12 +16,12 @@ import (
 	"go.aegonrobots.com/core/component/arm"
 	"go.aegonrobots.com/core/component/camera"
 	"go.aegonrobots.com/core/component/gripper"
+	"go.aegonrobots.com/core/component/motor"
 	"go.aegonrobots.com/core/component/servo"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/input"
 	"go.aegonrobots.com/core/lidar"
 	"go.aegonrobots.com/core/metadata/service"
-	"go.aegonrobots.com/core/motor"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
@@ -49,13 +49,11 @@ import (
 	_ "go.aegonrobots.com/core/component/gantry/register"  // for all gantries
 	_ "go.aegonrobots.com/core/component/gripper/register" // for all grippers
 	_ "go.aegonrobots.com/core/component/imu/register"     // for all IMU
+	_ "go.aegonrobots.com/core/component/motor/register"   // for all motors
 	_ "go.aegonrobots.com/core/component/servo/register"   // for a servo
 	_ "go.aegonrobots.com/core/input/gamepad"              // xbox controller and similar
 	_ "go.aegonrobots.com/core/input/mux"
 	_ "go.aegonrobots.com/core/input/webgamepad" // gamepads via webbrowser
-	_ "go.aegonrobots.com/core/motor/gpio"
-	_ "go.aegonrobots.com/core/motor/gpiostepper"
-	_ "go.aegonrobots.com/core/motor/tmcstepper"
 	_ "go.aegonrobots.com/core/platformdetector/pi"
 	_ "go.aegonrobots.com/core/robots/eva" // for eva
 	_ "go.aegonrobots.com/core/robots/fake"
@@ -392,14 +390,6 @@ func (r *localRobot) newSensor(ctx context.Context, config config.Component, sen
 	f := registry.SensorLookup(sensorType, config.Model)
 	if f == nil {
 		return nil, errors.Errorf("unknown sensor model (type=%s): %s", sensorType, config.Model)
-	}
-	return f.Constructor(ctx, r, config, r.logger)
-}
-
-func (r *localRobot) newMotor(ctx context.Context, config config.Component) (motor.Motor, error) {
-	f := registry.MotorLookup(config.Model)
-	if f == nil {
-		return nil, errors.Errorf("unknown motor model: %s", config.Model)
 	}
 	return f.Constructor(ctx, r, config, r.logger)
 }

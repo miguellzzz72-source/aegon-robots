@@ -23,11 +23,11 @@ import (
 	"go.aegonrobots.com/core/action"
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/component/imu"
+	"go.aegonrobots.com/core/component/motor"
 	functionrobot "go.aegonrobots.com/core/function/robot"
 	functionvm "go.aegonrobots.com/core/function/vm"
 	"go.aegonrobots.com/core/input"
 	"go.aegonrobots.com/core/lidar"
-	"go.aegonrobots.com/core/motor"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/sensor/compass"
@@ -748,7 +748,7 @@ func (s *Server) MotorPower(ctx context.Context, req *pb.MotorPowerRequest) (*pb
 		return nil, errors.Errorf("no motor with name (%s)", req.Name)
 	}
 
-	return &pb.MotorPowerResponse{}, theMotor.Power(ctx, req.PowerPct)
+	return &pb.MotorPowerResponse{}, theMotor.SetPower(ctx, req.PowerPct)
 }
 
 // MotorGo requests the motor of the underlying robot to go.
@@ -861,7 +861,7 @@ func (s *Server) MotorZero(ctx context.Context, req *pb.MotorZeroRequest) (*pb.M
 		return nil, errors.Errorf("no motor with name (%s)", req.Name)
 	}
 
-	return &pb.MotorZeroResponse{}, theMotor.Zero(ctx, req.Offset)
+	return &pb.MotorZeroResponse{}, theMotor.SetToZeroPosition(ctx, req.Offset)
 }
 
 type runCommander interface {

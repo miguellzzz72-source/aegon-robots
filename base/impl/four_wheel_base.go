@@ -10,8 +10,8 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/core/base"
+	"go.aegonrobots.com/core/component/motor"
 	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/motor"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
 

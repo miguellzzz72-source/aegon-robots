@@ -9,8 +9,9 @@ import (
 	"go.aegonrobots.com/utils/testutils"
 
 	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/component/motor"
+	fakemotor "go.aegonrobots.com/core/component/motor/fake"
 	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/motor"
 	"go.aegonrobots.com/core/rlog"
 	"go.aegonrobots.com/core/robots/fake"
 
@@ -28,7 +29,7 @@ func TestMotorEncoder1(t *testing.T) {
 	defer undo()
 
 	cfg := motor.Config{TicksPerRotation: 100}
-	real := &fake.Motor{}
+	real := &fakemotor.Motor{}
 	interrupt := &board.BasicDigitalInterrupt{}
 
 	motorIfc, err := NewEncodedMotor(config.Component{}, cfg, real, nil, logger)
@@ -219,7 +220,7 @@ func TestMotorEncoderHall(t *testing.T) {
 	defer undo()
 
 	cfg := motor.Config{TicksPerRotation: 100}
-	real := &fake.Motor{}
+	real := &fakemotor.Motor{}
 	encoderA := &board.BasicDigitalInterrupt{}
 	encoderB := &board.BasicDigitalInterrupt{}
 	encoder := board.NewHallEncoder(encoderA, encoderB)
@@ -366,7 +367,7 @@ func TestMotorEncoderHall(t *testing.T) {
 
 func TestWrapMotorWithEncoder(t *testing.T) {
 	logger := golog.NewTestLogger(t)
-	real := &fake.Motor{}
+	real := &fakemotor.Motor{}
 
 	t.Run("wrap motor no encoder", func(t *testing.T) {
 		m, err := WrapMotorWithEncoder(context.Background(), nil, config.Component{Name: "motor1"}, motor.Config{}, real, logger)

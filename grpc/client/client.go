@@ -24,13 +24,13 @@ import (
 	"go.aegonrobots.com/core/component/camera"
 	"go.aegonrobots.com/core/component/gripper"
 	"go.aegonrobots.com/core/component/imu"
+	"go.aegonrobots.com/core/component/motor"
 	"go.aegonrobots.com/core/component/servo"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/grpc"
 	metadataclient "go.aegonrobots.com/core/grpc/metadata/client"
 	"go.aegonrobots.com/core/input"
 	"go.aegonrobots.com/core/lidar"
-	"go.aegonrobots.com/core/motor"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
@@ -1293,7 +1293,7 @@ type motorClient struct {
 func (mc *motorClient) PID() motor.PID {
 	return nil
 }
-func (mc *motorClient) Power(ctx context.Context, powerPct float64) error {
+func (mc *motorClient) SetPower(ctx context.Context, powerPct float64) error {
 	_, err := mc.rc.client.MotorPower(ctx, &pb.MotorPowerRequest{
 		Name:     mc.name,
 		PowerPct: powerPct,
@@ -1375,7 +1375,7 @@ func (mc *motorClient) GoTillStop(ctx context.Context, rpm float64, stopFunc fun
 	return err
 }
 
-func (mc *motorClient) Zero(ctx context.Context, offset float64) error {
+func (mc *motorClient) SetToZeroPosition(ctx context.Context, offset float64) error {
 	_, err := mc.rc.client.MotorZero(ctx, &pb.MotorZeroRequest{
 		Name:   mc.name,
 		Offset: offset,
