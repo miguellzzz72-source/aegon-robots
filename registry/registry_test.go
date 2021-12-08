@@ -17,7 +17,6 @@ import (
 	"go.aegonrobots.com/core/resource"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/sensor"
-
 	"go.aegonrobots.com/core/subtype"
 
 	"github.com/edaniels/golog"
