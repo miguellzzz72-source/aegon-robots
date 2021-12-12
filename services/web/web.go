@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"html/template"
-	"image"
 	"io/fs"
 	"net"
 	"net/http"
@@ -27,7 +26,6 @@ import (
 	"go.aegonrobots.com/core/grpc"
 	grpcmetadata "go.aegonrobots.com/core/grpc/metadata/server"
 	grpcserver "go.aegonrobots.com/core/grpc/server"
-	"go.aegonrobots.com/core/lidar"
 	"go.aegonrobots.com/core/metadata/service"
 	metadatapb "go.aegonrobots.com/core/proto/api/service/v1"
 	pb "go.aegonrobots.com/core/proto/api/v1"
@@ -169,25 +167,6 @@ func allSourcesToDisplay(ctx context.Context, theRobot robot.Robot) ([]gostream.
 		}
 
 		sources = append(sources, cam)
-		names = append(names, name)
-	}
-
-	for _, name := range theRobot.LidarNames() {
-		device, ok := theRobot.LidarByName(name)
-		if !ok {
-			continue
-		}
-		cmp := conf.FindComponent(name)
-		if cmp != nil && cmp.Attributes.Bool("hide", false) {
-			continue
-		}
-
-		if err := device.Start(ctx); err != nil {
-			return nil, nil, err
-		}
-		source := lidar.NewImageSource(image.Point{600, 600}, device)
-
-		sources = append(sources, source)
 		names = append(names, name)
 	}
 
