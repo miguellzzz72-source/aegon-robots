@@ -23,12 +23,12 @@ import (
 	"go.aegonrobots.com/core/component/arm"
 	"go.aegonrobots.com/core/component/camera"
 	"go.aegonrobots.com/core/component/gripper"
+	"go.aegonrobots.com/core/component/input"
 	"go.aegonrobots.com/core/component/motor"
 	"go.aegonrobots.com/core/component/servo"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/grpc"
 	metadataclient "go.aegonrobots.com/core/grpc/metadata/client"
-	"go.aegonrobots.com/core/input"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/registry"
@@ -393,6 +393,8 @@ func (rc *RobotClient) ServiceByName(name string) (interface{}, bool) {
 func (rc *RobotClient) ResourceByName(name resource.Name) (interface{}, bool) {
 	// TODO(maximpertsov): remove this switch statement after the V2 migration is done
 	switch name.Subtype {
+	case input.Subtype:
+		return &inputControllerClient{rc: rc, name: name.Name}, true
 	case motor.Subtype:
 		return &motorClient{rc: rc, name: name.Name}, true
 	default:
@@ -476,20 +478,6 @@ func (rc *RobotClient) Refresh(ctx context.Context) (err error) {
 		for name, sensorStatus := range status.Sensors {
 			rc.sensorNames = append(rc.sensorNames, name)
 			rc.sensorTypes[name] = sensor.Type(sensorStatus.Type)
-		}
-	}
-	rc.motorNames = nil
-	if len(status.Motors) != 0 {
-		rc.motorNames = make([]string, 0, len(status.Motors))
-		for name := range status.Motors {
-			rc.motorNames = append(rc.motorNames, name)
-		}
-	}
-	rc.inputControllerNames = nil
-	if len(status.InputControllers) != 0 {
-		rc.inputControllerNames = make([]string, 0, len(status.InputControllers))
-		for name := range status.InputControllers {
-			rc.inputControllerNames = append(rc.inputControllerNames, name)
 		}
 	}
 	rc.functionNames = nil

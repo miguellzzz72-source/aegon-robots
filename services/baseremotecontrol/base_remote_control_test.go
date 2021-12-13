@@ -7,8 +7,8 @@ import (
 	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/core/base"
+	"go.aegonrobots.com/core/component/input"
 	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/input"
 	"go.aegonrobots.com/core/rlog"
 	"go.aegonrobots.com/core/robots/fake"
 	"go.aegonrobots.com/core/testutils/inject"

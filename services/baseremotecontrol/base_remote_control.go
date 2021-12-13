@@ -9,8 +9,8 @@ import (
 	"github.com/mitchellh/mapstructure"
 
 	"go.aegonrobots.com/core/base"
+	"go.aegonrobots.com/core/component/input"
 	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/input"
 	"go.aegonrobots.com/core/registry"
 	"go.aegonrobots.com/core/robot"
 )

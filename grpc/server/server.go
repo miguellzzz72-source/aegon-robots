@@ -21,10 +21,10 @@ import (
 
 	"go.aegonrobots.com/core/action"
 	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/component/input"
 	"go.aegonrobots.com/core/component/motor"
 	functionrobot "go.aegonrobots.com/core/function/robot"
 	functionvm "go.aegonrobots.com/core/function/vm"
-	"go.aegonrobots.com/core/input"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/robot"
 	"go.aegonrobots.com/core/sensor/compass"
