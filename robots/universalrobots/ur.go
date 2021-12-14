@@ -18,7 +18,6 @@ import (
 
 	"go.aegonrobots.com/core/component/arm"
 	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/kinematics"
 	"go.aegonrobots.com/core/motionplan"
 	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
 	pb "go.aegonrobots.com/core/proto/api/component/v1"
@@ -215,7 +214,7 @@ func (ua *URArm) CurrentPosition(ctx context.Context) (*commonpb.Pose, error) {
 	if err != nil {
 		return nil, err
 	}
-	return kinematics.ComputePosition(ua.mp.Frame(), joints)
+	return motionplan.ComputePosition(ua.mp.Frame(), joints)
 }
 
 // MoveToPosition moves the arm to the specified cartesian position.

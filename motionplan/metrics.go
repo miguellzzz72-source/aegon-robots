@@ -1,4 +1,4 @@
-package kinematics
+package motionplan
 
 import (
 	spatial "go.aegonrobots.com/core/spatialmath"
