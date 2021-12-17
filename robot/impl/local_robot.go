@@ -20,6 +20,7 @@ import (
 	"go.aegonrobots.com/core/component/motor"
 	"go.aegonrobots.com/core/component/servo"
 	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/grpc/client"
 	"go.aegonrobots.com/core/metadata/service"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/referenceframe"
@@ -314,9 +315,9 @@ func (r *localRobot) Logger() golog.Logger {
 }
 
 // New returns a new robot with parts sourced from the given config.
-func New(ctx context.Context, cfg *config.Config, logger golog.Logger) (robot.LocalRobot, error) {
+func New(ctx context.Context, cfg *config.Config, logger golog.Logger, opts ...client.RobotClientOption) (robot.LocalRobot, error) {
 	r := &localRobot{
-		parts:  newRobotParts(logger),
+		parts:  newRobotParts(logger, opts...),
 		logger: logger,
 	}
 

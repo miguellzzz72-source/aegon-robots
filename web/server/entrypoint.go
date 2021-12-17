@@ -13,9 +13,10 @@ import (
 	"go.uber.org/multierr"
 
 	"go.aegonrobots.com/utils"
-	"go.aegonrobots.com/utils/rpc/dialer"
+	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/grpc/client"
 	"go.aegonrobots.com/core/metadata/service"
 	"go.aegonrobots.com/core/rlog"
 	"go.aegonrobots.com/core/robot"
@@ -308,18 +309,18 @@ func RunServer(ctx context.Context, args []string, logger golog.Logger) (err err
 func serveWeb(ctx context.Context, cfg *config.Config, argsParsed Arguments, logger golog.Logger) (err error) {
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
-	rpcDialer := dialer.NewCachedDialer()
+	rpcDialer := rpc.NewCachedDialer()
 	defer func() {
 		err = multierr.Combine(err, rpcDialer.Close())
 	}()
-	ctx = dialer.ContextWithDialer(ctx, rpcDialer)
+	ctx = rpc.ContextWithDialer(ctx, rpcDialer)
 
 	metadataSvc, err := service.New()
 	if err != nil {
 		return err
 	}
 	ctx = service.ContextWithService(ctx, metadataSvc)
-	myRobot, err := robotimpl.New(ctx, cfg, logger)
+	myRobot, err := robotimpl.New(ctx, cfg, logger, client.WithDialOptions(rpc.WithInsecure()))
 	if err != nil {
 		return err
 	}

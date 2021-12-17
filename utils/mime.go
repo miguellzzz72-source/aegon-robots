@@ -1,4 +1,4 @@
-package grpc
+package utils
 
 const (
 	// MimeTypeAegonBest is a hint that we should send whatever format is best for the type of image

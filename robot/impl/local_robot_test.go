@@ -11,12 +11,14 @@ import (
 	"github.com/go-errors/errors"
 
 	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/component/arm"
 	"go.aegonrobots.com/core/component/camera"
 	"go.aegonrobots.com/core/component/gripper"
 	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/core/grpc/client"
 	"go.aegonrobots.com/core/metadata/service"
 	pb "go.aegonrobots.com/core/proto/api/v1"
 	"go.aegonrobots.com/core/referenceframe"
@@ -73,7 +75,7 @@ func TestConfigRemote(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	ctx := service.ContextWithService(context.Background(), metadataSvc)
 
-	r, err := robotimpl.New(ctx, cfg, logger)
+	r, err := robotimpl.New(ctx, cfg, logger, client.WithDialOptions(rpc.WithInsecure()))
 	test.That(t, err, test.ShouldBeNil)
 	defer func() {
 		test.That(t, r.Close(), test.ShouldBeNil)
@@ -135,7 +137,7 @@ func TestConfigRemote(t *testing.T) {
 		},
 	}
 
-	r2, err := robotimpl.New(context.Background(), remoteConfig, logger)
+	r2, err := robotimpl.New(context.Background(), remoteConfig, logger, client.WithDialOptions(rpc.WithInsecure()))
 	test.That(t, err, test.ShouldBeNil)
 
 	status, err := r2.Status(context.Background())
