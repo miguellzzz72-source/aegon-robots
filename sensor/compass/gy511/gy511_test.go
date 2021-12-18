@@ -6,7 +6,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/serial"
 	"go.aegonrobots.com/core/testutils/inject"

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 
 	functionvm "go.aegonrobots.com/core/function/vm"

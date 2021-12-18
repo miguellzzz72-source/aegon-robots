@@ -4,7 +4,7 @@ import (
 	"context"
 	_ "embed" // used to import model frame
 
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/component/arm"
 	"go.aegonrobots.com/core/config"

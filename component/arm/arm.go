@@ -6,7 +6,7 @@ import (
 	"math"
 	"sync"
 
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 	aegnutils "go.aegonrobots.com/utils"
 
 	commonpb "go.aegonrobots.com/core/proto/api/common/v1"

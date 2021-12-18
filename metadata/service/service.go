@@ -5,7 +5,7 @@ import (
 	"context"
 	"sync"
 
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/resource"
 )

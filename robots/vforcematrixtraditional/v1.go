@@ -5,7 +5,7 @@ import (
 	"sync"
 
 	"github.com/edaniels/golog"
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/config"

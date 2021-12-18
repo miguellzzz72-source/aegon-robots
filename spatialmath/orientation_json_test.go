@@ -9,7 +9,7 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 	"gonum.org/v1/gonum/num/quat"
 )
 

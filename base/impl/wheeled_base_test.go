@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/component/motor"
 	"go.aegonrobots.com/core/component/motor/fake"

@@ -7,8 +7,8 @@ import (
 	"runtime"
 
 	"github.com/edaniels/golog"
-	"github.com/go-errors/errors"
 	"github.com/mitchellh/copystructure"
+	"github.com/pkg/errors"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/core/base"

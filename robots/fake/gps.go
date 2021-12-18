@@ -5,8 +5,8 @@ import (
 	"sync"
 
 	"github.com/edaniels/golog"
-	"github.com/go-errors/errors"
 	geo "github.com/kellydunn/golang-geo"
+	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/config"

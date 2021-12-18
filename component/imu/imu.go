@@ -6,7 +6,7 @@ import (
 	"context"
 	"sync"
 
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 	aegnutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/core/sensor"

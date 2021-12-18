@@ -4,7 +4,7 @@ import (
 	"context"
 	"sync"
 
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/sensor"
 	"go.aegonrobots.com/core/spatialmath"

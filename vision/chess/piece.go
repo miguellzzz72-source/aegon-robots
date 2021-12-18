@@ -1,7 +1,7 @@
 package chess
 
 import (
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/ml"
 	"go.aegonrobots.com/core/rimage"

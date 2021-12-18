@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/sensor/compass"
 	"go.aegonrobots.com/core/testutils/inject"

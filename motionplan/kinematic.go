@@ -8,7 +8,7 @@ import (
 	frame "go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/spatialmath"
 
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 	"gonum.org/v1/gonum/floats"
 	"gonum.org/v1/gonum/num/quat"
 )

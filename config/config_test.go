@@ -3,8 +3,8 @@ package config_test
 import (
 	"testing"
 
-	"github.com/go-errors/errors"
 	"github.com/mitchellh/mapstructure"
+	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 

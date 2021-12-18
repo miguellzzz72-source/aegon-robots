@@ -6,8 +6,8 @@ import (
 	"image/color"
 	"math"
 
-	"github.com/go-errors/errors"
 	"github.com/golang/geo/r3"
+	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/pointcloud"
 	"go.aegonrobots.com/core/rimage"

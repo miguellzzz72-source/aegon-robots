@@ -5,7 +5,7 @@ import (
 	_ "embed" // for embedding model file
 	"fmt"
 
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/component/gripper"
 	"go.aegonrobots.com/core/config"

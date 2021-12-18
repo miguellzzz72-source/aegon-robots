@@ -9,7 +9,7 @@ import (
 	"go.aegonrobots.com/core/robots/fake"
 
 	"github.com/edaniels/golog"
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 )
 

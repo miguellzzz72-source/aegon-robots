@@ -13,7 +13,7 @@ import (
 	"context"
 
 	"github.com/edaniels/golog"
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/component/servo"
 	"go.aegonrobots.com/core/config"

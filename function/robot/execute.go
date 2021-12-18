@@ -3,7 +3,7 @@ package functionrobot
 import (
 	"context"
 
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 
 	functionvm "go.aegonrobots.com/core/function/vm"
 	"go.aegonrobots.com/core/robot"

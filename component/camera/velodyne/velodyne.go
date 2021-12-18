@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/component/camera"
 	"go.aegonrobots.com/core/config"

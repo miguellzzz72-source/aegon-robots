@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/core/board"

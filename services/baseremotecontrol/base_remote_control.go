@@ -5,8 +5,8 @@ import (
 	"math"
 
 	"github.com/edaniels/golog"
-	"github.com/go-errors/errors"
 	"github.com/mitchellh/mapstructure"
+	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/component/input"

@@ -6,7 +6,7 @@ import (
 	"sort"
 
 	"github.com/edaniels/golog"
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/component/arm"
 	"go.aegonrobots.com/core/component/gantry"

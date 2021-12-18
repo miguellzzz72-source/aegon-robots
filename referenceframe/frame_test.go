@@ -10,8 +10,8 @@ import (
 	spatial "go.aegonrobots.com/core/spatialmath"
 	"go.aegonrobots.com/core/utils"
 
-	"github.com/go-errors/errors"
 	"github.com/golang/geo/r3"
+	"github.com/pkg/errors"
 )
 
 func TestStaticFrame(t *testing.T) {

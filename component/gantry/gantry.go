@@ -6,7 +6,7 @@ import (
 
 	aegnutils "go.aegonrobots.com/utils"
 
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/referenceframe"
 	"go.aegonrobots.com/core/resource"

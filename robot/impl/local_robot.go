@@ -34,7 +34,7 @@ import (
 	"go.aegonrobots.com/core/status"
 
 	"github.com/edaniels/golog"
-	"github.com/go-errors/errors"
+	"github.com/pkg/errors"
 
 	// Engines
 	_ "go.aegonrobots.com/core/function/vm/engines/javascript"
