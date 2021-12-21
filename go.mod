@@ -53,7 +53,7 @@ require (
 	go.uber.org/zap v1.19.1
 	go.aegonrobots.com/dynamixel v0.0.0-20210415184230-4a447af034c4
 	go.aegonrobots.com/test v1.1.0
-	go.aegonrobots.com/utils v0.0.3-0.20211220184046-7794ea22acbb
+	go.aegonrobots.com/utils v0.0.3-0.20211221034104-c27c3f208b73
 	goji.io v2.0.2+incompatible
 	golang.org/x/image v0.0.0-20211028202545-6944b10bf410
 	golang.org/x/tools v0.1.7
