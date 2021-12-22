@@ -13,7 +13,6 @@ import (
 
 	"go.aegonrobots.com/core/base"
 	"go.aegonrobots.com/core/board"
-	"go.aegonrobots.com/core/component/motor"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/resource"
 	"go.aegonrobots.com/core/robot"
@@ -30,9 +29,6 @@ type (
 
 	// A CreateBoard creates a board from a given config.
 	CreateBoard func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (board.Board, error)
-
-	// A CreateMotor creates a motor from a given config.
-	CreateMotor func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (motor.Motor, error)
 
 	// A CreateService creates a service from a given config.
 	CreateService func(ctx context.Context, r robot.Robot, config config.Service, logger golog.Logger) (interface{}, error)
@@ -60,12 +56,6 @@ type Sensor struct {
 type Board struct {
 	RegDebugInfo
 	Constructor CreateBoard
-}
-
-// Motor stores a Motor constructor function (mandatory)
-type Motor struct {
-	RegDebugInfo
-	Constructor CreateMotor
 }
 
 // Service stores a Service constructor (mandatory) and an attribute converter
