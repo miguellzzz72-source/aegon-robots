@@ -7,8 +7,8 @@ import (
 	"go.aegonrobots.com/utils/pexec"
 
 	"go.aegonrobots.com/core/base"
-	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/component/arm"
+	"go.aegonrobots.com/core/component/board"
 	"go.aegonrobots.com/core/component/camera"
 	"go.aegonrobots.com/core/component/gripper"
 	"go.aegonrobots.com/core/component/input"

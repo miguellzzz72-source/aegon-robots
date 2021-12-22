@@ -11,7 +11,7 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/testutils"
 
-	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/component/board"
 	"go.aegonrobots.com/core/component/motor"
 	"go.aegonrobots.com/core/config"
 )

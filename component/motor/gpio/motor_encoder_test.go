@@ -8,12 +8,12 @@ import (
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/testutils"
 
-	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/component/board"
+	fakeboard "go.aegonrobots.com/core/component/board/fake"
 	"go.aegonrobots.com/core/component/motor"
 	fakemotor "go.aegonrobots.com/core/component/motor/fake"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/rlog"
-	"go.aegonrobots.com/core/robots/fake"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
@@ -491,7 +491,7 @@ func TestWrapMotorWithEncoder(t *testing.T) {
 	})
 
 	t.Run("wrap motor with single encoder", func(t *testing.T) {
-		b, err := fake.NewBoard(context.Background(), config.Component{ConvertedAttributes: &board.Config{}}, rlog.Logger)
+		b, err := fakeboard.NewBoard(context.Background(), config.Component{ConvertedAttributes: &board.Config{}}, rlog.Logger)
 		test.That(t, err, test.ShouldBeNil)
 		real := &fakemotor.Motor{}
 		m, err := WrapMotorWithEncoder(
@@ -520,7 +520,7 @@ func TestWrapMotorWithEncoder(t *testing.T) {
 	})
 
 	t.Run("wrap motor with hall encoder", func(t *testing.T) {
-		b, err := fake.NewBoard(context.Background(), config.Component{ConvertedAttributes: &board.Config{}}, rlog.Logger)
+		b, err := fakeboard.NewBoard(context.Background(), config.Component{ConvertedAttributes: &board.Config{}}, rlog.Logger)
 		test.That(t, err, test.ShouldBeNil)
 		real := &fakemotor.Motor{}
 		m, err := WrapMotorWithEncoder(

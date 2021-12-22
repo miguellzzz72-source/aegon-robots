@@ -10,12 +10,13 @@ import (
 
 	"go.aegonrobots.com/utils/pexec"
 
-	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/component/board"
 	"go.aegonrobots.com/core/component/motor"
 	"go.aegonrobots.com/core/config"
 	functionvm "go.aegonrobots.com/core/function/vm"
 	"go.aegonrobots.com/core/testutils/inject"
 
+	_ "go.aegonrobots.com/core/component/board/fake" // board attribute converters
 	_ "go.aegonrobots.com/core/component/motor/fake" // motor attribute converters
 	_ "go.aegonrobots.com/core/robots/fake"          // attribute converters
 )

@@ -8,7 +8,7 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/component/board"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/testutils/inject"
 )

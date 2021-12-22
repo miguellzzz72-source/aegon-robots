@@ -13,8 +13,8 @@ import (
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/component/arm"
+	"go.aegonrobots.com/core/component/board"
 	"go.aegonrobots.com/core/component/camera"
 	"go.aegonrobots.com/core/component/gripper"
 	"go.aegonrobots.com/core/config"
@@ -294,14 +294,15 @@ func TestNewTeardown(t *testing.T) {
 
 	modelName := utils.RandomAlphaString(8)
 	var dummyBoard1 dummyBoard
-	registry.RegisterBoard(
+	registry.RegisterComponent(
+		board.Subtype,
 		modelName,
-		registry.Board{Constructor: func(
+		registry.Component{Constructor: func(
 			ctx context.Context,
 			r robot.Robot,
 			config config.Component,
 			logger golog.Logger,
-		) (board.Board, error) {
+		) (interface{}, error) {
 			return &dummyBoard1, nil
 		}})
 	registry.RegisterComponent(

@@ -7,7 +7,7 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/component/board"
 	"go.aegonrobots.com/core/component/motor"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/registry"

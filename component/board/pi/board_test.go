@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/component/board"
 	"go.aegonrobots.com/core/component/motor"
 	"go.aegonrobots.com/core/component/servo"
 	"go.aegonrobots.com/core/config"

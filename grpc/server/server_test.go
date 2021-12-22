@@ -12,7 +12,7 @@ import (
 
 	"go.aegonrobots.com/core/action"
 	"go.aegonrobots.com/core/base"
-	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/component/board"
 	"go.aegonrobots.com/core/component/input"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/grpc/client"

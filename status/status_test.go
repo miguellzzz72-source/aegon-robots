@@ -7,8 +7,9 @@ import (
 	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/core/base"
-	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/component/arm"
+	"go.aegonrobots.com/core/component/board"
+	fakeboard "go.aegonrobots.com/core/component/board/fake"
 	"go.aegonrobots.com/core/component/camera"
 	fakecamera "go.aegonrobots.com/core/component/camera/fake"
 	"go.aegonrobots.com/core/component/gripper"
@@ -90,7 +91,7 @@ func setupInjectRobotHelper(logger golog.Logger, withRemotes, refreshFail, isRem
 		return &fakecamera.Camera{Name: name}, true
 	}
 	injectRobot.BoardByNameFunc = func(name string) (board.Board, bool) {
-		return &fake.Board{Name: name}, true
+		return &fakeboard.Board{Name: name}, true
 	}
 	injectRobot.SensorByNameFunc = func(name string) (sensor.Sensor, bool) {
 		return &fake.Compass{Name: name}, true

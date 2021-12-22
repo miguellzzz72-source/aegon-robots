@@ -10,8 +10,8 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/board"
 	"go.aegonrobots.com/core/component/arm"
+	"go.aegonrobots.com/core/component/board"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/motionplan"
 	commonpb "go.aegonrobots.com/core/proto/api/common/v1"

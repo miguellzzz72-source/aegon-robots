@@ -9,7 +9,7 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/board"
+	"go.aegonrobots.com/core/component/board"
 	"go.aegonrobots.com/core/component/gripper"
 	"go.aegonrobots.com/core/config"
 	"go.aegonrobots.com/core/registry"
