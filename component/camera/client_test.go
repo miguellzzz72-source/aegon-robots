@@ -12,20 +12,20 @@ import (
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/core/component/camera"
-	"go.aegonrobots.com/core/pointcloud"
-	componentpb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/rimage"
-	"go.aegonrobots.com/core/subtype"
-	"go.aegonrobots.com/core/testutils"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/component/camera"
+	"go.aegonrobots.com/rdk/pointcloud"
+	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/subtype"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 	"google.golang.org/grpc"
 
-	aegngrpc "go.aegonrobots.com/core/grpc"
+	aegngrpc "go.aegonrobots.com/rdk/grpc"
 )
 
 func TestClient(t *testing.T) {

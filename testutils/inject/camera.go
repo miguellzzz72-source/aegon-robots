@@ -6,8 +6,8 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/component/camera"
-	"go.aegonrobots.com/core/pointcloud"
+	"go.aegonrobots.com/rdk/component/camera"
+	"go.aegonrobots.com/rdk/pointcloud"
 )
 
 // Camera is an injected camera.

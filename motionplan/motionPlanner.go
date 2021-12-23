@@ -9,10 +9,10 @@ import (
 	"github.com/golang/geo/r3"
 	"go.aegonrobots.com/utils"
 
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
-	frame "go.aegonrobots.com/core/referenceframe"
-	spatial "go.aegonrobots.com/core/spatialmath"
-	vutil "go.aegonrobots.com/core/utils"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	frame "go.aegonrobots.com/rdk/referenceframe"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	vutil "go.aegonrobots.com/rdk/utils"
 )
 
 // PlannerOptions are a set of options to be passed to a planner which will specify how to solve a motion planning problem

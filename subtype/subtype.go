@@ -4,7 +4,7 @@ package subtype
 import (
 	"sync"
 
-	"go.aegonrobots.com/core/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // Service defines an service that holds and replaces resources

@@ -6,5 +6,5 @@
 package pi
 
 import (
-	_ "go.aegonrobots.com/core/component/board/pi"
+	_ "go.aegonrobots.com/rdk/component/board/pi"
 )

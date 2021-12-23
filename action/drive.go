@@ -12,9 +12,9 @@ import (
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/artifact"
 
-	"go.aegonrobots.com/core/base"
-	"go.aegonrobots.com/core/rimage"
-	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/rdk/base"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 // init registers the RandomWalk action.

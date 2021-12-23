@@ -9,10 +9,10 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.aegonrobots.com/core/component/arm"
-	"go.aegonrobots.com/core/component/gantry"
-	pb "go.aegonrobots.com/core/proto/api/v1"
-	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/component/gantry"
+	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 // Create constructs a new up to date status from the given robot.

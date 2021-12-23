@@ -8,13 +8,13 @@ import (
 	geo "github.com/kellydunn/golang-geo"
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/base"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/sensor/gps"
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/base"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/sensor/gps"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func init() {

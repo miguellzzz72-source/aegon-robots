@@ -8,19 +8,19 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/component/arm"
-	"go.aegonrobots.com/core/component/board"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/metadata/service"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/robots/fake"
+	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/metadata/service"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robots/fake"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
-	coretestutils "go.aegonrobots.com/core/testutils"
+	coretestutils "go.aegonrobots.com/rdk/testutils"
 )
 
 func TestRobotReconfigure(t *testing.T) {

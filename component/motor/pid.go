@@ -8,7 +8,7 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/rdk/config"
 )
 
 // A PID represent a PID controller

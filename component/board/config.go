@@ -6,8 +6,8 @@ import (
 	"github.com/mitchellh/mapstructure"
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/config"
-	functionvm "go.aegonrobots.com/core/function/vm"
+	"go.aegonrobots.com/rdk/config"
+	functionvm "go.aegonrobots.com/rdk/function/vm"
 )
 
 // RegisterConfigAttributeConverter registers a board.Config converter.

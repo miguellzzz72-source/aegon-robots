@@ -10,12 +10,12 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/component/motor"
-	"go.aegonrobots.com/core/component/motor/gpio"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/component/motor"
+	"go.aegonrobots.com/rdk/component/motor/gpio"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // init registers an arduino motor.

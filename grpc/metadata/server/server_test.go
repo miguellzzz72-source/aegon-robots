@@ -4,11 +4,11 @@ import (
 	"context"
 	"testing"
 
-	"go.aegonrobots.com/core/component/arm"
-	"go.aegonrobots.com/core/grpc/metadata/server"
-	pb "go.aegonrobots.com/core/proto/api/service/v1"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/grpc/metadata/server"
+	pb "go.aegonrobots.com/rdk/proto/api/service/v1"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/testutils/inject"
 
 	"go.aegonrobots.com/test"
 )

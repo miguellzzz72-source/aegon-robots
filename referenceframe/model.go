@@ -7,7 +7,7 @@ import (
 	"math/rand"
 	"sync"
 
-	"go.aegonrobots.com/core/spatialmath"
+	"go.aegonrobots.com/rdk/spatialmath"
 
 	"go.uber.org/multierr"
 )

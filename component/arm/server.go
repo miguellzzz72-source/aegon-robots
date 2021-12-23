@@ -6,9 +6,9 @@ import (
 
 	"github.com/pkg/errors"
 
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/subtype"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/subtype"
 )
 
 // subtypeServer implements the contract from arm_subtype.proto

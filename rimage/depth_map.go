@@ -16,7 +16,7 @@ import (
 	"github.com/pkg/errors"
 	"go.uber.org/multierr"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // Depth TODO

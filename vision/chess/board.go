@@ -6,7 +6,7 @@ import (
 	"math"
 	"sort"
 
-	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/rdk/rimage"
 
 	"github.com/edaniels/golog"
 	"github.com/fogleman/gg"

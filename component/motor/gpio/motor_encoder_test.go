@@ -8,12 +8,12 @@ import (
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/testutils"
 
-	"go.aegonrobots.com/core/component/board"
-	fakeboard "go.aegonrobots.com/core/component/board/fake"
-	"go.aegonrobots.com/core/component/motor"
-	fakemotor "go.aegonrobots.com/core/component/motor/fake"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/rlog"
+	"go.aegonrobots.com/rdk/component/board"
+	fakeboard "go.aegonrobots.com/rdk/component/board/fake"
+	"go.aegonrobots.com/rdk/component/motor"
+	fakemotor "go.aegonrobots.com/rdk/component/motor/fake"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/rlog"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

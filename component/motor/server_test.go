@@ -8,12 +8,12 @@ import (
 	"go.aegonrobots.com/test"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.aegonrobots.com/core/component/motor"
-	"go.aegonrobots.com/core/config"
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/subtype"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/component/motor"
+	"go.aegonrobots.com/rdk/config"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/subtype"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func newServer() (pb.MotorServiceServer, *inject.Motor, *inject.Motor, error) {

@@ -10,7 +10,7 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // A ComponentType defines a type of component.

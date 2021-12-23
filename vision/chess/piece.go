@@ -3,8 +3,8 @@ package chess
 import (
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/ml"
-	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/rdk/ml"
+	"go.aegonrobots.com/rdk/rimage"
 )
 
 // The set of square colors.

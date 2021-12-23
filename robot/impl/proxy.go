@@ -9,12 +9,12 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/base"
-	"go.aegonrobots.com/core/rlog"
-	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/sensor/compass"
-	"go.aegonrobots.com/core/sensor/forcematrix"
-	"go.aegonrobots.com/core/sensor/gps"
+	"go.aegonrobots.com/rdk/base"
+	"go.aegonrobots.com/rdk/rlog"
+	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/sensor/compass"
+	"go.aegonrobots.com/rdk/sensor/forcematrix"
+	"go.aegonrobots.com/rdk/sensor/gps"
 )
 
 type proxyBase struct {

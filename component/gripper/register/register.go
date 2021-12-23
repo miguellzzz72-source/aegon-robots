@@ -8,20 +8,20 @@ import (
 
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/core/component/gripper"
-	componentpb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/subtype"
+	"go.aegonrobots.com/rdk/component/gripper"
+	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/subtype"
 
-	_ "go.aegonrobots.com/core/component/gripper/fake"         // for a gripper
-	_ "go.aegonrobots.com/core/component/gripper/robotiq"      // for a gripper
-	_ "go.aegonrobots.com/core/component/gripper/softrobotics" // for a gripper
-	_ "go.aegonrobots.com/core/component/gripper/vgripper/v1"  // for a gripper with a single force sensor cell
-	_ "go.aegonrobots.com/core/component/gripper/vgripper/v2"  // for a gripper with a force matrix
-	_ "go.aegonrobots.com/core/component/gripper/vx300s"       // for a gripper
-	_ "go.aegonrobots.com/core/component/gripper/wx250s"       // for a gripper
-	_ "go.aegonrobots.com/core/component/gripper/yahboom"      // for a gripper
+	_ "go.aegonrobots.com/rdk/component/gripper/fake"         // for a gripper
+	_ "go.aegonrobots.com/rdk/component/gripper/robotiq"      // for a gripper
+	_ "go.aegonrobots.com/rdk/component/gripper/softrobotics" // for a gripper
+	_ "go.aegonrobots.com/rdk/component/gripper/vgripper/v1"  // for a gripper with a single force sensor cell
+	_ "go.aegonrobots.com/rdk/component/gripper/vgripper/v2"  // for a gripper with a force matrix
+	_ "go.aegonrobots.com/rdk/component/gripper/vx300s"       // for a gripper
+	_ "go.aegonrobots.com/rdk/component/gripper/wx250s"       // for a gripper
+	_ "go.aegonrobots.com/rdk/component/gripper/yahboom"      // for a gripper
 )
 
 func init() {

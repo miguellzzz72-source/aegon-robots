@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/spatialmath"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/spatialmath"
 
 	"go.aegonrobots.com/test"
 )

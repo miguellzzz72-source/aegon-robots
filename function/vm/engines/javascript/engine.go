@@ -11,7 +11,7 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	functionvm "go.aegonrobots.com/core/function/vm"
+	functionvm "go.aegonrobots.com/rdk/function/vm"
 )
 
 //go:embed libquickjs.wasm

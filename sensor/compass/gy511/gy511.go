@@ -14,12 +14,12 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/sensor/compass"
-	"go.aegonrobots.com/core/serial"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/sensor/compass"
+	"go.aegonrobots.com/rdk/serial"
 
 	movingaverage "github.com/RobinUS2/golang-moving-average"
 	"github.com/edaniels/golog"

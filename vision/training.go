@@ -12,7 +12,7 @@ import (
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 
-	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/rdk/rimage"
 )
 
 // TrainingImage TODO

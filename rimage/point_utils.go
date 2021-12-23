@@ -4,7 +4,7 @@ import (
 	"image"
 	"math"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/utils"
 
 	"github.com/golang/geo/r2"
 	"github.com/pkg/errors"

@@ -10,8 +10,8 @@ import (
 
 	"google.golang.org/protobuf/types/known/structpb"
 
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/subtype"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/subtype"
 )
 
 type subtypeServer struct {

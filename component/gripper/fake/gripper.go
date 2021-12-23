@@ -6,11 +6,11 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/core/component/gripper"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/referenceframe"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/rdk/component/gripper"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 //go:embed gripper_model.json

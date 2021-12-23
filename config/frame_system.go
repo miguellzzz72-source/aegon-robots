@@ -1,10 +1,10 @@
 package config
 
 import (
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
-	pb "go.aegonrobots.com/core/proto/api/v1"
-	"go.aegonrobots.com/core/referenceframe"
-	"go.aegonrobots.com/core/spatialmath"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
 
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"

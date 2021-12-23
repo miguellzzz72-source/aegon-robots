@@ -9,8 +9,8 @@ import (
 
 	goutils "go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/sensor/compass"
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/sensor/compass"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // AugmentWithCompass augments the given base with the given compass in order

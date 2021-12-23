@@ -9,11 +9,11 @@ import (
 	"go.uber.org/multierr"
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/component/board"
-	"go.aegonrobots.com/core/config"
-	pb "go.aegonrobots.com/core/proto/api/v1"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/config"
+	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/robot"
 
 	"github.com/edaniels/golog"
 )

@@ -7,13 +7,13 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/component/arm"
-	"go.aegonrobots.com/core/component/gripper"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/resource"
-	robotimpl "go.aegonrobots.com/core/robot/impl"
-	"go.aegonrobots.com/core/services/objectmanipulation"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/component/gripper"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/resource"
+	robotimpl "go.aegonrobots.com/rdk/robot/impl"
+	"go.aegonrobots.com/rdk/services/objectmanipulation"
+	"go.aegonrobots.com/rdk/testutils/inject"
 
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"

@@ -6,7 +6,7 @@ package forcematrix
 import (
 	"context"
 
-	"go.aegonrobots.com/core/sensor"
+	"go.aegonrobots.com/rdk/sensor"
 )
 
 // The forcematrix sensor sub-type

@@ -13,13 +13,13 @@ import (
 	"github.com/pkg/errors"
 	"google.golang.org/genproto/googleapis/api/httpbody"
 
-	"go.aegonrobots.com/core/pointcloud"
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/rimage"
-	"go.aegonrobots.com/core/subtype"
-	"go.aegonrobots.com/core/utils"
-	"go.aegonrobots.com/core/vision/segmentation"
+	"go.aegonrobots.com/rdk/pointcloud"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/subtype"
+	"go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/vision/segmentation"
 )
 
 // subtypeServer implements the contract from camera.proto

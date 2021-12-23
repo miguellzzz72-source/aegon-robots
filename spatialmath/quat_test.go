@@ -8,7 +8,7 @@ import (
 
 	"gonum.org/v1/gonum/num/quat"
 
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 )
 
 func TestAngleAxisConversion1(t *testing.T) {

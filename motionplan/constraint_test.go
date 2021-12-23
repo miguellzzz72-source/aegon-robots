@@ -4,10 +4,10 @@ import (
 	"context"
 	"testing"
 
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
-	frame "go.aegonrobots.com/core/referenceframe"
-	spatial "go.aegonrobots.com/core/spatialmath"
-	vutils "go.aegonrobots.com/core/utils"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	frame "go.aegonrobots.com/rdk/referenceframe"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	vutils "go.aegonrobots.com/rdk/utils"
 
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"

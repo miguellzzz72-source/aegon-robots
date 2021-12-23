@@ -7,7 +7,7 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/ml"
+	"go.aegonrobots.com/rdk/ml"
 )
 
 // Game TODO

@@ -12,9 +12,9 @@ import (
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/utils"
 
-	pb "go.aegonrobots.com/core/proto/api/v1"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/rlog"
+	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rlog"
 )
 
 // SubtypeName is a constant that identifies the component resource subtype string "board"

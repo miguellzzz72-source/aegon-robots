@@ -6,12 +6,12 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/base"
-	"go.aegonrobots.com/core/component/input"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/rlog"
-	"go.aegonrobots.com/core/robots/fake"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/base"
+	"go.aegonrobots.com/rdk/component/input"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/rlog"
+	"go.aegonrobots.com/rdk/robots/fake"
+	"go.aegonrobots.com/rdk/testutils/inject"
 
 	"go.aegonrobots.com/test"
 )

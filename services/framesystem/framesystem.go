@@ -8,10 +8,10 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/referenceframe"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 // Type is the name of the type of service

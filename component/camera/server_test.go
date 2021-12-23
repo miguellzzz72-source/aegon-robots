@@ -10,12 +10,12 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/component/camera"
-	"go.aegonrobots.com/core/pointcloud"
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/subtype"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/component/camera"
+	"go.aegonrobots.com/rdk/pointcloud"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/subtype"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func newServer() (pb.CameraServiceServer, *inject.Camera, *inject.Camera, error) {

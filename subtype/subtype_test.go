@@ -5,8 +5,8 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/subtype"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/subtype"
 )
 
 func TestSubtypeService(t *testing.T) {

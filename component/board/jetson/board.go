@@ -10,12 +10,12 @@ import (
 	"github.com/pkg/errors"
 	"go.uber.org/multierr"
 
-	"go.aegonrobots.com/core/component/board"
-	"go.aegonrobots.com/core/config"
-	pb "go.aegonrobots.com/core/proto/api/v1"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/rlog"
-	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/config"
+	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/rlog"
+	"go.aegonrobots.com/rdk/robot"
 
 	"periph.io/x/conn/v3/gpio"
 	"periph.io/x/conn/v3/gpio/gpioreg"

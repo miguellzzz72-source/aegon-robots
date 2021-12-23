@@ -7,11 +7,11 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/component/motor"
-	"go.aegonrobots.com/core/component/motor/fake"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/rlog"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/component/motor"
+	"go.aegonrobots.com/rdk/component/motor/fake"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/rlog"
+	"go.aegonrobots.com/rdk/testutils/inject"
 
 	"go.aegonrobots.com/test"
 )

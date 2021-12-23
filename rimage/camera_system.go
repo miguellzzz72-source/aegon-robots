@@ -7,7 +7,7 @@ import (
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/pointcloud"
+	"go.aegonrobots.com/rdk/pointcloud"
 )
 
 // Aligner aligns a color and depth image together

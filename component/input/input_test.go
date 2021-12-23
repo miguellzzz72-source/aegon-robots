@@ -3,7 +3,7 @@ package input
 import (
 	"testing"
 
-	"go.aegonrobots.com/core/resource"
+	"go.aegonrobots.com/rdk/resource"
 
 	"go.aegonrobots.com/test"
 )

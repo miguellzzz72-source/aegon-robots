@@ -5,8 +5,8 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/sensor/compass"
+	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/sensor/compass"
 )
 
 // Compass is an injected compass.

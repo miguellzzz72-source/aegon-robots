@@ -3,9 +3,9 @@ package inject
 import (
 	"context"
 
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/referenceframe"
-	"go.aegonrobots.com/core/services/framesystem"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/services/framesystem"
 )
 
 // FrameSystemService is an injected FrameSystem service

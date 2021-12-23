@@ -3,7 +3,7 @@ package inject
 import (
 	"context"
 
-	"go.aegonrobots.com/core/sensor"
+	"go.aegonrobots.com/rdk/sensor"
 )
 
 // Sensor is an injected sensor.

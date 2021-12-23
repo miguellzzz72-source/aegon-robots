@@ -8,8 +8,8 @@ import (
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/pointcloud"
-	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/rimage"
 )
 
 // AlignImageWithDepth takes an unaligned ImageWithDepth and align it, returning a new ImageWithDepth.

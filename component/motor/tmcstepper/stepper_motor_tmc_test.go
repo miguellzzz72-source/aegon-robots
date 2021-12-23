@@ -6,13 +6,13 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/component/board"
-	fakeboard "go.aegonrobots.com/core/component/board/fake"
-	"go.aegonrobots.com/core/component/motor"
-	"go.aegonrobots.com/core/component/motor/tmcstepper"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/component/board"
+	fakeboard "go.aegonrobots.com/rdk/component/board/fake"
+	"go.aegonrobots.com/rdk/component/motor"
+	"go.aegonrobots.com/rdk/component/motor/tmcstepper"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/testutils/inject"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

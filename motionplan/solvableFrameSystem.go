@@ -9,8 +9,8 @@ import (
 
 	"github.com/edaniels/golog"
 
-	frame "go.aegonrobots.com/core/referenceframe"
-	spatial "go.aegonrobots.com/core/spatialmath"
+	frame "go.aegonrobots.com/rdk/referenceframe"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
 )
 
 // SolvableFrameSystem wraps a FrameSystem to allow solving between frames of the frame system.

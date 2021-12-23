@@ -6,8 +6,8 @@ import (
 
 	"github.com/golang/geo/r3"
 
-	frame "go.aegonrobots.com/core/referenceframe"
-	spatial "go.aegonrobots.com/core/spatialmath"
+	frame "go.aegonrobots.com/rdk/referenceframe"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
 )
 
 // ConstraintInput contains all the information a constraint needs to determine validity for a movement.

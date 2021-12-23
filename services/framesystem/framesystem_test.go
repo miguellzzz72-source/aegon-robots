@@ -6,9 +6,9 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/services/framesystem"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/services/framesystem"
+	"go.aegonrobots.com/rdk/testutils/inject"
 
 	"github.com/edaniels/golog"
 )

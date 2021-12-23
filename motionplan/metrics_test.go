@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	spatial "go.aegonrobots.com/core/spatialmath"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
 
 	"github.com/golang/geo/r3"
 	"go.aegonrobots.com/test"

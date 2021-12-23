@@ -3,8 +3,8 @@ package config
 import (
 	"encoding/json"
 
-	ref "go.aegonrobots.com/core/referenceframe"
-	spatial "go.aegonrobots.com/core/spatialmath"
+	ref "go.aegonrobots.com/rdk/referenceframe"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
 
 	"github.com/golang/geo/r3"
 )

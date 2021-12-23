@@ -11,11 +11,11 @@ import (
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/core/grpc"
-	"go.aegonrobots.com/core/pointcloud"
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/rimage"
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/pointcloud"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // serviceClient is a client satisfies the camera.proto contract.

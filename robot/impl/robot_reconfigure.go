@@ -6,9 +6,9 @@ import (
 	"github.com/pkg/errors"
 	"go.uber.org/multierr"
 
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/metadata/service"
-	"go.aegonrobots.com/core/resource"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/metadata/service"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // Reconfigure will safely reconfigure a robot based on the given config. It will make

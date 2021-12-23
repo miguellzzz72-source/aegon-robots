@@ -7,8 +7,8 @@ import (
 	"github.com/erh/scheme"
 	"github.com/pkg/errors"
 
-	functionvm "go.aegonrobots.com/core/function/vm"
-	"go.aegonrobots.com/core/utils"
+	functionvm "go.aegonrobots.com/rdk/function/vm"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // ServoRollingAverageWindow is how many entries to average over for

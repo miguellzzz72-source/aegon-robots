@@ -8,12 +8,12 @@ import (
 	"testing"
 	"time"
 
-	"go.aegonrobots.com/core/component/board"
-	"go.aegonrobots.com/core/component/motor"
-	"go.aegonrobots.com/core/component/servo"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/motor"
+	"go.aegonrobots.com/rdk/component/servo"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/robot"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

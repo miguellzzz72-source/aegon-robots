@@ -6,8 +6,8 @@ import (
 	"github.com/google/uuid"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/component/arm"
-	"go.aegonrobots.com/core/resource"
+	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 func TestResourceType(t *testing.T) {

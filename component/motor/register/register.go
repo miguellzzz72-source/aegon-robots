@@ -7,18 +7,18 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/core/component/motor"
-	componentpb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/subtype"
+	"go.aegonrobots.com/rdk/component/motor"
+	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/subtype"
 
 	// all motor implementations should be imported here for
 	// registration availability
-	_ "go.aegonrobots.com/core/component/motor/fake"        // fake motor
-	_ "go.aegonrobots.com/core/component/motor/gpio"        // pi motor
-	_ "go.aegonrobots.com/core/component/motor/gpiostepper" // pi stepper motor
-	_ "go.aegonrobots.com/core/component/motor/tmcstepper"  // tmc stepper motor
+	_ "go.aegonrobots.com/rdk/component/motor/fake"        // fake motor
+	_ "go.aegonrobots.com/rdk/component/motor/gpio"        // pi motor
+	_ "go.aegonrobots.com/rdk/component/motor/gpiostepper" // pi stepper motor
+	_ "go.aegonrobots.com/rdk/component/motor/tmcstepper"  // tmc stepper motor
 )
 
 func init() {

@@ -6,10 +6,10 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/component/input"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/rdk/component/input"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/robot"
 
 	"github.com/edaniels/golog"
 	"github.com/mitchellh/mapstructure"

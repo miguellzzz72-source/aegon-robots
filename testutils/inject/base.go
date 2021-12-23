@@ -5,7 +5,7 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/base"
+	"go.aegonrobots.com/rdk/base"
 )
 
 // Base is an injected base.

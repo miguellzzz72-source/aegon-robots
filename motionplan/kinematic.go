@@ -3,10 +3,10 @@ package motionplan
 import (
 	"math"
 
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
-	frame "go.aegonrobots.com/core/referenceframe"
-	"go.aegonrobots.com/core/spatialmath"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	frame "go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
 
 	"github.com/pkg/errors"
 	"gonum.org/v1/gonum/floats"

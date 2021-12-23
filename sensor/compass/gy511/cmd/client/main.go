@@ -11,8 +11,8 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/sensor/compass/gy511"
-	"go.aegonrobots.com/core/serial"
+	"go.aegonrobots.com/rdk/sensor/compass/gy511"
+	"go.aegonrobots.com/rdk/serial"
 
 	"go.uber.org/multierr"
 )

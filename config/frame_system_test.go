@@ -6,10 +6,10 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	pb "go.aegonrobots.com/core/proto/api/v1"
-	"go.aegonrobots.com/core/referenceframe"
-	spatial "go.aegonrobots.com/core/spatialmath"
-	coreutils "go.aegonrobots.com/core/utils"
+	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	"go.aegonrobots.com/rdk/referenceframe"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	coreutils "go.aegonrobots.com/rdk/utils"
 
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"

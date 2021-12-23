@@ -10,8 +10,8 @@ import (
 
 	"github.com/edaniels/golog"
 
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
-	frame "go.aegonrobots.com/core/referenceframe"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	frame "go.aegonrobots.com/rdk/referenceframe"
 
 	"go.aegonrobots.com/utils"
 )

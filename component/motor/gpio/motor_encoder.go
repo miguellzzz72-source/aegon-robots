@@ -10,9 +10,9 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/component/board"
-	"go.aegonrobots.com/core/component/motor"
-	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/motor"
+	"go.aegonrobots.com/rdk/config"
 
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"

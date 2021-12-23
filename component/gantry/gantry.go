@@ -8,9 +8,9 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/referenceframe"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/rlog"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rlog"
 )
 
 // SubtypeName is a constant that identifies the component resource subtype string "gantry"

@@ -7,12 +7,12 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/core/component/camera"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/pointcloud"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/rimage"
-	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/rdk/component/camera"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {

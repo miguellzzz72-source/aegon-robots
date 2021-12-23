@@ -5,8 +5,8 @@ import (
 
 	"github.com/pkg/errors"
 
-	functionvm "go.aegonrobots.com/core/function/vm"
-	"go.aegonrobots.com/core/robot"
+	functionvm "go.aegonrobots.com/rdk/function/vm"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 // ExecutionResult is the result of executing a particular piece of code.

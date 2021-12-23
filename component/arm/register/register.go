@@ -8,11 +8,11 @@ import (
 
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/core/component/arm"
-	componentpb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/subtype"
+	"go.aegonrobots.com/rdk/component/arm"
+	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/subtype"
 )
 
 func init() {

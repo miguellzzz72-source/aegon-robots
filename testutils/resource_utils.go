@@ -1,7 +1,7 @@
 package testutils
 
 import (
-	"go.aegonrobots.com/core/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // NewResourceNameSet returns a flattened set of name strings from

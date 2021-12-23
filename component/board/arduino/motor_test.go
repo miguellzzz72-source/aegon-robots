@@ -6,11 +6,11 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/core/component/board"
-	"go.aegonrobots.com/core/component/motor"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/motor"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/testutils/inject"
 
 	"go.aegonrobots.com/test"
 )

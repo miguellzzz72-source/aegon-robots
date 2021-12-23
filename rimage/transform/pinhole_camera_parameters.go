@@ -11,9 +11,9 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/pointcloud"
-	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/rimage"
 
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"

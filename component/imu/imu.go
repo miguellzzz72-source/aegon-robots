@@ -9,11 +9,11 @@ import (
 	"github.com/pkg/errors"
 	aegnutils "go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/spatialmath"
+	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/spatialmath"
 
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/rlog"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rlog"
 )
 
 // SubtypeName is a constant that identifies the component resource subtype string "imu"

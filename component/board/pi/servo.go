@@ -15,11 +15,11 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/component/servo"
-	"go.aegonrobots.com/core/config"
-	piutils "go.aegonrobots.com/core/lib/pi"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/rdk/component/servo"
+	"go.aegonrobots.com/rdk/config"
+	piutils "go.aegonrobots.com/rdk/lib/pi"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 // init registers a pi servo based on pigpio.

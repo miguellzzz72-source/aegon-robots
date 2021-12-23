@@ -6,7 +6,7 @@ import (
 
 	"github.com/pkg/errors"
 
-	pb "go.aegonrobots.com/core/proto/api/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/v1"
 )
 
 // CreateStatus constructs a new up to date status from the given board.

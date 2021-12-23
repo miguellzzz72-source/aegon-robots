@@ -5,7 +5,7 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/component/gantry"
+	"go.aegonrobots.com/rdk/component/gantry"
 )
 
 // Gantry is an injected gantry.

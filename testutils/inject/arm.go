@@ -5,9 +5,9 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/component/arm"
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/component/arm"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
 )
 
 // Arm is an injected arm.

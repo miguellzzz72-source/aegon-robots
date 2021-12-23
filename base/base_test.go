@@ -6,8 +6,8 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/base"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/base"
+	"go.aegonrobots.com/rdk/testutils/inject"
 
 	"go.aegonrobots.com/test"
 )

@@ -24,7 +24,7 @@ import (
 	"go.aegonrobots.com/utils/artifact"
 	"go.aegonrobots.com/utils/testutils"
 
-	"go.aegonrobots.com/core/pointcloud"
+	"go.aegonrobots.com/rdk/pointcloud"
 )
 
 //go:embed test_helper.html

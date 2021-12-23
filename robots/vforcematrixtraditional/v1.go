@@ -7,13 +7,13 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/component/board"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/sensor/forcematrix"
-	"go.aegonrobots.com/core/slipdetection"
+	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/sensor/forcematrix"
+	"go.aegonrobots.com/rdk/slipdetection"
 )
 
 // ModelName is used to register the sensor to a model name.

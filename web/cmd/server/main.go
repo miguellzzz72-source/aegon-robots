@@ -7,7 +7,7 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/core/web/server"
+	"go.aegonrobots.com/rdk/web/server"
 )
 
 var logger = golog.NewDevelopmentLogger("robot_server")

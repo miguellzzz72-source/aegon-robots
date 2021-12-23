@@ -5,7 +5,7 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	pc "go.aegonrobots.com/core/pointcloud"
+	pc "go.aegonrobots.com/rdk/pointcloud"
 )
 
 func createPointClouds(t *testing.T) *Segments {

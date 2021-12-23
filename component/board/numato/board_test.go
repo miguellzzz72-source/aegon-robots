@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"go.aegonrobots.com/core/component/board"
+	"go.aegonrobots.com/rdk/component/board"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

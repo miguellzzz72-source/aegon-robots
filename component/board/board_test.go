@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	pb "go.aegonrobots.com/core/proto/api/v1"
-	"go.aegonrobots.com/core/resource"
+	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	"go.aegonrobots.com/rdk/resource"
 
 	"go.aegonrobots.com/test"
 )

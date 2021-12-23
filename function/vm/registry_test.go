@@ -7,8 +7,8 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 
-	functionvm "go.aegonrobots.com/core/function/vm"
-	"go.aegonrobots.com/core/testutils/inject"
+	functionvm "go.aegonrobots.com/rdk/function/vm"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestRegistryRegisterEngine(t *testing.T) {

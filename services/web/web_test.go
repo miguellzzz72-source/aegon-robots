@@ -10,18 +10,18 @@ import (
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/core/component/arm"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/grpc"
-	"go.aegonrobots.com/core/grpc/client"
-	"go.aegonrobots.com/core/metadata/service"
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
-	pb "go.aegonrobots.com/core/proto/api/v1"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/grpc/client"
+	"go.aegonrobots.com/rdk/metadata/service"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/testutils/inject"
 
-	_ "go.aegonrobots.com/core/component/arm/register"
+	_ "go.aegonrobots.com/rdk/component/arm/register"
 )
 
 var resources = []resource.Name{resource.NewName(resource.Namespace("acme"), resource.ResourceTypeComponent, arm.SubtypeName, "arm1")}

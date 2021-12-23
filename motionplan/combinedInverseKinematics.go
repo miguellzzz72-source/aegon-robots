@@ -6,8 +6,8 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	frame "go.aegonrobots.com/core/referenceframe"
-	"go.aegonrobots.com/core/spatialmath"
+	frame "go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
 
 	"github.com/edaniels/golog"
 	"go.uber.org/multierr"

@@ -23,14 +23,14 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/component/board"
-	"go.aegonrobots.com/core/config"
-	piutils "go.aegonrobots.com/core/lib/pi"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/rlog"
-	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/config"
+	piutils "go.aegonrobots.com/rdk/lib/pi"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/rlog"
+	"go.aegonrobots.com/rdk/robot"
 
-	pb "go.aegonrobots.com/core/proto/api/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/v1"
 )
 
 const modelName = "pi"

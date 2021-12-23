@@ -8,8 +8,8 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/serial"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/serial"
+	"go.aegonrobots.com/rdk/testutils/inject"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

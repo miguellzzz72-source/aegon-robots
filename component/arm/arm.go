@@ -9,12 +9,12 @@ import (
 	"github.com/pkg/errors"
 	aegnutils "go.aegonrobots.com/utils"
 
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/referenceframe"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/rlog"
-	"go.aegonrobots.com/core/utils"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rlog"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // SubtypeName is a constant that identifies the component resource subtype string "arm"

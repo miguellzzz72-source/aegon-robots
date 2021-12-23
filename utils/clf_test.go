@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/utils"
 
 	"go.aegonrobots.com/utils/artifact"
 

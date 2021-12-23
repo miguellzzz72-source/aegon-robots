@@ -11,9 +11,9 @@ import (
 
 	"go.aegonrobots.com/utils/testutils"
 
-	"go.aegonrobots.com/core/sensor/compass/gy511"
-	"go.aegonrobots.com/core/serial"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/sensor/compass/gy511"
+	"go.aegonrobots.com/rdk/serial"
+	"go.aegonrobots.com/rdk/testutils/inject"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

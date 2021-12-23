@@ -8,8 +8,8 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/rimage"
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func init() {

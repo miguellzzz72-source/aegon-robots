@@ -6,7 +6,7 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/utils"
 
 	"gonum.org/v1/gonum/num/quat"
 )

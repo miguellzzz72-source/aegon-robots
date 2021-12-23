@@ -5,9 +5,9 @@ import (
 	"image"
 	"testing"
 
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/rimage"
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/utils"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

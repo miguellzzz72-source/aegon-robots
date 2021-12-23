@@ -8,14 +8,14 @@ import (
 
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/core/component/gantry"
-	componentpb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/subtype"
+	"go.aegonrobots.com/rdk/component/gantry"
+	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/subtype"
 
-	_ "go.aegonrobots.com/core/component/gantry/fake"   // for gantry
-	_ "go.aegonrobots.com/core/component/gantry/simple" // for gantry
+	_ "go.aegonrobots.com/rdk/component/gantry/fake"   // for gantry
+	_ "go.aegonrobots.com/rdk/component/gantry/simple" // for gantry
 )
 
 func init() {

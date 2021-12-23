@@ -12,7 +12,7 @@ import (
 
 	goutils "go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 var errStopReading = errors.New("stop reading")

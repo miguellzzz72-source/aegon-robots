@@ -6,7 +6,7 @@ package gamepad
 import (
 	"github.com/aegonrobotics/evdev"
 
-	"go.aegonrobots.com/core/component/input"
+	"go.aegonrobots.com/rdk/component/input"
 )
 
 // GamepadMappings contains all the axes/button translations for each model

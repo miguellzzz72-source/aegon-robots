@@ -8,9 +8,9 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
-	componentpb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/referenceframe"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 func TestJointConfig(t *testing.T) {

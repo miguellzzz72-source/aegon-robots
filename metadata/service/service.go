@@ -7,7 +7,7 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // SubtypeName is a constant that identifies the component resource subtype

@@ -5,8 +5,8 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/component/board"
-	pb "go.aegonrobots.com/core/proto/api/v1"
+	"go.aegonrobots.com/rdk/component/board"
+	pb "go.aegonrobots.com/rdk/proto/api/v1"
 )
 
 // Board is an injected board.

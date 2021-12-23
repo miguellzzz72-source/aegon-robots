@@ -5,7 +5,7 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/component/gripper"
+	"go.aegonrobots.com/rdk/component/gripper"
 )
 
 // Gripper is an injected gripper.

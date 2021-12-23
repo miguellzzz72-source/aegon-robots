@@ -7,7 +7,7 @@ import (
 
 	geo "github.com/kellydunn/golang-geo"
 
-	"go.aegonrobots.com/core/sensor"
+	"go.aegonrobots.com/rdk/sensor"
 )
 
 // The known GPS types.

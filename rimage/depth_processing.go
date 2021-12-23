@@ -6,7 +6,7 @@ import (
 	"image/color"
 	"math"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/utils"
 
 	"github.com/golang/geo/r2"
 )

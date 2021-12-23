@@ -6,9 +6,9 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/component/board"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/rlog"
+	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/rlog"
 )
 
 func TestFakeBoard(t *testing.T) {

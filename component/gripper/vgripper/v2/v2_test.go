@@ -8,11 +8,11 @@ import (
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/component/board"
-	"go.aegonrobots.com/core/component/motor"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/motor"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func createWorkingMotor() *inject.Motor {

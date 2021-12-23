@@ -9,8 +9,8 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/core/rimage"
-	"go.aegonrobots.com/core/rimage/transform"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage/transform"
 )
 
 var logger = golog.NewDevelopmentLogger("rimage_both")

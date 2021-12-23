@@ -8,7 +8,7 @@ import (
 	"github.com/muesli/clusters"
 	"github.com/muesli/kmeans"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // FillDepthMap finds regions of connected missing data, and for those below a certain size, fills them in with

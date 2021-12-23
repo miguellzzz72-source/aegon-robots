@@ -1,4 +1,4 @@
-module go.aegonrobots.com/core
+module go.aegonrobots.com/rdk
 
 go 1.17
 

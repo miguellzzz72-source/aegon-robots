@@ -1,7 +1,7 @@
 package inject
 
 import (
-	"go.aegonrobots.com/core/component/board"
+	"go.aegonrobots.com/rdk/component/board"
 )
 
 // SPI is an injected SPI.

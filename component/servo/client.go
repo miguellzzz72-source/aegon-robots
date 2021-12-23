@@ -7,8 +7,8 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/core/grpc"
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/grpc"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
 )
 
 // serviceClient is a client that satisfies the servo.proto contract

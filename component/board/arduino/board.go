@@ -15,12 +15,12 @@ import (
 	"github.com/pkg/errors"
 	"go.uber.org/multierr"
 
-	"go.aegonrobots.com/core/component/board"
-	"go.aegonrobots.com/core/config"
-	pb "go.aegonrobots.com/core/proto/api/v1"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/serial"
+	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/config"
+	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/serial"
 )
 
 const modelName = "arduino"

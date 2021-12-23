@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	fakeboard "go.aegonrobots.com/core/component/board/fake"
-	"go.aegonrobots.com/core/component/motor"
+	fakeboard "go.aegonrobots.com/rdk/component/board/fake"
+	"go.aegonrobots.com/rdk/component/motor"
 
 	"github.com/edaniels/golog"
 

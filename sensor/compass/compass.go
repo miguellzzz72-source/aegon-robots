@@ -5,8 +5,8 @@ package compass
 import (
 	"context"
 
-	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // The known compass types.

@@ -13,12 +13,12 @@ import (
 	"go.aegonrobots.com/test"
 	"google.golang.org/grpc"
 
-	"go.aegonrobots.com/core/component/servo"
-	aegngrpc "go.aegonrobots.com/core/grpc"
-	componentpb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/subtype"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/component/servo"
+	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/subtype"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestClient(t *testing.T) {

@@ -6,7 +6,7 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/rdk/rimage"
 )
 
 // TODO

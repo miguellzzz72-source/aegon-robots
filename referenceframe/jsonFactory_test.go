@@ -6,7 +6,7 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // Tests that yml files are properly parsed and correctly loaded into the model

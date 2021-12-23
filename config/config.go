@@ -11,7 +11,7 @@ import (
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/pexec"
 
-	functionvm "go.aegonrobots.com/core/function/vm"
+	functionvm "go.aegonrobots.com/rdk/function/vm"
 )
 
 // SortComponents sorts list of components topologically based off what other components they depend on.

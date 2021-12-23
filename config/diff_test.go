@@ -7,12 +7,12 @@ import (
 
 	"go.aegonrobots.com/utils/pexec"
 
-	"go.aegonrobots.com/core/component/board"
-	"go.aegonrobots.com/core/config"
-	functionvm "go.aegonrobots.com/core/function/vm"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/config"
+	functionvm "go.aegonrobots.com/rdk/function/vm"
+	"go.aegonrobots.com/rdk/testutils/inject"
 
-	_ "go.aegonrobots.com/core/robots/fake" // attr converters
+	_ "go.aegonrobots.com/rdk/robots/fake" // attr converters
 )
 
 func init() {

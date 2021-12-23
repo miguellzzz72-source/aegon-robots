@@ -11,12 +11,12 @@ import (
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/core/base"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/subtype"
+	"go.aegonrobots.com/rdk/base"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/subtype"
 )
 
 type (

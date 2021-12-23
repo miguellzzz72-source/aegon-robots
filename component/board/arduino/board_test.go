@@ -11,9 +11,9 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/testutils"
 
-	"go.aegonrobots.com/core/component/board"
-	"go.aegonrobots.com/core/component/motor"
-	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/motor"
+	"go.aegonrobots.com/rdk/config"
 )
 
 func TestArduinoPWM(t *testing.T) {

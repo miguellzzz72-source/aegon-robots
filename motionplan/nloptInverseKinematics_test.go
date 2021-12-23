@@ -4,10 +4,10 @@ import (
 	"context"
 	"testing"
 
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
-	frame "go.aegonrobots.com/core/referenceframe"
-	"go.aegonrobots.com/core/utils"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	frame "go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/utils"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"

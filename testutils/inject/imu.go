@@ -5,10 +5,10 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/spatialmath"
+	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/spatialmath"
 
-	"go.aegonrobots.com/core/component/imu"
+	"go.aegonrobots.com/rdk/component/imu"
 )
 
 // IMU is an injected IMU.

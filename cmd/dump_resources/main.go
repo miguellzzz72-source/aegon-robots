@@ -10,12 +10,12 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/resource"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 
 	// trigger registrations
-	_ "go.aegonrobots.com/core/robot/impl"
+	_ "go.aegonrobots.com/rdk/robot/impl"
 )
 
 var logger = golog.NewDevelopmentLogger("dump_resources")

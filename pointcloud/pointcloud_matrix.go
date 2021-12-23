@@ -1,7 +1,7 @@
 package pointcloud
 
 import (
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/utils"
 
 	"gonum.org/v1/gonum/mat"
 )

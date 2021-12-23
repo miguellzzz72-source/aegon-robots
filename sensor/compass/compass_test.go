@@ -6,8 +6,8 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/sensor/compass"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/sensor/compass"
+	"go.aegonrobots.com/rdk/testutils/inject"
 
 	"go.aegonrobots.com/test"
 )

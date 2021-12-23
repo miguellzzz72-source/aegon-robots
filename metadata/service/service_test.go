@@ -6,9 +6,9 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/component/arm"
-	"go.aegonrobots.com/core/metadata/service"
-	"go.aegonrobots.com/core/resource"
+	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/metadata/service"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 func TestAdd(t *testing.T) {

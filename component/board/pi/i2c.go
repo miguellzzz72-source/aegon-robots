@@ -14,7 +14,7 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/component/board"
+	"go.aegonrobots.com/rdk/component/board"
 )
 
 type piPigpioI2C struct {

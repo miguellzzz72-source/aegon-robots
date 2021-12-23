@@ -6,8 +6,8 @@ import (
 
 	"github.com/pkg/errors"
 
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/subtype"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/subtype"
 )
 
 // subtypeServer implements the contract from gripper.proto

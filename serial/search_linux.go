@@ -10,7 +10,7 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/usb"
+	"go.aegonrobots.com/rdk/usb"
 )
 
 func searchUSB(filter SearchFilter) []Description {

@@ -5,9 +5,9 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/component/arm"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/resource"
+	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/resource"
 
 	"go.aegonrobots.com/test"
 )

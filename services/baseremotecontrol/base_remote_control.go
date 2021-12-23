@@ -8,11 +8,11 @@ import (
 	"github.com/mitchellh/mapstructure"
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/base"
-	"go.aegonrobots.com/core/component/input"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/rdk/base"
+	"go.aegonrobots.com/rdk/component/input"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 // Type is the type of service, set of implmented control modes and maxSpeed and maxAngle parameters

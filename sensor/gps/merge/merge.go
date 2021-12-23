@@ -9,11 +9,11 @@ import (
 	geo "github.com/kellydunn/golang-geo"
 	"go.uber.org/multierr"
 
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/sensor/gps"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/sensor/gps"
 )
 
 // ModelName is the name of th merge model for gps

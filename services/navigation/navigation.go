@@ -14,11 +14,11 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/base"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/sensor/gps"
+	"go.aegonrobots.com/rdk/base"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/sensor/gps"
 )
 
 func init() {

@@ -3,8 +3,8 @@ package transform
 import (
 	"image"
 
-	"go.aegonrobots.com/core/pointcloud"
-	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/rimage"
 
 	"github.com/golang/geo/r2"
 	"github.com/golang/geo/r3"

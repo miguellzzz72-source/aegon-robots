@@ -1,8 +1,8 @@
 package inject
 
 import (
-	"go.aegonrobots.com/core/metadata/service"
-	"go.aegonrobots.com/core/resource"
+	"go.aegonrobots.com/rdk/metadata/service"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // Metadata is an injected metadata.

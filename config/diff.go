@@ -8,7 +8,7 @@ import (
 
 	"go.aegonrobots.com/utils/pexec"
 
-	functionvm "go.aegonrobots.com/core/function/vm"
+	functionvm "go.aegonrobots.com/rdk/function/vm"
 
 	"github.com/sergi/go-diff/diffmatchpatch"
 )

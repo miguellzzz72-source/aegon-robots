@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"image"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // resource and tutorial on mathematical morphology:

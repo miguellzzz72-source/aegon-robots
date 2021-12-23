@@ -6,9 +6,9 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
-	spatial "go.aegonrobots.com/core/spatialmath"
-	"go.aegonrobots.com/core/utils"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"

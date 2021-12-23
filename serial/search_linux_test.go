@@ -9,7 +9,7 @@ import (
 
 	"go.aegonrobots.com/utils/testutils"
 
-	"go.aegonrobots.com/core/usb"
+	"go.aegonrobots.com/rdk/usb"
 
 	"go.aegonrobots.com/test"
 )

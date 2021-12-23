@@ -14,11 +14,11 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/motionplan"
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
-	frame "go.aegonrobots.com/core/referenceframe"
-	"go.aegonrobots.com/core/spatialmath"
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/motionplan"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	frame "go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestUR5eForwardKinementsSVAvsDH(t *testing.T) {

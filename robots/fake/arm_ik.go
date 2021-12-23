@@ -6,14 +6,14 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/component/arm"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/motionplan"
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
-	frame "go.aegonrobots.com/core/referenceframe"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/robot"
+	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/motionplan"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	frame "go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/robot"
 
 	"github.com/edaniels/golog"
 )

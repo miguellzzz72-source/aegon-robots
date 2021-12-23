@@ -8,7 +8,7 @@ import (
 	"gonum.org/v1/gonum/num/dualquat"
 	"gonum.org/v1/gonum/num/quat"
 
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 )
 
 const radToDeg = 180 / math.Pi

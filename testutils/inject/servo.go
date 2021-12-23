@@ -3,7 +3,7 @@ package inject
 import (
 	"context"
 
-	"go.aegonrobots.com/core/component/servo"
+	"go.aegonrobots.com/rdk/component/servo"
 )
 
 // Servo is an injected servo.

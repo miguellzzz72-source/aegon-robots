@@ -18,13 +18,13 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/component/board"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/serial"
+	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/serial"
 
-	pb "go.aegonrobots.com/core/proto/api/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/v1"
 
 	"github.com/edaniels/golog"
 	goserial "github.com/jacobsa/go-serial/serial"

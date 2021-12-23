@@ -4,8 +4,8 @@ package server
 import (
 	"context"
 
-	"go.aegonrobots.com/core/metadata/service"
-	pb "go.aegonrobots.com/core/proto/api/service/v1"
+	"go.aegonrobots.com/rdk/metadata/service"
+	pb "go.aegonrobots.com/rdk/proto/api/service/v1"
 )
 
 // MetadataServer implements the contract from metadata.proto

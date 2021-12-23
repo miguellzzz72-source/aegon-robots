@@ -5,7 +5,7 @@ import (
 
 	"github.com/golang/geo/r3"
 
-	"go.aegonrobots.com/core/services/objectmanipulation"
+	"go.aegonrobots.com/rdk/services/objectmanipulation"
 )
 
 // ObjectManipulationService represents a fake instance of an object manipulation

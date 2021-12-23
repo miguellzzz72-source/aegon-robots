@@ -7,21 +7,21 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/component/imu"
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/spatialmath"
-	"go.aegonrobots.com/core/subtype"
-	"go.aegonrobots.com/core/testutils"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/component/imu"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/subtype"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/grpc"
 
-	aegngrpc "go.aegonrobots.com/core/grpc"
+	aegngrpc "go.aegonrobots.com/rdk/grpc"
 )
 
 func TestClient(t *testing.T) {

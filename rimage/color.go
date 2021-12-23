@@ -5,8 +5,8 @@ import (
 	"image/color"
 	"math"
 
-	"go.aegonrobots.com/core/rlog"
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/rlog"
+	"go.aegonrobots.com/rdk/utils"
 
 	"github.com/lucasb-eyer/go-colorful"
 	"github.com/pkg/errors"

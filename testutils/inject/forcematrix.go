@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/sensor/forcematrix"
+	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/sensor/forcematrix"
 )
 
 // ForceMatrix is an injected ForceMatrix

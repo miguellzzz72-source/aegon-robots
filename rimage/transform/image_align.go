@@ -9,7 +9,7 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/rdk/rimage"
 
 	"github.com/edaniels/golog"
 )

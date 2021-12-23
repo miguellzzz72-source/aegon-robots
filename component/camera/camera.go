@@ -10,10 +10,10 @@ import (
 	"github.com/pkg/errors"
 	aegnutils "go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/pointcloud"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/rimage"
-	"go.aegonrobots.com/core/rlog"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rlog"
 )
 
 // SubtypeName is a constant that identifies the camera resource subtype string

@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	pc "go.aegonrobots.com/core/pointcloud"
+	pc "go.aegonrobots.com/rdk/pointcloud"
 
 	"github.com/golang/geo/r3"
 )

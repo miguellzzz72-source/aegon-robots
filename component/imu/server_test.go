@@ -6,12 +6,12 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/component/imu"
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/spatialmath"
-	"go.aegonrobots.com/core/subtype"
-	"go.aegonrobots.com/core/testutils/inject"
+	"go.aegonrobots.com/rdk/component/imu"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/subtype"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 const testIMUName = "imu1"

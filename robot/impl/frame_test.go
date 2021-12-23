@@ -6,9 +6,9 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/referenceframe"
-	robotimpl "go.aegonrobots.com/core/robot/impl"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/referenceframe"
+	robotimpl "go.aegonrobots.com/rdk/robot/impl"
 
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"

@@ -7,9 +7,9 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/core/grpc"
-	pb "go.aegonrobots.com/core/proto/api/component/v1"
-	"go.aegonrobots.com/core/referenceframe"
+	"go.aegonrobots.com/rdk/grpc"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 // serviceClient is a client satisfies the gantry.proto contract.

@@ -3,8 +3,8 @@ package segmentation
 import (
 	"fmt"
 
-	pc "go.aegonrobots.com/core/pointcloud"
-	"go.aegonrobots.com/core/utils"
+	pc "go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // PointCloudWithMeta extends PointCloud with respective meta-data, like center coordinate

@@ -14,12 +14,12 @@ import (
 	"github.com/edaniels/golog"
 	goutils "go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/pointcloud"
-	"go.aegonrobots.com/core/rimage"
-	"go.aegonrobots.com/core/rimage/transform"
-	"go.aegonrobots.com/core/ros"
-	"go.aegonrobots.com/core/utils"
-	"go.aegonrobots.com/core/vision/segmentation"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/ros"
+	"go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/vision/segmentation"
 )
 
 var logger = golog.NewDevelopmentLogger("rosbag_parser")

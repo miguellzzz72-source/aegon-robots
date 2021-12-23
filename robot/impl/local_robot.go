@@ -11,64 +11,64 @@ import (
 
 	"go.aegonrobots.com/utils/pexec"
 
-	"go.aegonrobots.com/core/base"
-	"go.aegonrobots.com/core/component/arm"
-	"go.aegonrobots.com/core/component/board"
-	"go.aegonrobots.com/core/component/camera"
-	"go.aegonrobots.com/core/component/gripper"
-	"go.aegonrobots.com/core/component/input"
-	"go.aegonrobots.com/core/component/motor"
-	"go.aegonrobots.com/core/component/servo"
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/grpc/client"
-	"go.aegonrobots.com/core/metadata/service"
-	pb "go.aegonrobots.com/core/proto/api/v1"
-	"go.aegonrobots.com/core/referenceframe"
-	"go.aegonrobots.com/core/registry"
-	"go.aegonrobots.com/core/resource"
-	"go.aegonrobots.com/core/robot"
-	"go.aegonrobots.com/core/sensor"
-	"go.aegonrobots.com/core/services"
-	"go.aegonrobots.com/core/services/framesystem"
-	"go.aegonrobots.com/core/services/web"
-	"go.aegonrobots.com/core/status"
+	"go.aegonrobots.com/rdk/base"
+	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/camera"
+	"go.aegonrobots.com/rdk/component/gripper"
+	"go.aegonrobots.com/rdk/component/input"
+	"go.aegonrobots.com/rdk/component/motor"
+	"go.aegonrobots.com/rdk/component/servo"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/grpc/client"
+	"go.aegonrobots.com/rdk/metadata/service"
+	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/services"
+	"go.aegonrobots.com/rdk/services/framesystem"
+	"go.aegonrobots.com/rdk/services/web"
+	"go.aegonrobots.com/rdk/status"
 
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 
 	// Engines
-	_ "go.aegonrobots.com/core/function/vm/engines/javascript"
+	_ "go.aegonrobots.com/rdk/function/vm/engines/javascript"
 
 	// These are the robot pieces we want by default
-	_ "go.aegonrobots.com/core/base/impl"
-	_ "go.aegonrobots.com/core/component/arm/register"     // for all arms TODO: #298
-	_ "go.aegonrobots.com/core/component/board/register"   // for all boards
-	_ "go.aegonrobots.com/core/component/camera/register"  // for all cameras
-	_ "go.aegonrobots.com/core/component/gantry/register"  // for all gantries
-	_ "go.aegonrobots.com/core/component/gripper/register" // for all grippers
-	_ "go.aegonrobots.com/core/component/imu/register"     // for all IMU
-	_ "go.aegonrobots.com/core/component/input/register"   // for all input
-	_ "go.aegonrobots.com/core/component/motor/register"   // for all motors
-	_ "go.aegonrobots.com/core/component/servo/register"   // for a servo
-	_ "go.aegonrobots.com/core/platformdetector/pi"
-	_ "go.aegonrobots.com/core/robots/eva" // for eva
-	_ "go.aegonrobots.com/core/robots/fake"
-	_ "go.aegonrobots.com/core/robots/universalrobots"         // for an arm
-	_ "go.aegonrobots.com/core/robots/varm"                    // for an arm
-	_ "go.aegonrobots.com/core/robots/vforcematrixtraditional" // for a traditional force matrix
-	_ "go.aegonrobots.com/core/robots/vforcematrixwithmux"     // for a force matrix built using a mux
-	_ "go.aegonrobots.com/core/robots/vx300s"                  // for arm and gripper
-	_ "go.aegonrobots.com/core/robots/wx250s"                  // for arm and gripper
-	_ "go.aegonrobots.com/core/robots/xarm"                    // for an arm
-	_ "go.aegonrobots.com/core/robots/yahboom"                 // for an arm
-	_ "go.aegonrobots.com/core/sensor/compass/gy511"
-	_ "go.aegonrobots.com/core/sensor/forcematrix"
-	_ "go.aegonrobots.com/core/sensor/gps/merge"
-	_ "go.aegonrobots.com/core/sensor/gps/nmea"
+	_ "go.aegonrobots.com/rdk/base/impl"
+	_ "go.aegonrobots.com/rdk/component/arm/register"     // for all arms TODO: #298
+	_ "go.aegonrobots.com/rdk/component/board/register"   // for all boards
+	_ "go.aegonrobots.com/rdk/component/camera/register"  // for all cameras
+	_ "go.aegonrobots.com/rdk/component/gantry/register"  // for all gantries
+	_ "go.aegonrobots.com/rdk/component/gripper/register" // for all grippers
+	_ "go.aegonrobots.com/rdk/component/imu/register"     // for all IMU
+	_ "go.aegonrobots.com/rdk/component/input/register"   // for all input
+	_ "go.aegonrobots.com/rdk/component/motor/register"   // for all motors
+	_ "go.aegonrobots.com/rdk/component/servo/register"   // for a servo
+	_ "go.aegonrobots.com/rdk/platformdetector/pi"
+	_ "go.aegonrobots.com/rdk/robots/eva" // for eva
+	_ "go.aegonrobots.com/rdk/robots/fake"
+	_ "go.aegonrobots.com/rdk/robots/universalrobots"         // for an arm
+	_ "go.aegonrobots.com/rdk/robots/varm"                    // for an arm
+	_ "go.aegonrobots.com/rdk/robots/vforcematrixtraditional" // for a traditional force matrix
+	_ "go.aegonrobots.com/rdk/robots/vforcematrixwithmux"     // for a force matrix built using a mux
+	_ "go.aegonrobots.com/rdk/robots/vx300s"                  // for arm and gripper
+	_ "go.aegonrobots.com/rdk/robots/wx250s"                  // for arm and gripper
+	_ "go.aegonrobots.com/rdk/robots/xarm"                    // for an arm
+	_ "go.aegonrobots.com/rdk/robots/yahboom"                 // for an arm
+	_ "go.aegonrobots.com/rdk/sensor/compass/gy511"
+	_ "go.aegonrobots.com/rdk/sensor/forcematrix"
+	_ "go.aegonrobots.com/rdk/sensor/gps/merge"
+	_ "go.aegonrobots.com/rdk/sensor/gps/nmea"
 
 	// These are the services we want by default
-	_ "go.aegonrobots.com/core/services/baseremotecontrol"
-	_ "go.aegonrobots.com/core/services/navigation"
+	_ "go.aegonrobots.com/rdk/services/baseremotecontrol"
+	_ "go.aegonrobots.com/rdk/services/navigation"
 )
 
 var _ = robot.LocalRobot(&localRobot{})

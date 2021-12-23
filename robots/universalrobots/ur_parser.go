@@ -11,7 +11,7 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // RobotModeData TODO

@@ -9,10 +9,10 @@ import (
 	"github.com/golang/geo/r3"
 	"go.aegonrobots.com/test"
 
-	commonpb "go.aegonrobots.com/core/proto/api/common/v1"
-	frame "go.aegonrobots.com/core/referenceframe"
-	spatial "go.aegonrobots.com/core/spatialmath"
-	"go.aegonrobots.com/core/utils"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	frame "go.aegonrobots.com/rdk/referenceframe"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func makeTestFS(t *testing.T) *SolvableFrameSystem {

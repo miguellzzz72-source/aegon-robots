@@ -10,9 +10,9 @@ import (
 
 	goutils "go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/core/component/board"
-	"go.aegonrobots.com/core/component/motor"
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/motor"
+	"go.aegonrobots.com/rdk/utils"
 
 	"github.com/edaniels/golog"
 	"go.uber.org/multierr"

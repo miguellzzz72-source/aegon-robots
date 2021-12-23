@@ -8,7 +8,7 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/config"
+	"go.aegonrobots.com/rdk/config"
 )
 
 func TestPIDConfig(t *testing.T) {

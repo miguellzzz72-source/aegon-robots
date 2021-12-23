@@ -10,10 +10,10 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
 
-	pc "go.aegonrobots.com/core/pointcloud"
-	"go.aegonrobots.com/core/rimage"
-	"go.aegonrobots.com/core/rimage/transform"
-	"go.aegonrobots.com/core/utils"
+	pc "go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/utils"
 
 	"github.com/edaniels/golog"
 )

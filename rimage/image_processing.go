@@ -6,7 +6,7 @@ import (
 	"math"
 	"sort"
 
-	"go.aegonrobots.com/core/utils"
+	"go.aegonrobots.com/rdk/utils"
 
 	"github.com/pkg/errors"
 

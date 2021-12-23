@@ -12,8 +12,8 @@ import (
 
 	"github.com/golang/geo/r3"
 
-	"go.aegonrobots.com/core/referenceframe"
-	spatial "go.aegonrobots.com/core/spatialmath"
+	"go.aegonrobots.com/rdk/referenceframe"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
 )
 
 func TestFrame(t *testing.T) {

@@ -8,8 +8,8 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/core/config"
-	"go.aegonrobots.com/core/rimage"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/rimage"
 
 	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"

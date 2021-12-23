@@ -5,8 +5,8 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	functionvm "go.aegonrobots.com/core/function/vm"
-	_ "go.aegonrobots.com/core/function/vm/engines/javascript"
+	functionvm "go.aegonrobots.com/rdk/function/vm"
+	_ "go.aegonrobots.com/rdk/function/vm/engines/javascript"
 )
 
 func TestFunctionConfigValidate(t *testing.T) {
