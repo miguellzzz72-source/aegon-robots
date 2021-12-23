@@ -9,14 +9,14 @@ import (
 	pb "go.aegonrobots.com/rdk/proto/api/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	spatial "go.aegonrobots.com/rdk/spatialmath"
-	coreutils "go.aegonrobots.com/rdk/utils"
+	rdkutils "go.aegonrobots.com/rdk/utils"
 
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 )
 
 func TestFrameModelPart(t *testing.T) {
-	jsonData, err := ioutil.ReadFile(coreutils.ResolveFile("config/data/model_frame.json"))
+	jsonData, err := ioutil.ReadFile(rdkutils.ResolveFile("config/data/model_frame.json"))
 	test.That(t, err, test.ShouldBeNil)
 	model, err := referenceframe.ParseJSON(jsonData, "")
 	test.That(t, err, test.ShouldBeNil)
@@ -81,7 +81,7 @@ func TestFrameModelPart(t *testing.T) {
 
 func TestFramesFromPart(t *testing.T) {
 	logger := golog.NewTestLogger(t)
-	jsonData, err := ioutil.ReadFile(coreutils.ResolveFile("config/data/model_frame.json"))
+	jsonData, err := ioutil.ReadFile(rdkutils.ResolveFile("config/data/model_frame.json"))
 	test.That(t, err, test.ShouldBeNil)
 	model, err := referenceframe.ParseJSON(jsonData, "")
 	test.That(t, err, test.ShouldBeNil)
