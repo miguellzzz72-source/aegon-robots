@@ -5,10 +5,9 @@ import (
 	"math"
 	"testing"
 
-	"go.aegonrobots.com/utils/artifact"
-
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
+	"go.aegonrobots.com/utils/artifact"
 )
 
 func Test1(t *testing.T) {

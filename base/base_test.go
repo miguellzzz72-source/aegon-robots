@@ -5,11 +5,10 @@ import (
 	"testing"
 
 	"github.com/pkg/errors"
+	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/base"
 	"go.aegonrobots.com/rdk/testutils/inject"
-
-	"go.aegonrobots.com/test"
 )
 
 func TestDoMove(t *testing.T) {

@@ -7,10 +7,9 @@ import (
 	"os"
 	"testing"
 
+	"github.com/golang/geo/r3"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
-
-	"github.com/golang/geo/r3"
 
 	"go.aegonrobots.com/rdk/referenceframe"
 	spatial "go.aegonrobots.com/rdk/spatialmath"

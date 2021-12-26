@@ -3,13 +3,12 @@ package config_test
 import (
 	"testing"
 
+	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/arm"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/resource"
-
-	"go.aegonrobots.com/test"
 )
 
 func TestComponentValidate(t *testing.T) {
@@ -123,7 +122,6 @@ func TestComponentResourceName(t *testing.T) {
 			rName := tc.Config.ResourceName()
 			test.That(t, rName.Subtype, test.ShouldResemble, tc.ExpectedSubtype)
 			test.That(t, rName, test.ShouldResemble, tc.ExpectedName)
-
 		})
 	}
 }

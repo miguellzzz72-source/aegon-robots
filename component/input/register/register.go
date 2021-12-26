@@ -2,7 +2,8 @@
 package register
 
 import (
-	// for all inputs
+
+	// for all inputs.
 	_ "go.aegonrobots.com/rdk/component/input/fake"
 	_ "go.aegonrobots.com/rdk/component/input/gamepad"
 	_ "go.aegonrobots.com/rdk/component/input/mux"

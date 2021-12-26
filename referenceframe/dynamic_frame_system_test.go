@@ -4,10 +4,10 @@ import (
 	"math"
 	"testing"
 
-	spatial "go.aegonrobots.com/rdk/spatialmath"
-
 	"github.com/golang/geo/r3"
 	"go.aegonrobots.com/test"
+
+	spatial "go.aegonrobots.com/rdk/spatialmath"
 )
 
 func TestSimpleRotationalFrame(t *testing.T) {

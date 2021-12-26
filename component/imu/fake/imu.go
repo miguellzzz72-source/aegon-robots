@@ -1,20 +1,19 @@
+// Package fake implements a fake IMU.
 package fake
 
 import (
 	"context"
 	"sync"
 
+	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
-
-	"go.aegonrobots.com/rdk/sensor"
-	"go.aegonrobots.com/rdk/spatialmath"
 
 	"go.aegonrobots.com/rdk/component/imu"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
-
-	"github.com/edaniels/golog"
+	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 func init() {

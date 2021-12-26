@@ -3,9 +3,8 @@
 package main
 
 import (
-	"go.aegonrobots.com/utils"
-
 	"github.com/edaniels/golog"
+	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/web/server"
 )

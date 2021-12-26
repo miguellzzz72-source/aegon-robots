@@ -9,10 +9,14 @@ import (
 	"net"
 	"testing"
 
+	"github.com/edaniels/golog"
+	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
+	"google.golang.org/grpc"
 
 	"go.aegonrobots.com/rdk/component/camera"
+	aegngrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/pointcloud"
 	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
 	"go.aegonrobots.com/rdk/resource"
@@ -20,12 +24,6 @@ import (
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
-
-	"github.com/edaniels/golog"
-	"go.aegonrobots.com/test"
-	"google.golang.org/grpc"
-
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
 )
 
 func TestClient(t *testing.T) {
@@ -95,7 +93,7 @@ func TestClient(t *testing.T) {
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, pcB.At(5, 5, 5), test.ShouldNotBeNil)
 
-		test.That(t, utils.TryClose(camera1Client), test.ShouldBeNil)
+		test.That(t, utils.TryClose(context.Background(), camera1Client), test.ShouldBeNil)
 	})
 
 	t.Run("camera client 2", func(t *testing.T) {
@@ -139,8 +137,8 @@ func TestClientDialerOption(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, td.DialCalled, test.ShouldEqual, 2)
 
-	err = utils.TryClose(client1)
+	err = utils.TryClose(context.Background(), client1)
 	test.That(t, err, test.ShouldBeNil)
-	err = utils.TryClose(client2)
+	err = utils.TryClose(context.Background(), client2)
 	test.That(t, err, test.ShouldBeNil)
 }

@@ -7,10 +7,9 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
+	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
-
-	"go.aegonrobots.com/test"
 	"google.golang.org/grpc"
 
 	"go.aegonrobots.com/rdk/component/servo"
@@ -103,6 +102,6 @@ func TestClient(t *testing.T) {
 		test.That(t, conn.Close(), test.ShouldBeNil)
 	})
 
-	test.That(t, utils.TryClose(workingServoClient), test.ShouldBeNil)
-	test.That(t, utils.TryClose(failingServoClient), test.ShouldBeNil)
+	test.That(t, utils.TryClose(context.Background(), workingServoClient), test.ShouldBeNil)
+	test.That(t, utils.TryClose(context.Background(), failingServoClient), test.ShouldBeNil)
 }

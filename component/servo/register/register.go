@@ -5,25 +5,20 @@ import (
 	"context"
 
 	"github.com/edaniels/golog"
-
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/component/servo"
+
+	// registration availability.
+	_ "go.aegonrobots.com/rdk/component/servo/fake"
 	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
 	"go.aegonrobots.com/rdk/registry"
-	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/subtype"
-
-	// all servo implementations should be imported here for
-	// registration availability
-	_ "go.aegonrobots.com/rdk/component/servo/fake" // fake servo implementations
 )
 
 func init() {
 	registry.RegisterResourceSubtype(servo.Subtype, registry.ResourceSubtype{
-		Reconfigurable: func(resource interface{}) (resource.Reconfigurable, error) {
-			return servo.WrapWithReconfigurable(resource)
-		},
+		Reconfigurable: servo.WrapWithReconfigurable,
 		RegisterRPCService: func(ctx context.Context, rpcServer rpc.Server, subtypeSvc subtype.Service) error {
 			return rpcServer.RegisterServiceServer(
 				ctx,

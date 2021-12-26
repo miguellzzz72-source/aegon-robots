@@ -6,7 +6,6 @@ import (
 	"time"
 
 	"github.com/edaniels/golog"
-
 	goutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/sensor/compass"

@@ -5,24 +5,23 @@ import (
 	"context"
 
 	"github.com/edaniels/golog"
-
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/component/gantry"
+
+	// for gantry.
+	_ "go.aegonrobots.com/rdk/component/gantry/fake"
+
+	// for gantry.
+	_ "go.aegonrobots.com/rdk/component/gantry/simple"
 	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
 	"go.aegonrobots.com/rdk/registry"
-	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/subtype"
-
-	_ "go.aegonrobots.com/rdk/component/gantry/fake"   // for gantry
-	_ "go.aegonrobots.com/rdk/component/gantry/simple" // for gantry
 )
 
 func init() {
 	registry.RegisterResourceSubtype(gantry.Subtype, registry.ResourceSubtype{
-		Reconfigurable: func(r interface{}) (resource.Reconfigurable, error) {
-			return gantry.WrapWithReconfigurable(r)
-		},
+		Reconfigurable: gantry.WrapWithReconfigurable,
 		RegisterRPCService: func(ctx context.Context, rpcServer rpc.Server, subtypeSvc subtype.Service) error {
 			return rpcServer.RegisterServiceServer(
 				ctx,

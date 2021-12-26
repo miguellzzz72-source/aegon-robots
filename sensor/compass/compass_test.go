@@ -5,11 +5,10 @@ import (
 	"testing"
 
 	"github.com/pkg/errors"
+	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/sensor/compass"
 	"go.aegonrobots.com/rdk/testutils/inject"
-
-	"go.aegonrobots.com/test"
 )
 
 func TestMedianHeading(t *testing.T) {

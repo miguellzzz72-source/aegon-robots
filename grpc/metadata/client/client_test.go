@@ -5,6 +5,11 @@ import (
 	"net"
 	"testing"
 
+	"github.com/edaniels/golog"
+	"go.aegonrobots.com/test"
+	"go.aegonrobots.com/utils/rpc"
+	"google.golang.org/grpc"
+
 	"go.aegonrobots.com/rdk/component/arm"
 	"go.aegonrobots.com/rdk/grpc/metadata/client"
 	"go.aegonrobots.com/rdk/grpc/metadata/server"
@@ -12,11 +17,6 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
-
-	"github.com/edaniels/golog"
-	"go.aegonrobots.com/test"
-	"go.aegonrobots.com/utils/rpc"
-	"google.golang.org/grpc"
 )
 
 var newResource = resource.NewName(

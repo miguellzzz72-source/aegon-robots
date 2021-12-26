@@ -5,16 +5,13 @@ import (
 	"context"
 	"time"
 
-	"github.com/pkg/errors"
-
 	"github.com/edaniels/golog"
-
+	"github.com/pkg/errors"
+	"go.uber.org/multierr"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/sensor/compass/gy511"
 	"go.aegonrobots.com/rdk/serial"
-
-	"go.uber.org/multierr"
 )
 
 var logger = golog.NewDevelopmentLogger("gy511_client")

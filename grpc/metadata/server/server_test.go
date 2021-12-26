@@ -4,13 +4,13 @@ import (
 	"context"
 	"testing"
 
+	"go.aegonrobots.com/test"
+
 	"go.aegonrobots.com/rdk/component/arm"
 	"go.aegonrobots.com/rdk/grpc/metadata/server"
 	pb "go.aegonrobots.com/rdk/proto/api/service/v1"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils/inject"
-
-	"go.aegonrobots.com/test"
 )
 
 func newServer() (pb.MetadataServiceServer, *inject.Metadata) {

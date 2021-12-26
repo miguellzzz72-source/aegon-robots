@@ -1,18 +1,19 @@
 package config_test
 
 import (
+	"context"
 	"testing"
 
 	"go.aegonrobots.com/test"
-
 	"go.aegonrobots.com/utils/pexec"
 
 	"go.aegonrobots.com/rdk/component/board"
 	"go.aegonrobots.com/rdk/config"
 	functionvm "go.aegonrobots.com/rdk/function/vm"
-	"go.aegonrobots.com/rdk/testutils/inject"
 
-	_ "go.aegonrobots.com/rdk/robots/fake" // attr converters
+	// attr converters.
+	_ "go.aegonrobots.com/rdk/robots/fake"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func init() {
@@ -375,9 +376,9 @@ func TestDiffConfigs(t *testing.T) {
 		},
 	} {
 		t.Run(tc.Name, func(t *testing.T) {
-			left, err := config.Read(tc.LeftFile)
+			left, err := config.Read(context.Background(), tc.LeftFile)
 			test.That(t, err, test.ShouldBeNil)
-			right, err := config.Read(tc.RightFile)
+			right, err := config.Read(context.Background(), tc.RightFile)
 			test.That(t, err, test.ShouldBeNil)
 
 			diff, err := config.DiffConfigs(left, right)
@@ -425,9 +426,9 @@ func TestDiffConfigHeterogenousTypes(t *testing.T) {
 		},
 	} {
 		t.Run(tc.Name, func(t *testing.T) {
-			left, err := config.Read(tc.LeftFile)
+			left, err := config.Read(context.Background(), tc.LeftFile)
 			test.That(t, err, test.ShouldBeNil)
-			right, err := config.Read(tc.RightFile)
+			right, err := config.Read(context.Background(), tc.RightFile)
 			test.That(t, err, test.ShouldBeNil)
 
 			_, err = config.DiffConfigs(left, right)

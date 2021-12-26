@@ -4,11 +4,10 @@ import (
 	"os"
 	"testing"
 
-	"go.aegonrobots.com/rdk/utils"
-
+	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
 
-	"go.aegonrobots.com/test"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestCLF(t *testing.T) {

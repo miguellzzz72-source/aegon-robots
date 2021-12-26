@@ -7,7 +7,6 @@ import (
 	"time"
 
 	"github.com/pkg/errors"
-
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/pexec"
 

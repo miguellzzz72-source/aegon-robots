@@ -5,14 +5,13 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
+	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/component/board"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/testutils/inject"
-
-	"go.aegonrobots.com/test"
 )
 
 func TestArduinoMotorInit(t *testing.T) {
