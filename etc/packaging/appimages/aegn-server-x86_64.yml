@@ -1,0 +1,54 @@
+# appimage-builder recipe see https://appimage-builder.readthedocs.io for details
+version: 1
+script:
+ - rm -rf $APPDIR | true
+ - mkdir -p "$APPDIR/usr/bin"
+ - cp ../../../bin/Linux-x86_64/server "$APPDIR/usr/bin/aegn-server"
+ - mkdir -p "$APPDIR/usr/share/icons/aegn/256x256/apps/"
+ - cp ./aegn-server.png "$APPDIR/usr/share/icons/aegn/256x256/apps/aegn-server.png"
+ - mkdir -p "$APPDIR/aix.d/"
+ - cp ./install "$APPDIR/aix.d/install"
+ - chmod 755 "$APPDIR/aix.d/install"
+ - cp ./aegn-server.service "$APPDIR/"
+ - go install github.com/Otterverse/aix@latest
+ - cp `go env GOPATH`/bin/aix "$APPDIR/usr/bin/"
+ - cp `which env` "$APPDIR/usr/bin/"
+ - chmod 755 "$APPDIR/usr/bin/"*
+
+AppDir:
+  path: ./AppDir
+  app_info:
+    id: com.aegn.server
+    name: aegn-server
+    icon: aegn-server
+    version: latest
+    exec: usr/bin/aix
+    exec_args: $@
+  apt:
+    arch:
+    - amd64
+    allow_unauthenticated: true
+    sources:
+    - sourceline: deb [trusted=yes] http://deb.debian.org/debian bullseye main
+    - sourceline: deb [trusted=yes] http://deb.debian.org/debian-security bullseye-security main
+    - sourceline: deb [trusted=yes] http://deb.debian.org/debian bullseye-updates main
+    - sourceline: deb [trusted=yes] http://packages.aegn.com/debian aegn/
+    include:
+    - bash
+    - libnlopt0
+    - libwasmer2
+    - libx264-160
+  files:
+    include: []
+    exclude:
+    - usr/bin/bashbug
+    - usr/share/man
+    - usr/share/doc
+    - usr/share/info
+    - usr/share/lintian
+  runtime:
+    env:
+        AIX_TARGET: usr/bin/aegn-server
+AppImage:
+  arch: x86_64
+  update-information: zsync|http://packages.aegn.com/apps/aegn-server/aegn-server-latest-x86_64.AppImage.zsync
