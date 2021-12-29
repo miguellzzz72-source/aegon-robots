@@ -15,6 +15,7 @@ import (
 	"go.aegonrobots.com/rdk/component/camera"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/robot"
 )
 
@@ -30,6 +31,12 @@ func init() {
 		) (interface{}, error) {
 			return NewWebcamSource(config.Attributes, logger)
 		}})
+
+	config.RegisterComponentAttributeMapConverter(config.ComponentTypeCamera, "webcam",
+		func(attributes config.AttributeMap) (interface{}, error) {
+			var conf rimage.AttrConfig
+			return config.TransformAttributeMapToStruct(&conf, attributes)
+		}, &rimage.AttrConfig{})
 }
 
 func makeConstraints(attrs config.AttributeMap, debug bool, logger golog.Logger) mediadevices.MediaStreamConstraints {
