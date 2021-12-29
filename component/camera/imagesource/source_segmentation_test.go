@@ -7,12 +7,30 @@ import (
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
+	"go.aegonrobots.com/utils/artifact"
 
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision/segmentation"
 )
+
+func TestSegmentationSource(t *testing.T) {
+	img, err := rimage.NewImageWithDepth(artifact.MustPath("rimage/board1.png"), artifact.MustPath("rimage/board1.dat.gz"), true)
+	test.That(t, err, test.ShouldBeNil)
+	cameraMatrices, err := transform.NewDepthColorIntrinsicsExtrinsicsFromJSONFile(
+		utils.ResolveFile("robots/configs/intel515_parameters.json"),
+	)
+	test.That(t, err, test.ShouldBeNil)
+	img.SetProjector(cameraMatrices)
+	source := &staticSource{img}
+	cfg := segmentation.ObjectConfig{50000, 500, 10.}
+
+	cs := &colorSegmentsSource{source, cfg}
+	_, _, err = cs.Next(context.Background())
+	test.That(t, err, test.ShouldBeNil)
+}
 
 type segmentationSourceTestHelper struct {
 	attrs  config.AttributeMap
@@ -63,6 +81,7 @@ func (h *segmentationSourceTestHelper) Process(
 }
 
 func TestSegmentationSourceIntel(t *testing.T) {
+	debugImageSourceOrSkip(t)
 	config, err := config.Read(context.Background(), utils.ResolveFile("robots/configs/intel.json"))
 	test.That(t, err, test.ShouldBeNil)
 
