@@ -18,6 +18,7 @@ import (
 
 	"go.aegonrobots.com/rdk/action"
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/forcematrix"
 	"go.aegonrobots.com/rdk/component/input"
 	functionrobot "go.aegonrobots.com/rdk/function/robot"
 	functionvm "go.aegonrobots.com/rdk/function/vm"
@@ -25,7 +26,6 @@ import (
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/sensor/compass"
-	"go.aegonrobots.com/rdk/sensor/forcematrix"
 	"go.aegonrobots.com/rdk/sensor/gps"
 	"go.aegonrobots.com/rdk/services"
 	"go.aegonrobots.com/rdk/services/framesystem"
@@ -1116,9 +1116,9 @@ func (s *Server) ForceMatrixSlipDetection(
 }
 
 func (s *Server) forceMatrixByName(name string) (forcematrix.ForceMatrix, error) {
-	sensorDevice, ok := s.r.SensorByName(name)
+	fm, ok := s.r.ResourceByName(forcematrix.Named(name))
 	if !ok {
 		return nil, errors.Errorf("no force matrix with name (%s)", name)
 	}
-	return sensorDevice.(forcematrix.ForceMatrix), nil
+	return fm.(forcematrix.ForceMatrix), nil
 }

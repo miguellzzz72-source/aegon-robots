@@ -16,13 +16,13 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/forcematrix"
 	"go.aegonrobots.com/rdk/component/gripper"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
-	"go.aegonrobots.com/rdk/sensor/forcematrix"
 )
 
 // modelName is used to register the gripper to a model name.
@@ -111,7 +111,7 @@ func newGripper(ctx context.Context, r robot.Robot, config config.Component, log
 	}
 
 	forceMatrixName := config.Attributes.String("forcematrix")
-	forceMatrix, exists := r.SensorByName(forceMatrixName)
+	forceMatrix, exists := r.ResourceByName(forcematrix.Named(forceMatrixName))
 	if !exists {
 		return nil, errors.Errorf("failed to find a forcematrix sensor named '%v'", forceMatrixName)
 	}

@@ -6,7 +6,7 @@ import (
 	"math"
 	"sync"
 
-	"go.aegonrobots.com/rdk/sensor/forcematrix"
+	"go.aegonrobots.com/rdk/component/forcematrix"
 )
 
 // ReadingsHistoryProvider represents a matrix sensor that supports slip detection.

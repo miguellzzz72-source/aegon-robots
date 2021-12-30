@@ -8,7 +8,7 @@ import (
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/component/board"
-	"go.aegonrobots.com/rdk/sensor/forcematrix"
+	"go.aegonrobots.com/rdk/component/forcematrix"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
