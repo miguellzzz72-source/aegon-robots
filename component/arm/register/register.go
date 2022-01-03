@@ -8,6 +8,30 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/component/arm"
+
+	// register eva.
+	_ "go.aegonrobots.com/rdk/component/arm/eva"
+
+	// register fake arm.
+	_ "go.aegonrobots.com/rdk/component/arm/fake"
+
+	// register UR.
+	_ "go.aegonrobots.com/rdk/component/arm/universalrobots"
+
+	// register varm.
+	_ "go.aegonrobots.com/rdk/component/arm/varm"
+
+	// register vx300s.
+	_ "go.aegonrobots.com/rdk/component/arm/vx300s"
+
+	// register wx250s.
+	_ "go.aegonrobots.com/rdk/component/arm/wx250s"
+
+	// register xArm.
+	_ "go.aegonrobots.com/rdk/component/arm/xarm"
+
+	// register yahboom.
+	_ "go.aegonrobots.com/rdk/component/arm/yahboom"
 	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/subtype"

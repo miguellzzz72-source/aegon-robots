@@ -69,29 +69,8 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 
-	// register eva.
-	_ "go.aegonrobots.com/rdk/robots/eva"
-
 	// register fake.
 	_ "go.aegonrobots.com/rdk/robots/fake"
-
-	// register UR.
-	_ "go.aegonrobots.com/rdk/robots/universalrobots"
-
-	// register varm.
-	_ "go.aegonrobots.com/rdk/robots/varm"
-
-	// register vx300s.
-	_ "go.aegonrobots.com/rdk/robots/vx300s"
-
-	// register wx250s.
-	_ "go.aegonrobots.com/rdk/robots/wx250s"
-
-	// register xArm.
-	_ "go.aegonrobots.com/rdk/robots/xarm"
-
-	// register yahboom.
-	_ "go.aegonrobots.com/rdk/robots/yahboom"
 	"go.aegonrobots.com/rdk/sensor"
 
 	// register gy511.
