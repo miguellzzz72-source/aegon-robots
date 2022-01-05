@@ -9,10 +9,8 @@ import (
 
 	"go.aegonrobots.com/rdk/component/imu"
 
-	// for imu.
+	// for IMUs.
 	_ "go.aegonrobots.com/rdk/component/imu/fake"
-
-	// for imu.
 	_ "go.aegonrobots.com/rdk/component/imu/wit"
 	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
 	"go.aegonrobots.com/rdk/registry"

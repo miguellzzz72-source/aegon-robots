@@ -9,16 +9,9 @@ import (
 
 	"go.aegonrobots.com/rdk/component/camera"
 
-	// for camera.
+	// for cameras.
 	_ "go.aegonrobots.com/rdk/component/camera/fake"
-
-	// for camera.
-	_ "go.aegonrobots.com/rdk/component/camera/gopro"
-
-	// for camera.
 	_ "go.aegonrobots.com/rdk/component/camera/imagesource"
-
-	// for camera.
 	_ "go.aegonrobots.com/rdk/component/camera/velodyne"
 	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
 	"go.aegonrobots.com/rdk/registry"

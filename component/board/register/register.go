@@ -4,19 +4,11 @@ package register
 import (
 	"go.aegonrobots.com/rdk/component/board"
 
-	// for board.
+	// for boards.
 	_ "go.aegonrobots.com/rdk/component/board/arduino"
-
-	// for board.
 	_ "go.aegonrobots.com/rdk/component/board/fake"
-
-	// for board.
 	_ "go.aegonrobots.com/rdk/component/board/jetson"
-
-	// for board.
 	_ "go.aegonrobots.com/rdk/component/board/numato"
-
-	// _ "go.aegonrobots.com/rdk/component/board/pi"      // for board.
 	"go.aegonrobots.com/rdk/registry"
 )
 

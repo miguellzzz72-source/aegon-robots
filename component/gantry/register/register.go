@@ -9,10 +9,8 @@ import (
 
 	"go.aegonrobots.com/rdk/component/gantry"
 
-	// for gantry.
+	// for gantries.
 	_ "go.aegonrobots.com/rdk/component/gantry/fake"
-
-	// for gantry.
 	_ "go.aegonrobots.com/rdk/component/gantry/simple"
 	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
 	"go.aegonrobots.com/rdk/registry"
