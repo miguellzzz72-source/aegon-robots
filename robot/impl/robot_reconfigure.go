@@ -9,6 +9,7 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/metadata/service"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/web"
 )
 
 // Reconfigure will safely reconfigure a robot based on the given config. It will make
@@ -37,7 +38,7 @@ func (r *localRobot) Reconfigure(ctx context.Context, newConfig *config.Config) 
 	}
 
 	// update web service
-	webSvc, ok := r.ServiceByName(WebSvcName)
+	webSvc, ok := r.ResourceByName(web.Name)
 	if ok {
 		updateable, ok := webSvc.(resource.Updateable)
 		if ok {

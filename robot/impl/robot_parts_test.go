@@ -23,7 +23,7 @@ import (
 	functionvm "go.aegonrobots.com/rdk/function/vm"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robots/fake"
-	"go.aegonrobots.com/rdk/services"
+	"go.aegonrobots.com/rdk/services/objectmanipulation"
 	rdktestutils "go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
@@ -934,11 +934,9 @@ func TestPartsAdd(t *testing.T) {
 		cameraPoint *r3.Vector) (bool, error) {
 		return false, nil
 	}
-	parts.AddService(
-		injectObjectManipulationService,
-		config.Service{Name: services.ObjectManipulationServiceName},
-	)
-	objectManipulationService, ok := parts.ServiceByName(services.ObjectManipulationServiceName)
+	objectMResName := objectmanipulation.Name
+	parts.addResource(objectMResName, injectObjectManipulationService)
+	objectManipulationService, ok := parts.ResourceByName(objectMResName)
 	test.That(t, ok, test.ShouldBeTrue)
 	test.That(t, objectManipulationService, test.ShouldEqual, injectObjectManipulationService)
 

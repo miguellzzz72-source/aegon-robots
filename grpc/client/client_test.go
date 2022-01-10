@@ -44,7 +44,7 @@ import (
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/sensor"
 	"go.aegonrobots.com/rdk/sensor/compass"
-	servicepkg "go.aegonrobots.com/rdk/services"
+	"go.aegonrobots.com/rdk/services/framesystem"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/testutils"
@@ -601,9 +601,9 @@ func TestClient(t *testing.T) {
 	fss.FrameSystemConfigFunc = func(ctx context.Context) ([]*config.FrameSystemPart, error) {
 		return fsConfigs, nil
 	}
-	injectRobot1.ServiceByNameFunc = func(name string) (interface{}, bool) {
-		services := make(map[string]interface{})
-		services[servicepkg.FrameSystemName] = fss
+	injectRobot1.ResourceByNameFunc = func(name resource.Name) (interface{}, bool) {
+		services := make(map[resource.Name]interface{})
+		services[framesystem.Name] = fss
 		service, ok := services[name]
 		return service, ok
 	}
