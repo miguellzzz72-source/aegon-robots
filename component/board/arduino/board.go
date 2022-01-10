@@ -16,7 +16,7 @@ import (
 
 	"go.aegonrobots.com/rdk/component/board"
 	"go.aegonrobots.com/rdk/config"
-	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/serial"
@@ -281,7 +281,7 @@ func (b *arduinoBoard) DigitalInterruptNames() []string {
 // Status returns the current status of the board. Usually you
 // should use the CreateStatus helper instead of directly calling
 // this.
-func (b *arduinoBoard) Status(ctx context.Context) (*pb.BoardStatus, error) {
+func (b *arduinoBoard) Status(ctx context.Context) (*commonpb.BoardStatus, error) {
 	return nil, errors.New("finish me")
 }
 

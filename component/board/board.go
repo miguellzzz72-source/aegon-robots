@@ -12,7 +12,7 @@ import (
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/utils"
 
-	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rlog"
 )
@@ -74,7 +74,7 @@ type Board interface {
 	// Status returns the current status of the board. Usually you
 	// should use the CreateStatus helper instead of directly calling
 	// this.
-	Status(ctx context.Context) (*pb.BoardStatus, error)
+	Status(ctx context.Context) (*commonpb.BoardStatus, error)
 
 	// ModelAttributes returns attributes related to the model of this board.
 	ModelAttributes() ModelAttributes
@@ -258,7 +258,7 @@ func (r *reconfigurableBoard) DigitalInterruptNames() []string {
 	return names
 }
 
-func (r *reconfigurableBoard) Status(ctx context.Context) (*pb.BoardStatus, error) {
+func (r *reconfigurableBoard) Status(ctx context.Context) (*commonpb.BoardStatus, error) {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	if r.actual.ModelAttributes().Remote {

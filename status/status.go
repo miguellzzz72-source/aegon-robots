@@ -11,6 +11,7 @@ import (
 
 	"go.aegonrobots.com/rdk/component/arm"
 	"go.aegonrobots.com/rdk/component/gantry"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	pb "go.aegonrobots.com/rdk/proto/api/v1"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
@@ -130,7 +131,7 @@ func Create(ctx context.Context, r robot.Robot) (*pb.Status, error) {
 	}
 
 	if names := r.BoardNames(); len(names) != 0 {
-		status.Boards = make(map[string]*pb.BoardStatus, len(names))
+		status.Boards = make(map[string]*commonpb.BoardStatus, len(names))
 		for _, name := range names {
 			board, ok := r.BoardByName(name)
 			if !ok {

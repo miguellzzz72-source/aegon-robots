@@ -21,6 +21,7 @@ import (
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/component/servo"
 	"go.aegonrobots.com/rdk/config"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	pb "go.aegonrobots.com/rdk/proto/api/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
@@ -336,7 +337,7 @@ func (rr *remoteRobot) Status(ctx context.Context) (*pb.Status, error) {
 		}
 	}
 	if len(status.Boards) != 0 {
-		rewrittenStatus.Boards = make(map[string]*pb.BoardStatus, len(status.Boards))
+		rewrittenStatus.Boards = make(map[string]*commonpb.BoardStatus, len(status.Boards))
 		for k, v := range status.Boards {
 			rewrittenStatus.Boards[rr.prefixName(k)] = v
 		}

@@ -24,6 +24,7 @@ import (
 	fakemotor "go.aegonrobots.com/rdk/component/motor/fake"
 	"go.aegonrobots.com/rdk/component/servo"
 	fakeservo "go.aegonrobots.com/rdk/component/servo/fake"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	pb "go.aegonrobots.com/rdk/proto/api/v1"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
@@ -165,7 +166,7 @@ func TestCreateStatus(t *testing.T) {
 				"gripper1": true,
 				"gripper2": true,
 			},
-			Boards: map[string]*pb.BoardStatus{
+			Boards: map[string]*commonpb.BoardStatus{
 				"board1": {},
 				"board2": {},
 			},
@@ -237,7 +238,7 @@ func TestCreateStatus(t *testing.T) {
 				"gripper1": true,
 				"gripper2": true,
 			},
-			Boards: map[string]*pb.BoardStatus{
+			Boards: map[string]*commonpb.BoardStatus{
 				"board1": {},
 				"board2": {},
 			},
