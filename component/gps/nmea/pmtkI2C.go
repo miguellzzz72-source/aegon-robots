@@ -11,23 +11,23 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/gps"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/sensor"
-	"go.aegonrobots.com/rdk/sensor/gps"
 )
 
 func init() {
-	registry.RegisterSensor(
-		gps.Type,
+	registry.RegisterComponent(
+		gps.Subtype,
 		"nmea-pmtkI2C",
-		registry.Sensor{Constructor: func(
+		registry.Component{Constructor: func(
 			ctx context.Context,
 			r robot.Robot,
 			config config.Component,
 			logger golog.Logger,
-		) (sensor.Sensor, error) {
+		) (interface{}, error) {
 			return newPmtkI2CNMEAGPS(ctx, r, config, logger)
 		}})
 }
@@ -191,7 +191,7 @@ func (g *pmtkI2CNMEAGPS) Close() {
 
 // Desc returns that this is a GPS.
 func (g *pmtkI2CNMEAGPS) Desc() sensor.Description {
-	return sensor.Description{gps.Type, ""}
+	return sensor.Description{sensor.Type(gps.SubtypeName), ""}
 }
 
 // PMTK checksums commands by XORing together each byte.

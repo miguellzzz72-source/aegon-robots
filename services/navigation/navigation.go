@@ -15,11 +15,11 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/base"
+	"go.aegonrobots.com/rdk/component/gps"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
-	"go.aegonrobots.com/rdk/sensor/gps"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
@@ -111,7 +111,7 @@ func New(ctx context.Context, r robot.Robot, config config.Service, logger golog
 	if !ok {
 		return nil, errors.Errorf("no base named %q", svcConfig.BaseName)
 	}
-	s, ok := r.SensorByName(svcConfig.GPSName)
+	s, ok := r.ResourceByName(gps.Named(svcConfig.GPSName))
 	if !ok {
 		return nil, errors.Errorf("no gps named %q", svcConfig.GPSName)
 	}

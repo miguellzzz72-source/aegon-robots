@@ -13,25 +13,25 @@ import (
 	geo "github.com/kellydunn/golang-geo"
 	"go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/component/gps"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/sensor"
-	"go.aegonrobots.com/rdk/sensor/gps"
 	"go.aegonrobots.com/rdk/serial"
 )
 
 func init() {
-	registry.RegisterSensor(
-		gps.Type,
+	registry.RegisterComponent(
+		gps.Subtype,
 		"nmea-serial",
-		registry.Sensor{Constructor: func(
+		registry.Component{Constructor: func(
 			ctx context.Context,
 			r robot.Robot,
 			config config.Component,
 			logger golog.Logger,
-		) (sensor.Sensor, error) {
-			return newSerialNMEAGPS(config, logger)
+		) (interface{}, error) {
+			return newSerialNMEAGPS(ctx, config, logger)
 		}})
 }
 
@@ -49,7 +49,7 @@ type serialNMEAGPS struct {
 
 const pathAttrName = "path"
 
-func newSerialNMEAGPS(config config.Component, logger golog.Logger) (gps.GPS, error) {
+func newSerialNMEAGPS(ctx context.Context, config config.Component, logger golog.Logger) (gps.GPS, error) {
 	serialPath := config.Attributes.String(pathAttrName)
 	if serialPath == "" {
 		return nil, fmt.Errorf("serialNMEAGPS expected non-empty string for %q", pathAttrName)
@@ -59,7 +59,7 @@ func newSerialNMEAGPS(config config.Component, logger golog.Logger) (gps.GPS, er
 		return nil, err
 	}
 
-	cancelCtx, cancelFunc := context.WithCancel(context.Background())
+	cancelCtx, cancelFunc := context.WithCancel(ctx)
 
 	g := &serialNMEAGPS{dev: dev, cancelCtx: cancelCtx, cancelFunc: cancelFunc, logger: logger}
 	g.Start()
@@ -142,12 +142,20 @@ func (g *serialNMEAGPS) Valid(ctx context.Context) (bool, error) {
 func (g *serialNMEAGPS) Close() error {
 	g.cancelFunc()
 	g.activeBackgroundWorkers.Wait()
-	return g.dev.Close()
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	if g.dev != nil {
+		if err := g.dev.Close(); err != nil {
+			return err
+		}
+		g.dev = nil
+	}
+	return nil
 }
 
 // Desc returns that this is a GPS.
 func (g *serialNMEAGPS) Desc() sensor.Description {
-	return sensor.Description{gps.Type, ""}
+	return sensor.Description{sensor.Type(gps.SubtypeName), ""}
 }
 
 // toPoint converts a nmea.GLL to a geo.Point.

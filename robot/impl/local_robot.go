@@ -35,6 +35,9 @@ import (
 
 	// register gantry.
 	_ "go.aegonrobots.com/rdk/component/gantry/register"
+
+	// register gps.
+	_ "go.aegonrobots.com/rdk/component/gps/register"
 	"go.aegonrobots.com/rdk/component/gripper"
 
 	// register gripper.
@@ -75,12 +78,6 @@ import (
 
 	// register gy511.
 	_ "go.aegonrobots.com/rdk/sensor/compass/gy511"
-
-	// register merge gps.
-	_ "go.aegonrobots.com/rdk/sensor/gps/merge"
-
-	// register NMEA gps.
-	_ "go.aegonrobots.com/rdk/sensor/gps/nmea"
 
 	// register base remote control.
 	_ "go.aegonrobots.com/rdk/services/baseremotecontrol"
