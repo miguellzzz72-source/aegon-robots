@@ -8,11 +8,11 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/rdk/base"
+	"go.aegonrobots.com/rdk/component/base"
+	fakebase "go.aegonrobots.com/rdk/component/base/fake"
 	"go.aegonrobots.com/rdk/component/input"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/rlog"
-	"go.aegonrobots.com/rdk/robots/fake"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
@@ -21,7 +21,7 @@ func TestBaseRemoteControl(t *testing.T) {
 
 	fakeRobot := &inject.Robot{}
 	fakeRobot.BaseByNameFunc = func(name string) (base.Base, bool) {
-		return &fake.Base{}, true
+		return &fakebase.Base{}, true
 	}
 
 	fakeController := &inject.InputController{}
@@ -85,7 +85,7 @@ func TestBaseRemoteControl(t *testing.T) {
 
 	// Base import failure
 	fakeRobot.BaseByNameFunc = func(name string) (base.Base, bool) {
-		return &fake.Base{}, false
+		return &fakebase.Base{}, false
 	}
 
 	_, err = New(ctx, fakeRobot,

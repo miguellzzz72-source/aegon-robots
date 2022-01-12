@@ -17,9 +17,10 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/grpc"
 
-	"go.aegonrobots.com/rdk/base"
 	"go.aegonrobots.com/rdk/component/arm"
 	_ "go.aegonrobots.com/rdk/component/arm/register"
+	"go.aegonrobots.com/rdk/component/base"
+	_ "go.aegonrobots.com/rdk/component/base/register"
 	"go.aegonrobots.com/rdk/component/board"
 	_ "go.aegonrobots.com/rdk/component/board/register"
 	"go.aegonrobots.com/rdk/component/camera"
@@ -273,7 +274,7 @@ func TestClient(t *testing.T) {
 		capSensorName string
 	)
 	injectBase := &inject.Base{}
-	injectBase.WidthMillisFunc = func(ctx context.Context) (int, error) {
+	injectBase.WidthGetFunc = func(ctx context.Context) (int, error) {
 		return 15, nil
 	}
 	var baseStopCalled bool
@@ -565,7 +566,7 @@ func TestClient(t *testing.T) {
 	test.That(t, err, test.ShouldNotBeNil)
 	test.That(t, err.Error(), test.ShouldContainSubstring, "no base")
 
-	_, err = base1.WidthMillis(context.Background())
+	_, err = base1.WidthGet(context.Background())
 	test.That(t, err.Error(), test.ShouldContainSubstring, "no base")
 
 	arm1, ok := client.ArmByName("arm1")
@@ -675,7 +676,7 @@ func TestClient(t *testing.T) {
 	base1, ok = client.BaseByName("base1")
 	test.That(t, ok, test.ShouldBeTrue)
 
-	widthMillis, err := base1.WidthMillis(context.Background())
+	widthMillis, err := base1.WidthGet(context.Background())
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, widthMillis, test.ShouldEqual, 15)
 

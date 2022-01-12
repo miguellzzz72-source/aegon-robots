@@ -13,14 +13,14 @@ import (
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/utils/pexec"
 
-	"go.aegonrobots.com/rdk/base"
-
-	// register base.
-	_ "go.aegonrobots.com/rdk/base/impl"
 	"go.aegonrobots.com/rdk/component/arm"
 
 	// register arm.
 	_ "go.aegonrobots.com/rdk/component/arm/register"
+	"go.aegonrobots.com/rdk/component/base"
+
+	// register base.
+	_ "go.aegonrobots.com/rdk/component/base/register"
 	"go.aegonrobots.com/rdk/component/board"
 
 	// register board.
@@ -357,14 +357,6 @@ func New(ctx context.Context, cfg *config.Config, logger golog.Logger, opts ...c
 	r.parts.addResource(web.Name, webSvc)
 	successful = true
 	return r, nil
-}
-
-func (r *localRobot) newBase(ctx context.Context, config config.Component) (base.Base, error) {
-	f := registry.BaseLookup(config.Model)
-	if f == nil {
-		return nil, errors.Errorf("unknown base model: %s", config.Model)
-	}
-	return f.Constructor(ctx, r, config, r.logger)
 }
 
 func (r *localRobot) newSensor(ctx context.Context, config config.Component, sensorType sensor.Type) (sensor.Sensor, error) {

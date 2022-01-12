@@ -10,7 +10,7 @@ import (
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/artifact"
 
-	"go.aegonrobots.com/rdk/base"
+	"go.aegonrobots.com/rdk/component/base"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/robot"
 )

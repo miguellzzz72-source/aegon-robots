@@ -9,9 +9,10 @@ import (
 	"go.aegonrobots.com/test"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.aegonrobots.com/rdk/base"
 	"go.aegonrobots.com/rdk/component/arm"
 	fakearm "go.aegonrobots.com/rdk/component/arm/fake"
+	"go.aegonrobots.com/rdk/component/base"
+	fakebase "go.aegonrobots.com/rdk/component/base/fake"
 	"go.aegonrobots.com/rdk/component/board"
 	fakeboard "go.aegonrobots.com/rdk/component/board/fake"
 	"go.aegonrobots.com/rdk/component/camera"
@@ -86,7 +87,7 @@ func setupInjectRobotHelper(logger golog.Logger, withRemotes, refreshFail, isRem
 		return &fakearm.Arm{Name: name}, true
 	}
 	injectRobot.BaseByNameFunc = func(name string) (base.Base, bool) {
-		return &fake.Base{Name: name}, true
+		return &fakebase.Base{Name: name}, true
 	}
 	injectRobot.GripperByNameFunc = func(name string) (gripper.Gripper, bool) {
 		return &fakegripper.Gripper{Name: name}, true

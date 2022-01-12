@@ -7,8 +7,8 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/utils/pexec"
 
-	"go.aegonrobots.com/rdk/base"
 	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/component/base"
 	"go.aegonrobots.com/rdk/component/board"
 	"go.aegonrobots.com/rdk/component/camera"
 	"go.aegonrobots.com/rdk/component/gripper"
