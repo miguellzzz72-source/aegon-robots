@@ -22,9 +22,6 @@ import (
 	_ "go.aegonrobots.com/rdk/component/motor/fake"
 	"go.aegonrobots.com/rdk/config"
 	functionvm "go.aegonrobots.com/rdk/function/vm"
-
-	// attribute converters.
-	_ "go.aegonrobots.com/rdk/robots/fake"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
 

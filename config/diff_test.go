@@ -10,9 +10,6 @@ import (
 	"go.aegonrobots.com/rdk/component/board"
 	"go.aegonrobots.com/rdk/config"
 	functionvm "go.aegonrobots.com/rdk/function/vm"
-
-	// attr converters.
-	_ "go.aegonrobots.com/rdk/robots/fake"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
 

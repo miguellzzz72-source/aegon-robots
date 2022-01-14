@@ -71,13 +71,7 @@ import (
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
-
-	// register fake.
-	_ "go.aegonrobots.com/rdk/robots/fake"
 	"go.aegonrobots.com/rdk/sensor"
-
-	// register gy511.
-	_ "go.aegonrobots.com/rdk/sensor/compass/gy511"
 
 	// register base remote control.
 	_ "go.aegonrobots.com/rdk/services/baseremotecontrol"
