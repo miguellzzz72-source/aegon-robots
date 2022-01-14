@@ -7,6 +7,10 @@ on:
   push:
     branches: [ '!main' ]
 
+# To test workflow updates you need to work in a branch directly on aegonrobotics/rdk
+# and tag your working branch instead of @main in any aegonrobotics/rdk "uses" below.
+# Don't forget to tag back to @main before merge.
+
 jobs:
   test:
     uses: aegonrobotics/rdk/.github/workflows/test.yml@main
