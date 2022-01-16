@@ -34,6 +34,7 @@ import (
 	pb "go.aegonrobots.com/rdk/proto/api/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/web"
@@ -169,8 +170,11 @@ func allSourcesToDisplay(ctx context.Context, theRobot robot.Robot) ([]gostream.
 			continue
 		}
 		cmp := conf.FindComponent(name)
-		if cmp != nil && cmp.Attributes.Bool("hide", false) {
-			continue
+		if cmp != nil {
+			attrs, ok := cmp.ConvertedAttributes.(*rimage.AttrConfig)
+			if ok && attrs.Hide {
+				continue
+			}
 		}
 
 		sources = append(sources, cam)
