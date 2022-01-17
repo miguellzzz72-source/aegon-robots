@@ -12,13 +12,13 @@ import (
 	"time"
 
 	"github.com/edaniels/golog"
-	"github.com/erh/egoutil"
 	"github.com/pkg/errors"
 	"go.opencensus.io/trace"
 	"go.uber.org/multierr"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/perf"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/config"
@@ -267,7 +267,7 @@ func RunServer(ctx context.Context, args []string, logger golog.Logger) (err err
 		defer pprof.StopCPUProfile()
 	}
 
-	exp := egoutil.NewNiceLoggingSpanExporter()
+	exp := perf.NewNiceLoggingSpanExporter()
 	trace.RegisterExporter(exp)
 	trace.ApplyConfig(trace.Config{DefaultSampler: trace.AlwaysSample()})
 
