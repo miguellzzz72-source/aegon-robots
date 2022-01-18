@@ -15,6 +15,7 @@ import (
 
 	"go.aegonrobots.com/rdk/action"
 	"go.aegonrobots.com/rdk/component/base"
+	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/config"
 	grpcserver "go.aegonrobots.com/rdk/grpc/server"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
@@ -22,7 +23,6 @@ import (
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
-	"go.aegonrobots.com/rdk/sensor"
 	"go.aegonrobots.com/rdk/services/framesystem"
 	"go.aegonrobots.com/rdk/services/objectmanipulation"
 	"go.aegonrobots.com/rdk/spatialmath"

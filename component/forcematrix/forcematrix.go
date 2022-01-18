@@ -10,9 +10,9 @@ import (
 	"github.com/pkg/errors"
 	aegnutils "go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rlog"
-	"go.aegonrobots.com/rdk/sensor"
 	"go.aegonrobots.com/rdk/utils"
 )
 

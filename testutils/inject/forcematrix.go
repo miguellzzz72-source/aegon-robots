@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"go.aegonrobots.com/rdk/component/forcematrix"
-	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/component/sensor"
 )
 
 // ForceMatrix is an injected ForceMatrix.

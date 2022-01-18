@@ -6,7 +6,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/imu"
-	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
 

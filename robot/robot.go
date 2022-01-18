@@ -14,12 +14,12 @@ import (
 	"go.aegonrobots.com/rdk/component/gripper"
 	"go.aegonrobots.com/rdk/component/input"
 	"go.aegonrobots.com/rdk/component/motor"
+	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/component/servo"
 	"go.aegonrobots.com/rdk/config"
 	pb "go.aegonrobots.com/rdk/proto/api/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/sensor"
 )
 
 // A Robot encompasses all functionality of some robot comprised

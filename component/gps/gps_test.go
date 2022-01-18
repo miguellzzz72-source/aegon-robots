@@ -7,8 +7,8 @@ import (
 	geo "github.com/kellydunn/golang-geo"
 	"go.aegonrobots.com/test"
 
+	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/sensor"
 )
 
 func TestGPSName(t *testing.T) {

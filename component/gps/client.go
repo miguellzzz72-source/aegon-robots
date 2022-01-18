@@ -9,9 +9,9 @@ import (
 	geo "github.com/kellydunn/golang-geo"
 	"go.aegonrobots.com/utils/rpc"
 
+	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/grpc"
 	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
-	"go.aegonrobots.com/rdk/sensor"
 )
 
 // serviceClient is a client satisfies the gps.proto contract.

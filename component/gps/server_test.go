@@ -9,10 +9,10 @@ import (
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/component/gps"
+	"go.aegonrobots.com/rdk/component/sensor"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/sensor"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )

@@ -11,10 +11,10 @@ import (
 	"go.uber.org/multierr"
 
 	"go.aegonrobots.com/rdk/component/gps"
+	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
-	"go.aegonrobots.com/rdk/sensor"
 )
 
 // ModelName is the name of th merge model for gps.

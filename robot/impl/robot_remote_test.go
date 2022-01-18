@@ -25,6 +25,7 @@ import (
 	fakeinput "go.aegonrobots.com/rdk/component/input/fake"
 	"go.aegonrobots.com/rdk/component/motor"
 	fakemotor "go.aegonrobots.com/rdk/component/motor/fake"
+	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/component/servo"
 	fakeservo "go.aegonrobots.com/rdk/component/servo/fake"
 	"go.aegonrobots.com/rdk/config"
@@ -32,7 +33,6 @@ import (
 	pb "go.aegonrobots.com/rdk/proto/api/v1"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
-	"go.aegonrobots.com/rdk/sensor"
 	rdktestutils "go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )

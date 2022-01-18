@@ -6,8 +6,8 @@ import (
 
 	"go.aegonrobots.com/test"
 
+	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/sensor"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
 

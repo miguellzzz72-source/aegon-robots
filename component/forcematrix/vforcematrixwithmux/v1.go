@@ -11,10 +11,10 @@ import (
 
 	"go.aegonrobots.com/rdk/component/board"
 	"go.aegonrobots.com/rdk/component/forcematrix"
+	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
-	"go.aegonrobots.com/rdk/sensor"
 	"go.aegonrobots.com/rdk/slipdetection"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )

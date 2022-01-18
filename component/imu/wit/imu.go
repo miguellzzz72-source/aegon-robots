@@ -14,10 +14,10 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/imu"
+	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
-	"go.aegonrobots.com/rdk/sensor"
 	"go.aegonrobots.com/rdk/spatialmath"
 	rutils "go.aegonrobots.com/rdk/utils"
 )

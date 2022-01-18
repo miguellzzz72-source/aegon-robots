@@ -7,9 +7,9 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/utils/rpc"
 
+	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/grpc"
 	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
-	"go.aegonrobots.com/rdk/sensor"
 )
 
 // serviceClient satisfies the forcematrix.proto contract.

@@ -7,7 +7,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/gps"
-	"go.aegonrobots.com/rdk/sensor"
+	"go.aegonrobots.com/rdk/component/sensor"
 )
 
 // GPS is an injected GPS.
