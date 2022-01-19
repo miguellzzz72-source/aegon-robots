@@ -7,7 +7,6 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/grpc"
 	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -110,10 +109,6 @@ func (c *client) Readings(ctx context.Context) ([]interface{}, error) {
 	}
 	ea := orientation.EulerAngles()
 	return []interface{}{vel.X, vel.Y, vel.Z, ea.Roll, ea.Pitch, ea.Yaw}, nil
-}
-
-func (c *client) Desc() sensor.Description {
-	return sensor.Description{sensor.Type(SubtypeName), ""}
 }
 
 // Close cleanly closes the underlying connections.

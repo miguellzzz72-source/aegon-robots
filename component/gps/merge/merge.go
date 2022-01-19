@@ -11,7 +11,6 @@ import (
 	"go.uber.org/multierr"
 
 	"go.aegonrobots.com/rdk/component/gps"
-	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
@@ -160,9 +159,4 @@ func (m *mergeGPS) Readings(ctx context.Context) ([]interface{}, error) {
 		allErrors = multierr.Combine(allErrors, err)
 	}
 	return nil, allErrors
-}
-
-// Desc returns a description of this sensor.
-func (m *mergeGPS) Desc() sensor.Description {
-	return sensor.Description{sensor.Type(gps.SubtypeName), ""}
 }

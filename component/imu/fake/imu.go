@@ -9,7 +9,6 @@ import (
 	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/rdk/component/imu"
-	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
@@ -67,11 +66,6 @@ func (i *IMU) Orientation(ctx context.Context) (spatialmath.Orientation, error) 
 	i.mu.Lock()
 	defer i.mu.Unlock()
 	return &i.orientation, nil
-}
-
-// Desc returns that this is an IMU.
-func (i *IMU) Desc() sensor.Description {
-	return sensor.Description{sensor.Type(imu.SubtypeName), ""}
 }
 
 // Readings always returns the set values.

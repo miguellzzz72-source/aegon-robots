@@ -12,7 +12,6 @@ import (
 
 	"go.aegonrobots.com/rdk/component/board"
 	"go.aegonrobots.com/rdk/component/gps"
-	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
@@ -187,11 +186,6 @@ func (g *pmtkI2CNMEAGPS) Valid(ctx context.Context) (bool, error) {
 func (g *pmtkI2CNMEAGPS) Close() {
 	g.cancelFunc()
 	g.activeBackgroundWorkers.Wait()
-}
-
-// Desc returns that this is a GPS.
-func (g *pmtkI2CNMEAGPS) Desc() sensor.Description {
-	return sensor.Description{sensor.Type(gps.SubtypeName), ""}
 }
 
 // PMTK checksums commands by XORing together each byte.

@@ -21,7 +21,6 @@ import (
 	"go.aegonrobots.com/utils/serial"
 
 	"go.aegonrobots.com/rdk/component/gps"
-	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
@@ -247,11 +246,6 @@ func (g *serialNMEAGPS) Close() error {
 		g.dev = nil
 	}
 	return nil
-}
-
-// Desc returns that this is a GPS.
-func (g *serialNMEAGPS) Desc() sensor.Description {
-	return sensor.Description{sensor.Type(gps.SubtypeName), ""}
 }
 
 // toPoint converts a nmea.GLL to a geo.Point.

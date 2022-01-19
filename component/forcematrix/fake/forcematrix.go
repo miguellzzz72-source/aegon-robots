@@ -8,7 +8,6 @@ import (
 	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/rdk/component/forcematrix"
-	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
@@ -64,9 +63,4 @@ func (fsm *ForceMatrix) Readings(ctx context.Context) ([]interface{}, error) {
 		return nil, err
 	}
 	return []interface{}{matrix}, nil
-}
-
-// Desc returns that this is a force matrix.
-func (fsm *ForceMatrix) Desc() sensor.Description {
-	return sensor.Description{sensor.Type(forcematrix.SubtypeName), ""}
 }
