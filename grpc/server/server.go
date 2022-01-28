@@ -17,6 +17,7 @@ import (
 
 	"go.aegonrobots.com/rdk/action"
 	"go.aegonrobots.com/rdk/component/gps"
+	"go.aegonrobots.com/rdk/component/sensor"
 	functionrobot "go.aegonrobots.com/rdk/function/robot"
 	functionvm "go.aegonrobots.com/rdk/function/vm"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
@@ -156,7 +157,7 @@ func (s *Server) SensorReadings(
 	ctx context.Context,
 	req *pb.SensorReadingsRequest,
 ) (*pb.SensorReadingsResponse, error) {
-	sensorDevice, ok := s.r.SensorByName(req.Name)
+	sensorDevice, ok := sensor.FromRobot(s.r, req.Name)
 	if !ok {
 		return nil, errors.Errorf("no sensor with name (%s)", req.Name)
 	}

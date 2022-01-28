@@ -13,6 +13,7 @@ import (
 	"go.aegonrobots.com/rdk/component/forcematrix"
 	"go.aegonrobots.com/rdk/component/gantry"
 	"go.aegonrobots.com/rdk/component/gps"
+	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/robot"
@@ -197,7 +198,7 @@ func extractModelFrameJSON(r robot.Robot, name string, compType config.Component
 		}
 		return nil, referenceframe.ErrNoModelInformation
 	case config.ComponentTypeSensor:
-		part, ok := r.SensorByName(name)
+		part, ok := sensor.FromRobot(r, name)
 		if !ok {
 			return nil, errors.Errorf("no sensor found with name %q when extracting model frame json", name)
 		}

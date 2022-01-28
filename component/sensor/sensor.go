@@ -5,12 +5,35 @@ import (
 	"context"
 	"sync"
 
+	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/rpc"
 
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rlog"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/subtype"
 )
+
+func init() {
+	registry.RegisterResourceSubtype(Subtype, registry.ResourceSubtype{
+		Reconfigurable: WrapWithReconfigurable,
+		RegisterRPCService: func(ctx context.Context, rpcServer rpc.Server, subtypeSvc subtype.Service) error {
+			return rpcServer.RegisterServiceServer(
+				ctx,
+				&pb.SensorService_ServiceDesc,
+				NewServer(subtypeSvc),
+				pb.RegisterSensorServiceHandlerFromEndpoint,
+			)
+		},
+		RPCClient: func(ctx context.Context, conn rpc.ClientConn, name string, logger golog.Logger) interface{} {
+			return NewClientFromConn(ctx, conn, name, logger)
+		},
+	})
+}
 
 // SubtypeName is a constant that identifies the component resource subtype string "Sensor".
 const SubtypeName = resource.SubtypeName("sensor")
@@ -38,6 +61,23 @@ var (
 	_ = Sensor(&reconfigurableSensor{})
 	_ = resource.Reconfigurable(&reconfigurableSensor{})
 )
+
+// FromRobot is a helper for getting the named Sensor's from the given Robot.
+func FromRobot(r robot.Robot, name string) (Sensor, bool) {
+	s, ok := r.ResourceByName(Named(name))
+	if ok {
+		part, ok := s.(Sensor)
+		if ok {
+			return part, true
+		}
+	}
+	return nil, false
+}
+
+// NamesFromRobot is a helper for getting all sensor names from the given Robot.
+func NamesFromRobot(r robot.Robot) []string {
+	return robot.NamesBySubtype(r, Subtype)
+}
 
 type reconfigurableSensor struct {
 	mu     sync.RWMutex
