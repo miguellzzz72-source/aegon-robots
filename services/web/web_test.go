@@ -11,7 +11,6 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/component/arm"
-	_ "go.aegonrobots.com/rdk/component/arm/register"
 	"go.aegonrobots.com/rdk/config"
 	rgrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/grpc/client"
