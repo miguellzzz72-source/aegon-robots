@@ -19,7 +19,6 @@ import (
 	"go.aegonrobots.com/rdk/component/base"
 	"go.aegonrobots.com/rdk/component/board"
 	"go.aegonrobots.com/rdk/component/camera"
-	"go.aegonrobots.com/rdk/component/input"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/grpc"
@@ -274,20 +273,6 @@ func (rc *RobotClient) MotorByName(name string) (motor.Motor, bool) {
 	return actualMotor, true
 }
 
-// InputControllerByName returns an input.Controller by name. It is assumed to exist on the
-// other end.
-func (rc *RobotClient) InputControllerByName(name string) (input.Controller, bool) {
-	resource, ok := rc.ResourceByName(input.Named(name))
-	if !ok {
-		return nil, false
-	}
-	actual, ok := resource.(input.Controller)
-	if !ok {
-		return nil, false
-	}
-	return actual, true
-}
-
 // ResourceByName returns resource by name.
 func (rc *RobotClient) ResourceByName(name resource.Name) (interface{}, bool) {
 	c := registry.ResourceSubtypeLookup(name.Subtype)
@@ -411,19 +396,6 @@ func (rc *RobotClient) MotorNames() []string {
 	names := []string{}
 	for _, res := range rc.ResourceNames() {
 		if res.Subtype == motor.Subtype {
-			names = append(names, res.Name)
-		}
-	}
-	return copyStringSlice(names)
-}
-
-// InputControllerNames returns the names of all known input controllers.
-func (rc *RobotClient) InputControllerNames() []string {
-	rc.namesMu.Lock()
-	defer rc.namesMu.Unlock()
-	names := []string{}
-	for _, res := range rc.ResourceNames() {
-		if res.Subtype == input.Subtype {
 			names = append(names, res.Name)
 		}
 	}
