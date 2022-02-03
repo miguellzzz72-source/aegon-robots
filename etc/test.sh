@@ -18,9 +18,9 @@ else
 	TIMEOUT="-timeout 40m"
 fi
 
-go test -tags=no_skip $RACE $COVER1 `go list ./... | grep -Ev "go.aegonrobots.com/rdk/(vision|rimage|component/camera/imagesource)"` &
+go test -tags=no_skip $RACE $COVER1 `go list ./... | grep -Ev "go.aegonrobots.com/rdk/(vision|rimage)"` &
 PID1=$!
-go test -tags=no_skip $TIMEOUT $COVER2 go.aegonrobots.com/rdk/vision/... go.aegonrobots.com/rdk/rimage/... go.aegonrobots.com/rdk/component/camera/imagesource &
+go test -tags=no_skip $TIMEOUT $COVER2 go.aegonrobots.com/rdk/vision/... go.aegonrobots.com/rdk/rimage/...&
 PID2=$!
 
 trap "kill -9 $PID1 $PID2" INT
