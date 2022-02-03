@@ -4,12 +4,36 @@ import (
 	"context"
 	"sync"
 
+	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 	aegnutils "go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/rpc"
 
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rlog"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/subtype"
+	"go.aegonrobots.com/rdk/utils"
 )
+
+func init() {
+	registry.RegisterResourceSubtype(Subtype, registry.ResourceSubtype{
+		Reconfigurable: WrapWithReconfigurable,
+		RegisterRPCService: func(ctx context.Context, rpcServer rpc.Server, subtypeSvc subtype.Service) error {
+			return rpcServer.RegisterServiceServer(
+				ctx,
+				&pb.ServoService_ServiceDesc,
+				NewServer(subtypeSvc),
+				pb.RegisterServoServiceHandlerFromEndpoint,
+			)
+		},
+		RPCClient: func(ctx context.Context, conn rpc.ClientConn, name string, logger golog.Logger) interface{} {
+			return NewClientFromConn(ctx, conn, name, logger)
+		},
+	})
+}
 
 // SubtypeName is a constant that identifies the component resource subtype string "servo".
 const SubtypeName = resource.SubtypeName("servo")
@@ -40,6 +64,23 @@ var (
 	_ = Servo(&reconfigurableServo{})
 	_ = resource.Reconfigurable(&reconfigurableServo{})
 )
+
+// FromRobot is a helper for getting the named servo from the given Robot.
+func FromRobot(r robot.Robot, name string) (Servo, bool) {
+	res, ok := r.ResourceByName(Named(name))
+	if ok {
+		part, ok := res.(Servo)
+		if ok {
+			return part, true
+		}
+	}
+	return nil, false
+}
+
+// NamesFromRobot is a helper for getting all servo names from the given Robot.
+func NamesFromRobot(r robot.Robot) []string {
+	return robot.NamesBySubtype(r, Subtype)
+}
 
 type reconfigurableServo struct {
 	mu     sync.RWMutex
@@ -75,7 +116,7 @@ func (r *reconfigurableServo) Reconfigure(ctx context.Context, newServo resource
 	defer r.mu.RUnlock()
 	actual, ok := newServo.(*reconfigurableServo)
 	if !ok {
-		return errors.Errorf("expected new arm to be %T but got %T", r, newServo)
+		return utils.NewUnexpectedTypeError(r, newServo)
 	}
 	if err := aegnutils.TryClose(ctx, r.actual); err != nil {
 		rlog.Logger.Errorw("error closing old", "error", err)
