@@ -7,6 +7,7 @@ import (
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/component/gripper"
 	functionvm "go.aegonrobots.com/rdk/function/vm"
 	"go.aegonrobots.com/rdk/robot"
 )
@@ -34,7 +35,7 @@ func Execute(ctx context.Context, f functionvm.FunctionConfig, r robot.Robot) (*
 		if err != nil {
 			return nil, err
 		}
-		gripper, ok := r.GripperByName(gripperName)
+		gripper, ok := gripper.FromRobot(r, gripperName)
 		if !ok {
 			return nil, errors.Errorf("no gripper with that name %s", gripperName)
 		}
@@ -50,7 +51,7 @@ func Execute(ctx context.Context, f functionvm.FunctionConfig, r robot.Robot) (*
 		if err != nil {
 			return nil, err
 		}
-		gripper, ok := r.GripperByName(gripperName)
+		gripper, ok := gripper.FromRobot(r, gripperName)
 		if !ok {
 			return nil, errors.Errorf("no gripper with that name %s", gripperName)
 		}
