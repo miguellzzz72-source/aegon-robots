@@ -25,6 +25,7 @@ import (
 	"goji.io/pat"
 
 	"go.aegonrobots.com/rdk/action"
+	"go.aegonrobots.com/rdk/component/camera"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/grpc"
 	grpcmetadata "go.aegonrobots.com/rdk/grpc/metadata/server"
@@ -164,8 +165,8 @@ func allSourcesToDisplay(ctx context.Context, theRobot robot.Robot) ([]gostream.
 		return nil, nil, err
 	}
 
-	for _, name := range theRobot.CameraNames() {
-		cam, ok := theRobot.CameraByName(name)
+	for _, name := range camera.NamesFromRobot(theRobot) {
+		cam, ok := camera.FromRobot(theRobot, name)
 		if !ok {
 			continue
 		}

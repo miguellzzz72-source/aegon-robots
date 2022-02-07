@@ -6,15 +6,39 @@ import (
 	"image"
 	"sync"
 
+	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"
 	"github.com/pkg/errors"
-	"go.aegonrobots.com/utils"
+	aegnutils "go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/pointcloud"
+	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rlog"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/subtype"
+	"go.aegonrobots.com/rdk/utils"
 )
+
+func init() {
+	registry.RegisterResourceSubtype(Subtype, registry.ResourceSubtype{
+		Reconfigurable: WrapWithReconfigurable,
+		RegisterRPCService: func(ctx context.Context, rpcServer rpc.Server, subtypeSvc subtype.Service) error {
+			return rpcServer.RegisterServiceServer(
+				ctx,
+				&pb.CameraService_ServiceDesc,
+				NewServer(subtypeSvc),
+				pb.RegisterCameraServiceHandlerFromEndpoint,
+			)
+		},
+		RPCClient: func(ctx context.Context, conn rpc.ClientConn, name string, logger golog.Logger) interface{} {
+			return NewClientFromConn(ctx, conn, name, logger)
+		},
+	})
+}
 
 // SubtypeName is a constant that identifies the camera resource subtype string.
 const SubtypeName = resource.SubtypeName("camera")
@@ -44,7 +68,7 @@ type ImageSource struct {
 
 // Close closes the underlying ImageSource.
 func (is *ImageSource) Close(ctx context.Context) error {
-	return utils.TryClose(ctx, is.ImageSource)
+	return aegnutils.TryClose(ctx, is.ImageSource)
 }
 
 // NextPointCloud returns the next PointCloud from the camera, or will error if not supported.
@@ -77,6 +101,23 @@ var (
 	_ = resource.Reconfigurable(&reconfigurableCamera{})
 )
 
+// FromRobot is a helper for getting the named Camera from the given Robot.
+func FromRobot(r robot.Robot, name string) (Camera, bool) {
+	res, ok := r.ResourceByName(Named(name))
+	if ok {
+		part, ok := res.(Camera)
+		if ok {
+			return part, true
+		}
+	}
+	return nil, false
+}
+
+// NamesFromRobot is a helper for getting all camera names from the given Robot.
+func NamesFromRobot(r robot.Robot) []string {
+	return robot.NamesBySubtype(r, Subtype)
+}
+
 type reconfigurableCamera struct {
 	mu     sync.RWMutex
 	actual Camera
@@ -103,7 +144,7 @@ func (c *reconfigurableCamera) NextPointCloud(ctx context.Context) (pointcloud.P
 func (c *reconfigurableCamera) Close(ctx context.Context) error {
 	c.mu.RLock()
 	defer c.mu.RUnlock()
-	return utils.TryClose(ctx, c.actual)
+	return aegnutils.TryClose(ctx, c.actual)
 }
 
 // Reconfigure reconfigures the resource.
@@ -112,9 +153,9 @@ func (c *reconfigurableCamera) Reconfigure(ctx context.Context, newCamera resour
 	defer c.mu.Unlock()
 	actual, ok := newCamera.(*reconfigurableCamera)
 	if !ok {
-		return errors.Errorf("expected new camera to be %T but got %T", c, newCamera)
+		return utils.NewUnexpectedTypeError(c, newCamera)
 	}
-	if err := utils.TryClose(ctx, c.actual); err != nil {
+	if err := aegnutils.TryClose(ctx, c.actual); err != nil {
 		rlog.Logger.Errorw("error closing old", "error", err)
 	}
 	c.actual = actual.actual

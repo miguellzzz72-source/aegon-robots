@@ -11,6 +11,7 @@ import (
 	"go.aegonrobots.com/utils/artifact"
 
 	"go.aegonrobots.com/rdk/component/base"
+	"go.aegonrobots.com/rdk/component/camera"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/robot"
 )
@@ -84,7 +85,7 @@ func setup(theRobot robot.Robot) (base.Base, gostream.ImageSource, error) {
 		return nil, nil, errors.New("no bases, can't drive")
 	}
 
-	cameraNames := theRobot.CameraNames()
+	cameraNames := camera.NamesFromRobot(theRobot)
 	if len(cameraNames) == 0 {
 		return nil, nil, errors.New("no cameras, can't drive")
 	}
@@ -93,7 +94,7 @@ func setup(theRobot robot.Robot) (base.Base, gostream.ImageSource, error) {
 	if !ok {
 		return nil, nil, fmt.Errorf("cannot find %q", baseNames[0])
 	}
-	cam, ok := theRobot.CameraByName(cameraNames[0])
+	cam, ok := camera.FromRobot(theRobot, cameraNames[0])
 	if !ok {
 		return nil, nil, fmt.Errorf("cannot find %q", cameraNames[0])
 	}

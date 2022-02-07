@@ -14,7 +14,6 @@ import (
 
 	"go.aegonrobots.com/rdk/component/base"
 	"go.aegonrobots.com/rdk/component/board"
-	"go.aegonrobots.com/rdk/component/camera"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/config"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
@@ -131,12 +130,6 @@ func (rr *remoteRobot) RemoteNames() []string {
 	return nil
 }
 
-func (rr *remoteRobot) CameraNames() []string {
-	rr.mu.Lock()
-	defer rr.mu.Unlock()
-	return rr.prefixNames(rr.parts.CameraNames())
-}
-
 func (rr *remoteRobot) BaseNames() []string {
 	rr.mu.Lock()
 	defer rr.mu.Unlock()
@@ -181,12 +174,6 @@ func (rr *remoteRobot) BaseByName(name string) (base.Base, bool) {
 	rr.mu.Lock()
 	defer rr.mu.Unlock()
 	return rr.parts.BaseByName(rr.unprefixName(name))
-}
-
-func (rr *remoteRobot) CameraByName(name string) (camera.Camera, bool) {
-	rr.mu.Lock()
-	defer rr.mu.Unlock()
-	return rr.parts.CameraByName(rr.unprefixName(name))
 }
 
 func (rr *remoteRobot) BoardByName(name string) (board.Board, bool) {
