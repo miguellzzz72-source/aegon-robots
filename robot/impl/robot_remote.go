@@ -12,7 +12,6 @@ import (
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/pexec"
 
-	"go.aegonrobots.com/rdk/component/base"
 	"go.aegonrobots.com/rdk/component/board"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/config"
@@ -130,12 +129,6 @@ func (rr *remoteRobot) RemoteNames() []string {
 	return nil
 }
 
-func (rr *remoteRobot) BaseNames() []string {
-	rr.mu.Lock()
-	defer rr.mu.Unlock()
-	return rr.prefixNames(rr.parts.BaseNames())
-}
-
 func (rr *remoteRobot) BoardNames() []string {
 	rr.mu.Lock()
 	defer rr.mu.Unlock()
@@ -168,12 +161,6 @@ func (rr *remoteRobot) ResourceNames() []resource.Name {
 func (rr *remoteRobot) RemoteByName(name string) (robot.Robot, bool) {
 	debug.PrintStack()
 	panic(errUnimplemented)
-}
-
-func (rr *remoteRobot) BaseByName(name string) (base.Base, bool) {
-	rr.mu.Lock()
-	defer rr.mu.Unlock()
-	return rr.parts.BaseByName(rr.unprefixName(name))
 }
 
 func (rr *remoteRobot) BoardByName(name string) (board.Board, bool) {
