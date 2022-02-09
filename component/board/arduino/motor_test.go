@@ -7,10 +7,10 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/rdk/component/board"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
@@ -41,7 +41,7 @@ func TestArduinoMotorInit(t *testing.T) {
 			},
 		}
 		_robot := &inject.Robot{}
-		_robot.BoardByNameFunc = func(name string) (board.Board, bool) {
+		_robot.ResourceByNameFunc = func(name resource.Name) (interface{}, bool) {
 			return nil, false
 		}
 		_motor, err := motorReg.Constructor(
@@ -59,7 +59,7 @@ func TestArduinoMotorInit(t *testing.T) {
 			},
 		}
 		_robot := &inject.Robot{}
-		_robot.BoardByNameFunc = func(name string) (board.Board, bool) {
+		_robot.ResourceByNameFunc = func(name resource.Name) (interface{}, bool) {
 			return &inject.Board{}, true
 		}
 		_motor, err := motorReg.Constructor(

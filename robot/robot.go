@@ -7,7 +7,6 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/utils/pexec"
 
-	"go.aegonrobots.com/rdk/component/board"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/config"
 	pb "go.aegonrobots.com/rdk/proto/api/v1"
@@ -21,9 +20,6 @@ type Robot interface {
 	// RemoteByName returns a remote robot by name.
 	RemoteByName(name string) (Robot, bool)
 
-	// BoardByName returns a board by name.
-	BoardByName(name string) (board.Board, bool)
-
 	// MotorByName returns a motor by name.
 	MotorByName(name string) (motor.Motor, bool)
 
@@ -32,9 +28,6 @@ type Robot interface {
 
 	// RemoteNames returns the name of all known remote robots.
 	RemoteNames() []string
-
-	// BoardNames returns the name of all known boards.
-	BoardNames() []string
 
 	// MotorNames returns the name of all known motors.
 	MotorNames() []string

@@ -8,12 +8,12 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/rdk/component/board"
 	fakeboard "go.aegonrobots.com/rdk/component/board/fake"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/component/motor/tmcstepper"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
@@ -52,7 +52,7 @@ func TestTMCStepperMotor(t *testing.T) {
 	b.SPIs = map[string]*fakeboard.SPI{}
 	b.SPIs["main"] = &fakeboard.SPI{FIFO: c}
 	r := inject.Robot{}
-	r.BoardByNameFunc = func(name string) (board.Board, bool) {
+	r.ResourceByNameFunc = func(name resource.Name) (interface{}, bool) {
 		return b, true
 	}
 
