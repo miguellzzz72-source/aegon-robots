@@ -5,5 +5,6 @@ import (
 
 	// for gantries.
 	_ "go.aegonrobots.com/rdk/component/gantry/fake"
-	_ "go.aegonrobots.com/rdk/component/gantry/simple"
+	_ "go.aegonrobots.com/rdk/component/gantry/multiaxis"
+	_ "go.aegonrobots.com/rdk/component/gantry/oneaxis"
 )
