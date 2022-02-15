@@ -9,20 +9,37 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
+	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/component/gripper"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/motionplan"
+	servicepb "go.aegonrobots.com/rdk/proto/api/service/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/subtype"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 const frameSystemName = "move_gripper"
 
 func init() {
+	registry.RegisterResourceSubtype(Subtype, registry.ResourceSubtype{
+		RegisterRPCService: func(ctx context.Context, rpcServer rpc.Server, subtypeSvc subtype.Service) error {
+			return rpcServer.RegisterServiceServer(
+				ctx,
+				&servicepb.ObjectManipulationService_ServiceDesc,
+				NewServer(subtypeSvc),
+				servicepb.RegisterObjectManipulationServiceHandlerFromEndpoint,
+			)
+		},
+		RPCClient: func(ctx context.Context, conn rpc.ClientConn, name string, logger golog.Logger) interface{} {
+			return NewClientFromConn(ctx, conn, name, logger)
+		},
+	})
 	registry.RegisterService(Subtype, registry.Service{
 		Constructor: func(ctx context.Context, r robot.Robot, c config.Service, logger golog.Logger) (interface{}, error) {
 			return New(ctx, r, c, logger)
@@ -47,6 +64,19 @@ var Subtype = resource.NewSubtype(
 
 // Name is the ObjectManipulationService's typed resource name.
 var Name = resource.NameFromSubtype(Subtype, "")
+
+// FromRobot retrieves the object manipulation service of a robot.
+func FromRobot(r robot.Robot) (Service, error) {
+	resource, ok := r.ResourceByName(Name)
+	if !ok {
+		return nil, errors.Errorf("resource %q not found", Name)
+	}
+	svc, ok := resource.(Service)
+	if !ok {
+		return nil, utils.NewUnimplementedInterfaceError("objectmanipulation.Service", resource)
+	}
+	return svc, nil
+}
 
 // New returns a new move and grab service for the given robot.
 func New(ctx context.Context, r robot.Robot, config config.Service, logger golog.Logger) (Service, error) {

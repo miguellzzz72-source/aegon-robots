@@ -1,0 +1,12 @@
+// Package register registers all services
+package register
+
+import (
+
+	// register services.
+	_ "go.aegonrobots.com/rdk/services/baseremotecontrol"
+	_ "go.aegonrobots.com/rdk/services/framesystem"
+	_ "go.aegonrobots.com/rdk/services/navigation"
+	_ "go.aegonrobots.com/rdk/services/objectmanipulation"
+	_ "go.aegonrobots.com/rdk/services/web"
+)

@@ -27,13 +27,10 @@ import (
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
-
-	// register base remote control.
-	_ "go.aegonrobots.com/rdk/services/baseremotecontrol"
 	"go.aegonrobots.com/rdk/services/framesystem"
 
-	// register navigation.
-	_ "go.aegonrobots.com/rdk/services/navigation"
+	// registers all services.
+	_ "go.aegonrobots.com/rdk/services/register"
 	"go.aegonrobots.com/rdk/services/web"
 	"go.aegonrobots.com/rdk/status"
 )
