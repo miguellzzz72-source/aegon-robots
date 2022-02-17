@@ -14,6 +14,7 @@ import (
 	"google.golang.org/grpc"
 
 	"go.aegonrobots.com/rdk/component/gps"
+	"go.aegonrobots.com/rdk/component/sensor"
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
 	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
 	"go.aegonrobots.com/rdk/registry"
@@ -79,7 +80,7 @@ func TestClient(t *testing.T) {
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, speed1, test.ShouldAlmostEqual, speed)
 
-		rs1, err := gps1Client.GetReadings(context.Background())
+		rs1, err := gps1Client.(sensor.Sensor).GetReadings(context.Background())
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, rs1, test.ShouldResemble, rs)
 
@@ -105,7 +106,7 @@ func TestClient(t *testing.T) {
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err.Error(), test.ShouldContainSubstring, "can't get speed")
 
-		_, err = gps2Client.GetReadings(context.Background())
+		_, err = gps2Client.(sensor.Sensor).GetReadings(context.Background())
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err.Error(), test.ShouldContainSubstring, "can't get location")
 
