@@ -6,7 +6,7 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"
 )
 
 func TestJointPositions(t *testing.T) {

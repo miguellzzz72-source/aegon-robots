@@ -20,7 +20,7 @@ import (
 	functionrobot "go.aegonrobots.com/rdk/function/robot"
 	functionvm "go.aegonrobots.com/rdk/function/vm"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
-	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/robot/v1"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/services/navigation"
 	"go.aegonrobots.com/rdk/spatialmath"

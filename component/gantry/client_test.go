@@ -13,7 +13,7 @@ import (
 
 	"go.aegonrobots.com/rdk/component/gantry"
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
-	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	componentpb "go.aegonrobots.com/rdk/proto/api/component/gantry/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/subtype"

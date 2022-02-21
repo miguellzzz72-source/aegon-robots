@@ -18,7 +18,7 @@ import (
 	"go.aegonrobots.com/rdk/component/camera"
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/pointcloud"
-	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	componentpb "go.aegonrobots.com/rdk/proto/api/component/camera/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"

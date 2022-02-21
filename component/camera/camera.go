@@ -13,7 +13,7 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/pointcloud"
-	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/component/camera/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"

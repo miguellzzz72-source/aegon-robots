@@ -19,7 +19,7 @@ import (
 	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/component/servo"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
-	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/robot/v1"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 )

@@ -3,7 +3,7 @@ package referenceframe
 import (
 	"context"
 
-	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"
 	"go.aegonrobots.com/rdk/utils"
 )
 

@@ -8,7 +8,7 @@ import (
 	aegnutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
-	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/component/servo/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rlog"

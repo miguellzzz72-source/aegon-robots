@@ -15,7 +15,7 @@ import (
 
 	"go.aegonrobots.com/rdk/config"
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
-	servicepb "go.aegonrobots.com/rdk/proto/api/service/v1"
+	servicepb "go.aegonrobots.com/rdk/proto/api/service/framesystem/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"

@@ -9,7 +9,7 @@ import (
 
 	"go.aegonrobots.com/rdk/motionplan"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
-	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	componentpb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 )
 

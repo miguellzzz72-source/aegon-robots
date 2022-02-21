@@ -20,7 +20,7 @@ import (
 	// register vm engines.
 	_ "go.aegonrobots.com/rdk/function/vm/engines/javascript"
 	"go.aegonrobots.com/rdk/metadata/service"
-	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/robot/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"

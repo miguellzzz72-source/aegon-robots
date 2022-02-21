@@ -19,7 +19,7 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/grpc"
 	metadataclient "go.aegonrobots.com/rdk/grpc/metadata/client"
-	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/robot/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"

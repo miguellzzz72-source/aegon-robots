@@ -8,7 +8,7 @@ import (
 	"go.aegonrobots.com/utils/pexec"
 
 	"go.aegonrobots.com/rdk/config"
-	pb "go.aegonrobots.com/rdk/proto/api/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/robot/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 )

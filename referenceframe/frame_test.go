@@ -8,7 +8,7 @@ import (
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 
-	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"
 	spatial "go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/utils"
 )

@@ -9,7 +9,7 @@ import (
 
 	"go.aegonrobots.com/rdk/component/camera"
 	"go.aegonrobots.com/rdk/config"
-	servicepb "go.aegonrobots.com/rdk/proto/api/service/v1"
+	servicepb "go.aegonrobots.com/rdk/proto/api/service/objectsegmentation/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"

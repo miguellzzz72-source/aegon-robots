@@ -15,7 +15,7 @@ import (
 
 	"go.aegonrobots.com/rdk/component/input"
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
-	pb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/component/inputcontroller/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/subtype"

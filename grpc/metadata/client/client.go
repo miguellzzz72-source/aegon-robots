@@ -8,7 +8,7 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/grpc"
-	pb "go.aegonrobots.com/rdk/proto/api/service/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/service/metadata/v1"
 )
 
 // MetadataServiceClient is a client satisfies the metadata.proto contract.

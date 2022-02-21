@@ -8,7 +8,7 @@ import (
 
 	"go.aegonrobots.com/rdk/component/arm"
 	"go.aegonrobots.com/rdk/grpc/metadata/server"
-	pb "go.aegonrobots.com/rdk/proto/api/service/v1"
+	pb "go.aegonrobots.com/rdk/proto/api/service/metadata/v1"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )

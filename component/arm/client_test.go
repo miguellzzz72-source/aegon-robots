@@ -14,7 +14,7 @@ import (
 	"go.aegonrobots.com/rdk/component/arm"
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
-	componentpb "go.aegonrobots.com/rdk/proto/api/component/v1"
+	componentpb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/subtype"
