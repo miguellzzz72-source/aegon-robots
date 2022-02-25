@@ -8,6 +8,7 @@ import (
 
 	"go.aegonrobots.com/rdk/component/arm"
 	"go.aegonrobots.com/rdk/grpc/metadata/server"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	pb "go.aegonrobots.com/rdk/proto/api/service/metadata/v1"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils/inject"
@@ -19,7 +20,7 @@ func newServer() (pb.MetadataServiceServer, *inject.Metadata) {
 }
 
 var emptyResources = &pb.ResourcesResponse{
-	Resources: []*pb.ResourceName{},
+	Resources: []*commonpb.ResourceName{},
 }
 
 var newResource = resource.NewName(
@@ -29,7 +30,7 @@ var newResource = resource.NewName(
 	"",
 )
 
-var oneResourceResponse = []*pb.ResourceName{
+var oneResourceResponse = []*commonpb.ResourceName{
 	{
 		Uuid:      newResource.UUID,
 		Namespace: string(newResource.Namespace),

@@ -9,5 +9,6 @@ import (
 	_ "go.aegonrobots.com/rdk/services/navigation"
 	_ "go.aegonrobots.com/rdk/services/objectmanipulation"
 	_ "go.aegonrobots.com/rdk/services/objectsegmentation"
+	_ "go.aegonrobots.com/rdk/services/sensors"
 	_ "go.aegonrobots.com/rdk/services/web"
 )
