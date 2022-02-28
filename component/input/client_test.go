@@ -2,12 +2,12 @@ package input_test
 
 import (
 	"context"
-	"errors"
 	"net"
 	"testing"
 	"time"
 
 	"github.com/edaniels/golog"
+	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"

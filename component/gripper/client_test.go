@@ -2,11 +2,11 @@ package gripper_test
 
 import (
 	"context"
-	"errors"
 	"net"
 	"testing"
 
 	"github.com/edaniels/golog"
+	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
