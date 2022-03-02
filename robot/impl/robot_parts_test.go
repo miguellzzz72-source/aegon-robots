@@ -5,7 +5,6 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
-	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
@@ -23,6 +22,7 @@ import (
 	"go.aegonrobots.com/rdk/component/servo"
 	"go.aegonrobots.com/rdk/config"
 	functionvm "go.aegonrobots.com/rdk/function/vm"
+	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/objectmanipulation"
 	"go.aegonrobots.com/rdk/services/objectsegmentation"
@@ -600,10 +600,10 @@ func TestPartsAdd(t *testing.T) {
 	injectObjectManipulationService := &inject.ObjectManipulationService{}
 	injectObjectManipulationService.DoGrabFunc = func(
 		ctx context.Context,
-		gripperName,
-		armName,
-		cameraName string,
-		cameraPoint *r3.Vector) (bool, error) {
+		gripperName string,
+		grabPose *referenceframe.PoseInFrame,
+		obstacles []*referenceframe.GeometriesInFrame,
+	) (bool, error) {
 		return false, nil
 	}
 	objectMResName := objectmanipulation.Name

@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
-	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
@@ -15,9 +14,11 @@ import (
 
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
 	servicepb "go.aegonrobots.com/rdk/proto/api/service/objectmanipulation/v1"
+	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/objectmanipulation"
+	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
@@ -38,6 +39,7 @@ func TestClient(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	resourceSubtype := registry.ResourceSubtypeLookup(objectmanipulation.Subtype)
 	resourceSubtype.RegisterRPCService(context.Background(), rpcServer, svc)
+	grabPose := referenceframe.NewPoseInFrame("", spatialmath.NewZeroPose())
 
 	go rpcServer.Serve(listener1)
 	defer rpcServer.Stop()
@@ -57,11 +59,16 @@ func TestClient(t *testing.T) {
 		test.That(t, err, test.ShouldBeNil)
 
 		success := true
-		injectOMS.DoGrabFunc = func(ctx context.Context, gripperName, armName, cameraName string, cameraPoint *r3.Vector) (bool, error) {
+		injectOMS.DoGrabFunc = func(
+			ctx context.Context,
+			gripperName string,
+			grabPose *referenceframe.PoseInFrame,
+			obstacles []*referenceframe.GeometriesInFrame,
+		) (bool, error) {
 			return success, nil
 		}
 
-		result, err := client.DoGrab(context.Background(), "", "", "", &r3.Vector{})
+		result, err := client.DoGrab(context.Background(), "", grabPose, []*referenceframe.GeometriesInFrame{})
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, result, test.ShouldEqual, success)
 
@@ -77,11 +84,16 @@ func TestClient(t *testing.T) {
 		test.That(t, ok, test.ShouldBeTrue)
 
 		passedErr := errors.New("fake dograb error")
-		injectOMS.DoGrabFunc = func(ctx context.Context, gripperName, armName, cameraName string, cameraPoint *r3.Vector) (bool, error) {
+		injectOMS.DoGrabFunc = func(
+			ctx context.Context,
+			gripperName string,
+			grabPose *referenceframe.PoseInFrame,
+			obstacles []*referenceframe.GeometriesInFrame,
+		) (bool, error) {
 			return false, passedErr
 		}
 
-		resp, err := client2.DoGrab(context.Background(), "", "", "", &r3.Vector{})
+		resp, err := client2.DoGrab(context.Background(), "", grabPose, []*referenceframe.GeometriesInFrame{})
 		test.That(t, err.Error(), test.ShouldContainSubstring, passedErr.Error())
 		test.That(t, resp, test.ShouldEqual, false)
 		test.That(t, utils.TryClose(context.Background(), client2), test.ShouldBeNil)
