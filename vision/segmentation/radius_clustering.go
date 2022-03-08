@@ -9,6 +9,7 @@ import (
 	"go.aegonrobots.com/rdk/component/camera"
 	"go.aegonrobots.com/rdk/config"
 	pc "go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision"
 )
 
@@ -16,7 +17,11 @@ import (
 const RadiusClusteringSegmenter = "radius_clustering"
 
 func init() {
-	RegisterSegmenter(RadiusClusteringSegmenter, Segmenter(RadiusClustering))
+	RegisterSegmenter(RadiusClusteringSegmenter,
+		Registration{
+			Segmenter(RadiusClustering),
+			utils.JSONTags(RadiusClusteringConfig{}),
+		})
 }
 
 // RadiusClusteringConfig specifies the necessary parameters for 3D object finding.

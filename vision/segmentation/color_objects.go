@@ -10,6 +10,7 @@ import (
 	"go.aegonrobots.com/rdk/component/camera"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision"
 	"go.aegonrobots.com/rdk/vision/objectdetection"
 )
@@ -18,7 +19,11 @@ import (
 const ColorObjectsSegmenter = "color_objects"
 
 func init() {
-	RegisterSegmenter(ColorObjectsSegmenter, Segmenter(ColorObjects))
+	RegisterSegmenter(ColorObjectsSegmenter,
+		Registration{
+			Segmenter(ColorObjects),
+			utils.JSONTags(ColorObjectsConfig{}),
+		})
 }
 
 // ColorObjectsConfig specifies the necessary parameters for the color detection and transformation to 3D objects.
