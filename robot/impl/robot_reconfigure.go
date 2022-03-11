@@ -8,9 +8,6 @@ import (
 
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/metadata/service"
-	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/services/sensors"
-	"go.aegonrobots.com/rdk/services/web"
 )
 
 // Reconfigure will safely reconfigure a robot based on the given config. It will make
@@ -39,22 +36,8 @@ func (r *localRobot) Reconfigure(ctx context.Context, newConfig *config.Config) 
 	}
 
 	// update default services
-	sensorSvc, err := sensors.FromRobot(r)
-	if err != nil {
+	if err := r.updateDefaultServices(ctx); err != nil {
 		return err
-	}
-	webSvc, err := web.FromRobot(r)
-	if err != nil {
-		return err
-	}
-	toUpdate := []interface{}{sensorSvc, webSvc}
-	for _, svc := range toUpdate {
-		updateable, ok := svc.(resource.Updateable)
-		if ok {
-			if err := updateable.Update(ctx, r.manager.resources.Nodes); err != nil {
-				return err
-			}
-		}
 	}
 
 	return nil
