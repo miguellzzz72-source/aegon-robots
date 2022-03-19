@@ -7,9 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pkg/errors"
-
 	"github.com/edaniels/golog"
+	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/component/board"
