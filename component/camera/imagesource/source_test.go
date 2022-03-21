@@ -12,6 +12,7 @@ import (
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 
+	"go.aegonrobots.com/rdk/component/camera"
 	"go.aegonrobots.com/rdk/rimage"
 )
 
@@ -65,6 +66,7 @@ func TestDualServerSource(t *testing.T) {
 func TestServerSource(t *testing.T) {
 	logger := golog.NewTestLogger(t)
 	attrs := ServerAttrs{}
+	attrs.AttrConfig = &camera.AttrConfig{}
 	attrs.Host = "127.0.0.1"
 	attrs.Port = 8181
 	attrs.Stream = "both"
