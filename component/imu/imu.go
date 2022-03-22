@@ -12,6 +12,7 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/component/sensor"
+	"go.aegonrobots.com/rdk/data"
 	pb "go.aegonrobots.com/rdk/proto/api/component/imu/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
@@ -37,6 +38,19 @@ func init() {
 			return NewClientFromConn(ctx, conn, name, logger)
 		},
 	})
+
+	data.RegisterCollector(data.MethodMetadata{
+		Subtype:    SubtypeName,
+		MethodName: readAngularVelocity.String(),
+	}, newReadAngularVelocityCollector)
+	data.RegisterCollector(data.MethodMetadata{
+		Subtype:    SubtypeName,
+		MethodName: readOrientation.String(),
+	}, newReadOrientationCollector)
+	data.RegisterCollector(data.MethodMetadata{
+		Subtype:    SubtypeName,
+		MethodName: readAcceleration.String(),
+	}, newReadAccelerationCollector)
 }
 
 // SubtypeName is a constant that identifies the component resource subtype string "imu".
