@@ -8,6 +8,7 @@ import (
 	aegnutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
+	"go.aegonrobots.com/rdk/data"
 	pb "go.aegonrobots.com/rdk/proto/api/component/gantry/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
@@ -36,6 +37,14 @@ func init() {
 			return NewClientFromConn(ctx, conn, name, logger)
 		},
 	})
+	data.RegisterCollector(data.MethodMetadata{
+		Subtype:    SubtypeName,
+		MethodName: getPosition.String(),
+	}, newGetPositionCollector)
+	data.RegisterCollector(data.MethodMetadata{
+		Subtype:    SubtypeName,
+		MethodName: getLengths.String(),
+	}, newGetLengthsCollector)
 }
 
 // SubtypeName is a constant that identifies the component resource subtype string "gantry".

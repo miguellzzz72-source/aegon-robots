@@ -12,6 +12,7 @@ import (
 	aegnutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
+	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/pointcloud"
 	pb "go.aegonrobots.com/rdk/proto/api/component/camera/v1"
 	"go.aegonrobots.com/rdk/registry"
@@ -38,6 +39,11 @@ func init() {
 			return NewClientFromConn(ctx, conn, name, logger)
 		},
 	})
+
+	data.RegisterCollector(data.MethodMetadata{
+		Subtype:    SubtypeName,
+		MethodName: nextPointCloud.String(),
+	}, newNextPointCloudCollector)
 }
 
 // SubtypeName is a constant that identifies the camera resource subtype string.
