@@ -10,6 +10,7 @@ import (
 	"go.aegonrobots.com/utils/artifact"
 	"go.aegonrobots.com/utils/testutils"
 
+	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rlog"
 )
@@ -49,7 +50,7 @@ func TestPC1(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	defer file.Close()
 
-	pc.ToPCD(file)
+	pc.ToPCD(file, pointcloud.PCDAscii)
 }
 
 func TestPC2(t *testing.T) {

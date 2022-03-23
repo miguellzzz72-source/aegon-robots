@@ -13,6 +13,7 @@ import (
 	"github.com/pkg/errors"
 	"google.golang.org/genproto/googleapis/api/httpbody"
 
+	"go.aegonrobots.com/rdk/pointcloud"
 	pb "go.aegonrobots.com/rdk/proto/api/component/camera/v1"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/subtype"
@@ -174,7 +175,7 @@ func (s *subtypeServer) GetPointCloud(
 	}
 
 	var buf bytes.Buffer
-	err = pc.ToPCD(&buf)
+	err = pc.ToPCD(&buf, pointcloud.PCDBinary)
 	if err != nil {
 		return nil, err
 	}
