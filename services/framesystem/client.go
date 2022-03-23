@@ -10,6 +10,8 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/grpc"
 	pb "go.aegonrobots.com/rdk/proto/api/service/framesystem/v1"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // client is a client satisfies the frame_system.proto contract.
@@ -65,4 +67,19 @@ func (c *client) Config(ctx context.Context) ([]*config.FrameSystemPart, error) 
 		result = append(result, part)
 	}
 	return result, nil
+}
+
+func (c *client) TransformPose(
+	ctx context.Context,
+	query *referenceframe.PoseInFrame,
+	destination string,
+) (spatialmath.Pose, error) {
+	resp, err := c.client.TransformPose(ctx, &pb.TransformPoseRequest{
+		Destination: destination,
+		Source:      referenceframe.PoseInFrameToProtobuf(query),
+	})
+	if err != nil {
+		return nil, err
+	}
+	return spatialmath.NewPoseFromProtobuf(resp.Pose), nil
 }
