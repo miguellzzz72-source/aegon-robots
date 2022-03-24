@@ -5,6 +5,7 @@ import (
 
 	// register services.
 	_ "go.aegonrobots.com/rdk/services/baseremotecontrol"
+	_ "go.aegonrobots.com/rdk/services/datamanager"
 	_ "go.aegonrobots.com/rdk/services/framesystem"
 	_ "go.aegonrobots.com/rdk/services/navigation"
 	_ "go.aegonrobots.com/rdk/services/objectmanipulation"
