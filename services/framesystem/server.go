@@ -8,7 +8,6 @@ import (
 
 	pb "go.aegonrobots.com/rdk/proto/api/service/framesystem/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
-	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -78,5 +77,5 @@ func (server *subtypeServer) TransformPose(
 	pF := referenceframe.ProtobufToPoseInFrame(req.Source)
 	transformedPose, err := svc.TransformPose(ctx, pF, dst)
 
-	return &pb.TransformPoseResponse{Pose: spatialmath.PoseToProtobuf(transformedPose)}, err
+	return &pb.TransformPoseResponse{Pose: referenceframe.PoseInFrameToProtobuf(transformedPose)}, err
 }
