@@ -1,0 +1,81 @@
+package motion_test
+
+import (
+	"context"
+	"errors"
+	"testing"
+
+	"go.aegonrobots.com/test"
+
+	"go.aegonrobots.com/rdk/component/gripper"
+	pb "go.aegonrobots.com/rdk/proto/api/service/motion/v1"
+	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/motion"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/subtype"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	rutils "go.aegonrobots.com/rdk/utils"
+)
+
+func newServer(omMap map[resource.Name]interface{}) (pb.MotionServiceServer, error) {
+	omSvc, err := subtype.New(omMap)
+	if err != nil {
+		return nil, err
+	}
+	return motion.NewServer(omSvc), nil
+}
+
+func TestServerMove(t *testing.T) {
+	grabRequest := &pb.MoveRequest{
+		ComponentName: protoutils.ResourceNameToProto(gripper.Named("fake")),
+		Destination:   referenceframe.PoseInFrameToProtobuf(referenceframe.NewPoseInFrame("", spatialmath.NewZeroPose())),
+	}
+
+	omMap := map[resource.Name]interface{}{}
+	server, err := newServer(omMap)
+	test.That(t, err, test.ShouldBeNil)
+	_, err = server.Move(context.Background(), grabRequest)
+	test.That(t, err, test.ShouldBeError, errors.New("resource \"rdk:service:motion\" not found"))
+
+	// set up the robot with something that is not an motion service
+	omMap = map[resource.Name]interface{}{motion.Name: "not motion"}
+	server, err = newServer(omMap)
+	test.That(t, err, test.ShouldBeNil)
+	_, err = server.Move(context.Background(), grabRequest)
+	test.That(t, err, test.ShouldBeError, rutils.NewUnimplementedInterfaceError("motion.Service", "string"))
+
+	// error
+	injectMS := &inject.MotionService{}
+	omMap = map[resource.Name]interface{}{
+		motion.Name: injectMS,
+	}
+	server, err = newServer(omMap)
+	test.That(t, err, test.ShouldBeNil)
+	passedErr := errors.New("fake move error")
+	injectMS.MoveFunc = func(
+		ctx context.Context,
+		componentName resource.Name,
+		destination *referenceframe.PoseInFrame,
+		obstacles []*referenceframe.GeometriesInFrame,
+	) (bool, error) {
+		return false, passedErr
+	}
+
+	_, err = server.Move(context.Background(), grabRequest)
+	test.That(t, err, test.ShouldBeError, passedErr)
+
+	// returns response
+	injectMS.MoveFunc = func(
+		ctx context.Context,
+		componentName resource.Name,
+		destination *referenceframe.PoseInFrame,
+		obstacles []*referenceframe.GeometriesInFrame,
+	) (bool, error) {
+		return true, nil
+	}
+	resp, err := server.Move(context.Background(), grabRequest)
+	test.That(t, err, test.ShouldBeNil)
+	test.That(t, resp.GetSuccess(), test.ShouldBeTrue)
+}

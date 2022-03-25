@@ -15,6 +15,9 @@ import (
 	_ "go.aegonrobots.com/rdk/component/imu/register"
 	_ "go.aegonrobots.com/rdk/component/input/register"
 	_ "go.aegonrobots.com/rdk/component/motor/register"
+
+	// register subtypes without implementations directly.
+	_ "go.aegonrobots.com/rdk/component/posetracker"
 	_ "go.aegonrobots.com/rdk/component/sensor/register"
 	_ "go.aegonrobots.com/rdk/component/servo/register"
 )
