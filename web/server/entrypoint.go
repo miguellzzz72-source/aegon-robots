@@ -12,19 +12,21 @@ import (
 	"net/http"
 	"os"
 	"runtime/pprof"
-	"strings"
 	"sync"
 	"time"
 
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
+	"go.opencensus.io/trace"
 	"go.uber.org/multierr"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/perf"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/metadata/service"
 	"go.aegonrobots.com/rdk/rlog"
 	"go.aegonrobots.com/rdk/robot"
@@ -255,15 +257,14 @@ func addCloudLogger(logger golog.Logger, cfg *config.Cloud) (golog.Logger, func(
 
 // Arguments for the command.
 type Arguments struct {
-	AllowInsecureCreds bool   `flag:"allow-insecure-creds,usage=allow connections to send credentials over plaintext"`
 	ConfigFile         string `flag:"0,required,usage=robot config file"`
 	CPUProfile         string `flag:"cpuprofile,usage=write cpu profile to file"`
-	Debug              bool   `flag:"debug"`
+	WebProfile         bool   `flag:"webprofile,usage=include profiler in http server"`
 	LogURL             string `flag:"logurl,usage=url to log messages to"`
 	SharedDir          string `flag:"shareddir,usage=web resource directory"`
-	Version            bool   `flag:"version,usage=print version"`
-	WebProfile         bool   `flag:"webprofile,usage=include profiler in http server"`
+	Debug              bool   `flag:"debug"`
 	WebRTC             bool   `flag:"webrtc,usage=force webrtc connections instead of direct"`
+	AllowInsecureCreds bool   `flag:"allow-insecure-creds,usage=allow connections to send credentials over plaintext"`
 }
 
 // RunServer is an entry point to starting the web server that can be called by main in a code
@@ -272,13 +273,6 @@ func RunServer(ctx context.Context, args []string, logger golog.Logger) (err err
 	var argsParsed Arguments
 	if err := utils.ParseFlags(args, &argsParsed); err != nil {
 		return err
-	}
-
-	// Always log the version, return early if the '-version' flag was provided
-	// fmt.Println would be better but fails linting. Good enough.
-	logger.Infof("Aegon RDK Version: %s, Hash: %s", config.Version, config.GitRevision)
-	if argsParsed.Version {
-		return
 	}
 
 	if argsParsed.CPUProfile != "" {
@@ -292,6 +286,10 @@ func RunServer(ctx context.Context, args []string, logger golog.Logger) (err err
 		}
 		defer pprof.StopCPUProfile()
 	}
+
+	exp := perf.NewNiceLoggingSpanExporter()
+	trace.RegisterExporter(exp)
+	trace.ApplyConfig(trace.Config{DefaultSampler: trace.AlwaysSample()})
 
 	initialReadCtx, cancel := context.WithTimeout(ctx, time.Second*5)
 	cfg, err := config.Read(initialReadCtx, argsParsed.ConfigFile, logger)
@@ -376,14 +374,8 @@ func serveWeb(ctx context.Context, cfg *config.Config, argsParsed Arguments, log
 		for idx, remote := range out.Remotes {
 			remoteCopy := remote
 			if in.Cloud == nil {
-				// TODO(GOUT-4):
-				// remove hard coding of signaling server address and
-				// prefer SRV lookup instead.
-				switch {
-				case strings.HasSuffix(remote.Address, ".aegn.cloud"):
-					remoteCopy.Auth.SignalingServerAddress = "app.aegn.com:443"
-				case strings.HasSuffix(remote.Address, ".robot.aegninternal"):
-					remoteCopy.Auth.SignalingServerAddress = "app.aegninternal:8089"
+				if signalingServerAddress, _, ok := grpc.InferSignalingServerAddress(remote.Address); ok {
+					remoteCopy.Auth.SignalingServerAddress = signalingServerAddress
 				}
 				remoteCopy.Auth.SignalingCreds = remoteCopy.Auth.Credentials
 			} else {
