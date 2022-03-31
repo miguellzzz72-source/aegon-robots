@@ -22,6 +22,7 @@ import (
 	"go.aegonrobots.com/rdk/component/servo"
 	"go.aegonrobots.com/rdk/config"
 	functionvm "go.aegonrobots.com/rdk/function/vm"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/motion"
@@ -602,7 +603,7 @@ func TestManagerAdd(t *testing.T) {
 		ctx context.Context,
 		componentName resource.Name,
 		grabPose *referenceframe.PoseInFrame,
-		obstacles []*referenceframe.GeometriesInFrame,
+		worldState *commonpb.WorldState,
 	) (bool, error) {
 		return false, nil
 	}

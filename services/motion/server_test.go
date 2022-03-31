@@ -8,6 +8,7 @@ import (
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/component/gripper"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	pb "go.aegonrobots.com/rdk/proto/api/service/motion/v1"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -58,7 +59,7 @@ func TestServerMove(t *testing.T) {
 		ctx context.Context,
 		componentName resource.Name,
 		destination *referenceframe.PoseInFrame,
-		obstacles []*referenceframe.GeometriesInFrame,
+		worldState *commonpb.WorldState,
 	) (bool, error) {
 		return false, passedErr
 	}
@@ -71,7 +72,7 @@ func TestServerMove(t *testing.T) {
 		ctx context.Context,
 		componentName resource.Name,
 		destination *referenceframe.PoseInFrame,
-		obstacles []*referenceframe.GeometriesInFrame,
+		worldState *commonpb.WorldState,
 	) (bool, error) {
 		return true, nil
 	}
