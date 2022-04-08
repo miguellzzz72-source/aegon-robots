@@ -21,6 +21,7 @@ import (
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/services/framesystem"
 	"go.aegonrobots.com/rdk/spatialmath"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )
@@ -104,10 +105,11 @@ func (jpcs *joinPointCloudSource) NextPointCloud(ctx context.Context) (pointclou
 	ctx, span := trace.StartSpan(ctx, "joinPointCloudSource::NextPointCloud")
 	defer span.End()
 
-	fs, err := jpcs.robot.FrameSystem(ctx, "join_cameras", "")
+	fs, err := framesystem.RobotFrameSystem(ctx, jpcs.robot)
 	if err != nil {
 		return nil, err
 	}
+
 	inputs, err := jpcs.initializeInputs(ctx, fs)
 	if err != nil {
 		return nil, err

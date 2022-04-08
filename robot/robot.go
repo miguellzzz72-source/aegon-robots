@@ -8,7 +8,6 @@ import (
 	"go.aegonrobots.com/utils/pexec"
 
 	"go.aegonrobots.com/rdk/config"
-	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 )
 
@@ -32,11 +31,6 @@ type Robot interface {
 
 	// ProcessManager returns the process manager for the robot.
 	ProcessManager() pexec.ProcessManager
-
-	// FrameSystem returns a FrameSystem suitable for doing reference frame lookups
-	// and then computing relative offsets of pieces.
-	// The frame system will be given a name, and its parts given a prefix (both optional).
-	FrameSystem(ctx context.Context, name, prefix string) (referenceframe.FrameSystem, error)
 
 	// Logger returns the logger the robot is using.
 	Logger() golog.Logger

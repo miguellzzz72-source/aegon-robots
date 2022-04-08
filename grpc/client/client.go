@@ -20,11 +20,9 @@ import (
 	metadataclient "go.aegonrobots.com/rdk/grpc/metadata/client"
 	pb "go.aegonrobots.com/rdk/proto/api/robot/v1"
 	"go.aegonrobots.com/rdk/protoutils"
-	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
-	"go.aegonrobots.com/rdk/services/framesystem"
 )
 
 // errUnimplemented is used for any unimplemented methods that should
@@ -200,19 +198,6 @@ func (rc *RobotClient) ResourceNames() []resource.Name {
 		)
 	}
 	return names
-}
-
-// FrameSystem returns the robot's underlying frame system.
-func (rc *RobotClient) FrameSystem(ctx context.Context, name, prefix string) (referenceframe.FrameSystem, error) {
-	fs, err := framesystem.FromRobot(rc)
-	if err != nil {
-		return nil, err
-	}
-	parts, err := fs.Config(ctx)
-	if err != nil {
-		return nil, err
-	}
-	return framesystem.NewFrameSystemFromParts(name, prefix, parts, rc.logger)
 }
 
 // Logger returns the logger being used for this robot.
