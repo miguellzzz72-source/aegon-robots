@@ -13,6 +13,7 @@ import (
 	"go.aegonrobots.com/utils/pexec"
 
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 )
@@ -155,6 +156,10 @@ func (rr *remoteRobot) ResourceByName(name resource.Name) (interface{}, error) {
 
 func (rr *remoteRobot) ProcessManager() pexec.ProcessManager {
 	return pexec.NoopProcessManager
+}
+
+func (rr *remoteRobot) OperationManager() *operation.Manager {
+	return rr.robot.OperationManager()
 }
 
 func (rr *remoteRobot) Logger() golog.Logger {

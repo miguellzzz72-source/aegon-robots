@@ -12,6 +12,7 @@ import (
 
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/operation"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	servicepb "go.aegonrobots.com/rdk/proto/api/service/motion/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -113,6 +114,7 @@ func (ms *motionService) Move(
 	destination *referenceframe.PoseInFrame,
 	worldState *commonpb.WorldState,
 ) (bool, error) {
+	operation.CancelOtherWithLabel(ctx, "motion-service")
 	logger := ms.r.Logger()
 
 	// get goal frame

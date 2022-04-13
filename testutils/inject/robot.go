@@ -3,12 +3,14 @@ package inject
 
 import (
 	"context"
+	"sync"
 
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/pexec"
 
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 )
@@ -26,6 +28,9 @@ type Robot struct {
 	LoggerFunc         func() golog.Logger
 	CloseFunc          func(ctx context.Context) error
 	RefreshFunc        func(ctx context.Context) error
+
+	ops     *operation.Manager
+	opsLock sync.Mutex
 }
 
 // RemoteByName calls the injected RemoteByName or the real version.
@@ -74,6 +79,17 @@ func (r *Robot) ProcessManager() pexec.ProcessManager {
 		return r.LocalRobot.ProcessManager()
 	}
 	return r.ProcessManagerFunc()
+}
+
+// OperationManager calls the injected OperationManager or the real version.
+func (r *Robot) OperationManager() *operation.Manager {
+	r.opsLock.Lock()
+	defer r.opsLock.Unlock()
+
+	if r.ops == nil {
+		r.ops = operation.NewManager()
+	}
+	return r.ops
 }
 
 // Config calls the injected Config or the real version.

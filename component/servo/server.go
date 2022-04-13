@@ -6,6 +6,7 @@ import (
 
 	"github.com/pkg/errors"
 
+	"go.aegonrobots.com/rdk/operation"
 	pb "go.aegonrobots.com/rdk/proto/api/component/servo/v1"
 	"go.aegonrobots.com/rdk/subtype"
 )
@@ -34,6 +35,7 @@ func (server *subtypeServer) getServo(name string) (Servo, error) {
 }
 
 func (server *subtypeServer) Move(ctx context.Context, req *pb.MoveRequest) (*pb.MoveResponse, error) {
+	operation.CancelOtherWithLabel(ctx, req.GetName())
 	servo, err := server.getServo(req.GetName())
 	if err != nil {
 		return nil, err

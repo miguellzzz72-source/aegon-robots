@@ -18,6 +18,7 @@ import (
 
 	"go.aegonrobots.com/rdk/grpc"
 	metadataclient "go.aegonrobots.com/rdk/grpc/metadata/client"
+	"go.aegonrobots.com/rdk/operation"
 	pb "go.aegonrobots.com/rdk/proto/api/robot/v1"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/registry"
@@ -182,6 +183,11 @@ func (rc *RobotClient) FunctionNames() []string {
 // of the interface!
 func (rc *RobotClient) ProcessManager() pexec.ProcessManager {
 	return pexec.NoopProcessManager
+}
+
+// OperationManager returns nil.
+func (rc *RobotClient) OperationManager() *operation.Manager {
+	return nil
 }
 
 // ResourceNames returns all resource names.

@@ -8,6 +8,7 @@ import (
 	"go.aegonrobots.com/utils/pexec"
 
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/resource"
 )
 
@@ -31,6 +32,9 @@ type Robot interface {
 
 	// ProcessManager returns the process manager for the robot.
 	ProcessManager() pexec.ProcessManager
+
+	// OperationManager returns the operation manager the robot is using.
+	OperationManager() *operation.Manager
 
 	// Logger returns the logger the robot is using.
 	Logger() golog.Logger
