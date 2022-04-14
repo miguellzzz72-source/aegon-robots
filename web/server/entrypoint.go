@@ -24,7 +24,6 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/config"
-	"go.aegonrobots.com/rdk/metadata/service"
 	"go.aegonrobots.com/rdk/rlog"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
 	"go.aegonrobots.com/rdk/services/web"
@@ -318,12 +317,6 @@ func serveWeb(ctx context.Context, cfg *config.Config, argsParsed Arguments, log
 		err = multierr.Combine(err, rpcDialer.Close())
 	}()
 	ctx = rpc.ContextWithDialer(ctx, rpcDialer)
-
-	metadataSvc, err := service.New()
-	if err != nil {
-		return err
-	}
-	ctx = service.ContextWithService(ctx, metadataSvc)
 
 	processConfig := func(in *config.Config) (*config.Config, error) {
 		tlsCfg := config.NewTLSConfig(cfg)
