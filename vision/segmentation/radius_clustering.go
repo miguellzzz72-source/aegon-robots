@@ -10,20 +10,8 @@ import (
 	"go.aegonrobots.com/rdk/component/camera"
 	"go.aegonrobots.com/rdk/config"
 	pc "go.aegonrobots.com/rdk/pointcloud"
-	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision"
 )
-
-// RadiusClusteringSegmenter is  the name of a segmenter that finds well separated objects on a flat plane.
-const RadiusClusteringSegmenter = "radius_clustering"
-
-func init() {
-	RegisterSegmenter(RadiusClusteringSegmenter,
-		Registration{
-			Segmenter(RadiusClustering),
-			utils.JSONTags(RadiusClusteringConfig{}),
-		})
-}
 
 // RadiusClusteringConfig specifies the necessary parameters for 3D object finding.
 type RadiusClusteringConfig struct {
