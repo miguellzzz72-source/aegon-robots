@@ -3,6 +3,7 @@ package picommon
 
 import (
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/servo"
 	"go.aegonrobots.com/rdk/config"
 )
 
@@ -20,7 +21,7 @@ func init() {
 	board.RegisterConfigAttributeConverter(ModelName)
 
 	config.RegisterComponentAttributeMapConverter(
-		config.ComponentTypeServo,
+		servo.SubtypeName,
 		ModelName,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf ServoConfig
