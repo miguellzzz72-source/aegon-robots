@@ -13,6 +13,7 @@ import (
 	"go.aegonrobots.com/rdk/component/camera"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/pointcloud"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
@@ -61,7 +62,9 @@ func makeFakeRobot(t *testing.T) robot.Robot {
 			FrameConfig: &config.Frame{Parent: "cam2", Translation: spatialmath.TranslationConfig{0, 100, 0}},
 		},
 	}
-	fss.ConfigFunc = func(ctx context.Context) (framesystem.Parts, error) {
+	fss.ConfigFunc = func(
+		ctx context.Context, additionalTransforms []*commonpb.Transform,
+	) (framesystem.Parts, error) {
 		return fsParts, nil
 	}
 

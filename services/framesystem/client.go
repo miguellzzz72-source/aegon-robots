@@ -9,6 +9,7 @@ import (
 
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/grpc"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	pb "go.aegonrobots.com/rdk/proto/api/service/framesystem/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 )
@@ -51,8 +52,10 @@ func NewClientFromConn(ctx context.Context, conn rpc.ClientConn, name string, lo
 	return newSvcClientFromConn(conn, logger)
 }
 
-func (c *client) Config(ctx context.Context) (Parts, error) {
-	resp, err := c.client.Config(ctx, &pb.ConfigRequest{})
+func (c *client) Config(ctx context.Context, additionalTransforms []*commonpb.Transform) (Parts, error) {
+	resp, err := c.client.Config(ctx, &pb.ConfigRequest{
+		SupplementalTransforms: additionalTransforms,
+	})
 	if err != nil {
 		return nil, err
 	}
@@ -72,10 +75,12 @@ func (c *client) TransformPose(
 	ctx context.Context,
 	query *referenceframe.PoseInFrame,
 	destination string,
+	additionalTransforms []*commonpb.Transform,
 ) (*referenceframe.PoseInFrame, error) {
 	resp, err := c.client.TransformPose(ctx, &pb.TransformPoseRequest{
-		Destination: destination,
-		Source:      referenceframe.PoseInFrameToProtobuf(query),
+		Destination:            destination,
+		Source:                 referenceframe.PoseInFrameToProtobuf(query),
+		SupplementalTransforms: additionalTransforms,
 	})
 	if err != nil {
 		return nil, err
