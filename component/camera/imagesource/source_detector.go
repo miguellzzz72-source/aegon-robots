@@ -11,7 +11,6 @@ import (
 	"go.aegonrobots.com/rdk/component/camera"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
-	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision/objectdetection"
@@ -109,28 +108,17 @@ func newColorDetector(src camera.Camera, attrs *colorDetectorAttrs) (camera.Came
 	if attrs.Tolerance != 0. {
 		tolerance = attrs.Tolerance
 	}
-	col := rimage.Pink // default value
-	detectColor, err := attrs.DetectColor()
-	if err != nil {
-		return nil, err
+	detCfg := &objectdetection.ColorDetectorConfig{
+		SegmentSize:       attrs.SegmentSize,
+		Tolerance:         tolerance,
+		DetectColorString: attrs.DetectColorString,
 	}
-	if len(detectColor) != 0 {
-		col = rimage.NewColor(detectColor[0], detectColor[1], detectColor[2])
-	}
-	hue, _, _ := col.HsvNormal()
-	d, err := objectdetection.NewColorDetector(tolerance, hue)
+	d, err := objectdetection.NewColorDetector(detCfg)
 	if err != nil {
 		return nil, err
 	}
 
-	// define the filter
-	segmentSize := 5000 // default value
-	if attrs.SegmentSize != 0 {
-		segmentSize = attrs.SegmentSize
-	}
-	f := objectdetection.NewAreaFilter(segmentSize)
-
-	det, err := objectdetection.Build(p, d, f)
+	det, err := objectdetection.Build(p, d, nil)
 	if err != nil {
 		return nil, err
 	}
