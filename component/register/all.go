@@ -8,7 +8,6 @@ import (
 	_ "go.aegonrobots.com/rdk/component/base/register"
 	_ "go.aegonrobots.com/rdk/component/board/register"
 	_ "go.aegonrobots.com/rdk/component/camera/register"
-	_ "go.aegonrobots.com/rdk/component/forcematrix/register"
 	_ "go.aegonrobots.com/rdk/component/gantry/register"
 	_ "go.aegonrobots.com/rdk/component/gps/register"
 	_ "go.aegonrobots.com/rdk/component/gripper/register"
