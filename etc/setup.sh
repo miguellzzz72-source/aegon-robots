@@ -126,16 +126,16 @@ do_darwin(){
 
 mod_profiles(){
 	# Add dev environment variables to shells
-	grep -q aegndevrc ~/.bash_profile || echo "source ~/.aegndevrc" >> ~/.bash_profile
-	grep -q aegndevrc ~/.bashrc || echo "source ~/.aegndevrc" >> ~/.bashrc
-	grep -q aegndevrc ~/.zprofile || echo "source ~/.aegndevrc" >> ~/.zprofile
-	grep -q aegndevrc ~/.zshrc || echo "source ~/.aegndevrc" >> ~/.zshrc
+	test -f ~/.bash_profile && ( grep -q aegndevrc ~/.bash_profile || echo "source ~/.aegndevrc" >> ~/.bash_profile )
+	test -f ~/.bashrc && ( grep -q aegndevrc ~/.bashrc || echo "source ~/.aegndevrc" >> ~/.bashrc )
+	test -f ~/.zprofile && ( grep -q aegndevrc ~/.zprofile || echo "source ~/.aegndevrc" >> ~/.zprofile )
+	test -f ~/.zshrc && ( grep -q aegndevrc ~/.zshrc || echo "source ~/.aegndevrc" >> ~/.zshrc )
 
-	# No longer seems to be needed. Can build/lint/test without this
-	# git config --global --get-regexp url. > /dev/null
-	# if [ $? -ne 0 ]; then
-	# 	git config --global url.ssh://git@github.com/.insteadOf https://github.com/
-	# fi
+	# Once again seems to be needed, now that API is a distinct private repo
+	git config --global --get-regexp url. > /dev/null
+	if [ $? -ne 0 ]; then
+		git config --global url.ssh://git@github.com/.insteadOf https://github.com/
+	fi
 }
 
 do_brew(){
@@ -165,7 +165,7 @@ do_brew(){
 		exit 1
 	fi
 
-	brew link --overwrite "node@16" || exit 1
+	brew link --overwrite "gcc@11" "go@1.17" "node@16" "protobuf@3.19" || exit 1
 
 	echo "Brew installed software versions..."
 	brew list --version
