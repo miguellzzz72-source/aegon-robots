@@ -17,6 +17,7 @@ import (
 
 	"go.aegonrobots.com/rdk/component/arm"
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/motionplan"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
@@ -73,6 +74,7 @@ func init() {
 }
 
 type dofBot struct {
+	generic.Unimplemented
 	handle board.I2CHandle
 	model  referenceframe.Model
 	mp     motionplan.MotionPlanner

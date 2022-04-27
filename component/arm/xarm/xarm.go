@@ -14,6 +14,7 @@ import (
 	"github.com/edaniels/golog"
 
 	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -27,6 +28,7 @@ type AttrConfig struct {
 }
 
 type xArm struct {
+	generic.Unimplemented
 	dof      int
 	tid      uint16
 	conn     net.Conn

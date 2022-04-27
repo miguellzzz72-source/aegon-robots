@@ -20,6 +20,7 @@ import (
 	goutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/motionplan"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
@@ -67,6 +68,7 @@ func ur5eModel() (referenceframe.Model, error) {
 
 // URArm TODO.
 type URArm struct {
+	generic.Unimplemented
 	io.Closer
 	mu                      *sync.Mutex
 	muMove                  sync.Mutex

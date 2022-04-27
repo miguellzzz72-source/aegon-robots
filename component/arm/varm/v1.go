@@ -16,6 +16,7 @@ import (
 	"gonum.org/v1/gonum/stat"
 
 	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/motionplan"
@@ -211,6 +212,7 @@ func newArmV1(ctx context.Context, r robot.Robot, logger golog.Logger) (arm.Arm,
 }
 
 type armV1 struct {
+	generic.Unimplemented
 	j0Motor, j1Motor motor.Motor
 
 	j0, j1 joint

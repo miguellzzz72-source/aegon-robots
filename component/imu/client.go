@@ -8,6 +8,7 @@ import (
 	"github.com/golang/geo/r3"
 	"go.aegonrobots.com/utils/rpc"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/grpc"
 	pb "go.aegonrobots.com/rdk/proto/api/component/imu/v1"
@@ -138,4 +139,8 @@ func (c *client) GetReadings(ctx context.Context) ([]interface{}, error) {
 // Close cleanly closes the underlying connections.
 func (c *client) Close() error {
 	return c.serviceClient.Close()
+}
+
+func (c *client) Do(ctx context.Context, cmd map[string]interface{}) (map[string]interface{}, error) {
+	return generic.DoFromConnection(ctx, c.conn, c.name, cmd)
 }

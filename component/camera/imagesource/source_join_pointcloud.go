@@ -15,6 +15,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/camera"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -69,6 +70,7 @@ type JoinAttrs struct {
 // the point of view of targetName. The model needs to have the entire robot available in order to build the correct offsets
 // between robot components for the frame system transform.
 type joinPointCloudSource struct {
+	generic.Unimplemented
 	sourceCameras []camera.Camera
 	sourceNames   []string
 	targetName    string

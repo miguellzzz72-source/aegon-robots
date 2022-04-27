@@ -11,6 +11,7 @@ import (
 	aegnutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/data"
 	pb "go.aegonrobots.com/rdk/proto/api/component/imu/v1"
@@ -75,6 +76,7 @@ type IMU interface {
 	ReadOrientation(ctx context.Context) (spatialmath.Orientation, error)
 	ReadAcceleration(ctx context.Context) (r3.Vector, error)
 	ReadMagnetometer(ctx context.Context) (r3.Vector, error)
+	generic.Generic
 }
 
 var (
@@ -144,6 +146,13 @@ func (r *reconfigurableIMU) ProxyFor() interface{} {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	return r.actual
+}
+
+// Do passes generic commands/data.
+func (r *reconfigurableIMU) Do(ctx context.Context, cmd map[string]interface{}) (map[string]interface{}, error) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	return r.actual.Do(ctx, cmd)
 }
 
 // ReadAngularVelocity returns angular velocity from the gyroscope deg_per_sec.

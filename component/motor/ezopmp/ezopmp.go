@@ -14,6 +14,7 @@ import (
 	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -62,6 +63,7 @@ type Ezopmp struct {
 	logger      golog.Logger
 	maxPowerPct float64
 	maxFlowRate float64
+	generic.Unimplemented
 }
 
 // available commands.

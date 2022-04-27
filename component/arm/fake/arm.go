@@ -11,6 +11,7 @@ import (
 	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	pb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"
@@ -50,6 +51,7 @@ func NewArm(cfg config.Component) (arm.Arm, error) {
 
 // Arm is a fake arm that can simply read and set properties.
 type Arm struct {
+	generic.Echo
 	Name       string
 	position   *commonpb.Pose
 	joints     *pb.JointPositions

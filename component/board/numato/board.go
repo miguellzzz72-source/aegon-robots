@@ -22,6 +22,7 @@ import (
 	"go.aegonrobots.com/utils/serial"
 
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/registry"
@@ -90,6 +91,7 @@ func (m *mask) set(bit int) {
 }
 
 type numatoBoard struct {
+	generic.Unimplemented
 	pins    int
 	analogs map[string]board.AnalogReader
 

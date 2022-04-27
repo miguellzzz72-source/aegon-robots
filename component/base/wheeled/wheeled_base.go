@@ -13,6 +13,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/base"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -49,6 +50,7 @@ func init() {
 }
 
 type wheeledBase struct {
+	generic.Unimplemented
 	widthMm              int
 	wheelCircumferenceMm int
 	spinSlipFactor       float64

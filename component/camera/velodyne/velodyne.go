@@ -16,6 +16,7 @@ import (
 	gutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/camera"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/registry"
@@ -89,6 +90,7 @@ func init() {
 }
 
 type client struct {
+	generic.Unimplemented
 	bindAddress     string
 	ttlMilliseconds int
 

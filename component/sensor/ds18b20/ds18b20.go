@@ -13,6 +13,7 @@ import (
 
 	"github.com/edaniels/golog"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -58,6 +59,7 @@ type Sensor struct {
 	Name          string
 	OneWireID     string
 	OneWireFamily string
+	generic.Unimplemented
 }
 
 // ReadTemperatureCelsius returns current temperature in celsius.

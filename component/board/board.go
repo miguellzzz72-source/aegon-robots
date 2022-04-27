@@ -12,6 +12,7 @@ import (
 	aegnutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	pb "go.aegonrobots.com/rdk/proto/api/component/board/v1"
 	"go.aegonrobots.com/rdk/registry"
@@ -95,6 +96,8 @@ type Board interface {
 
 	// ModelAttributes returns attributes related to the model of this board.
 	ModelAttributes() ModelAttributes
+
+	generic.Generic
 }
 
 // A LocalBoard represents a Board where you can request SPIs and I2Cs by name.
@@ -188,6 +191,12 @@ func (r *reconfigurableBoard) ProxyFor() interface{} {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	return r.actual
+}
+
+func (r *reconfigurableBoard) Do(ctx context.Context, cmd map[string]interface{}) (map[string]interface{}, error) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	return r.actual.Do(ctx, cmd)
 }
 
 func (r *reconfigurableBoard) SPIByName(name string) (SPI, bool) {

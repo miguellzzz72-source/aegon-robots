@@ -14,6 +14,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -114,6 +115,7 @@ type gpioStepper struct {
 	threadStarted        bool
 	targetStepPosition   int64
 	targetStepsPerSecond int64
+	generic.Unimplemented
 }
 
 // validate if this config is valid.

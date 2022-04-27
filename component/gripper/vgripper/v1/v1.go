@@ -15,6 +15,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/gripper"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/config"
@@ -69,6 +70,7 @@ type gripperV1 struct {
 
 	model                 referenceframe.Model
 	numBadCurrentReadings int
+	generic.Unimplemented
 }
 
 // newGripperV1 Returns a gripperV1.

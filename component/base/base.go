@@ -9,6 +9,7 @@ import (
 	aegnutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	pb "go.aegonrobots.com/rdk/proto/api/component/base/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
@@ -70,6 +71,8 @@ type Base interface {
 
 	// Stop stops the base. It is assumed the base stops immediately.
 	Stop(ctx context.Context) error
+
+	generic.Generic
 }
 
 // A LocalBase represents a physical base of a robot that can report the width of itself.
@@ -111,6 +114,12 @@ func (r *reconfigurableBase) ProxyFor() interface{} {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	return r.actual
+}
+
+func (r *reconfigurableBase) Do(ctx context.Context, cmd map[string]interface{}) (map[string]interface{}, error) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	return r.actual.Do(ctx, cmd)
 }
 
 func (r *reconfigurableBase) MoveStraight(

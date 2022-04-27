@@ -14,6 +14,7 @@ import (
 
 	"go.aegonrobots.com/rdk/component/board"
 	"go.aegonrobots.com/rdk/component/gantry"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/config"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
@@ -98,6 +99,7 @@ func init() {
 }
 
 type oneAxis struct {
+	generic.Unimplemented
 	name string
 
 	board board.Board

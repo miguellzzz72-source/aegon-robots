@@ -9,6 +9,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/gantry"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -25,6 +26,7 @@ type AttrConfig struct {
 }
 
 type multiAxis struct {
+	generic.Unimplemented
 	name      string
 	subAxes   []gantry.Gantry
 	lengthsMm []float64

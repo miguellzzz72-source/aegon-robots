@@ -7,6 +7,7 @@ import (
 	"github.com/edaniels/golog"
 
 	"go.aegonrobots.com/rdk/component/base"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
@@ -31,6 +32,7 @@ func init() {
 
 // Base is a fake base that returns what it was provided in each method.
 type Base struct {
+	generic.Echo
 	Name       string
 	CloseCount int
 }

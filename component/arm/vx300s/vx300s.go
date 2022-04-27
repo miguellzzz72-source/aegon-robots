@@ -21,6 +21,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/motionplan"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
@@ -62,6 +63,7 @@ var OffAngles = map[string]float64{
 }
 
 type myArm struct {
+	generic.Unimplemented
 	Joints   map[string][]*servo.Servo
 	moveLock *sync.Mutex
 	logger   golog.Logger

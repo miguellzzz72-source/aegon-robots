@@ -32,6 +32,7 @@ import (
 	googlegrpc "google.golang.org/grpc"
 
 	"go.aegonrobots.com/rdk/component/camera"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/grpc"
 	grpcserver "go.aegonrobots.com/rdk/grpc/server"
@@ -273,6 +274,7 @@ func (svc *webService) Update(ctx context.Context, resources map[resource.Name]i
 func (svc *webService) update(resources map[resource.Name]interface{}) error {
 	// so group resources by subtype
 	groupedResources := make(map[resource.Subtype]map[resource.Name]interface{})
+	components := make(map[resource.Name]interface{})
 	for n, v := range resources {
 		r, ok := groupedResources[n.Subtype]
 		if !ok {
@@ -280,7 +282,11 @@ func (svc *webService) update(resources map[resource.Name]interface{}) error {
 		}
 		r[n] = v
 		groupedResources[n.Subtype] = r
+		if n.Subtype.Type.ResourceType == resource.ResourceTypeComponent {
+			components[n] = v
+		}
 	}
+	groupedResources[generic.Subtype] = components
 
 	for s, v := range groupedResources {
 		subtypeSvc, ok := svc.services[s]

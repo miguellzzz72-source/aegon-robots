@@ -9,6 +9,7 @@ import (
 
 	"github.com/edaniels/golog"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/gripper"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -34,6 +35,7 @@ func init() {
 
 // Gripper is a fake gripper that can simply read and set properties.
 type Gripper struct {
+	generic.Echo
 	Name  string
 	model referenceframe.Model
 }

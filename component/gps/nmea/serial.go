@@ -20,6 +20,7 @@ import (
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/serial"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/gps"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -41,6 +42,7 @@ func init() {
 }
 
 type serialNMEAGPS struct {
+	generic.Unimplemented
 	mu     sync.RWMutex
 	dev    io.ReadWriteCloser
 	logger golog.Logger

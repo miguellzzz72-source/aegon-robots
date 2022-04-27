@@ -10,6 +10,7 @@ import (
 	rdkutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -79,6 +80,7 @@ type Sensor struct {
 	echoInt    board.DigitalInterrupt
 	triggerPin board.GPIOPin
 	intChan    chan bool
+	generic.Unimplemented
 }
 
 // GetReadings returns the calculated distance.

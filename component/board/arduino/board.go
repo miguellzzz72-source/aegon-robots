@@ -16,6 +16,7 @@ import (
 	"go.aegonrobots.com/utils/serial"
 
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/registry"
@@ -91,6 +92,7 @@ func newArduino(cfg *board.Config, logger golog.Logger) (*arduinoBoard, error) {
 }
 
 type arduinoBoard struct {
+	generic.Unimplemented
 	cfg        *board.Config
 	port       io.ReadWriteCloser
 	portReader *bufio.Reader

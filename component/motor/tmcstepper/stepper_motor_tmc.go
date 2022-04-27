@@ -14,6 +14,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -77,6 +78,7 @@ type Motor struct {
 	maxAcc      float64
 	fClk        float64
 	logger      golog.Logger
+	generic.Unimplemented
 }
 
 // TMC5072 Values.

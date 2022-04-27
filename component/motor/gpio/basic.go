@@ -12,6 +12,7 @@ import (
 	goutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/motor"
 )
 
@@ -108,6 +109,7 @@ type Motor struct {
 	cancelForFunc func()
 	waitCh        chan struct{}
 	logger        golog.Logger
+	generic.Unimplemented
 }
 
 // GetPosition always returns 0.

@@ -10,6 +10,7 @@ import (
 	"github.com/mitchellh/mapstructure"
 	"github.com/pkg/errors"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/input"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -56,6 +57,7 @@ type InputController struct {
 	Name     string
 	mu       sync.Mutex
 	controls []input.Control
+	generic.Echo
 }
 
 // GetControls lists the inputs of the gamepad.

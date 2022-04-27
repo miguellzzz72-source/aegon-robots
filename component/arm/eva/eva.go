@@ -22,6 +22,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/motionplan"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
@@ -86,6 +87,7 @@ type evaData struct {
 }
 
 type eva struct {
+	generic.Unimplemented
 	host         string
 	version      string
 	token        string

@@ -10,6 +10,7 @@ import (
 	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/motionplan"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
@@ -61,6 +62,7 @@ func NewArmIK(ctx context.Context, cfg config.Component, logger golog.Logger) (a
 
 // ArmIK is a fake arm that can simply read and set properties.
 type ArmIK struct {
+	generic.Echo
 	Name       string
 	position   *commonpb.Pose
 	joints     *pb.JointPositions

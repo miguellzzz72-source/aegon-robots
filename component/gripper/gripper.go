@@ -9,6 +9,7 @@ import (
 	aegnutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	pb "go.aegonrobots.com/rdk/proto/api/component/gripper/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
@@ -60,6 +61,7 @@ type Gripper interface {
 	// returns true if we grabbed something.
 	Grab(ctx context.Context) (bool, error)
 
+	generic.Generic
 	referenceframe.ModelFramer
 }
 
@@ -107,6 +109,12 @@ func (g *reconfigurableGripper) ProxyFor() interface{} {
 	g.mu.RLock()
 	defer g.mu.RUnlock()
 	return g.actual
+}
+
+func (g *reconfigurableGripper) Do(ctx context.Context, cmd map[string]interface{}) (map[string]interface{}, error) {
+	g.mu.RLock()
+	defer g.mu.RUnlock()
+	return g.actual.Do(ctx, cmd)
 }
 
 func (g *reconfigurableGripper) Open(ctx context.Context) error {

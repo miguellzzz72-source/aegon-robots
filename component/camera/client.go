@@ -16,6 +16,7 @@ import (
 	"go.opencensus.io/trace"
 	"go.aegonrobots.com/utils/rpc"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/pointcloud"
 	pb "go.aegonrobots.com/rdk/proto/api/component/camera/v1"
@@ -148,4 +149,8 @@ func (c *client) NextPointCloud(ctx context.Context) (pointcloud.PointCloud, err
 // Close cleanly closes the underlying connections.
 func (c *client) Close() error {
 	return c.serviceClient.Close()
+}
+
+func (c *client) Do(ctx context.Context, cmd map[string]interface{}) (map[string]interface{}, error) {
+	return generic.DoFromConnection(ctx, c.conn, c.name, cmd)
 }

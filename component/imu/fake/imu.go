@@ -9,6 +9,7 @@ import (
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/imu"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -54,6 +55,7 @@ type IMU struct {
 	magnetometer    r3.Vector
 
 	mu sync.Mutex
+	generic.Echo
 }
 
 // ReadAngularVelocity always returns the set value.

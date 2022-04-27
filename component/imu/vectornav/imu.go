@@ -13,6 +13,7 @@ import (
 	rdkutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/imu"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -55,6 +56,7 @@ type vectornav struct {
 	bdVX float64
 	bdVY float64
 	bdVZ float64
+	generic.Unimplemented
 }
 
 const (

@@ -11,6 +11,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/gps"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -33,6 +34,7 @@ func init() {
 
 // This allows the use of any GPS chip that communicates over I2C using the PMTK protocol.
 type pmtkI2CNMEAGPS struct {
+	generic.Unimplemented
 	mu     sync.RWMutex
 	bus    board.I2C
 	addr   byte

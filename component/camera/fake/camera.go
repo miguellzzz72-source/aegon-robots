@@ -9,6 +9,7 @@ import (
 	"github.com/edaniels/golog"
 
 	"go.aegonrobots.com/rdk/component/camera"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/registry"
@@ -34,6 +35,7 @@ func init() {
 
 // Camera is a fake camera that always returns the same image.
 type Camera struct {
+	generic.Echo
 	Name  string
 	color string
 }

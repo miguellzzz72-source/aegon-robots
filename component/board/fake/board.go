@@ -11,6 +11,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/registry"
@@ -80,6 +81,7 @@ func NewBoard(ctx context.Context, config config.Component, logger golog.Logger)
 
 // A Board provides dummy data from fake parts in order to implement a Board.
 type Board struct {
+	generic.Echo
 	Name     string
 	SPIs     map[string]*SPI
 	I2Cs     map[string]*I2C

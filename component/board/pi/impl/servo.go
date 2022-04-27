@@ -15,6 +15,7 @@ import (
 	"github.com/pkg/errors"
 
 	picommon "go.aegonrobots.com/rdk/component/board/pi/common"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/servo"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -54,6 +55,7 @@ func init() {
 
 // piPigpioServo implements a servo.Servo using pigpio.
 type piPigpioServo struct {
+	generic.Unimplemented	
 	pin      C.uint
 	min, max uint8
 }

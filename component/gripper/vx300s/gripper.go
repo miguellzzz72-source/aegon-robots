@@ -14,6 +14,7 @@ import (
 	"go.aegonrobots.com/dynamixel/servo/s_model"
 	"go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/gripper"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -48,6 +49,7 @@ func getPortMutex(port string) *sync.Mutex {
 type vx300s struct {
 	jServo   *servo.Servo
 	moveLock *sync.Mutex
+	generic.Unimplemented
 }
 
 // newGripper TODO.

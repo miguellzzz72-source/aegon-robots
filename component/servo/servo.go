@@ -8,6 +8,7 @@ import (
 	aegnutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	pb "go.aegonrobots.com/rdk/proto/api/component/servo/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
@@ -54,6 +55,8 @@ type Servo interface {
 
 	// GetPosition returns the current set angle (degrees) of the servo.
 	GetPosition(ctx context.Context) (uint8, error)
+
+	generic.Generic
 }
 
 // Named is a helper for getting the named Servo's typed resource name.
@@ -107,6 +110,13 @@ func (r *reconfigurableServo) ProxyFor() interface{} {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	return r.actual
+}
+
+// Do passes generic commands/data.
+func (r *reconfigurableServo) Do(ctx context.Context, cmd map[string]interface{}) (map[string]interface{}, error) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	return r.actual.Do(ctx, cmd)
 }
 
 func (r *reconfigurableServo) Move(ctx context.Context, angleDeg uint8) error {

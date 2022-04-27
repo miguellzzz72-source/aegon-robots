@@ -11,6 +11,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/gripper"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -41,6 +42,7 @@ type softGripper struct {
 	pinOpen, pinClose, pinPower board.GPIOPin
 
 	logger golog.Logger
+	generic.Unimplemented
 }
 
 // newGripper TODO.

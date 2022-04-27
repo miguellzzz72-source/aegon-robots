@@ -6,6 +6,7 @@ import (
 
 	"github.com/edaniels/golog"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/servo"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -24,6 +25,7 @@ func init() {
 type Servo struct {
 	Name  string
 	angle uint8
+	generic.Echo
 }
 
 // Move sets the given angle.

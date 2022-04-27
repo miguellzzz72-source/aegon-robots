@@ -9,6 +9,7 @@ import (
 	"go.uber.org/multierr"
 	"go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/input"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -80,6 +81,7 @@ type mux struct {
 	cancelFunc              func()
 	callbacks               map[input.Control]map[input.EventType]input.ControlFunction
 	eventsChan              chan input.Event
+	generic.Unimplemented
 }
 
 func (m *mux) makeCallbacks(eventOut input.Event) {

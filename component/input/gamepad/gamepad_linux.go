@@ -18,6 +18,7 @@ import (
 	"github.com/aegonrobotics/evdev"
 	"go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/input"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -102,6 +103,7 @@ type gamepad struct {
 	callbacks               map[input.Control]map[input.EventType]input.ControlFunction
 	devFile                 string
 	reconnect               bool
+	generic.Unimplemented
 }
 
 // Mapping represents the evdev code to input.Control mapping for a given gamepad model.

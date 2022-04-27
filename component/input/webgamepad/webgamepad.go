@@ -8,6 +8,7 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/input"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -51,6 +52,7 @@ type webGamepad struct {
 	ctxWithCancel           context.Context
 	cancelFunc              func()
 	callbacks               map[input.Control]map[input.EventType]input.ControlFunction
+	generic.Unimplemented
 }
 
 func (w *webGamepad) makeCallbacks(eventOut input.Event) {

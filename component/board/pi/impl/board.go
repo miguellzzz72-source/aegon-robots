@@ -24,6 +24,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/generic"
 	picommon "go.aegonrobots.com/rdk/component/board/pi/common"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -56,6 +57,7 @@ func init() {
 // piPigpio is an implementation of a board.Board of a Raspberry Pi
 // accessed via pigpio.
 type piPigpio struct {
+	generic.Unimplemented
 	mu            sync.Mutex
 	cfg           *board.Config
 	gpioConfigSet map[int]bool

@@ -14,6 +14,7 @@ import (
 	slib "github.com/jacobsa/go-serial/serial"
 	"go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/imu"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -49,6 +50,7 @@ type wit struct {
 
 	cancelFunc              func()
 	activeBackgroundWorkers sync.WaitGroup
+	generic.Unimplemented
 }
 
 // ReadAngularVelocity returns Angular velocity from the gyroscope in deg_per_sec.

@@ -18,6 +18,7 @@ import (
 	"periph.io/x/host/v3"
 
 	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/registry"
@@ -99,6 +100,7 @@ func init() {
 }
 
 type jetsonBoard struct {
+	generic.Unimplemented
 	mu      sync.Mutex
 	spis    map[string]*spiBus
 	analogs map[string]board.AnalogReader
