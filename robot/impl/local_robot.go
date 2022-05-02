@@ -22,12 +22,12 @@ import (
 	"go.aegonrobots.com/rdk/services/datamanager"
 	"go.aegonrobots.com/rdk/services/framesystem"
 	"go.aegonrobots.com/rdk/services/metadata"
-	"go.aegonrobots.com/rdk/services/objectsegmentation"
 
 	// registers all services.
 	_ "go.aegonrobots.com/rdk/services/register"
 	"go.aegonrobots.com/rdk/services/sensors"
 	"go.aegonrobots.com/rdk/services/status"
+	"go.aegonrobots.com/rdk/services/vision"
 	"go.aegonrobots.com/rdk/services/web"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -43,7 +43,7 @@ var (
 		web.Name,
 		datamanager.Name,
 		framesystem.Name,
-		objectsegmentation.Name,
+		vision.Name,
 	}
 )
 
@@ -143,7 +143,6 @@ func New(ctx context.Context, cfg *config.Config, logger golog.Logger) (robot.Lo
 		}
 		r.manager.addResource(name, svc)
 	}
-
 	if err := r.manager.processConfig(ctx, cfg, r, logger); err != nil {
 		return nil, err
 	}

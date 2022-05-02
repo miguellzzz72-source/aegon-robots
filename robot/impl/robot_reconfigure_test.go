@@ -28,9 +28,9 @@ import (
 	"go.aegonrobots.com/rdk/services/datamanager"
 	"go.aegonrobots.com/rdk/services/framesystem"
 	"go.aegonrobots.com/rdk/services/metadata"
-	"go.aegonrobots.com/rdk/services/objectsegmentation"
 	"go.aegonrobots.com/rdk/services/sensors"
 	"go.aegonrobots.com/rdk/services/status"
+	"go.aegonrobots.com/rdk/services/vision"
 	"go.aegonrobots.com/rdk/services/web"
 	rdktestutils "go.aegonrobots.com/rdk/testutils"
 )
@@ -41,7 +41,7 @@ var serviceNames = []resource.Name{
 	status.Name,
 	datamanager.Name,
 	framesystem.Name,
-	objectsegmentation.Name,
+	vision.Name,
 	metadata.Name,
 }
 

@@ -26,10 +26,10 @@ import (
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/motion"
-	"go.aegonrobots.com/rdk/services/objectsegmentation"
+	"go.aegonrobots.com/rdk/services/vision"
 	rdktestutils "go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
-	"go.aegonrobots.com/rdk/vision"
+	viz "go.aegonrobots.com/rdk/vision"
 )
 
 func TestManagerForRemoteRobot(t *testing.T) {
@@ -587,19 +587,19 @@ func TestManagerAdd(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, motionService, test.ShouldEqual, injectMotionService)
 
-	injectObjectSegmentationService := &inject.ObjectSegmentationService{}
-	injectObjectSegmentationService.GetObjectPointCloudsFunc = func(
+	injectVisionService := &inject.VisionService{}
+	injectVisionService.GetObjectPointCloudsFunc = func(
 		ctx context.Context,
 		cameraName, segmenterName string,
 		parameters config.AttributeMap,
-	) ([]*vision.Object, error) {
-		return []*vision.Object{vision.NewEmptyObject()}, nil
+	) ([]*viz.Object, error) {
+		return []*viz.Object{viz.NewEmptyObject()}, nil
 	}
-	objectSegResName := objectsegmentation.Name
-	manager.addResource(objectSegResName, injectObjectSegmentationService)
+	objectSegResName := vision.Name
+	manager.addResource(objectSegResName, injectVisionService)
 	objectSegmentationService, err := manager.ResourceByName(objectSegResName)
 	test.That(t, err, test.ShouldBeNil)
-	test.That(t, objectSegmentationService, test.ShouldEqual, injectObjectSegmentationService)
+	test.That(t, objectSegmentationService, test.ShouldEqual, injectVisionService)
 }
 
 func TestManagerNewComponent(t *testing.T) {

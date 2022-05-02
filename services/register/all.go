@@ -10,8 +10,7 @@ import (
 	_ "go.aegonrobots.com/rdk/services/metadata"
 	_ "go.aegonrobots.com/rdk/services/motion"
 	_ "go.aegonrobots.com/rdk/services/navigation"
-	_ "go.aegonrobots.com/rdk/services/objectdetection"
-	_ "go.aegonrobots.com/rdk/services/objectsegmentation"
 	_ "go.aegonrobots.com/rdk/services/sensors"
+	_ "go.aegonrobots.com/rdk/services/vision"
 	_ "go.aegonrobots.com/rdk/services/web"
 )

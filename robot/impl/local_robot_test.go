@@ -35,9 +35,9 @@ import (
 	"go.aegonrobots.com/rdk/services/datamanager"
 	"go.aegonrobots.com/rdk/services/framesystem"
 	"go.aegonrobots.com/rdk/services/metadata"
-	"go.aegonrobots.com/rdk/services/objectsegmentation"
 	"go.aegonrobots.com/rdk/services/sensors"
 	"go.aegonrobots.com/rdk/services/status"
+	"go.aegonrobots.com/rdk/services/vision"
 	"go.aegonrobots.com/rdk/services/web"
 	"go.aegonrobots.com/rdk/spatialmath"
 	rtestutils "go.aegonrobots.com/rdk/testutils"
@@ -163,7 +163,7 @@ func TestConfigRemote(t *testing.T) {
 	expected := []resource.Name{
 		metadata.Name,
 		framesystem.Name,
-		objectsegmentation.Name,
+		vision.Name,
 		sensors.Name,
 		status.Name,
 		datamanager.Name,
@@ -400,7 +400,7 @@ func TestConfigRemoteWithAuth(t *testing.T) {
 			expected := []resource.Name{
 				metadata.Name,
 				framesystem.Name,
-				objectsegmentation.Name,
+				vision.Name,
 				sensors.Name,
 				status.Name,
 				datamanager.Name,
@@ -600,7 +600,7 @@ func TestConfigRemoteWithTLSAuth(t *testing.T) {
 	expected := []resource.Name{
 		metadata.Name,
 		framesystem.Name,
-		objectsegmentation.Name,
+		vision.Name,
 		sensors.Name,
 		status.Name,
 		datamanager.Name,
@@ -753,7 +753,7 @@ func TestMetadataUpdate(t *testing.T) {
 		gps.Named("gps1"),
 		gps.Named("gps2"),
 		framesystem.Name,
-		objectsegmentation.Name,
+		vision.Name,
 		sensors.Name,
 		status.Name,
 		datamanager.Name,
