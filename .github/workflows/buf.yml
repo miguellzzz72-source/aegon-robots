@@ -34,6 +34,7 @@ jobs:
       matrix:
         repo:
           - 'aegonrobotics/python-sdk'
+          - 'aegonrobotics/rust-sdk'
     steps:
       - name: Notify Proto Watchers
         uses: peter-evans/repository-dispatch@v1
