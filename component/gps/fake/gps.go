@@ -10,6 +10,7 @@ import (
 	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/rdk/component/base"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/gps"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -129,6 +130,7 @@ func (g *GPS) Do(ctx context.Context, args map[string]interface{}) (map[string]i
 }
 
 type interceptingGPSBase struct {
+	generic.Unimplemented
 	b       base.Base
 	g       *GPS
 	bearing float64 // [0-360)
