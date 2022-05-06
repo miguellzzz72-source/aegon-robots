@@ -1,0 +1,8 @@
+AppDir/
+appimage-builder-cache/
+deploy/
+
+aegn-server*.yml
+-aegn-server-latest-*.yml
+*.AppImage
+*.zsync
