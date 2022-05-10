@@ -26,7 +26,8 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/rlog"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
-	"go.aegonrobots.com/rdk/services/web"
+	"go.aegonrobots.com/rdk/robot/web"
+	weboptions "go.aegonrobots.com/rdk/robot/web/options"
 )
 
 type wrappedLogger struct {
@@ -379,7 +380,7 @@ func serveWeb(ctx context.Context, cfg *config.Config, argsParsed Arguments, log
 	}()
 	defer cancel()
 
-	options, err := web.OptionsFromConfig(processedConfig)
+	options, err := weboptions.FromConfig(processedConfig)
 	if err != nil {
 		return err
 	}

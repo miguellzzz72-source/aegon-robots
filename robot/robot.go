@@ -10,6 +10,7 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/resource"
+	weboptions "go.aegonrobots.com/rdk/robot/web/options"
 )
 
 // A Robot encompasses all functionality of some robot comprised
@@ -57,6 +58,9 @@ type LocalRobot interface {
 	// Reconfigure instructs the robot to safely reconfigure itself based
 	// on the given new config.
 	Reconfigure(ctx context.Context, newConfig *config.Config) error
+
+	// StartWeb starts the web server, will return an error if server is already up.
+	StartWeb(ctx context.Context, o weboptions.Options) error
 }
 
 // AllResourcesByName returns an array of all resources that have this simple name.

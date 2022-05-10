@@ -14,7 +14,6 @@ import (
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
-	"go.aegonrobots.com/rdk/services/web"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -99,11 +98,6 @@ func (svc *metadataService) Update(ctx context.Context, curResources map[resourc
 
 	resources := []resource.Name{}
 	for name := range curResources {
-		// TODO(ethan) (RSDK-294): consider whether this web exemption is appropriate
-		// in the long term
-		if name == web.Name {
-			continue
-		}
 		resources = append(resources, name)
 	}
 

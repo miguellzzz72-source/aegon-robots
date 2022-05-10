@@ -13,5 +13,4 @@ import (
 	_ "go.aegonrobots.com/rdk/services/sensors"
 	_ "go.aegonrobots.com/rdk/services/slam"
 	_ "go.aegonrobots.com/rdk/services/vision"
-	_ "go.aegonrobots.com/rdk/services/web"
 )
