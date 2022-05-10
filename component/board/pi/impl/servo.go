@@ -17,6 +17,7 @@ import (
 	picommon "go.aegonrobots.com/rdk/component/board/pi/common"
 	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/servo"
+	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
@@ -58,9 +59,13 @@ type piPigpioServo struct {
 	generic.Unimplemented	
 	pin      C.uint
 	min, max uint8
+	opMgr    operation.SingleOperationManager
 }
 
 func (s *piPigpioServo) Move(ctx context.Context, angle uint8) error {
+	ctx, done := s.opMgr.New(ctx)
+	defer done()
+	
 	if s.min > 0 && angle < s.min {
 		angle = s.min
 	}

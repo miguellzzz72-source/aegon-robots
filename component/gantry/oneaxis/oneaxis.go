@@ -17,6 +17,7 @@ import (
 	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/operation"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
@@ -120,6 +121,7 @@ type oneAxis struct {
 	axisTranslationOffset r3.Vector
 
 	logger golog.Logger
+	opMgr  operation.SingleOperationManager
 }
 
 type limitType string
@@ -369,6 +371,9 @@ func (g *oneAxis) GetLengths(ctx context.Context) ([]float64, error) {
 
 // MoveToPosition moves along an axis using inputs in millimeters.
 func (g *oneAxis) MoveToPosition(ctx context.Context, positions []float64, worldState *commonpb.WorldState) error {
+	ctx, done := g.opMgr.New(ctx)
+	defer done()
+
 	if len(positions) != 1 {
 		return fmt.Errorf("oneAxis gantry MoveToPosition needs 1 position, got: %v", len(positions))
 	}
