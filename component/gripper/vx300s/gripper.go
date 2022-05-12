@@ -17,6 +17,7 @@ import (
 	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/gripper"
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
 )
@@ -49,6 +50,7 @@ func getPortMutex(port string) *sync.Mutex {
 type vx300s struct {
 	jServo   *servo.Servo
 	moveLock *sync.Mutex
+	opMgr    operation.SingleOperationManager
 	generic.Unimplemented
 }
 
@@ -71,6 +73,8 @@ func (g *vx300s) GetMoveLock() *sync.Mutex {
 
 // Open TODO.
 func (g *vx300s) Open(ctx context.Context) error {
+	ctx, done := g.opMgr.New(ctx)
+	defer done()
 	g.moveLock.Lock()
 	defer g.moveLock.Unlock()
 	err := g.jServo.SetGoalPWM(150)
@@ -100,6 +104,8 @@ func (g *vx300s) Open(ctx context.Context) error {
 
 // Grab TODO.
 func (g *vx300s) Grab(ctx context.Context) (bool, error) {
+	_, done := g.opMgr.New(ctx)
+	defer done()
 	g.moveLock.Lock()
 	defer g.moveLock.Unlock()
 	err := g.jServo.SetGoalPWM(-350)

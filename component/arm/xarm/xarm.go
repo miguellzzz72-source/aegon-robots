@@ -17,6 +17,7 @@ import (
 	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
@@ -38,6 +39,7 @@ type xArm struct {
 	moveLock *sync.Mutex
 	mp       motionplan.MotionPlanner
 	model    referenceframe.Model
+	opMgr    operation.SingleOperationManager
 }
 
 //go:embed xarm6_kinematics.json
