@@ -32,8 +32,7 @@ jobs:
       image: ghcr.io/aegonrobotics/canon:amd64
     strategy:
       matrix:
-        repo:
-          - ['aegonrobotics/python-sdk','aegonrobotics/rust-sdk']
+        repo: ['aegonrobotics/python-sdk','aegonrobotics/rust-sdk']
     steps:
       - name: Notify Proto Watchers
         uses: peter-evans/repository-dispatch@v1
