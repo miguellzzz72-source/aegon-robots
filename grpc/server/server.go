@@ -13,6 +13,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.aegonrobots.com/rdk/operation"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	pb "go.aegonrobots.com/rdk/proto/api/robot/v1"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/robot"
@@ -105,4 +106,17 @@ func (s *Server) BlockForOperation(ctx context.Context, req *pb.BlockForOperatio
 			return nil, ctx.Err()
 		}
 	}
+}
+
+// ResourceNames returns the list of resources.
+func (s *Server) ResourceNames(ctx context.Context, _ *pb.ResourceNamesRequest) (*pb.ResourceNamesResponse, error) {
+	all := s.r.ResourceNames()
+	rNames := make([]*commonpb.ResourceName, 0, len(all))
+	for _, m := range all {
+		rNames = append(
+			rNames,
+			protoutils.ResourceNameToProto(m),
+		)
+	}
+	return &pb.ResourceNamesResponse{Resources: rNames}, nil
 }

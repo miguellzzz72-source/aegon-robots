@@ -7,7 +7,6 @@ import (
 	_ "go.aegonrobots.com/rdk/services/baseremotecontrol"
 	_ "go.aegonrobots.com/rdk/services/datamanager"
 	_ "go.aegonrobots.com/rdk/services/framesystem"
-	_ "go.aegonrobots.com/rdk/services/metadata"
 	_ "go.aegonrobots.com/rdk/services/motion"
 	_ "go.aegonrobots.com/rdk/services/navigation"
 	_ "go.aegonrobots.com/rdk/services/sensors"
