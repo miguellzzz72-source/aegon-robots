@@ -17,13 +17,16 @@ import (
 	_ "go.aegonrobots.com/rdk/component/register"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/operation"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	framesystemparts "go.aegonrobots.com/rdk/robot/framesystem/parts"
 	"go.aegonrobots.com/rdk/robot/web"
 	weboptions "go.aegonrobots.com/rdk/robot/web/options"
 	"go.aegonrobots.com/rdk/services/datamanager"
-	"go.aegonrobots.com/rdk/services/framesystem"
 
 	// registers all services.
 	_ "go.aegonrobots.com/rdk/services/register"
@@ -36,7 +39,8 @@ import (
 type internalServiceName string
 
 const (
-	webName internalServiceName = "web"
+	webName         internalServiceName = "web"
+	framesystemName internalServiceName = "framesystem"
 )
 
 var (
@@ -47,7 +51,6 @@ var (
 		sensors.Name,
 		status.Name,
 		datamanager.Name,
-		framesystem.Name,
 		vision.Name,
 	}
 )
@@ -77,6 +80,20 @@ func (r *localRobot) webService() (web.Service, error) {
 		return nil, errors.New("unexpected service associated with web InternalServiceName")
 	}
 	return webSvc, nil
+}
+
+// fsService returns the localRobot's web service. Raises if the service has not been initialized.
+func (r *localRobot) fsService() (framesystem.Service, error) {
+	svc := r.internalServices[framesystemName]
+	if svc == nil {
+		return nil, errors.New("framesystem service not initialized")
+	}
+
+	framesystemSvc, ok := svc.(framesystem.Service)
+	if !ok {
+		return nil, errors.New("unexpected service associated with framesystem internalServiceName")
+	}
+	return framesystemSvc, nil
 }
 
 // RemoteByName returns a remote robot by name. If it does not exist
@@ -196,6 +213,7 @@ func newWithResources(
 
 	r.internalServices = make(map[internalServiceName]interface{})
 	r.internalServices[webName] = web.New(ctx, r, logger)
+	r.internalServices[framesystemName] = framesystem.New(ctx, r, logger)
 	if err := r.manager.processConfig(ctx, cfg, r, logger); err != nil {
 		return nil, err
 	}
@@ -306,6 +324,31 @@ func (r *localRobot) updateDefaultServices(ctx context.Context) error {
 // Refresh does nothing for now.
 func (r *localRobot) Refresh(ctx context.Context) error {
 	return nil
+}
+
+// FrameSystemConfig returns the info of each individual part that makes up a robot's frame system.
+func (r *localRobot) FrameSystemConfig(ctx context.Context, additionalTransforms []*commonpb.Transform) (framesystemparts.Parts, error) {
+	framesystem, err := r.fsService()
+	if err != nil {
+		return nil, err
+	}
+
+	return framesystem.Config(ctx, additionalTransforms)
+}
+
+// TransformPose will transform the pose of the requested poseInFrame to the desired frame in the robot's frame system.
+func (r *localRobot) TransformPose(
+	ctx context.Context,
+	pose *referenceframe.PoseInFrame,
+	dst string,
+	additionalTransforms []*commonpb.Transform,
+) (*referenceframe.PoseInFrame, error) {
+	framesystem, err := r.fsService()
+	if err != nil {
+		return nil, err
+	}
+
+	return framesystem.TransformPose(ctx, pose, dst, additionalTransforms)
 }
 
 // RobotFromConfigPath is a helper to read and process a config given its path and then create a robot based on it.

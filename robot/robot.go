@@ -9,7 +9,10 @@ import (
 
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/operation"
+	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
+	framesystemparts "go.aegonrobots.com/rdk/robot/framesystem/parts"
 	weboptions "go.aegonrobots.com/rdk/robot/web/options"
 )
 
@@ -36,6 +39,17 @@ type Robot interface {
 
 	// Logger returns the logger the robot is using.
 	Logger() golog.Logger
+
+	// FrameSystemConfig returns the individual parts that make up a robot's frame system
+	FrameSystemConfig(ctx context.Context, additionalTransforms []*commonpb.Transform) (framesystemparts.Parts, error)
+
+	// TransformPose will transform the pose of the requested poseInFrame to the desired frame in the robot's frame system.
+	TransformPose(
+		ctx context.Context,
+		pose *referenceframe.PoseInFrame,
+		dst string,
+		additionalTransforms []*commonpb.Transform,
+	) (*referenceframe.PoseInFrame, error)
 
 	// Close attempts to cleanly close down all constituent parts of the robot.
 	Close(ctx context.Context) error

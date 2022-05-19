@@ -16,8 +16,8 @@ import (
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
+	framesystemparts "go.aegonrobots.com/rdk/robot/framesystem/parts"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
-	"go.aegonrobots.com/rdk/services/framesystem"
 	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/testutils/inject"
@@ -71,7 +71,7 @@ func TestMoveFailures(t *testing.T) {
 		}
 		poseInFrame := referenceframe.NewPoseInFrame("frame2", spatialmath.NewZeroPose())
 		_, err = ms.Move(context.Background(), arm.Named("arm1"), poseInFrame, worldState)
-		test.That(t, err, test.ShouldBeError, framesystem.NewMissingParentError("frame2", "noParent"))
+		test.That(t, err, test.ShouldBeError, framesystemparts.NewMissingParentError("frame2", "noParent"))
 	})
 }
 
@@ -204,7 +204,7 @@ func TestGetPose(t *testing.T) {
 		},
 	}
 	pose, err = ms.GetPose(context.Background(), arm.Named("arm1"), "testFrame", transformMsgs)
-	test.That(t, err, test.ShouldBeError, framesystem.NewMissingParentError("testFrame", "noParent"))
+	test.That(t, err, test.ShouldBeError, framesystemparts.NewMissingParentError("testFrame", "noParent"))
 	test.That(t, pose, test.ShouldBeNil)
 }
 

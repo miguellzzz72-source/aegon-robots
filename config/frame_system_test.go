@@ -11,7 +11,7 @@ import (
 	"go.aegonrobots.com/test"
 
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
-	servicepb "go.aegonrobots.com/rdk/proto/api/service/framesystem/v1"
+	robotpb "go.aegonrobots.com/rdk/proto/api/robot/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	spatial "go.aegonrobots.com/rdk/spatialmath"
 	rdkutils "go.aegonrobots.com/rdk/utils"
@@ -41,7 +41,7 @@ func TestFrameModelPart(t *testing.T) {
 	result, err := part.ToProtobuf()
 	test.That(t, err, test.ShouldBeNil)
 	pose := &commonpb.Pose{OZ: 1, Theta: 0} // zero pose
-	exp := &servicepb.Config{
+	exp := &robotpb.FrameSystemConfig{
 		Name: "test",
 		PoseInParentFrame: &commonpb.PoseInFrame{
 			ReferenceFrame: "world",
@@ -70,7 +70,7 @@ func TestFrameModelPart(t *testing.T) {
 	result, err = part.ToProtobuf()
 	test.That(t, err, test.ShouldBeNil)
 	pose = &commonpb.Pose{X: 1, Y: 2, Z: 3, OZ: 1, Theta: 0}
-	exp = &servicepb.Config{
+	exp = &robotpb.FrameSystemConfig{
 		Name: "test",
 		PoseInParentFrame: &commonpb.PoseInFrame{
 			ReferenceFrame: "world",

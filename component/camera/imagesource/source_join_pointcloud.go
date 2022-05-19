@@ -22,7 +22,7 @@ import (
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/robot"
-	"go.aegonrobots.com/rdk/services/framesystem"
+	"go.aegonrobots.com/rdk/robot/framesystem"
 	"go.aegonrobots.com/rdk/spatialmath"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )

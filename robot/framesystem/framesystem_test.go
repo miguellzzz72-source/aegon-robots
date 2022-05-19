@@ -10,7 +10,7 @@ import (
 
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/referenceframe"
-	"go.aegonrobots.com/rdk/services/framesystem"
+	"go.aegonrobots.com/rdk/robot/framesystem"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
@@ -30,8 +30,7 @@ func TestEmptyConfigFrameService(t *testing.T) {
 	}
 
 	ctx := context.Background()
-	service, err := framesystem.New(ctx, injectRobot, config.Service{}, logger)
-	test.That(t, err, test.ShouldBeNil)
+	service := framesystem.New(ctx, injectRobot, logger)
 	parts, err := service.Config(ctx, nil)
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, parts, test.ShouldHaveLength, 0)

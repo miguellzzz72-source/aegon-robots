@@ -11,7 +11,7 @@ import (
 	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/services/framesystem"
+	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/testutils"
 )
 
@@ -289,10 +289,10 @@ func TestServiceResourceName(t *testing.T) {
 		{
 			"all fields included",
 			config.Service{
-				Type: "frame_system",
+				Type: "motion",
 			},
-			framesystem.Subtype,
-			resource.NameFromSubtype(framesystem.Subtype, ""),
+			motion.Subtype,
+			resource.NameFromSubtype(motion.Subtype, ""),
 		},
 	} {
 		t.Run(tc.Name, func(t *testing.T) {
