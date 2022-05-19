@@ -7,8 +7,8 @@ script:
  - mkdir -p "$APPDIR/usr/share/icons/aegn/256x256/apps/"
  - cp ./aegn-server.png "$APPDIR/usr/share/icons/aegn/256x256/apps/aegn-server.png"
  - mkdir -p "$APPDIR/aix.d/"
- - cp ./install "$APPDIR/aix.d/install"
- - chmod 755 "$APPDIR/aix.d/install"
+ - cp ./install ./postupdate "$APPDIR/aix.d/"
+ - chmod 755 "$APPDIR/aix.d/install" "$APPDIR/aix.d/postupdate"
  - cp ./aegn-server.service "$APPDIR/"
  - go install github.com/Otterverse/aix@latest
  - cp `go env GOPATH`/bin/aix "$APPDIR/usr/bin/"
