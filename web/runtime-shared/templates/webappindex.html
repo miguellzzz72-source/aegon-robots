@@ -231,7 +231,10 @@
           value: 0,
           imuData: {},
           currentOps: [],
-          baseRunStatus: false
+          baseRunStatus: false,
+          setPin: "",
+          getPin: "",
+          locationValue: "40.745297,-74.010916"
         };
         theApp = new Vue({
           el: "#app",
@@ -1535,9 +1538,9 @@
       <div id="connecting">Connecting via {{ if .WebRTCEnabled }}WebRTC{{ else }}gRPC{{ end }}...</div>
       {{range $authType := .SupportedAuthTypes }}
       <span>{{ $authType }}: </span>
-      <div id="auth-{{ $authType }}">
-        <aegn-input type="password"/>
-        <aegn-button group>Login</aegn-button>
+      <div id="auth-{{ $authType }}" class="w-96">
+        <input class="mb-2 appearance-none block w-full border text-gray-700 dark:text-gray-200 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none transition-colors duration-150 ease-in-out p-2" type="password" />
+        <button  class="relative leading-tight font-button transition-colors duration-150 focus:outline-none shadow-sm text-black border border-black bg-primary hover:border-black hover:bg-gray-200 focus:bg-gray-400 active:bg-gray-400 cursor-pointer px-5 py-2">Login</button>
       </div>
       {{ end }}
     </div>
@@ -1793,14 +1796,15 @@
               <tr>
                  <th class="border border-slate-300">Get</th>
                  <td class="border border-slate-300">
-                  Pin: <aegn-input :id="'get_pin_' + board.name"/><aegn-button group v-on:click="getGPIO(board.name)">Get</aegn-button><br>
+                  Pin: <number-input  v-model="getPin" :id="'get_pin_' + board.name"></number-input>
+                  <aegn-button group v-on:click="getGPIO(board.name)">Get</aegn-button><br>
                   <span :id="'get_pin_value_' + board.name"/>
                 </td>
               </tr>
               <tr>
                  <th class="border border-slate-300">Set</th>
                  <td class="border border-slate-300">
-                  Pin: <aegn-input :id="'set_pin_' + board.name"/><br>
+                  Pin: <number-input v-model="setPin" :id="'set_pin_' + board.name"></number-input><br>
                   <select :id="'set_pin_v_' + board.name">
                     <option>low</option>
                     <option>high</option>
@@ -1840,7 +1844,7 @@
             <aegn-button group v-on:click="setNavigationMode('manual')">Manual</aegn-button>
             <aegn-button group v-on:click="setNavigationMode('waypoint')">Waypoint</aegn-button>
             <br />
-            <aegn-input type="text" id="nav-set-location" value="40.745297,-74.010916" />
+            <aegn-input v-model="locationValue" input-id="nav-set-location" />
             <aegn-button group v-on:click="setNavigationLocation('nav-set-location')">Try Set Location</aegn-button>
             <div id="map" v-map-mounted></div>
           </div>
