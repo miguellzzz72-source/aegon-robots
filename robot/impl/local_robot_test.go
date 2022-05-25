@@ -24,6 +24,9 @@ import (
 	"go.aegonrobots.com/rdk/component/camera"
 	"go.aegonrobots.com/rdk/component/gps"
 	"go.aegonrobots.com/rdk/component/gripper"
+
+	// registers all components.
+	_ "go.aegonrobots.com/rdk/component/register"
 	"go.aegonrobots.com/rdk/config"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	armpb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"

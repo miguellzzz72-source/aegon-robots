@@ -8,6 +8,8 @@ import (
 	"go.aegonrobots.com/test"
 	"google.golang.org/protobuf/types/known/structpb"
 
+	// register cameras for testing.
+	_ "go.aegonrobots.com/rdk/component/camera/register"
 	"go.aegonrobots.com/rdk/config"
 	pb "go.aegonrobots.com/rdk/proto/api/service/vision/v1"
 	"go.aegonrobots.com/rdk/resource"

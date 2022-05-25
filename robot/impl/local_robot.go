@@ -13,8 +13,6 @@ import (
 	goutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/pexec"
 
-	// registers all components.
-	_ "go.aegonrobots.com/rdk/component/register"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/operation"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
@@ -27,9 +25,6 @@ import (
 	"go.aegonrobots.com/rdk/robot/web"
 	weboptions "go.aegonrobots.com/rdk/robot/web/options"
 	"go.aegonrobots.com/rdk/services/datamanager"
-
-	// registers all services.
-	_ "go.aegonrobots.com/rdk/services/register"
 	"go.aegonrobots.com/rdk/services/sensors"
 	"go.aegonrobots.com/rdk/services/status"
 	"go.aegonrobots.com/rdk/services/vision"
