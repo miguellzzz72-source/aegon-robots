@@ -8,6 +8,7 @@ import (
 	"go.aegonrobots.com/utils/pexec"
 
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/discovery"
 	"go.aegonrobots.com/rdk/operation"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -19,6 +20,9 @@ import (
 // A Robot encompasses all functionality of some robot comprised
 // of parts, local and remote.
 type Robot interface {
+	// DiscoverComponents returns discovered component configurations.
+	DiscoverComponents(ctx context.Context, qs []discovery.Query) ([]discovery.Discovery, error)
+
 	// RemoteByName returns a remote robot by name.
 	RemoteByName(name string) (Robot, bool)
 

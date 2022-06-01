@@ -15,6 +15,7 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/discovery"
 	"go.aegonrobots.com/rdk/grpc/client"
 	"go.aegonrobots.com/rdk/operation"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
@@ -260,6 +261,12 @@ func (rr *remoteRobot) unprefixResourceName(name resource.Name) resource.Name {
 	return resource.NewName(
 		name.Namespace, name.ResourceType, name.ResourceSubtype, newName,
 	)
+}
+
+// DiscoverComponents takes a list of discovery queries and returns corresponding
+// component configurations.
+func (rr *remoteRobot) DiscoverComponents(ctx context.Context, qs []discovery.Query) ([]discovery.Discovery, error) {
+	return rr.robot.DiscoverComponents(ctx, qs)
 }
 
 func (rr *remoteRobot) RemoteNames() []string {
