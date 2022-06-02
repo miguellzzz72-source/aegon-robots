@@ -59,7 +59,7 @@ require (
 	go.opencensus.io v0.23.0
 	go.uber.org/multierr v1.8.0
 	go.uber.org/zap v1.21.0
-	go.aegonrobots.com/api v0.0.0-20220527154147-ec57fbf716ba
+	go.aegonrobots.com/api v0.0.0-20220531145217-71ea4391ae85
 	go.aegonrobots.com/dynamixel v0.0.0-20210415184230-4a447af034c4
 	go.aegonrobots.com/test v1.1.0
 	go.aegonrobots.com/utils v0.0.4-0.20220421194139-f1d2bfa23179
