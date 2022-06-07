@@ -17,6 +17,7 @@ import (
 	"go.aegonrobots.com/rdk/component/input"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"
 )
@@ -57,7 +58,7 @@ type robotiqGripper struct {
 }
 
 // newGripper TODO.
-func newGripper(ctx context.Context, host string, logger golog.Logger) (*robotiqGripper, error) {
+func newGripper(ctx context.Context, host string, logger golog.Logger) (gripper.Gripper, error) {
 	conn, err := net.Dial("tcp", host+":63352")
 	if err != nil {
 		return nil, err
@@ -253,5 +254,16 @@ func (g *robotiqGripper) Calibrate(ctx context.Context) error {
 	g.closeLimit = x[4:]
 
 	g.logger.Debugf("limits %s %s", g.openLimit, g.closeLimit)
+	return nil
+}
+
+// Stop is unimplemented for robotiqGripper.
+func (g *robotiqGripper) Stop(ctx context.Context) error {
+	// RSDK-388: Implement Stop
+	return gripper.ErrStopUnimplemented
+}
+
+// ModelFrame is unimplemented for robotiqGripper.
+func (g *robotiqGripper) ModelFrame() referenceframe.Model {
 	return nil
 }
