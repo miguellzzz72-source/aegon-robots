@@ -14,7 +14,6 @@ import (
 
 	"go.aegonrobots.com/rdk/component/base"
 	"go.aegonrobots.com/rdk/component/gripper"
-
 	// register.
 	_ "go.aegonrobots.com/rdk/component/register"
 	"go.aegonrobots.com/rdk/config"

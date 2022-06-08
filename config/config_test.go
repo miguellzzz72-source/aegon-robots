@@ -15,11 +15,9 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/component/board"
-
 	// board attribute converters.
 	_ "go.aegonrobots.com/rdk/component/board/fake"
 	"go.aegonrobots.com/rdk/component/motor"
-
 	// motor attribute converters.
 	_ "go.aegonrobots.com/rdk/component/motor/fake"
 	"go.aegonrobots.com/rdk/config"

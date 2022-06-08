@@ -2,7 +2,6 @@
 package register
 
 import (
-
 	// for cameras.
 	_ "go.aegonrobots.com/rdk/component/camera/fake"
 	_ "go.aegonrobots.com/rdk/component/camera/imagesource"

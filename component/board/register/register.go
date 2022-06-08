@@ -2,7 +2,6 @@
 package register
 
 import (
-
 	// for boards.
 	_ "go.aegonrobots.com/rdk/component/board/arduino"
 	_ "go.aegonrobots.com/rdk/component/board/fake"

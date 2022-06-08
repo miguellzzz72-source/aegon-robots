@@ -13,7 +13,6 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
-
 	// trigger registrations.
 	_ "go.aegonrobots.com/rdk/robot/impl"
 )

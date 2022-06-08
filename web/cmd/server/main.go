@@ -8,7 +8,6 @@ import (
 
 	// registers all components.
 	_ "go.aegonrobots.com/rdk/component/register"
-
 	// registers all services.
 	_ "go.aegonrobots.com/rdk/services/register"
 	"go.aegonrobots.com/rdk/web/server"
