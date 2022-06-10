@@ -24,8 +24,8 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/board"
-	"go.aegonrobots.com/rdk/component/generic"
 	picommon "go.aegonrobots.com/rdk/component/board/pi/common"
+	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/rlog"
@@ -553,7 +553,6 @@ func pigpioInterruptCallback(gpio, level int, rawTick uint32) {
 		}
 		// this should *not* block for long otherwise the lock
 		// will be held
-		// TODO(RDK-37): use new cgo Value to pass a context?
 		err := i.Tick(context.TODO(), high, tick*1000)
 		if err != nil {
 			instance.logger.Error(err)
