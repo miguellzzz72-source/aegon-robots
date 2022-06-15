@@ -16,6 +16,7 @@ import (
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	pb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"
 	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils/inject"
 	rutils "go.aegonrobots.com/rdk/utils"
@@ -142,6 +143,11 @@ func TestCreateStatus(t *testing.T) {
 		status1, err := arm.CreateStatus(context.Background(), injectArm)
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, status1, test.ShouldResemble, status)
+
+		resourceSubtype := registry.ResourceSubtypeLookup(arm.Subtype)
+		status2, err := resourceSubtype.Status(context.Background(), injectArm)
+		test.That(t, err, test.ShouldBeNil)
+		test.That(t, status2, test.ShouldResemble, status)
 	})
 
 	t.Run("fail on GetJointPositions", func(t *testing.T) {
