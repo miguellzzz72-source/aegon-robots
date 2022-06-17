@@ -12,6 +12,7 @@ import (
 
 	"go.aegonrobots.com/rdk/component/camera"
 	"go.aegonrobots.com/rdk/config"
+	aegngrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
@@ -225,7 +226,11 @@ func TestFullClientServerLoop(t *testing.T) {
 	go rpcServer.Serve(listener1)
 	defer rpcServer.Stop()
 
-	client, err := vision.NewClient(context.Background(), "", listener1.Addr().String(), logger)
+	conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+	test.That(t, err, test.ShouldBeNil)
+
+	client := vision.NewClientFromConn(context.Background(), conn, "", logger)
+
 	test.That(t, err, test.ShouldBeNil)
 	paramNames, err := client.GetSegmenterParameters(context.Background(), vision.RadiusClusteringSegmenter)
 	test.That(t, err, test.ShouldBeNil)
@@ -255,4 +260,5 @@ func TestFullClientServerLoop(t *testing.T) {
 	}
 
 	test.That(t, utils.TryClose(context.Background(), client), test.ShouldBeNil)
+	test.That(t, conn.Close(), test.ShouldBeNil)
 }

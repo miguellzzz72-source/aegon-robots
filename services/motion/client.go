@@ -7,7 +7,6 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/rdk/grpc"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	pb "go.aegonrobots.com/rdk/proto/api/service/motion/v1"
 	"go.aegonrobots.com/rdk/protoutils"
@@ -35,17 +34,7 @@ func newSvcClientFromConn(conn rpc.ClientConn, logger golog.Logger) *client {
 
 // Close cleanly closes the underlying connections.
 func (c *client) Close() error {
-	return c.conn.Close()
-}
-
-// NewClient constructs a new client that is served at the given address.
-func NewClient(ctx context.Context, name string, address string, logger golog.Logger, opts ...rpc.DialOption) (Service, error) {
-	conn, err := grpc.Dial(ctx, address, logger, opts...)
-	if err != nil {
-		return nil, err
-	}
-	sc := newSvcClientFromConn(conn, logger)
-	return sc, nil
+	return nil
 }
 
 // NewClientFromConn constructs a new Client from connection passed in.

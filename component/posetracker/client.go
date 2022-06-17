@@ -7,7 +7,6 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/component/generic"
-	"go.aegonrobots.com/rdk/grpc"
 	pb "go.aegonrobots.com/rdk/proto/api/component/posetracker/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 )
@@ -17,16 +16,6 @@ type serviceClient struct {
 	conn   rpc.ClientConn
 	client pb.PoseTrackerServiceClient
 	logger golog.Logger
-}
-
-// newServiceClient returns a new serviceClient served at the given address.
-func newServiceClient(ctx context.Context, address string, logger golog.Logger, opts ...rpc.DialOption) (*serviceClient, error) {
-	conn, err := grpc.Dial(ctx, address, logger, opts...)
-	if err != nil {
-		return nil, err
-	}
-	sc := newSvcClientFromConn(conn, logger)
-	return sc, nil
 }
 
 // newSvcClientFromConn constructs a new serviceClient using the passed in connection.
@@ -42,25 +31,13 @@ func newSvcClientFromConn(conn rpc.ClientConn, logger golog.Logger) *serviceClie
 
 // Close cleanly closes the underlying connections.
 func (sc *serviceClient) Close() error {
-	return sc.conn.Close()
+	return nil
 }
 
 // client is a pose tracker client.
 type client struct {
 	*serviceClient
 	name string
-}
-
-// NewClient constructs a new client that is served at the given address.
-func NewClient(
-	ctx context.Context, name string, address string,
-	logger golog.Logger, opts ...rpc.DialOption,
-) (PoseTracker, error) {
-	sc, err := newServiceClient(ctx, address, logger, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return clientFromSvcClient(sc, name), nil
 }
 
 // NewClientFromConn constructs a new Client from connection passed in.
