@@ -14,12 +14,14 @@ import (
 	"go.aegonrobots.com/rdk/component/board"
 	picommon "go.aegonrobots.com/rdk/component/board/pi/common"
 	"go.aegonrobots.com/rdk/component/motor"
-	_ "go.aegonrobots.com/rdk/component/motor/gpio"
 	"go.aegonrobots.com/rdk/component/servo"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
+
+	// for gpio motor.
+	_ "go.aegonrobots.com/rdk/component/motor/gpio"
 )
 
 func TestPiPigpio(t *testing.T) {
