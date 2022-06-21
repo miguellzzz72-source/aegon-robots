@@ -152,6 +152,8 @@ do_brew(){
 	source ~/.aegndevrc
 
 	brew bundle --file=- <<-EOS
+	# aegn tap
+	tap  "aegonrobotics/brews"
 
 	# unpinned
 	brew "nlopt"
@@ -164,8 +166,6 @@ do_brew(){
 	brew "go@1.17"
 	brew "node@16"
 	brew "protobuf@3.19"
-	# aegn tap
-	tap  "aegonrobotics/brews"
 
 	EOS
 
