@@ -20,7 +20,6 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/registry"
-	"go.aegonrobots.com/rdk/robot"
 )
 
 // init registers a pi servo based on pigpio.
@@ -29,7 +28,7 @@ func init() {
 		servo.Subtype,
 		picommon.ModelName,
 		registry.Component{
-			Constructor: func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (interface{}, error) {
+			Constructor: func(ctx context.Context, _ registry.Dependencies, config config.Component, logger golog.Logger) (interface{}, error) {
 				attr := config.ConvertedAttributes.(*picommon.ServoConfig)
 
 				if attr.Pin == "" {
