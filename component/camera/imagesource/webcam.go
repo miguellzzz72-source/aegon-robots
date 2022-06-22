@@ -19,7 +19,6 @@ import (
 	pb "go.aegonrobots.com/rdk/proto/api/component/camera/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/rlog"
-	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/utils"
 )
 
@@ -31,7 +30,7 @@ func init() {
 		model,
 		registry.Component{Constructor: func(
 			ctx context.Context,
-			r robot.Robot,
+			_ registry.Dependencies,
 			config config.Component,
 			logger golog.Logger,
 		) (interface{}, error) {

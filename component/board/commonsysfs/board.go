@@ -24,7 +24,6 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/registry"
-	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/utils"
 )
 
@@ -37,7 +36,7 @@ func RegisterBoard(modelName string, gpioMappings map[int]GPIOBoardMapping) {
 		modelName,
 		registry.Component{Constructor: func(
 			ctx context.Context,
-			r robot.Robot,
+			_ registry.Dependencies,
 			config config.Component,
 			logger golog.Logger,
 		) (interface{}, error) {

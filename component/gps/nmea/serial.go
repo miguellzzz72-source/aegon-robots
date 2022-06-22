@@ -24,7 +24,6 @@ import (
 	"go.aegonrobots.com/rdk/component/gps"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
-	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {
@@ -33,7 +32,7 @@ func init() {
 		"nmea-serial",
 		registry.Component{Constructor: func(
 			ctx context.Context,
-			r robot.Robot,
+			_ registry.Dependencies,
 			config config.Component,
 			logger golog.Logger,
 		) (interface{}, error) {

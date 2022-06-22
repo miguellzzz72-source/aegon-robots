@@ -10,12 +10,11 @@ import (
 	"go.aegonrobots.com/rdk/component/servo"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
-	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {
 	registry.RegisterComponent(servo.Subtype, "fake", registry.Component{
-		Constructor: func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (interface{}, error) {
+		Constructor: func(ctx context.Context, _ registry.Dependencies, config config.Component, logger golog.Logger) (interface{}, error) {
 			var s servo.LocalServo = &Servo{Name: config.Name}
 			return s, nil
 		},

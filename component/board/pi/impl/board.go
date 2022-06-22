@@ -29,7 +29,6 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/rlog"
-	"go.aegonrobots.com/rdk/robot"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
@@ -42,7 +41,7 @@ func init() {
 		picommon.ModelName,
 		registry.Component{Constructor: func(
 			ctx context.Context,
-			r robot.Robot,
+			_ registry.Dependencies,
 			config config.Component,
 			logger golog.Logger,
 		) (interface{}, error) {

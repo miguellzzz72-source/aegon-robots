@@ -11,7 +11,6 @@ import (
 	"go.aegonrobots.com/rdk/component/camera"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
-	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision/objectdetection"
 )
@@ -22,7 +21,7 @@ func init() {
 		"color_detector",
 		registry.Component{Constructor: func(
 			ctx context.Context,
-			r robot.Robot,
+			deps registry.Dependencies,
 			config config.Component,
 			logger golog.Logger,
 		) (interface{}, error) {
@@ -31,7 +30,7 @@ func init() {
 				return nil, utils.NewUnexpectedTypeError(attrs, config.ConvertedAttributes)
 			}
 			sourceName := attrs.Source
-			src, err := camera.FromRobot(r, sourceName)
+			src, err := camera.FromDependencies(deps, sourceName)
 			if err != nil {
 				return nil, fmt.Errorf("no source camera (%s): %w", sourceName, err)
 			}

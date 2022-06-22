@@ -19,7 +19,6 @@ import (
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
-	"go.aegonrobots.com/rdk/robot"
 )
 
 const (
@@ -33,7 +32,7 @@ type AttrConfig struct {
 
 func init() {
 	registry.RegisterComponent(gripper.Subtype, modelname, registry.Component{
-		Constructor: func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (interface{}, error) {
+		Constructor: func(ctx context.Context, _ registry.Dependencies, config config.Component, logger golog.Logger) (interface{}, error) {
 			return newGripper(ctx, config.ConvertedAttributes.(*AttrConfig).Host, logger)
 		},
 	})

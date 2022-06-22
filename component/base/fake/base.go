@@ -11,7 +11,6 @@ import (
 	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
-	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {
@@ -21,7 +20,7 @@ func init() {
 		registry.Component{
 			Constructor: func(
 				ctx context.Context,
-				r robot.Robot,
+				_ registry.Dependencies,
 				config config.Component,
 				logger golog.Logger,
 			) (interface{}, error) {

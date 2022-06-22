@@ -13,7 +13,6 @@ import (
 	"go.aegonrobots.com/rdk/component/imu"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
-	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -22,7 +21,7 @@ func init() {
 	registry.RegisterComponent(imu.Subtype, "fake", registry.Component{
 		Constructor: func(
 			ctx context.Context,
-			r robot.Robot,
+			deps registry.Dependencies,
 			config config.Component,
 			logger golog.Logger,
 		) (interface{}, error) {

@@ -13,7 +13,6 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
-	"go.aegonrobots.com/rdk/robot"
 )
 
 //go:embed gripper_model.json
@@ -21,7 +20,7 @@ var gripperjson []byte
 
 func init() {
 	registry.RegisterComponent(gripper.Subtype, "fake", registry.Component{
-		Constructor: func(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (interface{}, error) {
+		Constructor: func(ctx context.Context, _ registry.Dependencies, config config.Component, logger golog.Logger) (interface{}, error) {
 			model, err := referenceframe.UnmarshalModelJSON(gripperjson, "")
 			if err != nil {
 				return nil, err

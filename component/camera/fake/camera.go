@@ -14,7 +14,6 @@ import (
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/rimage"
-	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {
@@ -23,7 +22,7 @@ func init() {
 		"fake",
 		registry.Component{Constructor: func(
 			ctx context.Context,
-			r robot.Robot,
+			_ registry.Dependencies,
 			config config.Component,
 			logger golog.Logger,
 		) (interface{}, error) {

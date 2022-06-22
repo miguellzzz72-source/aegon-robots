@@ -10,9 +10,6 @@ import (
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
-	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/testutils/inject"
-	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestArduinoMotorInit(t *testing.T) {
@@ -26,9 +23,9 @@ func TestArduinoMotorInit(t *testing.T) {
 			SubType:             motor.Subtype.String(),
 			ConvertedAttributes: &motor.Config{},
 		}
-		_robot := &inject.Robot{}
+		deps := make(registry.Dependencies)
 		_motor, err := motorReg.Constructor(
-			context.Background(), _robot, emptyConfig, logger)
+			context.Background(), deps, emptyConfig, logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, _motor, test.ShouldBeNil)
 	})
@@ -41,12 +38,9 @@ func TestArduinoMotorInit(t *testing.T) {
 				BoardName: "oops no board",
 			},
 		}
-		_robot := &inject.Robot{}
-		_robot.ResourceByNameFunc = func(name resource.Name) (interface{}, error) {
-			return nil, utils.NewResourceNotFoundError(name)
-		}
+		deps := make(registry.Dependencies)
 		_motor, err := motorReg.Constructor(
-			context.Background(), _robot, badBoardConfig, logger)
+			context.Background(), deps, badBoardConfig, logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, _motor, test.ShouldBeNil)
 	})
@@ -59,12 +53,9 @@ func TestArduinoMotorInit(t *testing.T) {
 				BoardName: "non-arduino",
 			},
 		}
-		_robot := &inject.Robot{}
-		_robot.ResourceByNameFunc = func(name resource.Name) (interface{}, error) {
-			return &inject.Board{}, nil
-		}
+		deps := make(registry.Dependencies)
 		_motor, err := motorReg.Constructor(
-			context.Background(), _robot, badBoardConfig, logger)
+			context.Background(), deps, badBoardConfig, logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, _motor, test.ShouldBeNil)
 	})

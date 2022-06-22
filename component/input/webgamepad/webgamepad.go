@@ -12,7 +12,6 @@ import (
 	"go.aegonrobots.com/rdk/component/input"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
-	"go.aegonrobots.com/rdk/robot"
 )
 
 const (
@@ -26,7 +25,7 @@ func init() {
 }
 
 // NewController creates a new gamepad.
-func NewController(ctx context.Context, r robot.Robot, config config.Component, logger golog.Logger) (interface{}, error) {
+func NewController(ctx context.Context, _ registry.Dependencies, config config.Component, logger golog.Logger) (interface{}, error) {
 	var w webGamepad
 	w.callbacks = make(map[input.Control]map[input.EventType]input.ControlFunction)
 	w.lastEvents = make(map[input.Control]input.Event)

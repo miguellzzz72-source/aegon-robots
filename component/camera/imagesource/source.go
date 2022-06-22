@@ -26,13 +26,12 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/rimage"
-	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/utils"
 )
 
 func init() {
 	registry.RegisterComponent(camera.Subtype, "single_stream",
-		registry.Component{Constructor: func(ctx context.Context, r robot.Robot,
+		registry.Component{Constructor: func(ctx context.Context, _ registry.Dependencies,
 			config config.Component, logger golog.Logger,
 		) (interface{}, error) {
 			attrs, ok := config.ConvertedAttributes.(*ServerAttrs)
@@ -63,7 +62,7 @@ func init() {
 		&ServerAttrs{})
 
 	registry.RegisterComponent(camera.Subtype, "dual_stream",
-		registry.Component{Constructor: func(ctx context.Context, r robot.Robot,
+		registry.Component{Constructor: func(ctx context.Context, _ registry.Dependencies,
 			config config.Component, logger golog.Logger,
 		) (interface{}, error) {
 			attrs, ok := config.ConvertedAttributes.(*dualServerAttrs)
@@ -94,7 +93,7 @@ func init() {
 		&dualServerAttrs{})
 
 	registry.RegisterComponent(camera.Subtype, "file",
-		registry.Component{Constructor: func(ctx context.Context, r robot.Robot,
+		registry.Component{Constructor: func(ctx context.Context, _ registry.Dependencies,
 			config config.Component, logger golog.Logger,
 		) (interface{}, error) {
 			attrs, ok := config.ConvertedAttributes.(*fileSourceAttrs)
