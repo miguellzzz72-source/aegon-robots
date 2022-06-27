@@ -8,6 +8,7 @@ import (
 	_ "go.aegonrobots.com/rdk/services/motion"
 	_ "go.aegonrobots.com/rdk/services/navigation"
 	_ "go.aegonrobots.com/rdk/services/sensors"
+	_ "go.aegonrobots.com/rdk/services/shell"
 	_ "go.aegonrobots.com/rdk/services/slam"
 	_ "go.aegonrobots.com/rdk/services/vision"
 )
