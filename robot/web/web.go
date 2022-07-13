@@ -46,6 +46,7 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 	weboptions "go.aegonrobots.com/rdk/robot/web/options"
+	webstream "go.aegonrobots.com/rdk/robot/web/stream"
 	"go.aegonrobots.com/rdk/subtype"
 	rutils "go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/web"
@@ -373,7 +374,11 @@ func (svc *webService) startStream(ctx context.Context, source gostream.ImageSou
 	utils.PanicCapturingGo(func() {
 		defer svc.activeBackgroundWorkers.Done()
 		close(waitCh)
-		gostream.StreamSource(ctx, source, stream)
+		opts := &webstream.BackoffTuningOptions{
+			BaseSleep: 50 * time.Microsecond,
+			MaxSleep:  2 * time.Second,
+		}
+		webstream.StreamSource(ctx, source, stream, opts)
 	})
 	<-waitCh
 }
