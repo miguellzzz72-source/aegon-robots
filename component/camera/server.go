@@ -18,6 +18,7 @@ import (
 	"go.aegonrobots.com/rdk/pointcloud"
 	pb "go.aegonrobots.com/rdk/proto/api/component/camera/v1"
 	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -200,5 +201,36 @@ func (s *subtypeServer) GetPointCloud(
 	return &pb.GetPointCloudResponse{
 		MimeType:   utils.MimeTypePCD,
 		PointCloud: buf.Bytes(),
+	}, nil
+}
+
+func (s *subtypeServer) GetProperties(
+	ctx context.Context,
+	req *pb.GetPropertiesRequest,
+) (*pb.GetPropertiesResponse, error) {
+	camera, err := s.getCamera(req.Name)
+	if err != nil {
+		return nil, err
+	}
+	proj, err := camera.GetProperties(ctx) // will be nil if no intrinsics
+	if err != nil {
+		return nil, err
+	}
+	intrinsics := proj.(*transform.PinholeCameraIntrinsics)
+	err = intrinsics.CheckValid()
+	if err != nil {
+		return nil, err
+	}
+
+	camIntrinsics := &pb.IntrinsicParameters{
+		WidthPx:   uint32(intrinsics.Width),
+		HeightPx:  uint32(intrinsics.Height),
+		FocalXPx:  intrinsics.Fx,
+		FocalYPx:  intrinsics.Fy,
+		CenterXPx: intrinsics.Ppx,
+		CenterYPx: intrinsics.Ppy,
+	}
+	return &pb.GetPropertiesResponse{
+		IntrinsicParameters: camIntrinsics,
 	}, nil
 }
