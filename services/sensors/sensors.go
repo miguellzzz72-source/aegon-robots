@@ -7,6 +7,7 @@ import (
 
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
+	goutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/component/sensor"
@@ -14,6 +15,7 @@ import (
 	pb "go.aegonrobots.com/rdk/proto/api/service/sensors/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rlog"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
@@ -33,6 +35,7 @@ func init() {
 		RPCClient: func(ctx context.Context, conn rpc.ClientConn, name string, logger golog.Logger) interface{} {
 			return NewClientFromConn(ctx, conn, name, logger)
 		},
+		Reconfigurable: WrapWithReconfigurable,
 	})
 	registry.RegisterService(Subtype, registry.Service{
 		Constructor: func(ctx context.Context, r robot.Robot, c config.Service, logger golog.Logger) (interface{}, error) {
@@ -52,6 +55,11 @@ type Service interface {
 	GetSensors(ctx context.Context) ([]resource.Name, error)
 	GetReadings(ctx context.Context, sensorNames []resource.Name) ([]Readings, error)
 }
+
+var (
+	_ = Service(&reconfigurableSensors{})
+	_ = resource.Reconfigurable(&reconfigurableSensors{})
+)
 
 // SubtypeName is the name of the type of service.
 const SubtypeName = resource.SubtypeName("sensors")
@@ -156,4 +164,62 @@ func (s *sensorsService) Update(ctx context.Context, resources map[resource.Name
 	}
 	s.sensors = sensors
 	return nil
+}
+
+type reconfigurableSensors struct {
+	mu     sync.RWMutex
+	actual Service
+}
+
+func (svc *reconfigurableSensors) Update(ctx context.Context, resources map[resource.Name]interface{}) error {
+	svc.mu.RLock()
+	defer svc.mu.RUnlock()
+	return svc.actual.(resource.Updateable).Update(ctx, resources)
+}
+
+func (svc *reconfigurableSensors) GetSensors(ctx context.Context) ([]resource.Name, error) {
+	svc.mu.RLock()
+	defer svc.mu.RUnlock()
+	return svc.actual.GetSensors(ctx)
+}
+
+func (svc *reconfigurableSensors) GetReadings(ctx context.Context, sensorNames []resource.Name) ([]Readings, error) {
+	svc.mu.RLock()
+	defer svc.mu.RUnlock()
+	return svc.actual.GetReadings(ctx, sensorNames)
+}
+
+func (svc *reconfigurableSensors) Close(ctx context.Context) error {
+	svc.mu.RLock()
+	defer svc.mu.RUnlock()
+	return goutils.TryClose(ctx, svc.actual)
+}
+
+// Reconfigure replaces the old Sensors service with a new Sensors.
+func (svc *reconfigurableSensors) Reconfigure(ctx context.Context, newSvc resource.Reconfigurable) error {
+	svc.mu.Lock()
+	defer svc.mu.Unlock()
+	rSvc, ok := newSvc.(*reconfigurableSensors)
+	if !ok {
+		return utils.NewUnexpectedTypeError(svc, newSvc)
+	}
+	if err := goutils.TryClose(ctx, svc.actual); err != nil {
+		rlog.Logger.Errorw("error closing old", "error", err)
+	}
+	svc.actual = rSvc.actual
+	return nil
+}
+
+// WrapWithReconfigurable wraps a Sensors service as a Reconfigurable.
+func WrapWithReconfigurable(s interface{}) (resource.Reconfigurable, error) {
+	svc, ok := s.(Service)
+	if !ok {
+		return nil, utils.NewUnimplementedInterfaceError("sensors.Service", s)
+	}
+
+	if reconfigurable, ok := s.(*reconfigurableSensors); ok {
+		return reconfigurable, nil
+	}
+
+	return &reconfigurableSensors{actual: svc}, nil
 }
