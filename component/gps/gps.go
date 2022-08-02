@@ -79,6 +79,7 @@ var (
 	_ = sensor.Sensor(&reconfigurableLocalGPS{})
 	_ = resource.Reconfigurable(&reconfigurableGPS{})
 	_ = resource.Reconfigurable(&reconfigurableLocalGPS{})
+	_ = aegnutils.ContextCloser(&reconfigurableLocalGPS{})
 )
 
 // FromDependencies is a helper for getting the named gps from a collection of
