@@ -4,7 +4,7 @@ const (
 	// MimeTypeAegonBest is a hint that we should send whatever format is best for the type of image.
 	MimeTypeAegonBest = "image/aegnbest"
 
-	// MimeTypeRawIWD is a row rimage.ImageWithDepth.
+	// MimeTypeRawIWD is a row rimage.imageWithDepth.
 	MimeTypeRawIWD = "image/raw-iwd"
 
 	// MimeTypeRawRGBA is for go's internal image.RGBA.
