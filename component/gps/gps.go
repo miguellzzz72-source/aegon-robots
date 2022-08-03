@@ -14,6 +14,7 @@ import (
 
 	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/component/sensor"
+	"go.aegonrobots.com/rdk/data"
 	pb "go.aegonrobots.com/rdk/proto/api/component/gps/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
@@ -39,6 +40,19 @@ func init() {
 			return NewClientFromConn(ctx, conn, name, logger)
 		},
 	})
+
+	data.RegisterCollector(data.MethodMetadata{
+		Subtype:    SubtypeName,
+		MethodName: readLocation.String(),
+	}, newReadLocationCollector)
+	data.RegisterCollector(data.MethodMetadata{
+		Subtype:    SubtypeName,
+		MethodName: readAltitude.String(),
+	}, newReadAltitudeCollector)
+	data.RegisterCollector(data.MethodMetadata{
+		Subtype:    SubtypeName,
+		MethodName: readSpeed.String(),
+	}, newReadSpeedCollector)
 }
 
 // SubtypeName is a constant that identifies the component resource subtype string "gps".
