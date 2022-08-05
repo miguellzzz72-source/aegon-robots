@@ -1,4 +1,4 @@
-package datamanager
+package datasync
 
 import (
 	"io/ioutil"
@@ -10,7 +10,7 @@ import (
 	"github.com/pkg/errors"
 )
 
-var progressDir = filepath.Join(aegnCaptureDotDir, ".progress/")
+var aegnProgressDotDir = filepath.Join(os.Getenv("HOME"), ".aegn", "progress")
 
 type progressTracker struct {
 	lock        *sync.Mutex

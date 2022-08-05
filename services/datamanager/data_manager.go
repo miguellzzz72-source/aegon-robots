@@ -22,6 +22,8 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rlog"
 	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/services/datamanager/datacapture"
+	"go.aegonrobots.com/rdk/services/datamanager/datasync"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -137,11 +139,11 @@ type dataManagerService struct {
 	captureDisabled           bool
 	syncDisabled              bool
 	collectors                map[componentMethodMetadata]collectorAndConfig
-	syncer                    syncManager
+	syncer                    datasync.Manager
 	syncIntervalMins          float64
 	lock                      sync.Mutex
 	backgroundWorkers         sync.WaitGroup
-	uploadFunc                uploadFunc
+	uploadFunc                datasync.UploadFunc
 	updateCollectorsCancelFn  func()
 	additionalSyncPaths       []string
 	partID                    string
@@ -233,7 +235,8 @@ func (svc *dataManagerService) initializeOrUpdateCollector(
 		MethodMetadata: metadata,
 	}
 	// Build metadata.
-	syncMetadata := buildSyncMetadata(attributes)
+	syncMetadata := datacapture.BuildCaptureMetadata(attributes.Type, attributes.Name,
+		attributes.Method, attributes.AdditionalParams)
 
 	if storedCollectorParams, ok := svc.collectors[componentMetadata]; ok {
 		collector := storedCollectorParams.Collector
@@ -242,7 +245,7 @@ func (svc *dataManagerService) initializeOrUpdateCollector(
 		// If the attributes have not changed, keep the current collector and update the target capture file if needed.
 		if reflect.DeepEqual(previousAttributes, attributes) {
 			if updateCaptureDir {
-				targetFile, err := createDataCaptureFile(svc.captureDir, syncMetadata)
+				targetFile, err := datacapture.CreateDataCaptureFile(svc.captureDir, syncMetadata)
 				if err != nil {
 					return nil, err
 				}
@@ -286,7 +289,7 @@ func (svc *dataManagerService) initializeOrUpdateCollector(
 
 	// Parameters to initialize collector.
 	interval := getDurationFromHz(attributes.CaptureFrequencyHz)
-	targetFile, err := createDataCaptureFile(svc.captureDir, syncMetadata)
+	targetFile, err := datacapture.CreateDataCaptureFile(svc.captureDir, syncMetadata)
 	if err != nil {
 		return nil, err
 	}
@@ -332,11 +335,12 @@ func (svc *dataManagerService) initOrUpdateSyncer(_ context.Context, intervalMin
 	if svc.syncer != nil {
 		// If previously we were syncing, close the old syncer and cancel the old updateCollectors goroutine.
 		svc.syncer.Close()
+		svc.syncer = nil
 	}
 
 	svc.cancelSyncBackgroundRoutine()
 
-	syncer, err := newSyncer(svc.logger, svc.uploadFunc, svc.partID)
+	syncer, err := datasync.NewSyncer(svc.logger, svc.uploadFunc, svc.partID)
 	if err != nil {
 		return errors.Wrap(err, "failed to initialize new syncer")
 	}
@@ -383,10 +387,11 @@ func (svc *dataManagerService) syncDataCaptureFiles() {
 	oldFiles := make([]string, 0, len(svc.collectors))
 	for _, collector := range svc.collectors {
 		// Create new target and set it.
-		// Build metadata.
-		syncMetadata := buildSyncMetadata(collector.Attributes)
+		attributes := collector.Attributes
+		syncMetadata := datacapture.BuildCaptureMetadata(attributes.Type, attributes.Name,
+			attributes.Method, attributes.AdditionalParams)
 
-		nextTarget, err := createDataCaptureFile(svc.captureDir, syncMetadata)
+		nextTarget, err := datacapture.CreateDataCaptureFile(svc.captureDir, syncMetadata)
 		if err != nil {
 			svc.logger.Errorw("failed to create new data capture file", "error", err)
 		}
