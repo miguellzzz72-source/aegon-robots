@@ -2,16 +2,12 @@
 package datamanager
 
 import (
-	"context"
-
-	v1 "go.aegonrobots.com/api/proto/aegn/datasync/v1"
+	"go.aegonrobots.com/rdk/services/datamanager/datasync"
 )
 
-// SetUploadFunc sets the upload function for the syncer to use when initialized/changed in Service.Update.
-func (svc *dataManagerService) SetUploadFunc(fn func(ctx context.Context, client v1.DataSyncService_UploadClient,
-	path string, partID string) error,
-) {
-	svc.uploadFunc = fn
+// SetSyncerConstructor sets the syncer constructor for the data manager to use when creating its syncer.
+func (svc *dataManagerService) SetSyncerConstructor(fn datasync.ManagerConstructor) {
+	svc.syncerConstructor = fn
 }
 
 // SetWaitAfterLastModifiedSecs sets the wait time for the syncer to use when initialized/changed in Service.Update.
