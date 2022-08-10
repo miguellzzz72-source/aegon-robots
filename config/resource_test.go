@@ -7,7 +7,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/component/arm"
-	"go.aegonrobots.com/rdk/component/gps"
+	"go.aegonrobots.com/rdk/component/movementsensor"
 	"go.aegonrobots.com/rdk/component/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/resource"
@@ -166,17 +166,17 @@ func TestComponentResourceName(t *testing.T) {
 			"sensor with subtype",
 			config.Component{
 				Namespace: resource.ResourceNamespaceRDK,
-				Type:      "gps",
+				Type:      "movement_sensor",
 				Name:      "foo",
 			},
 			resource.Subtype{
 				Type:            resource.Type{Namespace: resource.ResourceNamespaceRDK, ResourceType: resource.ResourceTypeComponent},
-				ResourceSubtype: gps.SubtypeName,
+				ResourceSubtype: movementsensor.SubtypeName,
 			},
 			resource.Name{
 				Subtype: resource.Subtype{
 					Type:            resource.Type{Namespace: resource.ResourceNamespaceRDK, ResourceType: resource.ResourceTypeComponent},
-					ResourceSubtype: gps.SubtypeName,
+					ResourceSubtype: movementsensor.SubtypeName,
 				},
 				Name: "foo",
 			},
@@ -185,17 +185,17 @@ func TestComponentResourceName(t *testing.T) {
 			"sensor missing name",
 			config.Component{
 				Namespace: resource.ResourceNamespaceRDK,
-				Type:      "gps",
+				Type:      "movement_sensor",
 				Name:      "",
 			},
 			resource.Subtype{
 				Type:            resource.Type{Namespace: resource.ResourceNamespaceRDK, ResourceType: resource.ResourceTypeComponent},
-				ResourceSubtype: gps.SubtypeName,
+				ResourceSubtype: movementsensor.SubtypeName,
 			},
 			resource.Name{
 				Subtype: resource.Subtype{
 					Type:            resource.Type{Namespace: resource.ResourceNamespaceRDK, ResourceType: resource.ResourceTypeComponent},
-					ResourceSubtype: gps.SubtypeName,
+					ResourceSubtype: movementsensor.SubtypeName,
 				},
 				Name: "",
 			},
