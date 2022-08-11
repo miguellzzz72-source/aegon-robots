@@ -11,6 +11,7 @@ import (
 	"go.aegonrobots.com/rdk/component/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/control"
+	"go.aegonrobots.com/rdk/data"
 	pb "go.aegonrobots.com/rdk/proto/api/component/motor/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
@@ -39,6 +40,14 @@ func init() {
 			return NewClientFromConn(ctx, conn, name, logger)
 		},
 	})
+	data.RegisterCollector(data.MethodMetadata{
+		Subtype:    SubtypeName,
+		MethodName: getPosition.String(),
+	}, newGetPositionCollector)
+	data.RegisterCollector(data.MethodMetadata{
+		Subtype:    SubtypeName,
+		MethodName: isPowered.String(),
+	}, newIsPoweredCollector)
 }
 
 // SubtypeName is a constant that identifies the component resource subtype string "motor".
