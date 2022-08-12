@@ -8,7 +8,6 @@ import (
 	"github.com/mitchellh/mapstructure"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
-	"google.golang.org/protobuf/types/known/structpb"
 
 	"go.aegonrobots.com/rdk/component/arm"
 	"go.aegonrobots.com/rdk/component/servo"
@@ -89,9 +88,7 @@ func TestNamesFromRobot(t *testing.T) {
 
 func TestStatusValid(t *testing.T) {
 	status := &pb.Status{PositionDeg: uint32(8), IsMoving: true}
-	map1, err := protoutils.InterfaceToMap(status)
-	test.That(t, err, test.ShouldBeNil)
-	newStruct, err := structpb.NewStruct(map1)
+	newStruct, err := protoutils.StructToStructPb(status)
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, newStruct.AsMap(), test.ShouldResemble, map[string]interface{}{"position_deg": 8.0, "is_moving": true})
 

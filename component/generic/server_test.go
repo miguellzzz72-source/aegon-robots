@@ -9,11 +9,10 @@ import (
 
 	"go.aegonrobots.com/rdk/component/generic"
 	pb "go.aegonrobots.com/rdk/proto/api/component/generic/v1"
+	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/testutils/inject"
-
-	"google.golang.org/protobuf/types/known/structpb"
 )
 
 func newServer() (pb.GenericServiceServer, *inject.Generic, *inject.Generic, error) {
@@ -54,7 +53,7 @@ func TestGenericDo(t *testing.T) {
 		return nil, errors.New("do failed")
 	}
 
-	commandStruct, err := structpb.NewStruct(generic.TestCommand)
+	commandStruct, err := protoutils.StructToStructPb(generic.TestCommand)
 	test.That(t, err, test.ShouldBeNil)
 
 	req := pb.DoRequest{Name: testGenericName, Command: commandStruct}
