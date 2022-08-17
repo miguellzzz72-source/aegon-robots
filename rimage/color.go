@@ -5,9 +5,9 @@ import (
 	"image/color"
 	"math"
 
-	"github.com/gonum/floats"
 	"github.com/lucasb-eyer/go-colorful"
 	"github.com/pkg/errors"
+	"gonum.org/v1/gonum/floats"
 
 	"go.aegonrobots.com/rdk/rlog"
 	"go.aegonrobots.com/rdk/utils"
