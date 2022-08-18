@@ -10,6 +10,7 @@ import (
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/component/board"
+	fakeencoder "go.aegonrobots.com/rdk/component/encoder/fake"
 	"go.aegonrobots.com/rdk/component/motor"
 	"go.aegonrobots.com/rdk/component/motor/fake"
 	"go.aegonrobots.com/rdk/config"
@@ -78,11 +79,11 @@ func createFakeDepsForTestNewOneAxis(t *testing.T) registry.Dependencies {
 	logger := golog.NewTestLogger(t)
 
 	fakeMotor := &fake.Motor{
-		Encoder:           &fake.Encoder{},
+		Encoder:           &fakeencoder.Encoder{},
 		PositionReporting: true,
-		TicksPerRotation:  1,
 		MaxRPM:            60,
 		Logger:            logger,
+		TicksPerRotation:  1,
 	}
 	deps := make(registry.Dependencies)
 	deps[board.Named("board")] = fakeBoard
