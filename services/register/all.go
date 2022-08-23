@@ -3,6 +3,7 @@ package register
 
 import (
 	// register services.
+	_ "go.aegonrobots.com/rdk/services/armremotecontrol"
 	_ "go.aegonrobots.com/rdk/services/baseremotecontrol"
 	_ "go.aegonrobots.com/rdk/services/datamanager"
 	_ "go.aegonrobots.com/rdk/services/motion"
