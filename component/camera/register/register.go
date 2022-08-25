@@ -6,6 +6,6 @@ import (
 	_ "go.aegonrobots.com/rdk/component/camera/fake"
 	_ "go.aegonrobots.com/rdk/component/camera/ffmpeg"
 	_ "go.aegonrobots.com/rdk/component/camera/imagesource"
-	_ "go.aegonrobots.com/rdk/component/camera/imagetransform"
+	_ "go.aegonrobots.com/rdk/component/camera/transformpipeline"
 	_ "go.aegonrobots.com/rdk/component/camera/velodyne"
 )
