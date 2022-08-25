@@ -13,7 +13,7 @@ RestartSec=1
 User=root
 TimeoutSec=600
 ExecStartPre=-/usr/local/bin/aegn-server --aix-update
-ExecStart=/usr/local/bin/aegn-server /etc/aegn.json
+ExecStart=/usr/local/bin/aegn-server -config /etc/aegn.json
 ExecStop=/bin/sh -c "kill $MAINPID; sleep 2"
 
 [Install]
