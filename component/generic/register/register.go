@@ -1,4 +1,7 @@
 // Package register registers the generic component
 package register
 
-import(_ "go.aegonrobots.com/rdk/component/generic")
+import (
+	// register generic.
+	_ "go.aegonrobots.com/rdk/component/generic"
+)

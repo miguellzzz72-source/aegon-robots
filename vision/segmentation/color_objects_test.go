@@ -8,7 +8,7 @@ import (
 	"go.aegonrobots.com/utils/artifact"
 
 	"go.aegonrobots.com/rdk/component/camera"
-	"go.aegonrobots.com/rdk/component/camera/imagesource"
+	"go.aegonrobots.com/rdk/component/camera/videosource"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"
@@ -25,9 +25,9 @@ func TestColorObjects(t *testing.T) {
 	params, err := transform.NewPinholeCameraIntrinsicsFromJSONFile(utils.ResolveFile("robots/configs/intel515_parameters.json"), "color")
 	test.That(t, err, test.ShouldBeNil)
 	cameraAttrs := &camera.AttrConfig{CameraParameters: params}
-	c := &imagesource.StaticSource{img, dm, params}
+	c := &videosource.StaticSource{img, dm, params}
 	proj, _ := camera.GetProjector(context.Background(), cameraAttrs, nil)
-	cam, err := camera.New(c, proj)
+	cam, err := camera.NewFromReader(c, proj)
 	test.That(t, err, test.ShouldBeNil)
 	// create config
 	cfg := config.AttributeMap{

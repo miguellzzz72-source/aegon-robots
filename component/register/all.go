@@ -4,6 +4,7 @@ package register
 import (
 	// register components.
 	_ "go.aegonrobots.com/rdk/component/arm/register"
+	_ "go.aegonrobots.com/rdk/component/audioinput/register"
 	_ "go.aegonrobots.com/rdk/component/base/register"
 	_ "go.aegonrobots.com/rdk/component/board/register"
 	_ "go.aegonrobots.com/rdk/component/camera/register"

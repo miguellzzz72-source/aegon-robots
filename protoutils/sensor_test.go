@@ -5,7 +5,6 @@ import (
 
 	"github.com/golang/geo/r3"
 	geo "github.com/kellydunn/golang-geo"
-
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/spatialmath"
