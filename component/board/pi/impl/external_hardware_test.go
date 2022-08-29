@@ -14,8 +14,7 @@ import (
 	"go.aegonrobots.com/rdk/component/board"
 	picommon "go.aegonrobots.com/rdk/component/board/pi/common"
 	"go.aegonrobots.com/rdk/component/encoder"
-	"go.aegonrobots.com/rdk/component/motor"
-	// for gpio motor.
+	"go.aegonrobots.com/rdk/component/motor" // for gpio motor.
 	_ "go.aegonrobots.com/rdk/component/motor/gpio"
 	"go.aegonrobots.com/rdk/component/servo"
 	"go.aegonrobots.com/rdk/config"
@@ -108,7 +107,6 @@ func TestPiHardware(t *testing.T) {
 		test.That(t, after-before, test.ShouldEqual, int64(1))
 	})
 
-	//nolint:dupl
 	t.Run("servo in/out", func(t *testing.T) {
 		servoReg := registry.ComponentLookup(servo.Subtype, picommon.ModelName)
 		test.That(t, servoReg, test.ShouldNotBeNil)
