@@ -51,11 +51,11 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 	framesystemparts "go.aegonrobots.com/rdk/robot/framesystem/parts"
-	weboptions "go.aegonrobots.com/rdk/robot/web/options"
 	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/services/vision"
 	rdktestutils "go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
 	rutils "go.aegonrobots.com/rdk/utils"
 	viz "go.aegonrobots.com/rdk/vision"
 )
@@ -1346,11 +1346,7 @@ func TestConfigRemoteAllowInsecureCreds(t *testing.T) {
 	leaf, err := x509.ParseCertificate(cert.Certificate[0])
 	test.That(t, err, test.ShouldBeNil)
 
-	options := weboptions.New()
-	options.Network.BindAddress = ""
-	listener := testutils.ReserveRandomListener(t)
-	addr := listener.Addr().String()
-	options.Network.Listener = listener
+	options, _, addr := robottestutils.CreateBaseOptionsAndListener(t)
 	options.Network.TLSConfig = &tls.Config{
 		RootCAs:      certPool,
 		ClientCAs:    certPool,
