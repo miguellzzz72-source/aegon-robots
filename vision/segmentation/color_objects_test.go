@@ -12,7 +12,6 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"
-	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision/segmentation"
 )
 
@@ -22,7 +21,7 @@ func TestColorObjects(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	dm, err := rimage.NewDepthMapFromFile(artifact.MustPath("segmentation/aligned_intel/depth/desktop2.png"))
 	test.That(t, err, test.ShouldBeNil)
-	params, err := transform.NewPinholeCameraIntrinsicsFromJSONFile(utils.ResolveFile("robots/configs/intel515_parameters.json"), "color")
+	params, err := transform.NewPinholeCameraIntrinsicsFromJSONFile(intel515ParamsPath, "color")
 	test.That(t, err, test.ShouldBeNil)
 	cameraAttrs := &camera.AttrConfig{CameraParameters: params}
 	c := &videosource.StaticSource{img, dm, params}
