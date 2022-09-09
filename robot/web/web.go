@@ -26,7 +26,6 @@ import (
 	"github.com/pkg/errors"
 	"go.opencensus.io/trace"
 	"go.aegonrobots.com/utils"
-	"go.aegonrobots.com/utils/perf"
 	echopb "go.aegonrobots.com/utils/proto/rpc/examples/echo/v1"
 	"go.aegonrobots.com/utils/rpc"
 	echoserver "go.aegonrobots.com/utils/rpc/examples/echo/server"
@@ -701,9 +700,6 @@ func (svc *webService) initRPCOptions(listenerTCPAddr *net.TCPAddr, options webo
 		}),
 	}
 	if options.Debug {
-		trace.RegisterExporter(perf.NewNiceLoggingSpanExporter())
-		trace.ApplyConfig(trace.Config{DefaultSampler: trace.AlwaysSample()})
-
 		rpcOpts = append(rpcOpts,
 			rpc.WithDebug(),
 			rpc.WithUnaryServerInterceptor(func(
