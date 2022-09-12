@@ -10,7 +10,7 @@ import (
 	goutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/rdk/component/sensor"
+	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/config"
 	pb "go.aegonrobots.com/rdk/proto/api/service/sensors/v1"
 	"go.aegonrobots.com/rdk/registry"

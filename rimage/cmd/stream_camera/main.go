@@ -10,8 +10,8 @@ import (
 	"go.uber.org/multierr"
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/rdk/component/camera"
-	"go.aegonrobots.com/rdk/component/camera/videosource"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/components/camera/videosource"
 	"go.aegonrobots.com/rdk/config"
 )
 

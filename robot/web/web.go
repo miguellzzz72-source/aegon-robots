@@ -36,9 +36,9 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.aegonrobots.com/rdk/component/audioinput"
-	"go.aegonrobots.com/rdk/component/camera"
-	"go.aegonrobots.com/rdk/component/generic"
+	"go.aegonrobots.com/rdk/components/audioinput"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/grpc"
 	grpcserver "go.aegonrobots.com/rdk/grpc/server"

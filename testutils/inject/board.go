@@ -5,7 +5,7 @@ import (
 
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/components/board"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 )
 

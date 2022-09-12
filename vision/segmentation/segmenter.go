@@ -3,7 +3,7 @@ package segmentation
 import (
 	"context"
 
-	"go.aegonrobots.com/rdk/component/camera"
+	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/vision"
 )

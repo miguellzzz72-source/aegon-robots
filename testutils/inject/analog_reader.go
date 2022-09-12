@@ -3,7 +3,7 @@ package inject
 import (
 	"context"
 
-	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/components/board"
 )
 
 // AnalogReader is an injected analog reader.

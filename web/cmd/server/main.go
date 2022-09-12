@@ -7,7 +7,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	// registers all components.
-	_ "go.aegonrobots.com/rdk/component/register"
+	_ "go.aegonrobots.com/rdk/components/register"
 	// registers all services.
 	_ "go.aegonrobots.com/rdk/services/register"
 	"go.aegonrobots.com/rdk/web/server"

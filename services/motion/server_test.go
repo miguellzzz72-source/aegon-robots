@@ -7,7 +7,7 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/rdk/component/gripper"
+	"go.aegonrobots.com/rdk/components/gripper"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	pb "go.aegonrobots.com/rdk/proto/api/service/motion/v1"
 	"go.aegonrobots.com/rdk/protoutils"

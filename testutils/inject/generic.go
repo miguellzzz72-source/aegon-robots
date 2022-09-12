@@ -3,7 +3,7 @@ package inject
 import (
 	"context"
 
-	"go.aegonrobots.com/rdk/component/generic"
+	"go.aegonrobots.com/rdk/components/generic"
 )
 
 // Generic is an injectable Generic component.

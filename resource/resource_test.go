@@ -5,8 +5,8 @@ import (
 
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/rdk/component/arm"
-	"go.aegonrobots.com/rdk/component/movementsensor"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/movementsensor"
 	"go.aegonrobots.com/rdk/resource"
 )
 
@@ -214,9 +214,9 @@ func TestResourceNameNewFromString(t *testing.T) {
 	}{
 		{
 			"malformed name",
-			"rdk/component/arm/arm1",
+			"rdk/components/arm/arm1",
 			resource.Name{},
-			"string \"rdk/component/arm/arm1\" is not a valid resource name",
+			"string \"rdk/components/arm/arm1\" is not a valid resource name",
 		},
 		{
 			"too many colons",

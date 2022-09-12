@@ -13,7 +13,7 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
 
-	"go.aegonrobots.com/rdk/component/camera"
+	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/rimage"

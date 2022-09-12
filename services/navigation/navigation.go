@@ -16,8 +16,8 @@ import (
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/rdk/component/base"
-	"go.aegonrobots.com/rdk/component/movementsensor"
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/movementsensor"
 	"go.aegonrobots.com/rdk/config"
 	servicepb "go.aegonrobots.com/rdk/proto/api/service/navigation/v1"
 	"go.aegonrobots.com/rdk/registry"

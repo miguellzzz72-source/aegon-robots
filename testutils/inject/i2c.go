@@ -1,7 +1,7 @@
 package inject
 
 import (
-	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/components/board"
 )
 
 // I2C is an injected I2C.

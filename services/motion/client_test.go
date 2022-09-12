@@ -14,8 +14,8 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/grpc"
 
-	"go.aegonrobots.com/rdk/component/arm"
-	"go.aegonrobots.com/rdk/component/gripper"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/gripper"
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	servicepb "go.aegonrobots.com/rdk/proto/api/service/motion/v1"

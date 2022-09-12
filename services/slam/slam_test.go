@@ -25,7 +25,7 @@ import (
 	"go.aegonrobots.com/utils/artifact"
 	"google.golang.org/grpc"
 
-	"go.aegonrobots.com/rdk/component/camera"
+	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/referenceframe"

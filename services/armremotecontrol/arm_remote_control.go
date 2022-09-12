@@ -13,8 +13,8 @@ import (
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/rdk/component/arm"
-	"go.aegonrobots.com/rdk/component/input"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/input"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"

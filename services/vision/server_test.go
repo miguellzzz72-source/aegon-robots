@@ -9,7 +9,7 @@ import (
 	"go.aegonrobots.com/utils/artifact"
 
 	// register cameras for testing.
-	_ "go.aegonrobots.com/rdk/component/camera/register"
+	_ "go.aegonrobots.com/rdk/components/camera/register"
 	"go.aegonrobots.com/rdk/config"
 	pb "go.aegonrobots.com/rdk/proto/api/service/vision/v1"
 	"go.aegonrobots.com/rdk/protoutils"

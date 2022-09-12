@@ -12,7 +12,7 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/grpc"
 
-	"go.aegonrobots.com/rdk/component/movementsensor"
+	"go.aegonrobots.com/rdk/components/movementsensor"
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
 	pb "go.aegonrobots.com/rdk/proto/api/service/sensors/v1"
 	"go.aegonrobots.com/rdk/registry"

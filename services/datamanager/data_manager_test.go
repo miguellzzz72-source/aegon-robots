@@ -15,7 +15,7 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/rdk/component/arm"
+	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/config"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/registry"

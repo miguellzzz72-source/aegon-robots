@@ -11,8 +11,8 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"
 
-	"go.aegonrobots.com/rdk/component/camera"
-	"go.aegonrobots.com/rdk/component/camera/videosource"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/components/camera/videosource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/vision/objectdetection"
 )

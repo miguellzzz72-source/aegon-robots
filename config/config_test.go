@@ -16,13 +16,13 @@ import (
 	"go.aegonrobots.com/utils/pexec"
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/rdk/component/board"
+	"go.aegonrobots.com/rdk/components/board"
 	// board attribute converters.
-	_ "go.aegonrobots.com/rdk/component/board/fake"
+	_ "go.aegonrobots.com/rdk/components/board/fake"
 	// motor attribute converters.
-	"go.aegonrobots.com/rdk/component/encoder"
-	"go.aegonrobots.com/rdk/component/motor"
-	_ "go.aegonrobots.com/rdk/component/motor/fake"
+	"go.aegonrobots.com/rdk/components/encoder"
+	"go.aegonrobots.com/rdk/components/motor"
+	_ "go.aegonrobots.com/rdk/components/motor/fake"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/resource"
 	rutils "go.aegonrobots.com/rdk/utils"

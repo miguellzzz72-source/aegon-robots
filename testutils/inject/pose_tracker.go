@@ -3,7 +3,7 @@ package inject
 import (
 	"context"
 
-	"go.aegonrobots.com/rdk/component/posetracker"
+	"go.aegonrobots.com/rdk/components/posetracker"
 )
 
 // PoseTracker is an injected pose tracker.

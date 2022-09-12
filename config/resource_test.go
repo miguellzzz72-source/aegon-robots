@@ -6,9 +6,9 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/rdk/component/arm"
-	"go.aegonrobots.com/rdk/component/movementsensor"
-	"go.aegonrobots.com/rdk/component/sensor"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/motion"

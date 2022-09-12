@@ -12,7 +12,7 @@ import (
 	"github.com/pkg/errors"
 	"gopkg.in/yaml.v2"
 
-	"go.aegonrobots.com/rdk/component/camera"
+	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/rimage/transform"
 )
 

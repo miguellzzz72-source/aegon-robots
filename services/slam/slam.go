@@ -26,7 +26,7 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
-	"go.aegonrobots.com/rdk/component/camera"
+	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/config"
 	pc "go.aegonrobots.com/rdk/pointcloud"
 	v1 "go.aegonrobots.com/rdk/proto/api/common/v1"

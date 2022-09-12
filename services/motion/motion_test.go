@@ -9,11 +9,11 @@ import (
 	"github.com/golang/geo/r3"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/rdk/component/arm"
-	"go.aegonrobots.com/rdk/component/camera"
-	"go.aegonrobots.com/rdk/component/gripper"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/components/gripper"
 	// register.
-	_ "go.aegonrobots.com/rdk/component/register"
+	_ "go.aegonrobots.com/rdk/components/register"
 	"go.aegonrobots.com/rdk/config"
 	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/referenceframe"

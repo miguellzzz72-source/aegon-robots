@@ -7,7 +7,7 @@ import (
 	"github.com/pion/mediadevices/pkg/prop"
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/rdk/component/audioinput"
+	"go.aegonrobots.com/rdk/components/audioinput"
 )
 
 // AudioInput is an injected audio input.

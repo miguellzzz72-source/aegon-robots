@@ -3,7 +3,7 @@ package inject
 import (
 	"context"
 
-	"go.aegonrobots.com/rdk/component/motor"
+	"go.aegonrobots.com/rdk/components/motor"
 )
 
 // Motor is an injected motor.

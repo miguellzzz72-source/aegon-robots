@@ -9,9 +9,9 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/rdk/component/arm"
-	fakearm "go.aegonrobots.com/rdk/component/arm/fake"
-	"go.aegonrobots.com/rdk/component/input"
+	"go.aegonrobots.com/rdk/components/arm"
+	fakearm "go.aegonrobots.com/rdk/components/arm/fake"
+	"go.aegonrobots.com/rdk/components/input"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"

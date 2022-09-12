@@ -8,7 +8,7 @@ import (
 	"github.com/edaniels/gostream"
 	"go.aegonrobots.com/utils/pexec"
 
-	"go.aegonrobots.com/rdk/component/camera"
+	"go.aegonrobots.com/rdk/components/camera"
 )
 
 // Service in the internal package includes additional exported functions relating to the data and

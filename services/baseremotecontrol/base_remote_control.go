@@ -12,8 +12,8 @@ import (
 	"github.com/pkg/errors"
 	aegnutils "go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/rdk/component/base"
-	"go.aegonrobots.com/rdk/component/input"
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/input"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"

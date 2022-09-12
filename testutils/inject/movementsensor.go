@@ -7,7 +7,7 @@ import (
 	geo "github.com/kellydunn/golang-geo"
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/rdk/component/movementsensor"
+	"go.aegonrobots.com/rdk/components/movementsensor"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
 

@@ -8,7 +8,7 @@ import (
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/rdk/component/movementsensor"
+	"go.aegonrobots.com/rdk/components/movementsensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
