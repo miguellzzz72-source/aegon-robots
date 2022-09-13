@@ -10,8 +10,8 @@ import (
 	"github.com/golang/mock/gomock"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
-	mockapppb "go.aegonrobots.com/api/app/mock_v1"
-	apppb "go.aegonrobots.com/api/app/v1"
+	mockapppb "go.aegonrobots.com/api/proto/aegn/app/mock_v1"
+	apppb "go.aegonrobots.com/api/proto/aegn/app/v1"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/config"

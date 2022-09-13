@@ -3,7 +3,7 @@ package datacapture
 import (
 	"testing"
 
-	v1 "go.aegonrobots.com/api/app/datasync/v1"
+	v1 "go.aegonrobots.com/api/proto/aegn/datasync/v1"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/resource"

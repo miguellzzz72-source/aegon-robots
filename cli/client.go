@@ -19,7 +19,7 @@ import (
 	"github.com/jhump/protoreflect/grpcreflect"
 	"github.com/pkg/errors"
 	"github.com/urfave/cli/v2"
-	apppb "go.aegonrobots.com/api/app/v1"
+	apppb "go.aegonrobots.com/api/proto/aegn/app/v1"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/grpc/codes"
