@@ -28,8 +28,8 @@ import (
 	"google.golang.org/grpc/status"
 
 	"go.aegonrobots.com/rdk/grpc"
-	"go.aegonrobots.com/rdk/grpc/client"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/client"
 	"go.aegonrobots.com/rdk/services/shell"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )

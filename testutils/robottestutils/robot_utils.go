@@ -11,7 +11,7 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/testutils"
 
-	"go.aegonrobots.com/rdk/grpc/client"
+	"go.aegonrobots.com/rdk/robot/client"
 	weboptions "go.aegonrobots.com/rdk/robot/web/options"
 )
 
