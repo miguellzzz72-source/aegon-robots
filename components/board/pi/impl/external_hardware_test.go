@@ -14,8 +14,8 @@ import (
 	"go.aegonrobots.com/rdk/components/board"
 	picommon "go.aegonrobots.com/rdk/components/board/pi/common"
 	"go.aegonrobots.com/rdk/components/encoder"
-	"go.aegonrobots.com/rdk/components/motor" // for gpio motor.
-	_ "go.aegonrobots.com/rdk/components/motor/gpio"
+	"go.aegonrobots.com/rdk/components/motor"
+	"go.aegonrobots.com/rdk/components/motor/gpio"
 	"go.aegonrobots.com/rdk/components/servo"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -160,8 +160,8 @@ func TestPiHardware(t *testing.T) {
 	motorDeps = append(motorDeps, "encoder1")
 
 	motorInt, err := motorReg.Constructor(ctx, deps, config.Component{
-		Name: "motor1", ConvertedAttributes: &motor.Config{
-			Pins: motor.PinConfig{
+		Name: "motor1", ConvertedAttributes: &gpio.Config{
+			Pins: gpio.PinConfig{
 				A:   "13", // bcom 27
 				B:   "40", // bcom 21
 				PWM: "7",  // bcom 4

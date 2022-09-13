@@ -21,8 +21,7 @@ import (
 	_ "go.aegonrobots.com/rdk/components/board/fake"
 	// motor attribute converters.
 	"go.aegonrobots.com/rdk/components/encoder"
-	"go.aegonrobots.com/rdk/components/motor"
-	_ "go.aegonrobots.com/rdk/components/motor/fake"
+	fakemotor "go.aegonrobots.com/rdk/components/motor/fake"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/resource"
 	rutils "go.aegonrobots.com/rdk/utils"
@@ -84,8 +83,8 @@ func TestConfig3(t *testing.T) {
 			{Name: "encoder", Pin: "14"},
 		},
 	})
-	test.That(t, cfg.Components[2].ConvertedAttributes, test.ShouldResemble, &motor.Config{
-		Pins: motor.PinConfig{
+	test.That(t, cfg.Components[2].ConvertedAttributes, test.ShouldResemble, &fakemotor.Config{
+		Pins: fakemotor.PinConfig{
 			Direction: "io17",
 			PWM:       "io18",
 		},
