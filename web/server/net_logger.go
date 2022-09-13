@@ -15,7 +15,7 @@ import (
 	"github.com/pkg/errors"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
-	apppb "go.aegonrobots.com/api/proto/aegn/app/v1"
+	apppb "go.aegonrobots.com/api/app/v1"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/protobuf/types/known/structpb"

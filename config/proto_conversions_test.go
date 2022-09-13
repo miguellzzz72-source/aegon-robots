@@ -3,7 +3,7 @@ package config
 import (
 	"testing"
 
-	pb "go.aegonrobots.com/api/proto/aegn/app/v1"
+	pb "go.aegonrobots.com/api/app/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/pexec"
 	"go.aegonrobots.com/utils/rpc"
