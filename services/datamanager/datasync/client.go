@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"go.uber.org/zap"
-	v1 "go.aegonrobots.com/api/proto/aegn/datasync/v1"
+	v1 "go.aegonrobots.com/api/app/datasync/v1"
 	"go.aegonrobots.com/utils/rpc"
 )
 

@@ -8,7 +8,7 @@ import (
 	"sync"
 
 	"github.com/pkg/errors"
-	v1 "go.aegonrobots.com/api/proto/aegn/datasync/v1"
+	v1 "go.aegonrobots.com/api/app/datasync/v1"
 	goutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/services/datamanager/datacapture"
