@@ -12,7 +12,6 @@ import (
 	"go.aegonrobots.com/rdk/services/datamanager"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/testutils/inject"
-	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 func newServer(resourceMap map[resource.Name]interface{}) (pb.DataManagerServiceServer, error) {
@@ -36,7 +35,7 @@ func TestServerSync(t *testing.T) {
 			resourceMap: map[resource.Name]interface{}{
 				datamanager.Named(testDataManagerServiceName): "not datamanager",
 			},
-			expectedError: rutils.NewUnimplementedInterfaceError("datamanager.Service", "string"),
+			expectedError: datamanager.NewUnimplementedInterfaceError("string"),
 		},
 		"returns error": {
 			resourceMap: map[resource.Name]interface{}{
