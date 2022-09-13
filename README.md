@@ -115,4 +115,5 @@ General workflow:
 
 ## License
 Copyright 2021-2022 Aegon Inc.
+
 AGPLv3 - See [LICENSE](https://github.com/aegonrobotics/rdk/blob/main/LICENSE) file
