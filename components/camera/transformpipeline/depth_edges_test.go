@@ -16,6 +16,7 @@ import (
 	"go.aegonrobots.com/rdk/components/camera/videosource"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage/depthadapter"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -47,7 +48,7 @@ func TestDepthSource(t *testing.T) {
 }
 
 type depthSourceTestHelper struct {
-	proj rimage.Projector
+	proj transform.Projector
 }
 
 func (h *depthSourceTestHelper) Process(
@@ -79,7 +80,7 @@ func (h *depthSourceTestHelper) Process(
 	pCtx.GotDebugImage(edges, "edges-aligned-depth")
 
 	// make point cloud
-	fixedPointCloud := dm.ToPointCloud(h.proj)
+	fixedPointCloud := depthadapter.ToPointCloud(dm, h.proj)
 	test.That(t, fixedPointCloud.MetaData().HasColor, test.ShouldBeFalse)
 	pCtx.GotDebugPointCloud(fixedPointCloud, "aligned-pointcloud")
 
@@ -95,7 +96,7 @@ func (h *depthSourceTestHelper) Process(
 	test.That(t, rs.Close(context.Background()), test.ShouldBeNil)
 
 	pCtx.GotDebugImage(preprocessed.ToPrettyPicture(0, rimage.MaxDepth), "preprocessed-aligned-depth")
-	preprocessedPointCloud := preprocessed.ToPointCloud(h.proj)
+	preprocessedPointCloud := depthadapter.ToPointCloud(preprocessed, h.proj)
 	test.That(t, preprocessedPointCloud.MetaData().HasColor, test.ShouldBeFalse)
 	pCtx.GotDebugPointCloud(preprocessedPointCloud, "preprocessed-aligned-pointcloud")
 
