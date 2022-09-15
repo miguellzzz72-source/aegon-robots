@@ -1,4 +1,4 @@
-package vision
+package builtin
 
 import (
 	"bufio"
@@ -17,6 +17,7 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	inf "go.aegonrobots.com/rdk/ml/inference"
 	"go.aegonrobots.com/rdk/ml/inference/tflite_metadata"
+	"go.aegonrobots.com/rdk/services/vision"
 	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision/objectdetection"
 )
@@ -33,7 +34,7 @@ type TFLiteDetectorConfig struct {
 // NewTFLiteDetector creates an RDK detector given a DetectorConfig. In other words, this
 // function returns a function from image-->[]objectdetection.Detection. It does this by making calls to
 // an inference package and wrapping the result.
-func NewTFLiteDetector(ctx context.Context, cfg *VisModelConfig, logger golog.Logger) (objectdetection.Detector, *inf.TFLiteStruct, error) {
+func NewTFLiteDetector(ctx context.Context, cfg *vision.VisModelConfig, logger golog.Logger) (objectdetection.Detector, *inf.TFLiteStruct, error) {
 	ctx, span := trace.StartSpan(ctx, "service::vision::NewTFLiteDetector")
 	defer span.End()
 

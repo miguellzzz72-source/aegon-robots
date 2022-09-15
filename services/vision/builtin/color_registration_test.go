@@ -1,4 +1,4 @@
-package vision
+package builtin
 
 import (
 	"context"
@@ -8,10 +8,11 @@ import (
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/services/vision"
 )
 
 func TestColorDetector(t *testing.T) {
-	inp := &VisModelConfig{
+	inp := &vision.VisModelConfig{
 		Name: "my_color_detector",
 		Type: "color_detector",
 		Parameters: config.AttributeMap{

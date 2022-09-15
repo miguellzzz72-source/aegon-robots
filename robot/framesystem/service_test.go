@@ -21,6 +21,7 @@ import (
 	"go.aegonrobots.com/rdk/robot/framesystem"
 	framesystemparts "go.aegonrobots.com/rdk/robot/framesystem/parts"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
+	_ "go.aegonrobots.com/rdk/services/register"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/testutils/inject"
 	"go.aegonrobots.com/rdk/testutils/robottestutils"

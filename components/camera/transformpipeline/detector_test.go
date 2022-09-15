@@ -17,6 +17,7 @@ import (
 	"go.aegonrobots.com/rdk/robot"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
 	"go.aegonrobots.com/rdk/services/vision"
+	_ "go.aegonrobots.com/rdk/services/vision/builtin"
 )
 
 func writeTempConfig(cfg *config.Config) (string, error) {
