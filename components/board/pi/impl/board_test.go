@@ -12,6 +12,7 @@ import (
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/components/board/commonsysfs"
 	picommon "go.aegonrobots.com/rdk/components/board/pi/common"
 	"go.aegonrobots.com/rdk/components/servo"
 	"go.aegonrobots.com/rdk/config"
@@ -22,7 +23,7 @@ func TestPiPigpio(t *testing.T) {
 	ctx := context.Background()
 	logger := golog.NewTestLogger(t)
 
-	cfg := board.Config{
+	cfg := commonsysfs.Config{
 		DigitalInterrupts: []board.DigitalInterruptConfig{
 			{Name: "i1", Pin: "11"}, // bcom 17
 			{Name: "servo-i", Pin: "22", Type: "servo"},

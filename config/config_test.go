@@ -18,9 +18,7 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/board"
-	// board attribute converters.
-	_ "go.aegonrobots.com/rdk/components/board/fake"
-	// motor attribute converters.
+	fakeboard "go.aegonrobots.com/rdk/components/board/fake"
 	"go.aegonrobots.com/rdk/components/encoder"
 	fakemotor "go.aegonrobots.com/rdk/components/motor/fake"
 	"go.aegonrobots.com/rdk/config"
@@ -82,7 +80,7 @@ func TestConfig3(t *testing.T) {
 	test.That(t, cfg.Components[0].Attributes.Float64("bar5", 1.1), test.ShouldEqual, 5.17)
 	test.That(t, cfg.Components[0].Attributes.Float64("bar5-no", 1.1), test.ShouldEqual, 1.1)
 
-	test.That(t, cfg.Components[1].ConvertedAttributes, test.ShouldResemble, &board.Config{
+	test.That(t, cfg.Components[1].ConvertedAttributes, test.ShouldResemble, &fakeboard.Config{
 		Analogs: []board.AnalogConfig{
 			{Name: "analog1", Pin: "0"},
 		},
