@@ -10,12 +10,12 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"
 	"go.opencensus.io/trace"
+	pb "go.aegonrobots.com/api/component/camera/v1"
 	goutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/pointcloud"
-	pb "go.aegonrobots.com/rdk/proto/api/component/camera/v1"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/utils"

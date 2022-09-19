@@ -8,10 +8,10 @@ import (
 
 	"github.com/edaniels/golog"
 	"go.opencensus.io/trace"
+	pb "go.aegonrobots.com/api/service/slam/v1"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/pointcloud"
-	pb "go.aegonrobots.com/rdk/proto/api/service/slam/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision"

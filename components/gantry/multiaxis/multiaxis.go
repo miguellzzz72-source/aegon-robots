@@ -7,13 +7,13 @@ import (
 
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
+	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/gantry"
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/operation"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	rdkutils "go.aegonrobots.com/rdk/utils"

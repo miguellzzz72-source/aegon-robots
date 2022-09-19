@@ -4,7 +4,8 @@ package datamanager
 import (
 	"context"
 
-	pb "go.aegonrobots.com/rdk/proto/api/service/datamanager/v1"
+	pb "go.aegonrobots.com/api/service/datamanager/v1"
+
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
 )

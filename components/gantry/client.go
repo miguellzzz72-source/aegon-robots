@@ -5,11 +5,11 @@ import (
 	"context"
 
 	"github.com/edaniels/golog"
+	commonpb "go.aegonrobots.com/api/common/v1"
+	pb "go.aegonrobots.com/api/component/gantry/v1"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/generic"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
-	pb "go.aegonrobots.com/rdk/proto/api/component/gantry/v1"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
 )

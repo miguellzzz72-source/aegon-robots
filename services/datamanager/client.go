@@ -5,9 +5,8 @@ import (
 	"context"
 
 	"github.com/edaniels/golog"
+	pb "go.aegonrobots.com/api/service/datamanager/v1"
 	"go.aegonrobots.com/utils/rpc"
-
-	pb "go.aegonrobots.com/rdk/proto/api/service/datamanager/v1"
 )
 
 // client implements DataManagerServiceClient.

@@ -15,12 +15,12 @@ import (
 	"github.com/pion/mediadevices/pkg/wave"
 	"github.com/pkg/errors"
 	"go.opencensus.io/trace"
+	pb "go.aegonrobots.com/api/component/audioinput/v1"
 	"go.aegonrobots.com/utils"
 	"google.golang.org/genproto/googleapis/api/httpbody"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"gopkg.in/src-d/go-billy.v4/memfs"
 
-	pb "go.aegonrobots.com/rdk/proto/api/component/audioinput/v1"
 	"go.aegonrobots.com/rdk/subtype"
 )
 

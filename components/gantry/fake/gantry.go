@@ -7,11 +7,11 @@ import (
 
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
+	commonpb "go.aegonrobots.com/api/common/v1"
 
 	"go.aegonrobots.com/rdk/components/gantry"
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 )

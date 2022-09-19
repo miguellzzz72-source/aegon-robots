@@ -12,6 +12,8 @@ import (
 
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
+	commonpb "go.aegonrobots.com/api/common/v1"
+	componentpb "go.aegonrobots.com/api/component/arm/v1"
 	gutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/arm"
@@ -21,8 +23,6 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/operation"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
-	componentpb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/robot"

@@ -9,14 +9,14 @@ import (
 	"time"
 
 	"github.com/pkg/errors"
+	commonpb "go.aegonrobots.com/api/common/v1"
+	pb "go.aegonrobots.com/api/robot/v1"
 	"go.aegonrobots.com/utils"
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.aegonrobots.com/rdk/discovery"
 	"go.aegonrobots.com/rdk/operation"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
-	pb "go.aegonrobots.com/rdk/proto/api/robot/v1"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"

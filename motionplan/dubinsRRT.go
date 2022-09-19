@@ -9,9 +9,9 @@ import (
 	"sync"
 
 	"github.com/edaniels/golog"
+	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/utils"
 
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 )
 

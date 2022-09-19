@@ -9,11 +9,11 @@ import (
 
 	"github.com/edaniels/golog"
 	"github.com/invopop/jsonschema"
+	servicepb "go.aegonrobots.com/api/service/vision/v1"
 	goutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/config"
-	servicepb "go.aegonrobots.com/rdk/proto/api/service/vision/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rlog"

@@ -6,9 +6,9 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
+	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/test"
 
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/utils"
 )

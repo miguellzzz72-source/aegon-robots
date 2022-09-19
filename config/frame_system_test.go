@@ -8,10 +8,10 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
+	commonpb "go.aegonrobots.com/api/common/v1"
+	robotpb "go.aegonrobots.com/api/robot/v1"
 	"go.aegonrobots.com/test"
 
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
-	robotpb "go.aegonrobots.com/rdk/proto/api/robot/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	spatial "go.aegonrobots.com/rdk/spatialmath"
 	rdkutils "go.aegonrobots.com/rdk/utils"

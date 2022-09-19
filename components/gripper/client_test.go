@@ -7,6 +7,7 @@ import (
 
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
+	componentpb "go.aegonrobots.com/api/component/gripper/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
@@ -15,7 +16,6 @@ import (
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/components/gripper"
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
-	componentpb "go.aegonrobots.com/rdk/proto/api/component/gripper/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/subtype"

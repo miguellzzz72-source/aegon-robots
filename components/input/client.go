@@ -7,12 +7,12 @@ import (
 	"time"
 
 	"github.com/edaniels/golog"
+	pb "go.aegonrobots.com/api/component/inputcontroller/v1"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.aegonrobots.com/rdk/components/generic"
-	pb "go.aegonrobots.com/rdk/proto/api/component/inputcontroller/v1"
 )
 
 // client implements InputControllerServiceClient.

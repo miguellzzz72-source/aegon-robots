@@ -17,10 +17,10 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/rpc"
 
+	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/config"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/services/datamanager/datacapture"
@@ -371,7 +371,7 @@ func TestCreatesAdditionalSyncPaths(t *testing.T) {
 
 // Generates and populates a directory structure of files that contain arbitrary file data. Used to simulate testing
 // syncing of data in the service's additional_sync_paths.
-//nolint
+// nolint
 func populateAdditionalSyncPaths() ([]string, int, error) {
 	var additionalSyncPaths []string
 	numArbitraryFilesToSync := 0

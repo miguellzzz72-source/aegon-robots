@@ -6,6 +6,8 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
+	commonpb "go.aegonrobots.com/api/common/v1"
+	componentpb "go.aegonrobots.com/api/component/arm/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
@@ -14,8 +16,6 @@ import (
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/components/generic"
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
-	componentpb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/subtype"

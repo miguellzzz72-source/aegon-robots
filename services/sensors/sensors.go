@@ -6,10 +6,10 @@ import (
 	"sync"
 
 	"github.com/edaniels/golog"
+	pb "go.aegonrobots.com/api/service/sensors/v1"
 	goutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
-	pb "go.aegonrobots.com/rdk/proto/api/service/sensors/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rlog"

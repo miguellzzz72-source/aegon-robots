@@ -5,10 +5,10 @@ import (
 	"errors"
 	"testing"
 
+	pb "go.aegonrobots.com/api/component/generic/v1"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/generic"
-	pb "go.aegonrobots.com/rdk/proto/api/component/generic/v1"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/subtype"

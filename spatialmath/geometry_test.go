@@ -7,9 +7,8 @@ import (
 	"testing"
 
 	"github.com/golang/geo/r3"
+	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/test"
-
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 )
 
 func TestGeometrySerialization(t *testing.T) {

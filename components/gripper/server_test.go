@@ -5,10 +5,10 @@ import (
 	"errors"
 	"testing"
 
+	pb "go.aegonrobots.com/api/component/gripper/v1"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/gripper"
-	pb "go.aegonrobots.com/rdk/proto/api/component/gripper/v1"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/testutils/inject"

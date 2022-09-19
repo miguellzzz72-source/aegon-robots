@@ -18,6 +18,10 @@ import (
 	"github.com/pkg/errors"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.uber.org/zap"
+	// registers all components.
+	commonpb "go.aegonrobots.com/api/common/v1"
+	armpb "go.aegonrobots.com/api/component/arm/v1"
+	pb "go.aegonrobots.com/api/robot/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/pexec"
@@ -34,13 +38,9 @@ import (
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/components/gripper"
 	"go.aegonrobots.com/rdk/components/movementsensor"
-	// registers all components.
 	_ "go.aegonrobots.com/rdk/components/register"
 	"go.aegonrobots.com/rdk/config"
 	rgrpc "go.aegonrobots.com/rdk/grpc"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
-	armpb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"
-	pb "go.aegonrobots.com/rdk/proto/api/robot/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
@@ -811,7 +811,7 @@ func TestStopAll(t *testing.T) {
 	go func() {
 		<-channel
 		for _, opid := range r.OperationManager().All() {
-			if opid.Method == "/proto.api.component.generic.v1.GenericService/DoCommand" {
+			if opid.Method == "/aegn.component.generic.v1.GenericService/DoCommand" {
 				foundOPID = true
 				stopAllErrCh <- r.StopAll(ctx, nil)
 			}

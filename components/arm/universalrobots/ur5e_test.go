@@ -8,12 +8,12 @@ import (
 
 	"github.com/edaniels/golog"
 	"github.com/go-gl/mathgl/mgl64"
+	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/test"
 	"gonum.org/v1/gonum/mat"
 	"gonum.org/v1/gonum/num/quat"
 
 	"go.aegonrobots.com/rdk/motionplan"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/utils"

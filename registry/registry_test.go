@@ -6,12 +6,12 @@ import (
 
 	"github.com/edaniels/golog"
 	"github.com/jhump/protoreflect/grpcreflect"
+	pb "go.aegonrobots.com/api/robot/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/discovery"
-	pb "go.aegonrobots.com/rdk/proto/api/robot/v1"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/subtype"

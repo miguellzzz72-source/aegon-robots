@@ -7,9 +7,9 @@ import (
 
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
+	pb "go.aegonrobots.com/api/component/arm/v1"
 	"go.aegonrobots.com/test"
 
-	pb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"
 	spatial "go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/utils"
 )

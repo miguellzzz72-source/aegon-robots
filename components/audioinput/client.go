@@ -11,11 +11,11 @@ import (
 	"github.com/pion/mediadevices/pkg/prop"
 	"github.com/pion/mediadevices/pkg/wave"
 	"github.com/pkg/errors"
+	pb "go.aegonrobots.com/api/component/audioinput/v1"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/generic"
-	pb "go.aegonrobots.com/rdk/proto/api/component/audioinput/v1"
 )
 
 // client is an audio input client.

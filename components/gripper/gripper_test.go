@@ -5,11 +5,11 @@ import (
 	"testing"
 
 	"github.com/mitchellh/mapstructure"
+	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/components/gripper"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"

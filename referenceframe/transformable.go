@@ -3,7 +3,8 @@ package referenceframe
 import (
 	"strconv"
 
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	commonpb "go.aegonrobots.com/api/common/v1"
+
 	"go.aegonrobots.com/rdk/spatialmath"
 )
 

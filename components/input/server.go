@@ -5,9 +5,9 @@ import (
 	"context"
 
 	"github.com/pkg/errors"
+	pb "go.aegonrobots.com/api/component/inputcontroller/v1"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	pb "go.aegonrobots.com/rdk/proto/api/component/inputcontroller/v1"
 	"go.aegonrobots.com/rdk/subtype"
 )
 

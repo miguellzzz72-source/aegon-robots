@@ -5,12 +5,12 @@ import (
 	"errors"
 	"testing"
 
+	commonpb "go.aegonrobots.com/api/common/v1"
+	pb "go.aegonrobots.com/api/service/sensors/v1"
 	"go.aegonrobots.com/test"
 	"google.golang.org/protobuf/types/known/structpb"
 
 	"go.aegonrobots.com/rdk/components/movementsensor"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
-	pb "go.aegonrobots.com/rdk/proto/api/service/sensors/v1"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/sensors"

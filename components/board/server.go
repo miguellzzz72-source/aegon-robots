@@ -5,8 +5,8 @@ import (
 	"context"
 
 	"github.com/pkg/errors"
+	pb "go.aegonrobots.com/api/component/board/v1"
 
-	pb "go.aegonrobots.com/rdk/proto/api/component/board/v1"
 	"go.aegonrobots.com/rdk/subtype"
 )
 

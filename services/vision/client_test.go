@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
+	servicepb "go.aegonrobots.com/api/service/vision/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/artifact"
@@ -17,7 +18,6 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/pointcloud"
-	servicepb "go.aegonrobots.com/rdk/proto/api/service/vision/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"

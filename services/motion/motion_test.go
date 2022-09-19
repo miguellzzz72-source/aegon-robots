@@ -4,12 +4,12 @@ import (
 	"context"
 	"testing"
 
+	// register.
+	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/gripper"
-	// register.
 	_ "go.aegonrobots.com/rdk/components/register"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"

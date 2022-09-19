@@ -3,7 +3,8 @@ package inject
 import (
 	"context"
 
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	commonpb "go.aegonrobots.com/api/common/v1"
+
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/motion"

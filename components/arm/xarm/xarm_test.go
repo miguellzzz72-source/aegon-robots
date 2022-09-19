@@ -6,10 +6,10 @@ import (
 
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
+	pb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/motionplan"
-	pb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	frame "go.aegonrobots.com/rdk/referenceframe"
 	spatial "go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/utils"

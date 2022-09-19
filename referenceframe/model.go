@@ -9,8 +9,8 @@ import (
 	"sync"
 
 	"go.uber.org/multierr"
+	pb "go.aegonrobots.com/api/component/arm/v1"
 
-	pb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
 

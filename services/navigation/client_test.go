@@ -10,12 +10,12 @@ import (
 	geo "github.com/kellydunn/golang-geo"
 	"github.com/pkg/errors"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	servicepb "go.aegonrobots.com/api/service/navigation/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/grpc"
 
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
-	servicepb "go.aegonrobots.com/rdk/proto/api/service/navigation/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/navigation"

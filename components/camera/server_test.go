@@ -11,11 +11,11 @@ import (
 	"testing"
 
 	"github.com/edaniels/gostream"
+	pb "go.aegonrobots.com/api/component/camera/v1"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/pointcloud"
-	pb "go.aegonrobots.com/rdk/proto/api/component/camera/v1"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"

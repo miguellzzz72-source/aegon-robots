@@ -10,6 +10,7 @@ import (
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 	"go.uber.org/multierr"
+	commonpb "go.aegonrobots.com/api/common/v1"
 	utils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/board"
@@ -18,7 +19,6 @@ import (
 	"go.aegonrobots.com/rdk/components/motor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/operation"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	spatial "go.aegonrobots.com/rdk/spatialmath"

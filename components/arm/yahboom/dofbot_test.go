@@ -5,11 +5,11 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
+	commonpb "go.aegonrobots.com/api/common/v1"
+	componentpb "go.aegonrobots.com/api/component/arm/v1"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/motionplan"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
-	componentpb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"
 )
 
 func TestJointConfig(t *testing.T) {

@@ -5,8 +5,8 @@ import (
 	"context"
 
 	"github.com/pkg/errors"
+	pb "go.aegonrobots.com/api/service/motion/v1"
 
-	pb "go.aegonrobots.com/rdk/proto/api/service/motion/v1"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/subtype"

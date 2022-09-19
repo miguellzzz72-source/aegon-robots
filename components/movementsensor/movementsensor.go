@@ -8,12 +8,12 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	geo "github.com/kellydunn/golang-geo"
+	pb "go.aegonrobots.com/api/component/movementsensor/v1"
 	aegnutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/components/sensor"
-	pb "go.aegonrobots.com/rdk/proto/api/component/movementsensor/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rlog"

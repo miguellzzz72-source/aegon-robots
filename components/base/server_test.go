@@ -5,10 +5,10 @@ import (
 	"testing"
 
 	"github.com/pkg/errors"
+	pb "go.aegonrobots.com/api/component/base/v1"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/base"
-	pb "go.aegonrobots.com/rdk/proto/api/component/base/v1"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/testutils/inject"

@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
+	pb "go.aegonrobots.com/api/service/datamanager/v1"
 	"go.aegonrobots.com/test"
 
-	pb "go.aegonrobots.com/rdk/proto/api/service/datamanager/v1"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/datamanager"
 	"go.aegonrobots.com/rdk/subtype"

@@ -5,9 +5,9 @@ import (
 	"context"
 
 	"github.com/pkg/errors"
+	pb "go.aegonrobots.com/api/component/gripper/v1"
 
 	"go.aegonrobots.com/rdk/operation"
-	pb "go.aegonrobots.com/rdk/proto/api/component/gripper/v1"
 	"go.aegonrobots.com/rdk/subtype"
 )
 

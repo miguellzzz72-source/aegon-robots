@@ -5,11 +5,11 @@ import (
 	"errors"
 	"testing"
 
+	commonpb "go.aegonrobots.com/api/common/v1"
+	pb "go.aegonrobots.com/api/service/motion/v1"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/gripper"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
-	pb "go.aegonrobots.com/rdk/proto/api/service/motion/v1"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"

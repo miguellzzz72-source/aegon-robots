@@ -6,13 +6,13 @@ import (
 	"sync"
 
 	"github.com/edaniels/golog"
+	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/pexec"
 
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/discovery"
 	"go.aegonrobots.com/rdk/operation"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"

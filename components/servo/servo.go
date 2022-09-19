@@ -5,11 +5,11 @@ import (
 	"sync"
 
 	"github.com/edaniels/golog"
+	pb "go.aegonrobots.com/api/component/servo/v1"
 	aegnutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/generic"
-	pb "go.aegonrobots.com/rdk/proto/api/component/servo/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rlog"

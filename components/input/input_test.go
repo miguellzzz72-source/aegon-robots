@@ -7,13 +7,13 @@ import (
 
 	"github.com/mitchellh/mapstructure"
 	"github.com/pkg/errors"
+	pb "go.aegonrobots.com/api/component/inputcontroller/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/components/input"
-	pb "go.aegonrobots.com/rdk/proto/api/component/inputcontroller/v1"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"

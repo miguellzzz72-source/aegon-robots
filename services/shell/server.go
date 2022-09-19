@@ -5,9 +5,9 @@ import (
 	"io"
 
 	"go.uber.org/multierr"
+	pb "go.aegonrobots.com/api/service/shell/v1"
 	goutils "go.aegonrobots.com/utils"
 
-	pb "go.aegonrobots.com/rdk/proto/api/service/shell/v1"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
 )

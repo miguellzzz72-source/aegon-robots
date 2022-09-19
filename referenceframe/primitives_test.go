@@ -4,9 +4,8 @@ import (
 	"math"
 	"testing"
 
+	pb "go.aegonrobots.com/api/component/arm/v1"
 	"go.aegonrobots.com/test"
-
-	pb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"
 )
 
 func TestJointPositions(t *testing.T) {

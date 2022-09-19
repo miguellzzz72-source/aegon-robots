@@ -7,12 +7,12 @@ import (
 	"time"
 
 	"github.com/edaniels/golog"
+	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/test"
 	"periph.io/x/conn/v3/gpio/gpiotest"
 
 	"go.aegonrobots.com/rdk/components/board"
 	"go.aegonrobots.com/rdk/components/generic"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 )
 
 func TestRegisterBoard(t *testing.T) {

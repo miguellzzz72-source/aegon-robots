@@ -3,9 +3,8 @@ package motionplan
 import (
 	"testing"
 
+	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/test"
-
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 )
 
 func TestFixOvIncrement(t *testing.T) {

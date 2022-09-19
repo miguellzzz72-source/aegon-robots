@@ -5,9 +5,9 @@ import (
 	"context"
 
 	"github.com/edaniels/golog"
+	pb "go.aegonrobots.com/api/component/generic/v1"
 	"go.aegonrobots.com/utils/rpc"
 
-	pb "go.aegonrobots.com/rdk/proto/api/component/generic/v1"
 	"go.aegonrobots.com/rdk/protoutils"
 )
 

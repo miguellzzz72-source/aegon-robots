@@ -6,12 +6,12 @@ import (
 	"time"
 
 	"github.com/pkg/errors"
+	pb "go.aegonrobots.com/api/component/inputcontroller/v1"
 	"go.aegonrobots.com/test"
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.aegonrobots.com/rdk/components/input"
-	pb "go.aegonrobots.com/rdk/proto/api/component/inputcontroller/v1"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/testutils/inject"

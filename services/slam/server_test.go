@@ -9,10 +9,10 @@ import (
 	"testing"
 
 	"github.com/golang/geo/r3"
+	pb "go.aegonrobots.com/api/service/slam/v1"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/pointcloud"
-	pb "go.aegonrobots.com/rdk/proto/api/service/slam/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/slam"

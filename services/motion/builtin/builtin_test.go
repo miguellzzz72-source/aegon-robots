@@ -14,9 +14,9 @@ import (
 	"go.aegonrobots.com/rdk/components/gripper"
 
 	// register.
+	commonpb "go.aegonrobots.com/api/common/v1"
 	_ "go.aegonrobots.com/rdk/components/register"
 	"go.aegonrobots.com/rdk/config"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	framesystemparts "go.aegonrobots.com/rdk/robot/framesystem/parts"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"

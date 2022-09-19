@@ -5,10 +5,9 @@ import (
 	"sync"
 
 	"github.com/edaniels/golog"
+	pb "go.aegonrobots.com/api/service/shell/v1"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
-
-	pb "go.aegonrobots.com/rdk/proto/api/service/shell/v1"
 )
 
 // client implements ShellServiceClient.

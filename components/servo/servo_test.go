@@ -6,12 +6,12 @@ import (
 	"testing"
 
 	"github.com/mitchellh/mapstructure"
+	pb "go.aegonrobots.com/api/component/servo/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/components/servo"
-	pb "go.aegonrobots.com/rdk/proto/api/component/servo/v1"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"

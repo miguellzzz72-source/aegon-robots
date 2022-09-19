@@ -5,8 +5,7 @@ import (
 	"fmt"
 
 	"github.com/golang/geo/r3"
-
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	commonpb "go.aegonrobots.com/api/common/v1"
 )
 
 // GeometryCreator provides a common way to instantiate Geometries.

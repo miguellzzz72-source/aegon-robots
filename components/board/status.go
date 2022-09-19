@@ -5,8 +5,7 @@ import (
 	"fmt"
 
 	"github.com/pkg/errors"
-
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	commonpb "go.aegonrobots.com/api/common/v1"
 )
 
 // CreateStatus constructs a new up to date status from the given board.

@@ -5,10 +5,10 @@ import (
 	"context"
 
 	"github.com/edaniels/golog"
+	pb "go.aegonrobots.com/api/component/servo/v1"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/generic"
-	pb "go.aegonrobots.com/rdk/proto/api/component/servo/v1"
 )
 
 // client implements ServoServiceClient.

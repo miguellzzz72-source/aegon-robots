@@ -6,12 +6,12 @@ import (
 
 	"github.com/mitchellh/mapstructure"
 	"github.com/pkg/errors"
+	pb "go.aegonrobots.com/api/component/gantry/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/gantry"
 	"go.aegonrobots.com/rdk/components/sensor"
-	pb "go.aegonrobots.com/rdk/proto/api/component/gantry/v1"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"

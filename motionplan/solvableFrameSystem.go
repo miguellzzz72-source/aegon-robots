@@ -8,9 +8,9 @@ import (
 
 	"github.com/edaniels/golog"
 	"go.uber.org/multierr"
+	commonpb "go.aegonrobots.com/api/common/v1"
+	pb "go.aegonrobots.com/api/component/arm/v1"
 
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
-	pb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"
 	frame "go.aegonrobots.com/rdk/referenceframe"
 	spatial "go.aegonrobots.com/rdk/spatialmath"
 )

@@ -6,10 +6,10 @@ import (
 	"image/jpeg"
 
 	"go.opencensus.io/trace"
+	commonpb "go.aegonrobots.com/api/common/v1"
+	pb "go.aegonrobots.com/api/service/slam/v1"
 
 	"go.aegonrobots.com/rdk/pointcloud"
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
-	pb "go.aegonrobots.com/rdk/proto/api/service/slam/v1"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"

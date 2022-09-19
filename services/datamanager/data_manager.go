@@ -7,11 +7,11 @@ import (
 
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
+	servicepb "go.aegonrobots.com/api/service/datamanager/v1"
 	goutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/config"
-	servicepb "go.aegonrobots.com/rdk/proto/api/service/datamanager/v1"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rlog"

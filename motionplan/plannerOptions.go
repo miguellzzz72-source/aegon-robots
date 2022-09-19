@@ -5,7 +5,8 @@ import (
 	"errors"
 	"math"
 
-	commonpb "go.aegonrobots.com/rdk/proto/api/common/v1"
+	commonpb "go.aegonrobots.com/api/common/v1"
+
 	frame "go.aegonrobots.com/rdk/referenceframe"
 	spatial "go.aegonrobots.com/rdk/spatialmath"
 )

@@ -14,8 +14,8 @@ import (
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 	"go.uber.org/multierr"
+	pb "go.aegonrobots.com/api/component/arm/v1"
 
-	pb "go.aegonrobots.com/rdk/proto/api/component/arm/v1"
 	spatial "go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/utils"
 )
