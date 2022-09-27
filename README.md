@@ -34,7 +34,7 @@ Example with a dummy configuration: `go run web/cmd/server/main.go -config etc/c
 
 Multiple SDKs are available for writing client applications that interface with the Aegon RDK.
 
-* Go: Provided by this repository (see https://github.com/aegonrobotics/rdk/robot/client)
+* Go: Provided by this repository [here](https://github.com/aegonrobotics/rdk/tree/main/robot/client)
 * Python: [Docs](https://python.aegn.dev), [Repository](https://github.com/aegonrobotics/aegn-python-sdk)
 * Rust: https://github.com/aegonrobotics/aegn-rust-sdk
 

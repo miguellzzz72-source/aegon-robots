@@ -1,0 +1,70 @@
+# Go client
+The Go client for the Aegon RDK can function as an SDK to connect to a robot.
+
+# Install
+
+To install the Go SDK, run
+
+```
+	go get go.aegonrobots.com/rdk/robot/client
+```
+
+# Basic Usage
+
+To connect to a robot as a client, you should instantiate a client.
+
+```
+	package main
+
+	import (
+		"context"
+
+		"github.com/edaniels/golog"
+		"go.aegonrobots.com/rdk/robot/client"
+		"go.aegonrobots.com/rdk/utils"
+		"go.aegonrobots.com/utils/rpc"
+	)
+
+	func main() {
+		logger := golog.NewDevelopmentLogger("client")
+		// this instantiates a robot client that is connected to the robot at <address>
+		robot, err := client.New(
+			context.Background(),
+			"<address of robot>",
+			logger,
+			// credentials can be found in the Aegon app if the robot is Aegon managed
+			// otherwise, credential keys can also be set through the config
+			client.WithDialOptions(rpc.WithCredentials(rpc.Credentials{
+				Type:    utils.CredentialsTypeRobotLocationSecret,
+				Payload: "<robot secret>",
+			})),
+		)
+		if err != nil {
+			logger.Fatal(err)
+		}
+	}
+```
+
+If the robot is managed by Aegon, you can also navigate to the robot page on app.aegn.com,
+select the CONNECT tab, and copy the boilerplate code from the section labeled Golang SDK.
+
+You can then query resources and also grab a resource by its name.
+
+```
+	logger.Info("Resources:")
+  	logger.Info(robot.ResourceNames())
+
+	// grab a motor by its name and query for its position
+	m1 := motor.FromRobot(robot, "motor1")
+	position, err := m1.Position(context.Background())
+	if err != nil {
+		logger.Error(err)
+	}
+	logger.Info(position)
+```
+
+Remember to close the client at the end!
+
+```
+	robot.Close(context.Background())
+```
