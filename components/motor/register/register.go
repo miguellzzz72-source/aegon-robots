@@ -3,7 +3,6 @@ package register
 
 import (
 	// for motors.
-	_ "go.aegonrobots.com/rdk/components/motor/dimensionengineering"
 	_ "go.aegonrobots.com/rdk/components/motor/dmc4000"
 	_ "go.aegonrobots.com/rdk/components/motor/fake"
 	_ "go.aegonrobots.com/rdk/components/motor/gpio"
