@@ -1,7 +1,7 @@
 # RDK (Robot Development Kit)
 
 <p align="center">
-  <a href="https://go.aegonrobots.com/pkg/go.aegonrobots.com/rdk/"><img src="https://pkg.go.dev/badge/go.aegonrobots.com/rdk" alt="PkgGoDev"></a>
+  <a href="https://pkg.go.dev/go.aegonrobots.com/rdk"><img src="https://pkg.go.dev/badge/go.aegonrobots.com/rdk" alt="PkgGoDev"></a>
 </p>
 
 Aegon provides an open source robot architecture that provides robotics functionality via simple APIs
