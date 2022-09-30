@@ -13,7 +13,6 @@ import (
 	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/rlog"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
@@ -287,7 +286,7 @@ func (r *reconfigurableMotor) reconfigure(ctx context.Context, newMotor resource
 		return utils.NewUnexpectedTypeError(r, newMotor)
 	}
 	if err := aegnutils.TryClose(ctx, r.actual); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
+		golog.Global().Errorw("error closing old", "error", err)
 	}
 	r.actual = actual.actual
 	return nil
@@ -306,7 +305,7 @@ func (r *reconfigurableLocalMotor) Reconfigure(ctx context.Context, newMotor res
 		return utils.NewUnexpectedTypeError(r, newMotor)
 	}
 	if err := aegnutils.TryClose(ctx, r.actual); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
+		golog.Global().Errorw("error closing old", "error", err)
 	}
 
 	r.actual = motor.actual

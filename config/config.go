@@ -11,12 +11,12 @@ import (
 	"sync"
 	"time"
 
+	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/pexec"
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/rdk/rlog"
 	rutils "go.aegonrobots.com/rdk/utils"
 )
 
@@ -39,7 +39,7 @@ func SortComponents(components []Component) ([]Component, error) {
 	for name, dps := range dependencies {
 		for _, depName := range dps {
 			if _, ok := componentToConfig[depName]; !ok {
-				rlog.Logger.Warnw(
+				golog.Global().Warnw(
 					"missing dependency on local robot, is this a remote dependency?",
 					"component", name,
 					"dependency", depName,

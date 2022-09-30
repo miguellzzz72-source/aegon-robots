@@ -25,7 +25,6 @@ import (
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/depthadapter"
 	"go.aegonrobots.com/rdk/rimage/transform"
-	"go.aegonrobots.com/rdk/rlog"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
@@ -431,7 +430,7 @@ func (c *reconfigurableCamera) Reconfigure(ctx context.Context, newCamera resour
 		return utils.NewUnexpectedTypeError(c, newCamera)
 	}
 	if err := aegnutils.TryClose(ctx, c.actual); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
+		golog.Global().Errorw("error closing old", "error", err)
 	}
 	c.cancel()
 	// reset

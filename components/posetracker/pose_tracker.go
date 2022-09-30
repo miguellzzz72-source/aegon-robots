@@ -16,7 +16,6 @@ import (
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/rlog"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
@@ -155,7 +154,7 @@ func (r *reconfigurablePoseTracker) Reconfigure(
 		return utils.NewUnexpectedTypeError(r, newPoseTracker)
 	}
 	if err := aegnutils.TryClose(ctx, r.actual); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
+		golog.Global().Errorw("error closing old", "error", err)
 	}
 	r.actual = actual.actual
 	return nil

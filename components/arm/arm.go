@@ -20,7 +20,6 @@ import (
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/rlog"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/robot/framesystem"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -278,7 +277,7 @@ func (r *reconfigurableArm) reconfigure(ctx context.Context, newArm resource.Rec
 		return utils.NewUnexpectedTypeError(r, newArm)
 	}
 	if err := aegnutils.TryClose(ctx, r.actual); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
+		golog.Global().Errorw("error closing old", "error", err)
 	}
 	r.actual = arm.actual
 	return nil
@@ -313,7 +312,7 @@ func (r *reconfigurableLocalArm) Reconfigure(ctx context.Context, newArm resourc
 		return utils.NewUnexpectedTypeError(r, newArm)
 	}
 	if err := aegnutils.TryClose(ctx, r.actual); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
+		golog.Global().Errorw("error closing old", "error", err)
 	}
 
 	r.actual = arm.actual

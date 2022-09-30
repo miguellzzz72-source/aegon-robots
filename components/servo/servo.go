@@ -12,7 +12,6 @@ import (
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/rlog"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
@@ -182,7 +181,7 @@ func (r *reconfigurableServo) reconfigure(ctx context.Context, newServo resource
 		return utils.NewUnexpectedTypeError(r, newServo)
 	}
 	if err := aegnutils.TryClose(ctx, r.actual); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
+		golog.Global().Errorw("error closing old", "error", err)
 	}
 	r.actual = actual.actual
 	return nil
@@ -207,7 +206,7 @@ func (r *reconfigurableLocalServo) Reconfigure(ctx context.Context, newServo res
 		return utils.NewUnexpectedTypeError(r, newServo)
 	}
 	if err := aegnutils.TryClose(ctx, r.actual); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
+		golog.Global().Errorw("error closing old", "error", err)
 	}
 
 	r.actual = Servo.actual

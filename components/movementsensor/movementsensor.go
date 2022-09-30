@@ -16,7 +16,6 @@ import (
 	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/rlog"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/subtype"
@@ -247,7 +246,7 @@ func (r *reconfigurableMovementSensor) reconfigure(ctx context.Context, newMovem
 		return utils.NewUnexpectedTypeError(r, newMovementSensor)
 	}
 	if err := aegnutils.TryClose(ctx, r.actual); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
+		golog.Global().Errorw("error closing old", "error", err)
 	}
 	r.actual = actual.actual
 	return nil

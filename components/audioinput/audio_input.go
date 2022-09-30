@@ -18,7 +18,6 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/rlog"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
@@ -294,7 +293,7 @@ func (i *reconfigurableAudioInput) Reconfigure(ctx context.Context, newAudioInpu
 		return utils.NewUnexpectedTypeError(i, newAudioInput)
 	}
 	if err := aegnutils.TryClose(ctx, i.actual); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
+		golog.Global().Errorw("error closing old", "error", err)
 	}
 	i.cancel()
 	// reset

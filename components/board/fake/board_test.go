@@ -4,11 +4,11 @@ import (
 	"context"
 	"testing"
 
+	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/board"
 	"go.aegonrobots.com/rdk/config"
-	"go.aegonrobots.com/rdk/rlog"
 )
 
 func TestFakeBoard(t *testing.T) {
@@ -31,7 +31,7 @@ func TestFakeBoard(t *testing.T) {
 	}
 
 	cfg := config.Component{Name: "board1", ConvertedAttributes: &boardConfig}
-	b, err := NewBoard(context.Background(), cfg, rlog.Logger)
+	b, err := NewBoard(context.Background(), cfg, golog.Global())
 	test.That(t, err, test.ShouldBeNil)
 
 	_, ok := b.I2CByName("main")

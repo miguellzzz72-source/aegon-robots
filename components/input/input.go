@@ -16,7 +16,6 @@ import (
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/rlog"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
@@ -297,7 +296,7 @@ func (c *reconfigurableInputController) Reconfigure(ctx context.Context, newCont
 		return utils.NewUnexpectedTypeError(c, newController)
 	}
 	if err := aegnutils.TryClose(ctx, c.actual); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
+		golog.Global().Errorw("error closing old", "error", err)
 	}
 	c.actual = actual.actual
 	return nil

@@ -5,12 +5,12 @@ import (
 	"context"
 	"sync"
 
+	"github.com/edaniels/golog"
 	aegnutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/rlog"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -143,7 +143,7 @@ func (r *reconfigurableEncoder) reconfigure(ctx context.Context, newEncoder reso
 		return utils.NewUnexpectedTypeError(r, newEncoder)
 	}
 	if err := aegnutils.TryClose(ctx, r.actual); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
+		golog.Global().Errorw("error closing old", "error", err)
 	}
 	r.actual = actual.actual
 	return nil

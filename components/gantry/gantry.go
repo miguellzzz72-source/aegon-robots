@@ -15,7 +15,6 @@ import (
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/rlog"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
@@ -260,7 +259,7 @@ func (g *reconfigurableGantry) reconfigure(ctx context.Context, newGantry resour
 		return utils.NewUnexpectedTypeError(g, newGantry)
 	}
 	if err := aegnutils.TryClose(ctx, g.actual); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
+		golog.Global().Errorw("error closing old", "error", err)
 	}
 	g.actual = actual.actual
 	return nil
@@ -303,7 +302,7 @@ func (g *reconfigurableLocalGantry) Reconfigure(ctx context.Context, newGantry r
 		return utils.NewUnexpectedTypeError(g, newGantry)
 	}
 	if err := aegnutils.TryClose(ctx, g.actual); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
+		golog.Global().Errorw("error closing old", "error", err)
 	}
 
 	g.actual = gantry.actual

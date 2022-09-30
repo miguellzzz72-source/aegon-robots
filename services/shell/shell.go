@@ -12,7 +12,6 @@ import (
 
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/rlog"
 	"go.aegonrobots.com/rdk/subtype"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )
@@ -99,7 +98,7 @@ func (svc *reconfigurableShell) Reconfigure(ctx context.Context, newSvc resource
 		return rdkutils.NewUnexpectedTypeError(svc, newSvc)
 	}
 	if err := utils.TryClose(ctx, svc.actual); err != nil {
-		rlog.Logger.Errorw("error closing old", "error", err)
+		golog.Global().Errorw("error closing old", "error", err)
 	}
 	svc.actual = rSvc.actual
 	return nil

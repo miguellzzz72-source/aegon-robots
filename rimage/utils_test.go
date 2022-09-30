@@ -1,9 +1,8 @@
 package rimage
 
 import (
+	"github.com/edaniels/golog"
 	"go.aegonrobots.com/utils/testutils"
-
-	"go.aegonrobots.com/rdk/rlog"
 )
 
 var outDir string
@@ -14,5 +13,5 @@ func init() {
 	if err != nil {
 		panic(err)
 	}
-	rlog.Logger.Debugf("out dir: %q", outDir)
+	golog.Global().Debugf("out dir: %q", outDir)
 }
