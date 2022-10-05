@@ -14,11 +14,11 @@ import (
 
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/components/gripper"
-	"go.aegonrobots.com/rdk/components/input"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
+	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
 const (
@@ -30,14 +30,26 @@ type AttrConfig struct {
 	Host string `json:"host"`
 }
 
+// Validate ensures all parts of the config are valid.
+func (cfg *AttrConfig) Validate(path string) error {
+	if cfg.Host == "" {
+		return utils.NewConfigValidationFieldRequiredError(path, "host")
+	}
+	return nil
+}
+
 func init() {
 	registry.RegisterComponent(gripper.Subtype, modelname, registry.Component{
 		Constructor: func(ctx context.Context, _ registry.Dependencies, config config.Component, logger golog.Logger) (interface{}, error) {
-			return newGripper(ctx, config.ConvertedAttributes.(*AttrConfig).Host, logger)
+			attr, ok := config.ConvertedAttributes.(*AttrConfig)
+			if !ok {
+				return nil, rdkutils.NewUnexpectedTypeError(attr, config.ConvertedAttributes)
+			}
+			return newGripper(ctx, attr.Host, logger)
 		},
 	})
 
-	config.RegisterComponentAttributeMapConverter(input.SubtypeName, modelname,
+	config.RegisterComponentAttributeMapConverter(gripper.SubtypeName, modelname,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf AttrConfig
 			return config.TransformAttributeMapToStruct(&conf, attributes)
