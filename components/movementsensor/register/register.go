@@ -7,5 +7,6 @@ import (
 	_ "go.aegonrobots.com/rdk/components/movementsensor/fake"
 	_ "go.aegonrobots.com/rdk/components/movementsensor/gpsnmea"
 	_ "go.aegonrobots.com/rdk/components/movementsensor/gpsrtk"
+	_ "go.aegonrobots.com/rdk/components/movementsensor/imuvectornav"
 	_ "go.aegonrobots.com/rdk/components/movementsensor/imuwit"
 )
