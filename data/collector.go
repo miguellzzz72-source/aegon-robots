@@ -16,10 +16,10 @@ import (
 	"go.opencensus.io/trace"
 	v1 "go.aegonrobots.com/api/app/datasync/v1"
 	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/protoutils"
 	"google.golang.org/protobuf/types/known/anypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 )
 

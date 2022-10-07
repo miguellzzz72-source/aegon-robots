@@ -10,10 +10,10 @@ import (
 	"github.com/pkg/errors"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/board/v1"
+	"go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/generic"
-	"go.aegonrobots.com/rdk/protoutils"
 )
 
 // errUnimplemented is used for any unimplemented methods that should

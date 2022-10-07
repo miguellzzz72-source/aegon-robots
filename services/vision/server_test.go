@@ -11,11 +11,11 @@ import (
 	pb "go.aegonrobots.com/api/service/vision/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
+	"go.aegonrobots.com/utils/protoutils"
 
 	"go.aegonrobots.com/rdk/components/camera"
 	_ "go.aegonrobots.com/rdk/components/camera/register"
 	"go.aegonrobots.com/rdk/config"
-	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/services/vision"

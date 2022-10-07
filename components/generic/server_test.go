@@ -7,9 +7,9 @@ import (
 
 	pb "go.aegonrobots.com/api/component/generic/v1"
 	"go.aegonrobots.com/test"
+	"go.aegonrobots.com/utils/protoutils"
 
 	"go.aegonrobots.com/rdk/components/generic"
-	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/testutils/inject"

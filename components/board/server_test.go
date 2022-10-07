@@ -8,9 +8,9 @@ import (
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/board/v1"
 	"go.aegonrobots.com/test"
+	"go.aegonrobots.com/utils/protoutils"
 
 	"go.aegonrobots.com/rdk/components/board"
-	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/testutils/inject"

@@ -6,8 +6,7 @@ import (
 	"github.com/mitchellh/mapstructure"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/test"
-
-	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/utils/protoutils"
 )
 
 func TestStatusValid(t *testing.T) {

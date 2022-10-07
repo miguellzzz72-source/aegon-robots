@@ -12,10 +12,10 @@ import (
 	"go.opencensus.io/trace"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/service/vision/v1"
+	"go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/pointcloud"
-	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision"

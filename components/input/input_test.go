@@ -10,11 +10,11 @@ import (
 	pb "go.aegonrobots.com/api/component/inputcontroller/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/protoutils"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/components/input"
-	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils/inject"

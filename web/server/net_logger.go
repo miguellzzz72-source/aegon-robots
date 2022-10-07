@@ -17,12 +17,12 @@ import (
 	"go.uber.org/zap/zapcore"
 	apppb "go.aegonrobots.com/api/app/v1"
 	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.aegonrobots.com/rdk/config"
-	"go.aegonrobots.com/rdk/protoutils"
 )
 
 const (

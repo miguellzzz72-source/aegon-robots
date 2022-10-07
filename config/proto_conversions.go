@@ -5,10 +5,10 @@ import (
 	"github.com/pkg/errors"
 	pb "go.aegonrobots.com/api/app/v1"
 	"go.aegonrobots.com/utils/pexec"
+	"go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/protobuf/types/known/durationpb"
 
-	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 	spatial "go.aegonrobots.com/rdk/spatialmath"
 	rutils "go.aegonrobots.com/rdk/utils"

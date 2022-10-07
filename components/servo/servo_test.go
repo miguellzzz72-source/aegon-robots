@@ -9,10 +9,10 @@ import (
 	pb "go.aegonrobots.com/api/component/servo/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/protoutils"
 
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/components/servo"
-	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils/inject"

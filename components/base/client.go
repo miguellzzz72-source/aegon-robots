@@ -8,10 +8,10 @@ import (
 	"github.com/golang/geo/r3"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/base/v1"
+	"go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/generic"
-	"go.aegonrobots.com/rdk/protoutils"
 )
 
 // client implements BaseServiceClient.

@@ -6,8 +6,8 @@ import (
 
 	"github.com/pkg/errors"
 	pb "go.aegonrobots.com/api/component/generic/v1"
+	"go.aegonrobots.com/utils/protoutils"
 
-	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/subtype"
 )
 

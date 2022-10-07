@@ -7,10 +7,10 @@ import (
 	"github.com/mitchellh/mapstructure"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/test"
+	"go.aegonrobots.com/utils/protoutils"
 
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/components/gripper"
-	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils/inject"

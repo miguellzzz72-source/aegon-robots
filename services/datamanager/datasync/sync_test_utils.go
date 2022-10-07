@@ -16,10 +16,10 @@ import (
 	"go.uber.org/atomic"
 	v1 "go.aegonrobots.com/api/app/datasync/v1"
 	"go.aegonrobots.com/test"
+	"go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/services/datamanager/datacapture"
 )
 

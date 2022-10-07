@@ -13,11 +13,10 @@ import (
 	"go.uber.org/zap/zapcore"
 	v1 "go.aegonrobots.com/api/app/datasync/v1"
 	"go.aegonrobots.com/test"
+	"go.aegonrobots.com/utils/protoutils"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/anypb"
 	"google.golang.org/protobuf/types/known/structpb"
-
-	"go.aegonrobots.com/rdk/protoutils"
 )
 
 type structReading struct {

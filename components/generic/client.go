@@ -6,9 +6,8 @@ import (
 
 	"github.com/edaniels/golog"
 	pb "go.aegonrobots.com/api/component/generic/v1"
+	"go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
-
-	"go.aegonrobots.com/rdk/protoutils"
 )
 
 // client implements GenericServiceClient.
