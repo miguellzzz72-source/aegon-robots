@@ -10,6 +10,7 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
@@ -36,6 +37,10 @@ func init() {
 			return NewClientFromConn(ctx, conn, name, logger)
 		},
 	})
+	data.RegisterCollector(data.MethodMetadata{
+		Subtype:    SubtypeName,
+		MethodName: position.String(),
+	}, newPositionCollector)
 }
 
 // SubtypeName is a constant that identifies the component resource subtype string "servo".

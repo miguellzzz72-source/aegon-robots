@@ -9,6 +9,7 @@ import (
 	aegnutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
@@ -19,6 +20,10 @@ func init() {
 	registry.RegisterResourceSubtype(Subtype, registry.ResourceSubtype{
 		Reconfigurable: WrapWithReconfigurable,
 	})
+	data.RegisterCollector(data.MethodMetadata{
+		Subtype:    SubtypeName,
+		MethodName: ticksCount.String(),
+	}, newTicksCountCollector)
 }
 
 // SubtypeName is a constant that identifies the component resource subtype string "encoder".
