@@ -12,6 +12,7 @@ import (
 
 	"go.aegonrobots.com/rdk/components/arm"
 	fakearm "go.aegonrobots.com/rdk/components/arm/fake"
+	"go.aegonrobots.com/rdk/components/arm/xarm"
 	"go.aegonrobots.com/rdk/components/input"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/resource"
@@ -65,7 +66,13 @@ func TestArmRemoteControl(t *testing.T) {
 		case input.Subtype:
 			return fakeController, nil
 		case arm.Subtype:
-			return fakearm.NewArmIK(ctx, config.Component{Name: "arm"}, logger)
+			return fakearm.NewArm(
+				config.Component{
+					Name:                arm.Subtype.String(),
+					ConvertedAttributes: &fakearm.AttrConfig{ArmModel: xarm.ModelName6DOF},
+				},
+				logger,
+			)
 		}
 		return nil, rdkutils.NewResourceNotFoundError(name)
 	}
