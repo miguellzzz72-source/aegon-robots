@@ -71,7 +71,7 @@ require (
 	go.uber.org/atomic v1.10.0
 	go.uber.org/multierr v1.8.0
 	go.uber.org/zap v1.23.0
-	go.aegonrobots.com/api v0.1.6-0.20221109172044-60ed91976e1e
+	go.aegonrobots.com/api v0.1.6-0.20221110152346-b34fdd866c09
 	go.aegonrobots.com/dynamixel v0.0.0-20210507131419-60a9033552cb
 	go.aegonrobots.com/test v1.1.1-0.20220909204145-f61b7c01c33e
 	go.aegonrobots.com/utils v0.1.4-0.20221110133338-7838caa75809
