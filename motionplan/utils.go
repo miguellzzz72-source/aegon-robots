@@ -3,6 +3,7 @@ package motionplan
 import (
 	"math"
 
+	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -62,4 +63,12 @@ func fixOvIncrement(goal, seed spatialmath.Pose) spatialmath.Pose {
 	goalOrientation.Theta += adj
 
 	return spatialmath.NewPoseFromOrientation(goalPt, goalOrientation)
+}
+
+func stepsToNodes(steps [][]referenceframe.Input) []node {
+	nodes := make([]node, 0, len(steps))
+	for _, step := range steps {
+		nodes = append(nodes, &basicNode{step})
+	}
+	return nodes
 }
