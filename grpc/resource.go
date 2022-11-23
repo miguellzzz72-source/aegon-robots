@@ -3,9 +3,14 @@ package grpc
 import (
 	"github.com/jhump/protoreflect/dynamic/grpcdynamic"
 	"go.aegonrobots.com/utils/rpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	"go.aegonrobots.com/rdk/resource"
 )
+
+// UnimplementedError is returned any time a gRPC method is unimplemented.
+var UnimplementedError = status.Error(codes.Unimplemented, codes.Unimplemented.String())
 
 // An ForeignResource is used to dynamically invoke RPC calls to resources that have their
 // RPC information dervied on demand.
