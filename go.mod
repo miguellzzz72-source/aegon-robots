@@ -74,7 +74,7 @@ require (
 	go.aegonrobots.com/api v0.1.12
 	go.aegonrobots.com/dynamixel v0.0.0-20210507131419-60a9033552cb
 	go.aegonrobots.com/test v1.1.1-0.20220909204145-f61b7c01c33e
-	go.aegonrobots.com/utils v0.1.5-0.20221130165758-eb649f2bc061
+	go.aegonrobots.com/utils v0.1.5-0.20221130171221-05b38aebe11e
 	goji.io v2.0.2+incompatible
 	golang.org/x/image v0.0.0-20220902085622-e7cb96979f69
 	golang.org/x/tools v0.1.12
