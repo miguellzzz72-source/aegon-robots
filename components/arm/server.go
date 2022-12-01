@@ -8,6 +8,7 @@ import (
 	pb "go.aegonrobots.com/api/component/arm/v1"
 
 	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/subtype"
 )
@@ -76,10 +77,14 @@ func (s *subtypeServer) MoveToPosition(ctx context.Context, req *pb.MoveToPositi
 	if err != nil {
 		return nil, err
 	}
+	worldState, err := referenceframe.WorldStateFromProtobuf(req.GetWorldState())
+	if err != nil {
+		return nil, err
+	}
 	return &pb.MoveToPositionResponse{}, arm.MoveToPosition(
 		ctx,
 		spatialmath.NewPoseFromProtobuf(req.GetTo()),
-		req.GetWorldState(),
+		worldState,
 		req.Extra.AsMap(),
 	)
 }

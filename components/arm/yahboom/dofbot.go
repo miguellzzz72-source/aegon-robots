@@ -12,7 +12,6 @@ import (
 
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
-	commonpb "go.aegonrobots.com/api/common/v1"
 	componentpb "go.aegonrobots.com/api/component/arm/v1"
 	"go.aegonrobots.com/utils"
 
@@ -176,7 +175,7 @@ func (a *Dofbot) EndPosition(ctx context.Context, extra map[string]interface{}) 
 func (a *Dofbot) MoveToPosition(
 	ctx context.Context,
 	pos spatialmath.Pose,
-	worldState *commonpb.WorldState,
+	worldState *referenceframe.WorldState,
 	extra map[string]interface{},
 ) error {
 	ctx, done := a.opMgr.New(ctx)

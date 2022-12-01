@@ -5,12 +5,12 @@ import (
 	"testing"
 
 	"github.com/pkg/errors"
-	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/gantry/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/protoutils"
 
 	"go.aegonrobots.com/rdk/components/gantry"
+	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/testutils/inject"
@@ -47,7 +47,7 @@ func TestServer(t *testing.T) {
 	injectGantry.MoveToPositionFunc = func(
 		ctx context.Context,
 		pos []float64,
-		worldState *commonpb.WorldState,
+		worldState *referenceframe.WorldState,
 		extra map[string]interface{},
 	) error {
 		gantryPos = pos
@@ -70,7 +70,7 @@ func TestServer(t *testing.T) {
 	injectGantry2.MoveToPositionFunc = func(
 		ctx context.Context,
 		pos []float64,
-		worldState *commonpb.WorldState,
+		worldState *referenceframe.WorldState,
 		extra map[string]interface{},
 	) error {
 		gantryPos = pos

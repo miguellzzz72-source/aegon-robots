@@ -8,6 +8,7 @@ import (
 	pb "go.aegonrobots.com/api/component/gantry/v1"
 
 	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/subtype"
 )
 
@@ -77,7 +78,11 @@ func (s *subtypeServer) MoveToPosition(
 	if err != nil {
 		return nil, err
 	}
-	return &pb.MoveToPositionResponse{}, gantry.MoveToPosition(ctx, req.PositionsMm, req.GetWorldState(), req.Extra.AsMap())
+	worldState, err := referenceframe.WorldStateFromProtobuf(req.GetWorldState())
+	if err != nil {
+		return nil, err
+	}
+	return &pb.MoveToPositionResponse{}, gantry.MoveToPosition(ctx, req.PositionsMm, worldState, req.Extra.AsMap())
 }
 
 // Stop stops the gantry specified.

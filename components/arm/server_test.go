@@ -12,6 +12,7 @@ import (
 	"go.aegonrobots.com/utils/protoutils"
 
 	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/subtype"
@@ -56,7 +57,7 @@ func TestServer(t *testing.T) {
 	injectArm.MoveToPositionFunc = func(
 		ctx context.Context,
 		ap spatialmath.Pose,
-		worldState *commonpb.WorldState,
+		worldState *referenceframe.WorldState,
 		extra map[string]interface{},
 	) error {
 		capArmPos = ap
@@ -85,7 +86,7 @@ func TestServer(t *testing.T) {
 	injectArm2.MoveToPositionFunc = func(
 		ctx context.Context,
 		ap spatialmath.Pose,
-		worldState *commonpb.WorldState,
+		worldState *referenceframe.WorldState,
 		extra map[string]interface{},
 	) error {
 		capArmPos = ap
