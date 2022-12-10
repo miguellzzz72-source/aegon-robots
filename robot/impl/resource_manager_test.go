@@ -54,6 +54,7 @@ import (
 	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/services/shell"
 	"go.aegonrobots.com/rdk/services/vision"
+	"go.aegonrobots.com/rdk/session"
 	rdktestutils "go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
 	"go.aegonrobots.com/rdk/testutils/robottestutils"
@@ -1821,6 +1822,10 @@ func (rr *dummyRobot) ProcessManager() pexec.ProcessManager {
 }
 
 func (rr *dummyRobot) OperationManager() *operation.Manager {
+	panic("change to return nil")
+}
+
+func (rr *dummyRobot) SessionManager() session.Manager {
 	panic("change to return nil")
 }
 

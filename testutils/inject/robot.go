@@ -4,8 +4,11 @@ package inject
 import (
 	"context"
 	"sync"
+	"time"
 
 	"github.com/edaniels/golog"
+	"github.com/google/uuid"
+	pb "go.aegonrobots.com/api/robot/v1"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/pexec"
 
@@ -16,6 +19,7 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 	framesystemparts "go.aegonrobots.com/rdk/robot/framesystem/parts"
+	"go.aegonrobots.com/rdk/session"
 )
 
 // Robot is an injected robot.
@@ -44,7 +48,7 @@ type Robot struct {
 	StatusFunc func(ctx context.Context, resourceNames []resource.Name) ([]robot.Status, error)
 
 	ops     *operation.Manager
-	opsLock sync.Mutex
+	SessMgr session.Manager
 }
 
 // MockResourcesFromMap mocks ResourceNames and ResourceByName based on a resource map.
@@ -129,13 +133,22 @@ func (r *Robot) ProcessManager() pexec.ProcessManager {
 func (r *Robot) OperationManager() *operation.Manager {
 	r.Mu.RLock()
 	defer r.Mu.RUnlock()
-	r.opsLock.Lock()
-	defer r.opsLock.Unlock()
 
 	if r.ops == nil {
 		r.ops = operation.NewManager(r.Logger())
 	}
 	return r.ops
+}
+
+// SessionManager calls the injected SessionManager or the real version.
+func (r *Robot) SessionManager() session.Manager {
+	r.Mu.RLock()
+	defer r.Mu.RUnlock()
+
+	if r.SessMgr == nil {
+		return noopSessionManager{}
+	}
+	return r.SessMgr
 }
 
 // Config calls the injected Config or the real version.
@@ -235,4 +248,28 @@ func (r *Robot) Status(ctx context.Context, resourceNames []resource.Name) ([]ro
 		return r.LocalRobot.Status(ctx, resourceNames)
 	}
 	return r.StatusFunc(ctx, resourceNames)
+}
+
+type noopSessionManager struct{}
+
+func (m noopSessionManager) Start(ownerID string, peerConnInfo *pb.PeerConnectionInfo) (*session.Session, error) {
+	return session.New(ownerID, peerConnInfo, time.Minute, nil), nil
+}
+
+func (m noopSessionManager) All() []*session.Session {
+	return nil
+}
+
+func (m noopSessionManager) FindByID(id uuid.UUID, ownerID string) (*session.Session, error) {
+	return nil, session.ErrNoSession
+}
+
+func (m noopSessionManager) AssociateResource(id uuid.UUID, resourceName resource.Name) {
+}
+
+func (m noopSessionManager) Close() {
+}
+
+func (m noopSessionManager) ServerInterceptors() session.ServerInterceptors {
+	return session.ServerInterceptors{}
 }
