@@ -3,6 +3,7 @@ package register
 
 import (
 	// for cameras.
+	_ "go.aegonrobots.com/rdk/components/camera/align"
 	_ "go.aegonrobots.com/rdk/components/camera/fake"
 	_ "go.aegonrobots.com/rdk/components/camera/ffmpeg"
 	_ "go.aegonrobots.com/rdk/components/camera/transformpipeline"
