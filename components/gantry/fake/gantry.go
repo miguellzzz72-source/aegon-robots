@@ -13,10 +13,11 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 func init() {
-	registry.RegisterComponent(gantry.Subtype, "fake", registry.Component{
+	registry.RegisterComponent(gantry.Subtype, resource.NewDefaultModel("fake"), registry.Component{
 		Constructor: func(ctx context.Context, _ registry.Dependencies, config config.Component, logger golog.Logger) (interface{}, error) {
 			return NewGantry(config.Name), nil
 		},

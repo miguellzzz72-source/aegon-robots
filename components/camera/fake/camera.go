@@ -13,6 +13,7 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"
 )
@@ -20,7 +21,7 @@ import (
 func init() {
 	registry.RegisterComponent(
 		camera.Subtype,
-		"fake",
+		resource.NewDefaultModel("fake"),
 		registry.Component{Constructor: func(
 			ctx context.Context,
 			_ registry.Dependencies,

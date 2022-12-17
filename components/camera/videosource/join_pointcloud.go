@@ -19,6 +19,7 @@ import (
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/robot/framesystem"
@@ -28,10 +29,12 @@ import (
 
 const numThreadsVideoSource = 8 // This should be a param
 
+var modelJoinPC = resource.NewDefaultModel("join_pointclouds")
+
 func init() {
 	registry.RegisterComponent(
 		camera.Subtype,
-		"join_pointclouds",
+		modelJoinPC,
 		registry.Component{RobotConstructor: func(
 			ctx context.Context,
 			r robot.Robot,
@@ -45,7 +48,7 @@ func init() {
 			return newJoinPointCloudSource(ctx, r, logger, attrs)
 		}})
 
-	config.RegisterComponentAttributeMapConverter(camera.SubtypeName, "join_pointclouds",
+	config.RegisterComponentAttributeMapConverter(camera.Subtype, modelJoinPC,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf JoinAttrs
 			attrs, err := config.TransformAttributeMapToStruct(&conf, attributes)

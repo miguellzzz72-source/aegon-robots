@@ -17,10 +17,11 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
-const modelname = "roboclaw"
+var modelname = resource.NewDefaultModel("roboclaw")
 
 // AttrConfig is used for converting motor config attributes.
 type AttrConfig struct {
@@ -63,7 +64,7 @@ func init() {
 	)
 
 	config.RegisterComponentAttributeMapConverter(
-		motor.SubtypeName,
+		motor.Subtype,
 		modelname,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf AttrConfig

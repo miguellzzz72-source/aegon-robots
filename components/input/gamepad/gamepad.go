@@ -13,9 +13,10 @@ import (
 	"go.aegonrobots.com/rdk/components/input"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 )
 
-const modelname = "gamepad"
+var modelname = resource.NewDefaultModel("gamepad")
 
 func init() {
 	registry.RegisterComponent(input.Subtype, modelname, registry.Component{

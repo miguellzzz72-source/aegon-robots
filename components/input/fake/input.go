@@ -14,15 +14,16 @@ import (
 	"go.aegonrobots.com/rdk/components/input"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 )
 
-const modelName = "fake"
+var modelName = resource.NewDefaultModel("fake")
 
 func init() {
 	registry.RegisterComponent(input.Subtype, modelName, registry.Component{Constructor: NewInputController})
 
 	config.RegisterComponentAttributeMapConverter(
-		input.SubtypeName,
+		input.Subtype,
 		modelName,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf Config

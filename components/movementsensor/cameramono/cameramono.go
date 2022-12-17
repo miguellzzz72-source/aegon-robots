@@ -20,13 +20,14 @@ import (
 	"go.aegonrobots.com/rdk/components/movementsensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/spatialmath"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision/odometry"
 )
 
-const modelname = "camera_mono"
+var model = resource.NewDefaultModel("camera_mono")
 
 // AttrConfig is used for converting config attributes of a cameramono movement sensor.
 type AttrConfig struct {
@@ -87,7 +88,7 @@ func (cfg *AttrConfig) Validate(path string) ([]string, error) {
 func init() {
 	registry.RegisterComponent(
 		movementsensor.Subtype,
-		modelname,
+		model,
 		registry.Component{
 			Constructor: func(
 				ctx context.Context,
@@ -99,8 +100,8 @@ func init() {
 			},
 		})
 	config.RegisterComponentAttributeMapConverter(
-		movementsensor.SubtypeName,
-		modelname,
+		movementsensor.Subtype,
+		model,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf AttrConfig
 			return config.TransformAttributeMapToStruct(&conf, attributes)

@@ -15,6 +15,7 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/discovery"
 	"go.aegonrobots.com/rdk/grpc"
+	modif "go.aegonrobots.com/rdk/module/modmaninterface"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
@@ -106,6 +107,15 @@ type LocalRobot interface {
 
 	// StopWeb stops the web server, will be a noop if server is not up.
 	StopWeb() error
+
+	// WebAddress returns the address of the web service.
+	WebAddress() (string, error)
+
+	// ModuleAddress returns the address (path) of the unix socket modules use to contact the parent.
+	ModuleAddress() (string, error)
+
+	// ModuleManager returns the module manager the robot is using.
+	ModuleManager() modif.ModuleManager
 }
 
 // A RemoteRobot is a Robot that was created through a connection.

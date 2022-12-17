@@ -12,6 +12,7 @@ import (
 	"go.aegonrobots.com/rdk/components/movementsensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/utils"
 )
 
@@ -49,7 +50,7 @@ func TestNewI2CMovementSensor(t *testing.T) {
 
 	cfig := config.Component{
 		Name:  "movementsensor1",
-		Model: "gps-nmea",
+		Model: resource.NewDefaultModel("gps-nmea"),
 		Type:  movementsensor.SubtypeName,
 	}
 
@@ -64,7 +65,7 @@ func TestNewI2CMovementSensor(t *testing.T) {
 
 	cfig = config.Component{
 		Name:  "movementsensor2",
-		Model: "gps-nmea",
+		Model: resource.NewDefaultModel("gps-nmea"),
 		Type:  movementsensor.SubtypeName,
 		ConvertedAttributes: &AttrConfig{
 			ConnectionType: "I2C",

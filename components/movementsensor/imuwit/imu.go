@@ -23,11 +23,12 @@ import (
 	"go.aegonrobots.com/rdk/components/movementsensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
 	rutils "go.aegonrobots.com/rdk/utils"
 )
 
-const model = "imu-wit"
+var model = resource.NewDefaultModel("imu-wit")
 
 var baudRateList = [...]int{115200, 9600}
 
@@ -71,7 +72,7 @@ func init() {
 		},
 	})
 
-	config.RegisterComponentAttributeMapConverter(movementsensor.SubtypeName, model,
+	config.RegisterComponentAttributeMapConverter(movementsensor.Subtype, model,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var attr AttrConfig
 			return config.TransformAttributeMapToStruct(&attr, attributes)

@@ -17,10 +17,11 @@ import (
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
-const modelname = "softrobotics"
+var modelname = resource.NewDefaultModel("softrobotics")
 
 // AttrConfig is the config for a trossen gripper.
 type AttrConfig struct {
@@ -66,7 +67,7 @@ func init() {
 		},
 	})
 
-	config.RegisterComponentAttributeMapConverter(gripper.SubtypeName, modelname,
+	config.RegisterComponentAttributeMapConverter(gripper.Subtype, modelname,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf AttrConfig
 			return config.TransformAttributeMapToStruct(&conf, attributes)

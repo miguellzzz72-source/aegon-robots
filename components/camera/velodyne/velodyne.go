@@ -20,6 +20,7 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -86,7 +87,7 @@ func (config *AttrConfig) Validate(path string) error {
 	return nil
 }
 
-const modelname = "velodyne"
+var modelname = resource.NewDefaultModel("velodyne")
 
 func init() {
 	registry.RegisterComponent(
@@ -116,7 +117,7 @@ func init() {
 			return New(ctx, logger, port, ttl)
 		}})
 
-	config.RegisterComponentAttributeMapConverter(camera.SubtypeName, modelname,
+	config.RegisterComponentAttributeMapConverter(camera.Subtype, modelname,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf AttrConfig
 			return config.TransformAttributeMapToStruct(&conf, attributes)

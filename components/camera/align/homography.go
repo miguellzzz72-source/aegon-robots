@@ -16,14 +16,17 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
+var homographyModel = resource.NewDefaultModel("align_color_depth_homography")
+
 //nolint:dupl
 func init() {
-	registry.RegisterComponent(camera.Subtype, "align_color_depth_homography",
+	registry.RegisterComponent(camera.Subtype, homographyModel,
 		registry.Component{Constructor: func(ctx context.Context, deps registry.Dependencies,
 			config config.Component, logger golog.Logger,
 		) (interface{}, error) {
@@ -45,7 +48,7 @@ func init() {
 			return newColorDepthHomography(ctx, color, depth, attrs, logger)
 		}})
 
-	config.RegisterComponentAttributeMapConverter(camera.SubtypeName, "align_color_depth_homography",
+	config.RegisterComponentAttributeMapConverter(camera.Subtype, homographyModel,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf homographyAttrs
 			attrs, err := config.TransformAttributeMapToStruct(&conf, attributes)

@@ -19,10 +19,11 @@ import (
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/utils"
 )
 
-const modelname = "yahboom-dofbot"
+var modelname = resource.NewDefaultModel("yahboom-dofbot")
 
 // AttrConfig is the config for a dofbot gripper.
 type AttrConfig struct {
@@ -46,7 +47,7 @@ func init() {
 		},
 	})
 
-	config.RegisterComponentAttributeMapConverter(gripper.SubtypeName, modelname,
+	config.RegisterComponentAttributeMapConverter(gripper.Subtype, modelname,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf AttrConfig
 			return config.TransformAttributeMapToStruct(&conf, attributes)

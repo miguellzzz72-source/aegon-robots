@@ -16,6 +16,7 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/utils"
 )
 
@@ -82,14 +83,14 @@ func (config *servoConfig) Validate(path string) ([]string, error) {
 	return deps, nil
 }
 
-const model = "gpio"
+var model = resource.NewDefaultModel("gpio")
 
 func init() {
 	registry.RegisterComponent(servo.Subtype, model,
 		registry.Component{
 			Constructor: newGPIOServo,
 		})
-	config.RegisterComponentAttributeMapConverter(servo.SubtypeName, model,
+	config.RegisterComponentAttributeMapConverter(servo.Subtype, model,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var attr servoConfig
 			return config.TransformAttributeMapToStruct(&attr, attributes)

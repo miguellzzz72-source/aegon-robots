@@ -19,8 +19,11 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )
+
+var modelname = resource.NewDefaultModel("wheeled")
 
 // Config is how you configure a wheeled base.
 type Config struct {
@@ -71,10 +74,10 @@ func init() {
 		},
 	}
 
-	registry.RegisterComponent(base.Subtype, "wheeled", wheeledBaseComp)
+	registry.RegisterComponent(base.Subtype, modelname, wheeledBaseComp)
 	config.RegisterComponentAttributeMapConverter(
-		base.SubtypeName,
-		"wheeled",
+		base.Subtype,
+		modelname,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf Config
 			return config.TransformAttributeMapToStruct(&conf, attributes)

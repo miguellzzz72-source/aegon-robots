@@ -14,11 +14,10 @@ import (
 	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 )
 
-const (
-	modelname = "ultrasonic"
-)
+var modelname = resource.NewDefaultModel("ultrasonic")
 
 // AttrConfig is used for converting config attributes.
 type AttrConfig struct {
@@ -56,7 +55,7 @@ func init() {
 			return newSensor(ctx, deps, config.Name, config.ConvertedAttributes.(*AttrConfig))
 		}})
 
-	config.RegisterComponentAttributeMapConverter(sensor.SubtypeName, modelname,
+	config.RegisterComponentAttributeMapConverter(sensor.Subtype, modelname,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf AttrConfig
 			return config.TransformAttributeMapToStruct(&conf, attributes)

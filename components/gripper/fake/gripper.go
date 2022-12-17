@@ -3,8 +3,6 @@ package fake
 
 import (
 	"context"
-	// for embedding model file.
-	_ "embed"
 
 	"github.com/edaniels/golog"
 
@@ -13,9 +11,10 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 )
 
-const modelname = "fake"
+var modelname = resource.NewDefaultModel("fake")
 
 // AttrConfig is the config for a trossen gripper.
 type AttrConfig struct{}
@@ -34,7 +33,7 @@ func init() {
 		},
 	})
 
-	config.RegisterComponentAttributeMapConverter(gripper.SubtypeName, modelname,
+	config.RegisterComponentAttributeMapConverter(gripper.Subtype, modelname,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf AttrConfig
 			return config.TransformAttributeMapToStruct(&conf, attributes)

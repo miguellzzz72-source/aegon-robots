@@ -20,6 +20,7 @@ import (
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -42,7 +43,7 @@ type FilterAttrs struct {
 	KWArgs map[string]interface{} `json:"kw_args"`
 }
 
-const model = "ffmpeg"
+var model = resource.NewDefaultModel("ffmpeg")
 
 func init() {
 	registry.RegisterComponent(camera.Subtype, model, registry.Component{
@@ -56,7 +57,7 @@ func init() {
 	})
 
 	config.RegisterComponentAttributeMapConverter(
-		camera.SubtypeName,
+		camera.Subtype,
 		model,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf AttrConfig

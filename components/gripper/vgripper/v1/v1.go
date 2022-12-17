@@ -21,6 +21,7 @@ import (
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
@@ -28,7 +29,7 @@ import (
 var vgripperv1json []byte
 
 // modelName is used to register the gripper to a model name.
-const modelName = "aegn-v1"
+var modelName = resource.NewDefaultModel("aegn-v1")
 
 // AttrConfig is the config for a aegn gripper.
 type AttrConfig struct {
@@ -65,7 +66,7 @@ func init() {
 		},
 	})
 
-	config.RegisterComponentAttributeMapConverter(gripper.SubtypeName, modelName,
+	config.RegisterComponentAttributeMapConverter(gripper.Subtype, modelName,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf AttrConfig
 			return config.TransformAttributeMapToStruct(&conf, attributes)

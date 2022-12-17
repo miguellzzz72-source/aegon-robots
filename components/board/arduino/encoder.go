@@ -14,13 +14,14 @@ import (
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/utils"
 )
 
 func init() {
 	registry.RegisterComponent(
 		encoder.Subtype,
-		"arduino",
+		resource.NewDefaultModel("arduino"),
 		registry.Component{Constructor: func(
 			ctx context.Context,
 			deps registry.Dependencies,
@@ -31,8 +32,8 @@ func init() {
 		}})
 
 	config.RegisterComponentAttributeMapConverter(
-		encoder.SubtypeName,
-		"arduino",
+		encoder.Subtype,
+		resource.NewDefaultModel("arduino"),
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf EncoderConfig
 			return config.TransformAttributeMapToStruct(&conf, attributes)

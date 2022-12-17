@@ -11,12 +11,13 @@ import (
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 func init() {
 	registry.RegisterComponent(
 		base.Subtype,
-		"fake",
+		resource.NewDefaultModel("fake"),
 		registry.Component{
 			Constructor: func(
 				ctx context.Context,

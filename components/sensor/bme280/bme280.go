@@ -18,11 +18,13 @@ import (
 	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
+var modelname = resource.NewDefaultModel("bme280")
+
 const (
-	modelname      = "bme280"
 	defaultI2Caddr = 0x77
 
 	// When mode is set to 0, sensors are off.
@@ -117,7 +119,7 @@ func init() {
 			return newSensor(ctx, deps, config.Name, attr, logger)
 		}})
 
-	config.RegisterComponentAttributeMapConverter(sensor.SubtypeName, modelname,
+	config.RegisterComponentAttributeMapConverter(sensor.Subtype, modelname,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf AttrConfig
 			return config.TransformAttributeMapToStruct(&conf, attributes)

@@ -17,10 +17,11 @@ import (
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
-const modelName = "pca9685"
+var modelName = resource.NewDefaultModel("pca9685")
 
 var (
 	_ = board.Board(&PCA9685{})
@@ -86,7 +87,7 @@ func init() {
 		}})
 
 	config.RegisterComponentAttributeMapConverter(
-		board.SubtypeName,
+		board.Subtype,
 		modelName,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf Config

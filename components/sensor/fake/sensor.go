@@ -11,12 +11,13 @@ import (
 	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 func init() {
 	registry.RegisterComponent(
 		sensor.Subtype,
-		"fake",
+		resource.NewDefaultModel("fake"),
 		registry.Component{Constructor: func(
 			ctx context.Context,
 			deps registry.Dependencies,

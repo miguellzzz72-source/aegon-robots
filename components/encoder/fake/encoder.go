@@ -13,9 +13,10 @@ import (
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 )
 
-const fakeModelName = "fake"
+var fakeModel = resource.NewDefaultModel("fake")
 
 func init() {
 	_encoder := registry.Component{
@@ -32,11 +33,11 @@ func init() {
 			return e, nil
 		},
 	}
-	registry.RegisterComponent(encoder.Subtype, fakeModelName, _encoder)
+	registry.RegisterComponent(encoder.Subtype, fakeModel, _encoder)
 
 	config.RegisterComponentAttributeMapConverter(
-		encoder.SubtypeName,
-		fakeModelName,
+		encoder.Subtype,
+		fakeModel,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var attr AttrConfig
 			return config.TransformAttributeMapToStruct(&attr, attributes)

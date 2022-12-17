@@ -13,9 +13,10 @@ import (
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 )
 
-const singlemodelname = "single"
+var singlemodelname = resource.NewDefaultModel("single")
 
 func init() {
 	registry.RegisterComponent(
@@ -31,7 +32,7 @@ func init() {
 		}})
 
 	config.RegisterComponentAttributeMapConverter(
-		SubtypeName,
+		Subtype,
 		singlemodelname,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf SingleWireConfig

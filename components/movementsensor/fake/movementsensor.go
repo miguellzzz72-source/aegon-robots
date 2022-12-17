@@ -11,10 +11,11 @@ import (
 	"go.aegonrobots.com/rdk/components/movementsensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
 
-const modelname = "fake"
+var modelname = resource.NewDefaultModel("fake")
 
 // AttrConfig is used for converting fake movementsensor attributes.
 type AttrConfig struct {
@@ -34,7 +35,7 @@ func init() {
 			return movementsensor.MovementSensor(&MovementSensor{}), nil
 		}})
 
-	config.RegisterComponentAttributeMapConverter(movementsensor.SubtypeName, modelname,
+	config.RegisterComponentAttributeMapConverter(movementsensor.Subtype, modelname,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var attr AttrConfig
 			return config.TransformAttributeMapToStruct(&attr, attributes)

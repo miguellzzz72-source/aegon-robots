@@ -11,13 +11,14 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/depthadapter"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/utils"
 )
 
-const fileModel = "image_file"
+var fileModel = resource.NewDefaultModel("image_file")
 
 func init() {
 	registry.RegisterComponent(camera.Subtype, fileModel,
@@ -41,7 +42,7 @@ func init() {
 			)
 		}})
 
-	config.RegisterComponentAttributeMapConverter(camera.SubtypeName, fileModel,
+	config.RegisterComponentAttributeMapConverter(camera.Subtype, fileModel,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf fileSourceAttrs
 			attrs, err := config.TransformAttributeMapToStruct(&conf, attributes)

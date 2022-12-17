@@ -15,10 +15,11 @@ import (
 	"go.aegonrobots.com/rdk/components/audioinput"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/utils"
 )
 
-const model = "microphone"
+var model = resource.NewDefaultModel("microphone")
 
 func init() {
 	registry.RegisterComponent(
@@ -37,7 +38,7 @@ func init() {
 			return newMicrophoneSource(attrs, logger)
 		}})
 
-	config.RegisterComponentAttributeMapConverter(audioinput.SubtypeName, model,
+	config.RegisterComponentAttributeMapConverter(audioinput.Subtype, model,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf Attrs
 			attrs, err := config.TransformAttributeMapToStruct(&conf, attributes)

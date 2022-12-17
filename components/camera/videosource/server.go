@@ -20,14 +20,20 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/depthadapter"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/utils"
 )
 
+var (
+	modelSingle = resource.NewDefaultModel("single_stream")
+	modelDual   = resource.NewDefaultModel("dual_stream")
+)
+
 func init() {
-	registry.RegisterComponent(camera.Subtype, "single_stream",
+	registry.RegisterComponent(camera.Subtype, modelSingle,
 		registry.Component{Constructor: func(ctx context.Context, _ registry.Dependencies,
 			config config.Component, logger golog.Logger,
 		) (interface{}, error) {
@@ -38,7 +44,7 @@ func init() {
 			return NewServerSource(ctx, attrs, logger)
 		}})
 
-	config.RegisterComponentAttributeMapConverter(camera.SubtypeName, "single_stream",
+	config.RegisterComponentAttributeMapConverter(camera.Subtype, modelSingle,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf ServerAttrs
 			attrs, err := config.TransformAttributeMapToStruct(&conf, attributes)
@@ -53,7 +59,7 @@ func init() {
 		},
 		&ServerAttrs{})
 
-	registry.RegisterComponent(camera.Subtype, "dual_stream",
+	registry.RegisterComponent(camera.Subtype, modelDual,
 		registry.Component{Constructor: func(ctx context.Context, _ registry.Dependencies,
 			config config.Component, logger golog.Logger,
 		) (interface{}, error) {
@@ -64,7 +70,7 @@ func init() {
 			return newDualServerSource(ctx, attrs)
 		}})
 
-	config.RegisterComponentAttributeMapConverter(camera.SubtypeName, "dual_stream",
+	config.RegisterComponentAttributeMapConverter(camera.Subtype, modelDual,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf dualServerAttrs
 			attrs, err := config.TransformAttributeMapToStruct(&conf, attributes)

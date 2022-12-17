@@ -17,16 +17,19 @@ import (
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/utils"
 )
 
+var model = resource.NewDefaultModel("transform")
+
 func init() {
 	registry.RegisterComponent(
 		camera.Subtype,
-		"transform",
+		model,
 		registry.Component{RobotConstructor: func(
 			ctx context.Context,
 			r robot.Robot,
@@ -45,7 +48,7 @@ func init() {
 			return newTransformPipeline(ctx, source, attrs, r)
 		}})
 
-	config.RegisterComponentAttributeMapConverter(camera.SubtypeName, "transform",
+	config.RegisterComponentAttributeMapConverter(camera.Subtype, model,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf transformConfig
 			attrs, err := config.TransformAttributeMapToStruct(&conf, attributes)

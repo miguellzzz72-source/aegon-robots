@@ -12,6 +12,7 @@ import (
 
 	"go.aegonrobots.com/rdk/components/movementsensor"
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 var (
@@ -43,7 +44,7 @@ func TestNewSerialMovementSensor(t *testing.T) {
 
 	cfig := config.Component{
 		Name:  "movementsensor1",
-		Model: "gps-nmea",
+		Model: resource.NewDefaultModel("gps-nmea"),
 		Type:  movementsensor.SubtypeName,
 		Attributes: config.AttributeMap{
 			"path":            "",
@@ -60,7 +61,7 @@ func TestNewSerialMovementSensor(t *testing.T) {
 
 	cfig = config.Component{
 		Name:  "movementsensor1",
-		Model: "gps-nmea",
+		Model: resource.NewDefaultModel("gps-nmea"),
 		Type:  movementsensor.SubtypeName,
 		ConvertedAttributes: &AttrConfig{
 			ConnectionType: "serial",

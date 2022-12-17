@@ -26,10 +26,11 @@ import (
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
+	"go.aegonrobots.com/rdk/resource"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
-const modelName = "numato"
+var modelName = resource.NewDefaultModel("numato")
 
 var errNoBoard = errors.New("no numato boards found")
 
@@ -58,7 +59,7 @@ func init() {
 			return connect(ctx, conf, logger)
 		}})
 	config.RegisterComponentAttributeMapConverter(
-		board.SubtypeName,
+		board.Subtype,
 		modelName,
 		func(attributes config.AttributeMap) (interface{}, error) {
 			var conf Config
