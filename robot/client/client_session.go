@@ -27,6 +27,7 @@ var exemptFromSession = map[string]bool{
 	"/proto.rpc.webrtc.v1.SignalingService/CallUpdate":               true,
 	"/proto.rpc.webrtc.v1.SignalingService/OptionalWebRTCConfig":     true,
 	"/proto.rpc.v1.AuthService/Authenticate":                         true,
+	"/proto.rpc.v1.ExternalAuthService/AuthenticateTo":               true,
 	"/aegn.robot.v1.RobotService/ResourceNames":                      true,
 	"/aegn.robot.v1.RobotService/ResourceRPCSubtypes":                true,
 	"/aegn.robot.v1.RobotService/StartSession":                       true,
