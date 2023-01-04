@@ -8,6 +8,7 @@ import (
 
 	"github.com/edaniels/golog"
 
+	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
 	"go.aegonrobots.com/rdk/registry"
@@ -36,6 +37,7 @@ func init() {
 type myActualGizmo struct {
 	mu sync.Mutex
 	myArg string
+	generic.Echo
 }
 
 func NewMyGizmo(
