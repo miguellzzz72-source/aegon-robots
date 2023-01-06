@@ -30,6 +30,7 @@ import (
 	"go.aegonrobots.com/rdk/discovery"
 	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/pointcloud"
 	rprotoutils "go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
@@ -37,6 +38,7 @@ import (
 	"go.aegonrobots.com/rdk/robot"
 	framesystemparts "go.aegonrobots.com/rdk/robot/framesystem/parts"
 	"go.aegonrobots.com/rdk/session"
+	"go.aegonrobots.com/rdk/spatialmath"
 	rutils "go.aegonrobots.com/rdk/utils"
 )
 
@@ -800,6 +802,34 @@ func (rc *RobotClient) TransformPose(
 		return nil, err
 	}
 	return referenceframe.ProtobufToPoseInFrame(resp.Pose), nil
+}
+
+// TransformPointCloud will transform the pointcloud to the desired frame in the robot's frame system.
+// Do not move the robot between the generation of the initial pointcloud and the receipt
+// of the transformed pointcloud because that will make the transformations inaccurate.
+// TODO(RSDK-1197): Rather than having to apply a transform to every point using ApplyOffset,
+// implementing the suggested ticket would mean simply adding the transform to a field in the
+// point cloud struct, and then returning the updated struct. Would be super fast.
+func (rc *RobotClient) TransformPointCloud(ctx context.Context, srcpc pointcloud.PointCloud, srcName, dstName string,
+) (pointcloud.PointCloud, error) {
+	if dstName == "" {
+		dstName = referenceframe.World
+	}
+	if srcName == "" {
+		return nil, errors.New("srcName cannot be empty, must provide name of point cloud origin")
+	}
+	// get the offset pose from a TransformPose request
+	sourceFrameZero := referenceframe.NewPoseInFrame(srcName, spatialmath.NewZeroPose())
+	resp, err := rc.client.TransformPose(ctx, &pb.TransformPoseRequest{
+		Destination:            dstName,
+		Source:                 referenceframe.PoseInFrameToProtobuf(sourceFrameZero),
+		SupplementalTransforms: []*commonpb.Transform{},
+	})
+	if err != nil {
+		return nil, err
+	}
+	transformPose := referenceframe.ProtobufToPoseInFrame(resp.Pose).Pose()
+	return pointcloud.ApplyOffset(ctx, srcpc, transformPose, rc.Logger())
 }
 
 // Status takes a list of resource names and returns their corresponding statuses. If no names are passed in, return all statuses.
