@@ -17,6 +17,8 @@ Aegon provides an open source robot architecture that provides robotics function
 * Community Slack: [join](https://join.slack.com/t/aegonrobotics/shared_invite/zt-1f5xf1qk5-TECJc1MIY1MW0d6ZCg~Wnw)
 * Support: https://support.aegn.com
 
+If you have a bug or an idea, please open an issue  in our [JIRA project](https://aegn.atlassian.net/).
+
 ## Building and Using
 
 ### Dependencies
