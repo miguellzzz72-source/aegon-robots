@@ -8,7 +8,7 @@
     "@mdi/js": "^6.9.96",
     "@aegonrobotics/prime": "^0.0.106",
     "@aegonrobotics/rpc": "^0.1.32",
-    "@aegonrobotics/sdk": "^0.0.11",
+    "@aegonrobotics/sdk": "^0.0.13",
     "@vitejs/plugin-vue": "^3.1.2",
     "@vueuse/core": "^9.3.1",
     "eslint-import-resolver-custom-alias": "^1.3.0",
