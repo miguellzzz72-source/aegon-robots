@@ -21,6 +21,7 @@ import (
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	framesystemparts "go.aegonrobots.com/rdk/robot/framesystem/parts"
+	"go.aegonrobots.com/rdk/robot/packages"
 	weboptions "go.aegonrobots.com/rdk/robot/web/options"
 	"go.aegonrobots.com/rdk/session"
 	"go.aegonrobots.com/rdk/utils"
@@ -60,6 +61,9 @@ type Robot interface {
 
 	// SessionManager returns the session manager the robot is using.
 	SessionManager() session.Manager
+
+	// PackageManager returns the package manager the robot is using.
+	PackageManager() packages.Manager
 
 	// Logger returns the logger the robot is using.
 	Logger() golog.Logger

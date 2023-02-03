@@ -37,6 +37,7 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 	framesystemparts "go.aegonrobots.com/rdk/robot/framesystem/parts"
+	"go.aegonrobots.com/rdk/robot/packages"
 	"go.aegonrobots.com/rdk/session"
 	"go.aegonrobots.com/rdk/spatialmath"
 	rutils "go.aegonrobots.com/rdk/utils"
@@ -672,6 +673,11 @@ func (rc *RobotClient) OperationManager() *operation.Manager {
 
 // SessionManager returns nil.
 func (rc *RobotClient) SessionManager() session.Manager {
+	return nil
+}
+
+// PackageManager returns nil.
+func (rc *RobotClient) PackageManager() packages.Manager {
 	return nil
 }
 

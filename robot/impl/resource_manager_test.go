@@ -53,6 +53,7 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 	framesystemparts "go.aegonrobots.com/rdk/robot/framesystem/parts"
+	"go.aegonrobots.com/rdk/robot/packages"
 	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/services/shell"
 	"go.aegonrobots.com/rdk/services/vision"
@@ -1839,6 +1840,10 @@ func (rr *dummyRobot) ModuleManager() modmaninterface.ModuleManager {
 }
 
 func (rr *dummyRobot) SessionManager() session.Manager {
+	panic("change to return nil")
+}
+
+func (rr *dummyRobot) PackageManager() packages.Manager {
 	panic("change to return nil")
 }
 
