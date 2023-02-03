@@ -6,7 +6,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/board"
-	"go.aegonrobots.com/rdk/components/board/commonsysfs"
+	"go.aegonrobots.com/rdk/components/board/genericlinux"
 	"go.aegonrobots.com/rdk/components/servo"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/resource"
@@ -39,10 +39,10 @@ func init() {
 		board.Subtype,
 		ModelName,
 		func(attributes config.AttributeMap) (interface{}, error) {
-			var conf commonsysfs.Config
+			var conf genericlinux.Config
 			return config.TransformAttributeMapToStruct(&conf, attributes)
 		},
-		&commonsysfs.Config{})
+		&genericlinux.Config{})
 
 	config.RegisterComponentAttributeMapConverter(
 		servo.Subtype,

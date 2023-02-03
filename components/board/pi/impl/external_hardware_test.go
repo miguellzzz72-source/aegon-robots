@@ -12,7 +12,7 @@ import (
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/board"
-	"go.aegonrobots.com/rdk/components/board/commonsysfs"
+	"go.aegonrobots.com/rdk/components/board/genericlinux"
 	picommon "go.aegonrobots.com/rdk/components/board/pi/common"
 	"go.aegonrobots.com/rdk/components/encoder"
 	"go.aegonrobots.com/rdk/components/motor"
@@ -31,7 +31,7 @@ func TestPiHardware(t *testing.T) {
 	ctx := context.Background()
 	logger := golog.NewTestLogger(t)
 
-	cfg := commonsysfs.Config{
+	cfg := genericlinux.Config{
 		DigitalInterrupts: []board.DigitalInterruptConfig{
 			{Name: "i1", Pin: "11"},                     // plug physical 12(18) into this (17)
 			{Name: "servo-i", Pin: "22", Type: "servo"}, // bcom-25
