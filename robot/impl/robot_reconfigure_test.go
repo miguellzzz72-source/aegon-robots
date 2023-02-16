@@ -19,6 +19,7 @@ import (
 	"go.aegonrobots.com/utils/testutils"
 
 	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/arm/fake"
 	"go.aegonrobots.com/rdk/components/audioinput"
 	"go.aegonrobots.com/rdk/components/base"
 	"go.aegonrobots.com/rdk/components/board"
@@ -2481,15 +2482,21 @@ func TestRemoteRobotsGold(t *testing.T) {
 	localConfig := &config.Config{
 		Components: []config.Component{
 			{
-				Name:      "arm1",
-				Model:     resource.NewDefaultModel("fake"),
+				Name:  "arm1",
+				Model: resource.NewDefaultModel("fake"),
+				ConvertedAttributes: &fake.AttrConfig{
+					ModelFilePath: "../../components/arm/fake/fake_model.json",
+				},
 				Namespace: resource.ResourceNamespaceRDK,
 				Type:      arm.SubtypeName,
 				DependsOn: []string{"foo:pieceGripper"},
 			},
 			{
-				Name:      "arm2",
-				Model:     resource.NewDefaultModel("fake"),
+				Name:  "arm2",
+				Model: resource.NewDefaultModel("fake"),
+				ConvertedAttributes: &fake.AttrConfig{
+					ModelFilePath: "../../components/arm/fake/fake_model.json",
+				},
 				Namespace: resource.ResourceNamespaceRDK,
 				Type:      arm.SubtypeName,
 				DependsOn: []string{"bar:pieceArm"},
