@@ -7,5 +7,6 @@ import (
 	_ "go.aegonrobots.com/rdk/components/sensor/charge"
 	_ "go.aegonrobots.com/rdk/components/sensor/ds18b20"
 	_ "go.aegonrobots.com/rdk/components/sensor/fake"
+	_ "go.aegonrobots.com/rdk/components/sensor/sht3xd"
 	_ "go.aegonrobots.com/rdk/components/sensor/ultrasonic"
 )
