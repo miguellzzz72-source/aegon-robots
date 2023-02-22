@@ -7,6 +7,7 @@ import (
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/posetracker/v1"
 
+	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
@@ -61,4 +62,15 @@ func (server *subtypeServer) GetPoses(
 	return &pb.GetPosesResponse{
 		BodyPoses: poseInFrameProtoStructs,
 	}, nil
+}
+
+// DoCommand receives arbitrary commands.
+func (server *subtypeServer) DoCommand(ctx context.Context,
+	req *commonpb.DoCommandRequest,
+) (*commonpb.DoCommandResponse, error) {
+	poseTracker, err := server.getPoseTracker(req.GetName())
+	if err != nil {
+		return nil, err
+	}
+	return protoutils.DoFromResourceServer(ctx, poseTracker, req)
 }

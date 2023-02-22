@@ -10,7 +10,6 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -166,5 +165,5 @@ func (c *client) Properties(ctx context.Context, extra map[string]interface{}) (
 }
 
 func (c *client) DoCommand(ctx context.Context, cmd map[string]interface{}) (map[string]interface{}, error) {
-	return generic.DoFromConnection(ctx, c.conn, c.name, cmd)
+	return protoutils.DoFromResourceClient(ctx, c.client, c.name, cmd)
 }

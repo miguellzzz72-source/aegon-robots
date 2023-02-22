@@ -5,9 +5,11 @@ import (
 	"context"
 
 	"github.com/pkg/errors"
+	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/servo/v1"
 
 	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/subtype"
 )
 
@@ -78,4 +80,15 @@ func (server *subtypeServer) IsMoving(ctx context.Context, req *pb.IsMovingReque
 		return nil, err
 	}
 	return &pb.IsMovingResponse{IsMoving: moving}, nil
+}
+
+// DoCommand receives arbitrary commands.
+func (server *subtypeServer) DoCommand(ctx context.Context,
+	req *commonpb.DoCommandRequest,
+) (*commonpb.DoCommandResponse, error) {
+	servo, err := server.getServo(req.GetName())
+	if err != nil {
+		return nil, err
+	}
+	return protoutils.DoFromResourceServer(ctx, servo, req)
 }

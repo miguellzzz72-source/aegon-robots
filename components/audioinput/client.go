@@ -15,7 +15,7 @@ import (
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
-	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/protoutils"
 )
 
 // client is an audio input client.
@@ -169,7 +169,7 @@ func (c *client) MediaProperties(ctx context.Context) (prop.Audio, error) {
 }
 
 func (c *client) DoCommand(ctx context.Context, cmd map[string]interface{}) (map[string]interface{}, error) {
-	return generic.DoFromConnection(ctx, c.conn, c.name, cmd)
+	return protoutils.DoFromResourceClient(ctx, c.client, c.name, cmd)
 }
 
 func (c *client) Close(ctx context.Context) error {

@@ -5,6 +5,7 @@ import (
 	"context"
 
 	"github.com/pkg/errors"
+	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/sensor/v1"
 
 	"go.aegonrobots.com/rdk/protoutils"
@@ -53,4 +54,15 @@ func (s *subtypeServer) GetReadings(
 		return nil, err
 	}
 	return &pb.GetReadingsResponse{Readings: m}, nil
+}
+
+// DoCommand receives arbitrary commands.
+func (s *subtypeServer) DoCommand(ctx context.Context,
+	req *commonpb.DoCommandRequest,
+) (*commonpb.DoCommandResponse, error) {
+	sensorDevice, err := s.getSensor(req.Name)
+	if err != nil {
+		return nil, err
+	}
+	return protoutils.DoFromResourceServer(ctx, sensorDevice, req)
 }
