@@ -39,10 +39,10 @@ import (
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/services/slam"
-	slamConfig "go.aegonrobots.com/rdk/services/slam/internal/config"
 	"go.aegonrobots.com/rdk/spatialmath"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision"
+	slamConfig "go.aegonrobots.com/slam/config"
 	"go.aegonrobots.com/utils"
 )
 
