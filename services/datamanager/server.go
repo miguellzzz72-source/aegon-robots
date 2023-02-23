@@ -4,8 +4,10 @@ package datamanager
 import (
 	"context"
 
+	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/service/datamanager/v1"
 
+	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -42,4 +44,15 @@ func (server *subtypeServer) Sync(ctx context.Context, req *pb.SyncRequest) (*pb
 		return nil, err
 	}
 	return &pb.SyncResponse{}, nil
+}
+
+// DoCommand receives arbitrary commands.
+func (server *subtypeServer) DoCommand(ctx context.Context,
+	req *commonpb.DoCommandRequest,
+) (*commonpb.DoCommandResponse, error) {
+	svc, err := server.service(req.Name)
+	if err != nil {
+		return nil, err
+	}
+	return protoutils.DoFromResourceServer(ctx, svc, req)
 }

@@ -14,6 +14,7 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
@@ -35,6 +36,7 @@ func NewBuiltIn(logger golog.Logger) (shell.Service, error) {
 }
 
 type builtIn struct {
+	generic.Unimplemented
 	logger                  golog.Logger
 	activeBackgroundWorkers sync.WaitGroup
 }

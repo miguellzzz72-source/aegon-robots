@@ -16,6 +16,7 @@ import (
 	"go.uber.org/zap"
 	goutils "go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/protoutils"
@@ -94,6 +95,7 @@ type Config struct {
 
 // builtIn initializes and orchestrates data capture collectors for registered component/methods.
 type builtIn struct {
+	generic.Unimplemented
 	r                           robot.Robot
 	cfg                         *config.Config
 	logger                      golog.Logger

@@ -9,6 +9,7 @@ import (
 	"github.com/golang/geo/r3"
 
 	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/operation"
@@ -39,6 +40,7 @@ func NewBuiltIn(ctx context.Context, r robot.Robot, config config.Service, logge
 }
 
 type builtIn struct {
+	generic.Unimplemented
 	r      robot.Robot
 	logger golog.Logger
 }

@@ -16,6 +16,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/components/movementsensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
@@ -131,6 +132,7 @@ func NewBuiltIn(ctx context.Context, deps registry.Dependencies, config config.S
 }
 
 type builtIn struct {
+	generic.Unimplemented
 	mu    sync.RWMutex
 	store navigation.NavStore
 	mode  navigation.Mode

@@ -31,6 +31,7 @@ import (
 	v1 "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/service/slam/v1"
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
 	pc "go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -287,6 +288,7 @@ func (config *AttrConfig) Validate(path string) ([]string, error) {
 
 // builtIn is the structure of the slam service.
 type builtIn struct {
+	generic.Unimplemented
 	cameraName      string
 	slamLib         slam.LibraryMetadata
 	slamMode        slam.Mode

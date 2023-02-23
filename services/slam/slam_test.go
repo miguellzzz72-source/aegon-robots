@@ -9,6 +9,7 @@ import (
 
 	"go.aegonrobots.com/test"
 
+	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/slam"
@@ -62,10 +63,27 @@ func TestReconfigurable(t *testing.T) {
 	test.That(t, err, test.ShouldBeError, rdkutils.NewUnexpectedTypeError(reconfSvc1, nil))
 }
 
+func TestDoCommand(t *testing.T) {
+	svc := &mock{name: testSvcName1}
+
+	resp, err := svc.DoCommand(context.Background(), generic.TestCommand)
+	test.That(t, err, test.ShouldBeNil)
+	test.That(t, resp, test.ShouldResemble, generic.TestCommand)
+	test.That(t, svc.cmd, test.ShouldResemble, generic.TestCommand)
+}
+
 type mock struct {
 	slam.Service
 	name        string
 	reconfCount int
+	cmd         map[string]interface{}
+}
+
+func (m *mock) DoCommand(_ context.Context,
+	cmd map[string]interface{},
+) (map[string]interface{}, error) {
+	m.cmd = cmd
+	return cmd, nil
 }
 
 func (m *mock) Close(ctx context.Context) error {

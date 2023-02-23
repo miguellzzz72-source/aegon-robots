@@ -8,6 +8,8 @@ import (
 	pb "go.aegonrobots.com/api/service/datamanager/v1"
 	"go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
+
+	rprotoutils "go.aegonrobots.com/rdk/protoutils"
 )
 
 // client implements DataManagerServiceClient.
@@ -40,4 +42,8 @@ func (c *client) Sync(ctx context.Context, extra map[string]interface{}) error {
 		return err
 	}
 	return nil
+}
+
+func (c *client) DoCommand(ctx context.Context, cmd map[string]interface{}) (map[string]interface{}, error) {
+	return rprotoutils.DoFromResourceClient(ctx, c.client, c.name, cmd)
 }
