@@ -18,6 +18,7 @@ import (
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision"
@@ -71,6 +72,7 @@ var (
 // Service describes the functions that are available to the service.
 type Service interface {
 	Position(context.Context, string, map[string]interface{}) (*referenceframe.PoseInFrame, error)
+	GetPosition(context.Context, string) (spatialmath.Pose, string, error)
 	GetMap(
 		context.Context,
 		string,
@@ -142,6 +144,15 @@ func (svc *reconfigurableSlam) Position(
 	svc.mu.RLock()
 	defer svc.mu.RUnlock()
 	return svc.actual.Position(ctx, val, extra)
+}
+
+func (svc *reconfigurableSlam) GetPosition(
+	ctx context.Context,
+	val string,
+) (spatialmath.Pose, string, error) {
+	svc.mu.RLock()
+	defer svc.mu.RUnlock()
+	return svc.actual.GetPosition(ctx, val)
 }
 
 func (svc *reconfigurableSlam) GetMap(ctx context.Context,
