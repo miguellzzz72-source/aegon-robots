@@ -4,11 +4,11 @@ import (
 	"bytes"
 	"context"
 	"image"
-	"image/jpeg"
 	"image/png"
 	"os"
 	"testing"
 
+	libjpeg "github.com/aegon-labs/go-libjpeg/jpeg"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
 
@@ -57,7 +57,7 @@ func TestEncodeImage(t *testing.T) {
 	test.That(t, png.Encode(&buf, img), test.ShouldBeNil)
 
 	var bufJPEG bytes.Buffer
-	test.That(t, jpeg.Encode(&bufJPEG, img, nil), test.ShouldBeNil)
+	test.That(t, libjpeg.Encode(&bufJPEG, img, jpegEncoderOptions), test.ShouldBeNil)
 
 	t.Run("lazy", func(t *testing.T) {
 		// fast
