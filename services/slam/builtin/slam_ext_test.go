@@ -8,7 +8,7 @@ import (
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/services/slam/builtin"
-    slamConfig "go.aegonrobots.com/slam/config"
+	slamConfig "go.aegonrobots.com/slam/config"
 )
 
 func TestConfigValidation(t *testing.T) {
