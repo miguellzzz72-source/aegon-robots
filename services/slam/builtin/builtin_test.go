@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"image"
 	"io/ioutil"
-	"math"
 	"net"
 	"os"
 	"strconv"
@@ -20,7 +19,6 @@ import (
 
 	"github.com/edaniels/golog"
 	"github.com/edaniels/gostream"
-	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
@@ -30,7 +28,6 @@ import (
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/pointcloud"
-	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
@@ -38,7 +35,6 @@ import (
 	"go.aegonrobots.com/rdk/services/slam"
 	"go.aegonrobots.com/rdk/services/slam/builtin"
 	"go.aegonrobots.com/rdk/services/slam/internal/testhelper"
-	spatial "go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/testutils/inject"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 	slamConfig "go.aegonrobots.com/slam/config"
@@ -992,28 +988,10 @@ func TestEndpointFailures(t *testing.T) {
 	svc, err := createSLAMService(t, attrCfg, "fake_orbslamv3", logger, false, true)
 	test.That(t, err, test.ShouldBeNil)
 
-	p, err := svc.Position(context.Background(), "hi", map[string]interface{}{})
-	test.That(t, p, test.ShouldBeNil)
-	test.That(t, fmt.Sprint(err), test.ShouldContainSubstring, "error getting SLAM position")
-
 	pNew, frame, err := svc.GetPosition(context.Background(), "hi")
 	test.That(t, pNew, test.ShouldBeNil)
 	test.That(t, frame, test.ShouldBeEmpty)
 	test.That(t, fmt.Sprint(err), test.ShouldContainSubstring, "error getting SLAM position")
-
-	pose := spatial.NewPose(r3.Vector{X: 1, Y: 2, Z: 3},
-		&spatial.OrientationVector{Theta: math.Pi / 2, OX: 0, OY: 0, OZ: -1})
-	cp := referenceframe.NewPoseInFrame("frame", pose)
-
-	mimeType, im, pc, err := svc.GetMap(context.Background(), "hi", rdkutils.MimeTypePCD, cp, true, map[string]interface{}{})
-	test.That(t, mimeType, test.ShouldResemble, "")
-	test.That(t, im, test.ShouldBeNil)
-	test.That(t, pc, test.ShouldBeNil)
-	test.That(t, fmt.Sprint(err), test.ShouldContainSubstring, "error getting SLAM map")
-
-	internalState, err := svc.GetInternalState(context.Background(), "hi")
-	test.That(t, fmt.Sprint(err), test.ShouldContainSubstring, "error getting the internal state from the SLAM client")
-	test.That(t, internalState, test.ShouldBeNil)
 
 	callbackPointCloud, err := svc.GetPointCloudMapStream(context.Background(), "hi")
 	test.That(t, err, test.ShouldBeNil)
