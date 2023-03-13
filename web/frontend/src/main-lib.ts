@@ -2,7 +2,7 @@ import './index.css';
 import { createApp } from 'vue';
 import RemoteControlCards from './components/remote-control-cards.vue';
 import type { Credentials } from '@aegonrobotics/rpc';
-import type { Client } from '@aegonrobotics/sdk';
+import { Client } from '@aegonrobotics/sdk';
 
 export const createRcApp = (props: {
   host: string;
@@ -12,7 +12,33 @@ export const createRcApp = (props: {
   },
   supportedAuthTypes: string[],
   webrtcEnabled: boolean,
-  client: Client;
+  client?: Client;
 }) => {
+  if (!props.client) {
+    const rtcConfig = {
+      iceServers: [
+        {
+          urls: 'stun:global.stun.twilio.com:3478',
+        },
+      ],
+    };
+
+    if (window.webrtcAdditionalICEServers) {
+      rtcConfig.iceServers = [
+        ...rtcConfig.iceServers,
+        ...window.webrtcAdditionalICEServers,
+      ];
+    }
+
+    const impliedURL = `${location.protocol}//${location.hostname}${location.port ? `:${location.port}` : ''}`;
+
+    props.client = new Client(impliedURL, {
+      enabled: true,
+      host: window.host,
+      signalingAddress: window.webrtcSignalingAddress,
+      rtcConfig,
+    });
+  }
+
   return createApp(RemoteControlCards, props);
 };
