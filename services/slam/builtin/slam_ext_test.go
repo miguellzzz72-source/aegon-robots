@@ -9,12 +9,13 @@ import (
 
 	"go.aegonrobots.com/rdk/services/slam/builtin"
 	slamConfig "go.aegonrobots.com/slam/config"
+	slamTesthelper "go.aegonrobots.com/slam/testhelper"
 )
 
 func TestConfigValidation(t *testing.T) {
 	logger := golog.NewTestLogger(t)
 
-	name1, err := createTempFolderArchitecture()
+	name1, err := slamTesthelper.CreateTempFolderArchitecture(logger)
 	test.That(t, err, test.ShouldBeNil)
 
 	t.Run("valid config with sensor", func(t *testing.T) {
