@@ -8,6 +8,7 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 
+	servicepb "go.aegonrobots.com/api/service/motion/v1"
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
@@ -51,6 +52,7 @@ func (ms *builtIn) Move(
 	componentName resource.Name,
 	destination *referenceframe.PoseInFrame,
 	worldState *referenceframe.WorldState,
+	constraints *servicepb.Constraints,
 	slamName resource.Name,
 	extra map[string]interface{},
 ) (bool, error) {
@@ -95,6 +97,7 @@ func (ms *builtIn) Move(
 		fsInputs,
 		frameSys,
 		worldState,
+		constraints,
 		extra,
 	)
 	if err != nil {
