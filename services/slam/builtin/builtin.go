@@ -37,7 +37,7 @@ import (
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/services/slam"
-	"go.aegonrobots.com/rdk/services/slam/internal/grpchelper"
+	"go.aegonrobots.com/rdk/services/slam/grpchelper"
 	"go.aegonrobots.com/rdk/spatialmath"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision"

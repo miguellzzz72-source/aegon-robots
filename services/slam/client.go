@@ -17,7 +17,7 @@ import (
 	"go.aegonrobots.com/rdk/pointcloud"
 	rprotoutils "go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
-	"go.aegonrobots.com/rdk/services/slam/internal/grpchelper"
+	"go.aegonrobots.com/rdk/services/slam/grpchelper"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision"
