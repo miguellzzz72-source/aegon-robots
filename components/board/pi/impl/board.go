@@ -31,11 +31,13 @@ import (
 	"os"
 	"strconv"
 	"sync"
+	"time"
 
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 	"go.uber.org/multierr"
 	commonpb "go.aegonrobots.com/api/common/v1"
+	pb "go.aegonrobots.com/api/component/board/v1"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/board"
@@ -43,6 +45,7 @@ import (
 	picommon "go.aegonrobots.com/rdk/components/board/pi/common"
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/registry"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )
@@ -551,6 +554,10 @@ func (pi *piPigpio) DigitalInterruptByName(name string) (board.DigitalInterrupt,
 
 func (pi *piPigpio) ModelAttributes() board.ModelAttributes {
 	return board.ModelAttributes{}
+}
+
+func (pi *piPigpio) SetPowerMode(ctx context.Context, mode pb.PowerMode, duration *time.Duration) error {
+	return grpc.UnimplementedError
 }
 
 // Close attempts to close all parts of the board cleanly.

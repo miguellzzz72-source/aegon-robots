@@ -19,12 +19,14 @@ import (
 	goserial "github.com/jacobsa/go-serial/serial"
 	"go.uber.org/multierr"
 	commonpb "go.aegonrobots.com/api/common/v1"
+	pb "go.aegonrobots.com/api/component/board/v1"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/serial"
 
 	"go.aegonrobots.com/rdk/components/board"
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	rdkutils "go.aegonrobots.com/rdk/utils"
@@ -339,6 +341,10 @@ func (b *numatoBoard) Status(ctx context.Context, extra map[string]interface{}) 
 // ModelAttributes returns attributes related to the model of this board.
 func (b *numatoBoard) ModelAttributes() board.ModelAttributes {
 	return board.ModelAttributes{}
+}
+
+func (b *numatoBoard) SetPowerMode(ctx context.Context, mode pb.PowerMode, duration *time.Duration) error {
+	return grpc.UnimplementedError
 }
 
 func (b *numatoBoard) Close() error {

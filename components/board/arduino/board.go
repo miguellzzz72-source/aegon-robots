@@ -8,17 +8,20 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/edaniels/golog"
 	slib "github.com/jacobsa/go-serial/serial"
 	"github.com/pkg/errors"
 	"go.uber.org/multierr"
 	commonpb "go.aegonrobots.com/api/common/v1"
+	pb "go.aegonrobots.com/api/component/board/v1"
 	"go.aegonrobots.com/utils/serial"
 
 	"go.aegonrobots.com/rdk/components/board"
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/utils"
@@ -303,6 +306,10 @@ func (b *arduinoBoard) Status(ctx context.Context, extra map[string]interface{})
 // ModelAttributes returns attributes related to the model of this board.
 func (b *arduinoBoard) ModelAttributes() board.ModelAttributes {
 	return board.ModelAttributes{}
+}
+
+func (b *arduinoBoard) SetPowerMode(ctx context.Context, mode pb.PowerMode, duration *time.Duration) error {
+	return grpc.UnimplementedError
 }
 
 // Close shuts the board down, no methods should be called on the board after this.

@@ -11,11 +11,13 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 	commonpb "go.aegonrobots.com/api/common/v1"
+	pb "go.aegonrobots.com/api/component/board/v1"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/board"
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	rdkutils "go.aegonrobots.com/rdk/utils"
@@ -151,6 +153,13 @@ func (pca *PCA9685) parsePin(pin string) (int, error) {
 // ModelAttributes returns attributes related to the model of this board.
 func (pca *PCA9685) ModelAttributes() board.ModelAttributes {
 	return board.ModelAttributes{}
+}
+
+// SetPowerMode sets the board to the given power mode. If provided,
+// the board will exit the given power mode after the specified
+// duration.
+func (pca *PCA9685) SetPowerMode(ctx context.Context, mode pb.PowerMode, duration *time.Duration) error {
+	return grpc.UnimplementedError
 }
 
 // Status returns the board status which is always empty.

@@ -4,10 +4,12 @@ import (
 	"context"
 	"net"
 	"testing"
+	"time"
 
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 	commonpb "go.aegonrobots.com/api/common/v1"
+	boardpb "go.aegonrobots.com/api/component/board/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
@@ -181,6 +183,14 @@ func TestWorkingClient(t *testing.T) {
 		test.That(t, digital1Val, test.ShouldEqual, 287)
 		test.That(t, actualExtra, test.ShouldResemble, expectedExtra)
 		actualExtra = nil
+
+		// SetPowerMode (currently unimplemented in RDK)
+		injectBoard.SetPowerModeFunc = func(ctx context.Context, mode boardpb.PowerMode, duration *time.Duration) error {
+			return aegngrpc.UnimplementedError
+		}
+		err = client.SetPowerMode(context.Background(), boardpb.PowerMode_POWER_MODE_OFFLINE_DEEP, nil)
+		test.That(t, err, test.ShouldNotBeNil)
+		test.That(t, err, test.ShouldHaveSameTypeAs, aegngrpc.UnimplementedError)
 
 		test.That(t, utils.TryClose(context.Background(), client), test.ShouldBeNil)
 	}
