@@ -42,7 +42,7 @@ func InferSignalingServerAddress(address string) (string, bool, bool) {
 	case strings.HasSuffix(address, ".aegn.cloud"):
 		return "app.aegn.com:443", true, true
 	case strings.HasSuffix(address, ".robot.aegninternal"):
-		return "app.aegninternal:8089", false, true // not secure
+		return "app.aegninternal:8089", true, true
 	case strings.HasSuffix(address, ".aegnstg.cloud"):
 		return "app.aegn.dev:443", true, true
 	}

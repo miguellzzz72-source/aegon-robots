@@ -16,7 +16,7 @@ func TestInferSignalingServerAddress(t *testing.T) {
 		{"unknownDomain", "", false, false},
 		{"xyz.aegn.cloud", "app.aegn.com:443", true, true},
 		{"abc.xyz.aegn.cloud", "app.aegn.com:443", true, true},
-		{"xyz.robot.aegninternal", "app.aegninternal:8089", false, true},
+		{"xyz.robot.aegninternal", "app.aegninternal:8089", true, true},
 		{"xyz.aegnstg.cloud", "app.aegn.dev:443", true, true},
 	}
 
