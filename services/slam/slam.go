@@ -16,6 +16,7 @@ import (
 
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/utils"
@@ -58,6 +59,11 @@ var Subtype = resource.NewSubtype(
 // Named is a helper for getting the named service's typed resource name.
 func Named(name string) resource.Name {
 	return resource.NameFromSubtype(Subtype, name)
+}
+
+// FromRobot is a helper for getting the named SLAM service from the given Robot.
+func FromRobot(r robot.Robot, name string) (Service, error) {
+	return robot.ResourceFromRobot[Service](r, Named(name))
 }
 
 var (
