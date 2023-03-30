@@ -36,8 +36,8 @@ import (
 	"go.aegonrobots.com/rdk/services/slam/internal/testhelper"
 	"go.aegonrobots.com/rdk/testutils/inject"
 	rdkutils "go.aegonrobots.com/rdk/utils"
-	slamConfig "go.aegonrobots.com/slam/config"
-	slamTesthelper "go.aegonrobots.com/slam/testhelper"
+	slamConfig "go.aegonrobots.com/rdk/services/slam/slam_copy/config"
+	slamTesthelper "go.aegonrobots.com/rdk/services/slam/slam_copy/testhelper"
 )
 
 const (

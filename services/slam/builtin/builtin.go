@@ -34,9 +34,9 @@ import (
 	"go.aegonrobots.com/rdk/services/slam/grpchelper"
 	"go.aegonrobots.com/rdk/spatialmath"
 	rdkutils "go.aegonrobots.com/rdk/utils"
-	slamConfig "go.aegonrobots.com/slam/config"
-	"go.aegonrobots.com/slam/dataprocess"
-	slamUtils "go.aegonrobots.com/slam/utils"
+	slamConfig "go.aegonrobots.com/rdk/services/slam/slam_copy/config"
+	"go.aegonrobots.com/rdk/services/slam/slam_copy/dataprocess"
+	slamUtils "go.aegonrobots.com/rdk/services/slam/slam_copy/utils"
 )
 
 var (

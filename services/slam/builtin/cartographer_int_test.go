@@ -18,8 +18,8 @@ import (
 	"go.aegonrobots.com/rdk/services/slam"
 	"go.aegonrobots.com/rdk/services/slam/internal/testhelper"
 	"go.aegonrobots.com/rdk/spatialmath"
-	slamConfig "go.aegonrobots.com/slam/config"
-	slamTesthelper "go.aegonrobots.com/slam/testhelper"
+	slamConfig "go.aegonrobots.com/rdk/services/slam/slam_copy/config"
+	slamTesthelper "go.aegonrobots.com/rdk/services/slam/slam_copy/testhelper"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 )
