@@ -21,6 +21,7 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/discovery"
 	"go.aegonrobots.com/rdk/module/modmanager"
+	modmanageroptions "go.aegonrobots.com/rdk/module/modmanager/options"
 	modif "go.aegonrobots.com/rdk/module/modmaninterface"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/pointcloud"
@@ -507,12 +508,11 @@ func newWithResources(
 		return nil, err
 	}
 
-	modMgr, err := modmanager.NewManager(r)
+	modMgr, err := modmanager.NewManager(r, modmanageroptions.Options{UntrustedEnv: r.manager.opts.untrustedEnv})
 	if err != nil {
 		return nil, err
 	}
 	r.modules = modMgr
-
 	for _, mod := range cfg.Modules {
 		err := r.modules.Add(ctx, mod)
 		if err != nil {
