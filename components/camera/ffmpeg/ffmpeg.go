@@ -4,6 +4,7 @@ package ffmpeg
 import (
 	"context"
 	"image"
+	"image/jpeg"
 	"io"
 	"os/exec"
 	"sync"
@@ -20,7 +21,6 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -145,7 +145,7 @@ func NewFFMPEGCamera(ctx context.Context, attrs *AttrConfig, logger golog.Logger
 			if cancelableCtx.Err() != nil {
 				return
 			}
-			img, err := rimage.DecodeJPEG(in)
+			img, err := jpeg.Decode(in)
 			if err != nil {
 				continue
 			}
