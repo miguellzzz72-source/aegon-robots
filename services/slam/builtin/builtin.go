@@ -32,11 +32,11 @@ import (
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/services/slam"
 	"go.aegonrobots.com/rdk/services/slam/grpchelper"
-	"go.aegonrobots.com/rdk/spatialmath"
-	rdkutils "go.aegonrobots.com/rdk/utils"
 	slamConfig "go.aegonrobots.com/rdk/services/slam/slam_copy/config"
 	"go.aegonrobots.com/rdk/services/slam/slam_copy/dataprocess"
 	slamUtils "go.aegonrobots.com/rdk/services/slam/slam_copy/utils"
+	"go.aegonrobots.com/rdk/spatialmath"
+	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
 var (
@@ -170,8 +170,6 @@ type builtIn struct {
 	port       string
 	dataRateMs int
 	mapRateSec int
-
-	dev bool
 
 	cancelFunc              func()
 	logger                  golog.Logger
@@ -353,7 +351,6 @@ func NewBuiltIn(ctx context.Context, deps registry.Dependencies, config config.S
 		useLiveData:           useLiveData,
 		deleteProcessedData:   deleteProcessedData,
 		port:                  port,
-		dev:                   svcConfig.Dev,
 		dataRateMs:            dataRateMsec,
 		mapRateSec:            mapRateSec,
 		cancelFunc:            cancelFunc,
