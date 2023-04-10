@@ -26,7 +26,6 @@ import (
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
-	"go.aegonrobots.com/rdk/testutils/inject"
 	"go.aegonrobots.com/rdk/utils"
 )
 
@@ -344,8 +343,7 @@ func TestArmReconnection(t *testing.T) {
 		},
 	}
 
-	injectRobot := &inject.Robot{}
-	arm, err := URArmConnect(parentCtx, injectRobot, cfg, logger)
+	arm, err := URArmConnect(parentCtx, cfg, logger)
 
 	test.That(t, err, test.ShouldBeNil)
 	ua, ok := arm.(*URArm)
