@@ -4,8 +4,6 @@ script:
  - rm -rf $TARGET_APPDIR | true
  - mkdir -p "$TARGET_APPDIR/usr/bin"
  - cp ../../../bin/Linux-aarch64/server "$TARGET_APPDIR/usr/bin/aegn-server"
- - mkdir -p "$TARGET_APPDIR/usr/share/icons/aegn/256x256/apps/"
- - cp ./aegn-server.png "$TARGET_APPDIR/usr/share/icons/aegn/256x256/apps/aegn-server.png"
  - mkdir -p "$TARGET_APPDIR/aix.d/"
  - cp ./install ./postupdate "$TARGET_APPDIR/aix.d/"
  - chmod 755 "$TARGET_APPDIR/aix.d/install" "$TARGET_APPDIR/aix.d/postupdate"

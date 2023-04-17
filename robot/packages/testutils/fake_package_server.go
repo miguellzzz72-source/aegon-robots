@@ -21,11 +21,11 @@ import (
 	pb "go.aegonrobots.com/api/app/packages/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/artifact"
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.aegonrobots.com/rdk/config"
-	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
 var errPackageMissng = errors.New("package missing")
@@ -69,7 +69,7 @@ func NewFakePackageServer(ctx context.Context, logger golog.Logger) (*FakePackag
 		return nil, err
 	}
 
-	testPackagePath := rdkutils.ResolveFile("robot/packages/testutils/example.tar.gz")
+	testPackagePath := artifact.MustPath("robot/packages/example.tar.gz")
 	checksumForTestPackage, err := checksumFile(testPackagePath)
 	if err != nil {
 		return nil, err
