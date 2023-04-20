@@ -6,27 +6,26 @@ import (
 
 	"github.com/edaniels/golog"
 
-	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/components/servo"
-	"go.aegonrobots.com/rdk/config"
-	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 )
 
 func init() {
-	registry.RegisterComponent(servo.Subtype, resource.NewDefaultModel("fake"), registry.Component{
-		Constructor: func(ctx context.Context, _ registry.Dependencies, config config.Component, logger golog.Logger) (interface{}, error) {
-			var s servo.LocalServo = &Servo{Name: config.Name}
-			return s, nil
+	resource.RegisterComponent(servo.Subtype, resource.NewDefaultModel("fake"), resource.Registration[servo.Servo, resource.NoNativeConfig]{
+		Constructor: func(ctx context.Context, _ resource.Dependencies, conf resource.Config, logger golog.Logger) (servo.Servo, error) {
+			return &Servo{
+				Named: conf.ResourceName().AsNamed(),
+			}, nil
 		},
 	})
 }
 
 // A Servo allows setting and reading a single angle.
 type Servo struct {
-	Name  string
 	angle uint32
-	generic.Echo
+	resource.Named
+	resource.TriviallyReconfigurable
+	resource.TriviallyCloseable
 }
 
 // Move sets the given angle.

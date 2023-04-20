@@ -11,6 +11,7 @@ import (
 
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot/framesystem"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/testutils/inject"
@@ -21,7 +22,7 @@ func TestEmptyConfigFrameService(t *testing.T) {
 	logger := golog.NewTestLogger(t)
 	injectRobot := &inject.Robot{}
 	cfg := config.Config{
-		Components: []config.Component{},
+		Components: []resource.Config{},
 	}
 	injectRobot.ConfigFunc = func(ctx context.Context) (*config.Config, error) {
 		return &cfg, nil

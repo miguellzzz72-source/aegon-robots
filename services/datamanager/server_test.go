@@ -10,40 +10,33 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/protoutils"
 
-	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/datamanager"
-	"go.aegonrobots.com/rdk/subtype"
+	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
-func newServer(resourceMap map[resource.Name]interface{}) (pb.DataManagerServiceServer, error) {
-	dmSvc, err := subtype.New(resourceMap)
+func newServer(resourceMap map[resource.Name]datamanager.Service) (pb.DataManagerServiceServer, error) {
+	coll, err := resource.NewSubtypeCollection(datamanager.Subtype, resourceMap)
 	if err != nil {
 		return nil, err
 	}
-	return datamanager.NewServer(dmSvc), nil
+	return datamanager.NewRPCServiceServer(coll).(pb.DataManagerServiceServer), nil
 }
 
 func TestServerSync(t *testing.T) {
 	var extraOptions map[string]interface{}
 
 	tests := map[string]struct {
-		resourceMap   map[resource.Name]interface{}
+		resourceMap   map[resource.Name]datamanager.Service
 		expectedError error
 	}{
 		"missing datamanager": {
-			resourceMap:   map[resource.Name]interface{}{},
+			resourceMap:   map[resource.Name]datamanager.Service{},
 			expectedError: errors.New("resource \"rdk:service:data_manager/DataManager1\" not found"),
 		},
-		"not datamanager": {
-			resourceMap: map[resource.Name]interface{}{
-				datamanager.Named(testDataManagerServiceName): "not datamanager",
-			},
-			expectedError: datamanager.NewUnimplementedInterfaceError("string"),
-		},
 		"returns error": {
-			resourceMap: map[resource.Name]interface{}{
+			resourceMap: map[resource.Name]datamanager.Service{
 				datamanager.Named(testDataManagerServiceName): &inject.DataManagerService{
 					SyncFunc: func(ctx context.Context, extra map[string]interface{}) error {
 						return errors.New("fake sync error")
@@ -53,7 +46,7 @@ func TestServerSync(t *testing.T) {
 			expectedError: errors.New("fake sync error"),
 		},
 		"returns response": {
-			resourceMap: map[resource.Name]interface{}{
+			resourceMap: map[resource.Name]datamanager.Service{
 				datamanager.Named(testDataManagerServiceName): &inject.DataManagerService{
 					SyncFunc: func(ctx context.Context, extra map[string]interface{}) error {
 						extraOptions = extra
@@ -87,15 +80,15 @@ func TestServerSync(t *testing.T) {
 }
 
 func TestServerDoCommand(t *testing.T) {
-	resourceMap := map[resource.Name]interface{}{
+	resourceMap := map[resource.Name]datamanager.Service{
 		datamanager.Named(testDataManagerServiceName): &inject.DataManagerService{
-			DoCommandFunc: generic.EchoFunc,
+			DoCommandFunc: testutils.EchoFunc,
 		},
 	}
 	server, err := newServer(resourceMap)
 	test.That(t, err, test.ShouldBeNil)
 
-	cmd, err := protoutils.StructToStructPb(generic.TestCommand)
+	cmd, err := protoutils.StructToStructPb(testutils.TestCommand)
 	test.That(t, err, test.ShouldBeNil)
 	doCommandRequest := &commonpb.DoCommandRequest{
 		Name:    testDataManagerServiceName,

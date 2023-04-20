@@ -9,6 +9,8 @@ import (
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/slam"
 	"go.aegonrobots.com/rdk/services/slam/fake"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
@@ -40,7 +42,8 @@ func TestWrapWithKinematics(t *testing.T) {
 		{spatialmath.GeometryType("bad"), false},
 	}
 
-	deps, err := testCfg.Validate("path")
+	testCfg := newTestCfg()
+	deps, err := testCfg.Validate("path", resource.ResourceTypeComponent)
 	test.That(t, err, test.ShouldBeNil)
 	motorDeps := fakeMotorDependencies(t, deps)
 	kinematicCfg := testCfg
@@ -54,7 +57,7 @@ func TestWrapWithKinematics(t *testing.T) {
 			kinematicCfg.Frame = frame
 			basic, err := CreateWheeledBase(ctx, motorDeps, kinematicCfg, logger)
 			test.That(t, err, test.ShouldBeNil)
-			wb, err := basic.(*wheeledBase).WrapWithKinematics(ctx, fake.NewSLAM("", logger))
+			wb, err := basic.(*wheeledBase).WrapWithKinematics(ctx, fake.NewSLAM(slam.Named("foo"), logger))
 			test.That(t, err == nil, test.ShouldEqual, tc.success)
 			if err != nil {
 				return

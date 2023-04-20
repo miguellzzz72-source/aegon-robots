@@ -9,34 +9,33 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/protoutils"
 
-	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/shell"
-	"go.aegonrobots.com/rdk/subtype"
+	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
-func newServer(sMap map[resource.Name]interface{}) (pb.ShellServiceServer, error) {
-	sSvc, err := subtype.New(sMap)
+func newServer(sMap map[resource.Name]shell.Service) (pb.ShellServiceServer, error) {
+	coll, err := resource.NewSubtypeCollection(shell.Subtype, sMap)
 	if err != nil {
 		return nil, err
 	}
-	return shell.NewServer(sSvc), nil
+	return shell.NewRPCServiceServer(coll).(pb.ShellServiceServer), nil
 }
 
 func TestServerDoCommand(t *testing.T) {
-	resourceMap := map[resource.Name]interface{}{
-		shell.Named(testSvcName1): &inject.ShellService{
-			DoCommandFunc: generic.EchoFunc,
+	resourceMap := map[resource.Name]shell.Service{
+		testSvcName1: &inject.ShellService{
+			DoCommandFunc: testutils.EchoFunc,
 		},
 	}
 	server, err := newServer(resourceMap)
 	test.That(t, err, test.ShouldBeNil)
 
-	cmd, err := protoutils.StructToStructPb(generic.TestCommand)
+	cmd, err := protoutils.StructToStructPb(testutils.TestCommand)
 	test.That(t, err, test.ShouldBeNil)
 	doCommandRequest := &commonpb.DoCommandRequest{
-		Name:    testSvcName1,
+		Name:    testSvcName1.ShortName(),
 		Command: cmd,
 	}
 	doCommandResponse, err := server.DoCommand(context.Background(), doCommandRequest)

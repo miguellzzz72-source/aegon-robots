@@ -6,7 +6,6 @@ import (
 	"os"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
 	"go.aegonrobots.com/utils/testutils"
@@ -23,7 +22,6 @@ func init() {
 	if err != nil {
 		panic(err)
 	}
-	golog.Global().Debugf("out dir: %q", outDir)
 }
 
 func TestPC1(t *testing.T) {

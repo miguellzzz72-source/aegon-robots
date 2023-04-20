@@ -11,38 +11,51 @@ import (
 
 	servicepb "go.aegonrobots.com/api/service/motion/v1"
 	"go.aegonrobots.com/rdk/components/arm"
-	"go.aegonrobots.com/rdk/components/generic"
-	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/referenceframe"
-	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/robot/framesystem"
 	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func init() {
-	registry.RegisterService(motion.Subtype, resource.DefaultServiceModel, registry.Service{
-		RobotConstructor: func(ctx context.Context, r robot.Robot, c config.Service, logger golog.Logger) (interface{}, error) {
-			return NewBuiltIn(ctx, r, c, logger)
-		},
-	})
-	resource.AddDefaultService(motion.Named(resource.DefaultServiceName))
+	resource.RegisterDefaultService(
+		motion.Subtype,
+		resource.DefaultServiceModel,
+		resource.Registration[motion.Service, resource.NoNativeConfig]{
+			DeprecatedRobotConstructor: func(
+				ctx context.Context,
+				r any,
+				conf resource.Config,
+				logger golog.Logger,
+			) (motion.Service, error) {
+				actualR, err := utils.AssertType[robot.Robot](r)
+				if err != nil {
+					return nil, err
+				}
+				return NewBuiltIn(ctx, actualR, conf, logger)
+			},
+		})
 }
 
 // NewBuiltIn returns a new move and grab service for the given robot.
-func NewBuiltIn(ctx context.Context, r robot.Robot, config config.Service, logger golog.Logger) (motion.Service, error) {
+func NewBuiltIn(ctx context.Context, r robot.Robot, conf resource.Config, logger golog.Logger) (motion.Service, error) {
 	return &builtIn{
+		Named:  conf.ResourceName().AsNamed(),
 		r:      r,
 		logger: logger,
 	}, nil
 }
 
 type builtIn struct {
-	generic.Unimplemented
+	resource.Named
+	// TODO(RSDK-2693): This should support reconfiguration and not use the robot constructor
+	resource.TriviallyReconfigurable
+	resource.TriviallyCloseable
 	r      robot.Robot
 	logger golog.Logger
 }

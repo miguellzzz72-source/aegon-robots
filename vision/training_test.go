@@ -6,7 +6,6 @@ import (
 	"time"
 
 	"go.aegonrobots.com/test"
-	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/artifact"
 )
 
@@ -20,7 +19,7 @@ func TestTraining1(t *testing.T) {
 		return
 	}
 	defer func() {
-		test.That(t, utils.TryClose(context.Background(), store), test.ShouldBeNil)
+		test.That(t, store.Close(context.Background()), test.ShouldBeNil)
 	}()
 	err = store.reset(ctx)
 	if err != nil {

@@ -5,11 +5,6 @@ package picommon
 import (
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/utils"
-
-	"go.aegonrobots.com/rdk/components/board"
-	"go.aegonrobots.com/rdk/components/board/genericlinux"
-	"go.aegonrobots.com/rdk/components/servo"
-	"go.aegonrobots.com/rdk/config"
 )
 
 // ServoConfig is the config for a pi servo.
@@ -36,24 +31,4 @@ func (config *ServoConfig) Validate(path string) ([]string, error) {
 	}
 	deps = append(deps, config.BoardName)
 	return deps, nil
-}
-
-func init() {
-	config.RegisterComponentAttributeMapConverter(
-		board.Subtype,
-		ModelName,
-		func(attributes config.AttributeMap) (interface{}, error) {
-			var conf genericlinux.Config
-			return config.TransformAttributeMapToStruct(&conf, attributes)
-		},
-		&genericlinux.Config{})
-
-	config.RegisterComponentAttributeMapConverter(
-		servo.Subtype,
-		ModelName,
-		func(attributes config.AttributeMap) (interface{}, error) {
-			var conf ServoConfig
-			return config.TransformAttributeMapToStruct(&conf, attributes)
-		},
-		&ServoConfig{})
 }

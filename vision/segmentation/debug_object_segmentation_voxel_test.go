@@ -9,11 +9,11 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/rdk/config"
 	pc "go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision/segmentation"
 )
 
@@ -54,7 +54,7 @@ func (h *gripperVoxelSegmentTestHelper) Process(
 	}
 
 	// Do voxel segmentation
-	voxObjConfig := config.AttributeMap{
+	voxObjConfig := utils.AttributeMap{
 		"voxel_size":            5.0,
 		"lambda":                1.0,
 		"min_points_in_plane":   15000,

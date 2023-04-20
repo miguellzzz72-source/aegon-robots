@@ -7,9 +7,6 @@ import (
 	"github.com/edaniels/golog"
 	"go.opencensus.io/trace"
 
-	"go.aegonrobots.com/rdk/components/generic"
-	"go.aegonrobots.com/rdk/config"
-	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/slam"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -20,35 +17,38 @@ var model = resource.NewDefaultModel("fake")
 const datasetDirectory = "slam/example_cartographer_outputs/aegn-office-02-22-1"
 
 func init() {
-	registry.RegisterService(
+	resource.RegisterService(
 		slam.Subtype,
 		model,
-		registry.Service{
+		resource.Registration[slam.Service, resource.NoNativeConfig]{
 			Constructor: func(
 				ctx context.Context,
-				_ registry.Dependencies,
-				config config.Service,
+				_ resource.Dependencies,
+				conf resource.Config,
 				logger golog.Logger,
-			) (interface{}, error) {
-				return NewSLAM(config.Name, logger), nil
+			) (slam.Service, error) {
+				return NewSLAM(conf.ResourceName(), logger), nil
 			},
 		},
 	)
 }
 
-var _ = slam.Service(&SLAM{})
-
 // SLAM is a fake slam that returns generic data.
 type SLAM struct {
-	generic.Echo
-	Name      string
+	resource.Named
+	resource.TriviallyReconfigurable
+	resource.TriviallyCloseable
 	dataCount int
 	logger    golog.Logger
 }
 
 // NewSLAM is a constructor for a fake slam service.
-func NewSLAM(name string, logger golog.Logger) *SLAM {
-	return &SLAM{Name: name, logger: logger, dataCount: -1}
+func NewSLAM(name resource.Name, logger golog.Logger) *SLAM {
+	return &SLAM{
+		Named:     name.AsNamed(),
+		logger:    logger,
+		dataCount: -1,
+	}
 }
 
 func (slamSvc *SLAM) getCount() int {

@@ -10,51 +10,43 @@ import (
 	"go.aegonrobots.com/test"
 	vprotoutils "go.aegonrobots.com/utils/protoutils"
 
-	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/components/gripper"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/spatialmath"
-	"go.aegonrobots.com/rdk/subtype"
+	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
-func newServer(omMap map[resource.Name]interface{}) (pb.MotionServiceServer, error) {
-	omSvc, err := subtype.New(omMap)
+func newServer(resources map[resource.Name]motion.Service) (pb.MotionServiceServer, error) {
+	coll, err := resource.NewSubtypeCollection(motion.Subtype, resources)
 	if err != nil {
 		return nil, err
 	}
-	return motion.NewServer(omSvc), nil
+	return motion.NewRPCServiceServer(coll).(pb.MotionServiceServer), nil
 }
 
 func TestServerMove(t *testing.T) {
 	grabRequest := &pb.MoveRequest{
-		Name:          testMotionServiceName,
+		Name:          testMotionServiceName.ShortName(),
 		ComponentName: protoutils.ResourceNameToProto(gripper.Named("fake")),
 		Destination:   referenceframe.PoseInFrameToProtobuf(referenceframe.NewPoseInFrame("", spatialmath.NewZeroPose())),
 	}
 
-	omMap := map[resource.Name]interface{}{}
-	server, err := newServer(omMap)
+	resources := map[resource.Name]motion.Service{}
+	server, err := newServer(resources)
 	test.That(t, err, test.ShouldBeNil)
 	_, err = server.Move(context.Background(), grabRequest)
 	test.That(t, err, test.ShouldBeError, errors.New("resource \"rdk:service:motion/motion1\" not found"))
 
-	// set up the robot with something that is not an motion service
-	omMap = map[resource.Name]interface{}{motion.Named(testMotionServiceName): "not motion"}
-	server, err = newServer(omMap)
-	test.That(t, err, test.ShouldBeNil)
-	_, err = server.Move(context.Background(), grabRequest)
-	test.That(t, err, test.ShouldBeError, motion.NewUnimplementedInterfaceError("string"))
-
 	// error
 	injectMS := &inject.MotionService{}
-	omMap = map[resource.Name]interface{}{
-		motion.Named(testMotionServiceName): injectMS,
+	resources = map[resource.Name]motion.Service{
+		testMotionServiceName: injectMS,
 	}
-	server, err = newServer(omMap)
+	server, err = newServer(resources)
 	test.That(t, err, test.ShouldBeNil)
 	passedErr := errors.New("fake move error")
 	injectMS.MoveFunc = func(
@@ -89,17 +81,17 @@ func TestServerMove(t *testing.T) {
 
 	// Multiple Servies names Valid
 	injectMS = &inject.MotionService{}
-	omMap = map[resource.Name]interface{}{
-		motion.Named(testMotionServiceName):  injectMS,
-		motion.Named(testMotionServiceName2): injectMS,
+	resources = map[resource.Name]motion.Service{
+		testMotionServiceName:  injectMS,
+		testMotionServiceName2: injectMS,
 	}
-	server, _ = newServer(omMap)
+	server, _ = newServer(resources)
 	injectMS.MoveFunc = successfulMoveFunc
 	resp, err = server.Move(context.Background(), grabRequest)
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, resp.GetSuccess(), test.ShouldBeTrue)
 	grabRequest2 := &pb.MoveRequest{
-		Name:          testMotionServiceName2,
+		Name:          testMotionServiceName2.ShortName(),
 		ComponentName: protoutils.ResourceNameToProto(gripper.Named("fake")),
 		Destination:   referenceframe.PoseInFrameToProtobuf(referenceframe.NewPoseInFrame("", spatialmath.NewZeroPose())),
 	}
@@ -109,18 +101,18 @@ func TestServerMove(t *testing.T) {
 }
 
 func TestServerDoCommand(t *testing.T) {
-	resourceMap := map[resource.Name]interface{}{
-		motion.Named(testMotionServiceName): &inject.MotionService{
-			DoCommandFunc: generic.EchoFunc,
+	resourceMap := map[resource.Name]motion.Service{
+		testMotionServiceName: &inject.MotionService{
+			DoCommandFunc: testutils.EchoFunc,
 		},
 	}
 	server, err := newServer(resourceMap)
 	test.That(t, err, test.ShouldBeNil)
 
-	cmd, err := vprotoutils.StructToStructPb(generic.TestCommand)
+	cmd, err := vprotoutils.StructToStructPb(testutils.TestCommand)
 	test.That(t, err, test.ShouldBeNil)
 	doCommandRequest := &commonpb.DoCommandRequest{
-		Name:    testMotionServiceName,
+		Name:    testMotionServiceName.ShortName(),
 		Command: cmd,
 	}
 	doCommandResponse, err := server.DoCommand(context.Background(), doCommandRequest)

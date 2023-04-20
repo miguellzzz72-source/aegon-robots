@@ -11,17 +11,18 @@ import (
 	commonpb "go.aegonrobots.com/api/common/v1"
 	boardpb "go.aegonrobots.com/api/component/board/v1"
 	"go.aegonrobots.com/test"
-	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/board"
-	"go.aegonrobots.com/rdk/components/generic"
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
-	"go.aegonrobots.com/rdk/registry"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/subtype"
 	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
+)
+
+var (
+	testBoardName    = "board1"
+	missingBoardName = "board2"
 )
 
 func setupService(t *testing.T, injectBoard *inject.Board) (net.Listener, func()) {
@@ -32,12 +33,12 @@ func setupService(t *testing.T, injectBoard *inject.Board) (net.Listener, func()
 	rpcServer, err := rpc.NewServer(logger, rpc.WithUnauthenticated())
 	test.That(t, err, test.ShouldBeNil)
 
-	boardSvc, err := subtype.New(map[resource.Name]interface{}{board.Named(testBoardName): injectBoard})
+	boardSvc, err := resource.NewSubtypeCollection(board.Subtype, map[resource.Name]board.Board{board.Named(testBoardName): injectBoard})
 	test.That(t, err, test.ShouldBeNil)
-	resourceSubtype := registry.ResourceSubtypeLookup(board.Subtype)
-	resourceSubtype.RegisterRPCService(context.Background(), rpcServer, boardSvc)
-
-	generic.RegisterService(rpcServer, boardSvc)
+	resourceSubtype, ok, err := resource.LookupSubtypeRegistration[board.Board](board.Subtype)
+	test.That(t, err, test.ShouldBeNil)
+	test.That(t, ok, test.ShouldBeTrue)
+	test.That(t, resourceSubtype.RegisterRPCService(context.Background(), rpcServer, boardSvc), test.ShouldBeNil)
 
 	go rpcServer.Serve(listener)
 	return listener, func() { rpcServer.Stop() }
@@ -73,11 +74,11 @@ func TestWorkingClient(t *testing.T) {
 		var actualExtra map[string]interface{}
 
 		// DoCommand
-		injectBoard.DoFunc = generic.EchoFunc
-		resp, err := client.DoCommand(context.Background(), generic.TestCommand)
+		injectBoard.DoFunc = testutils.EchoFunc
+		resp, err := client.DoCommand(context.Background(), testutils.TestCommand)
 		test.That(t, err, test.ShouldBeNil)
-		test.That(t, resp["command"], test.ShouldEqual, generic.TestCommand["command"])
-		test.That(t, resp["data"], test.ShouldEqual, generic.TestCommand["data"])
+		test.That(t, resp["command"], test.ShouldEqual, testutils.TestCommand["command"])
+		test.That(t, resp["data"], test.ShouldEqual, testutils.TestCommand["data"])
 
 		// Status
 		injectStatus := &commonpb.BoardStatus{}
@@ -192,14 +193,14 @@ func TestWorkingClient(t *testing.T) {
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err, test.ShouldHaveSameTypeAs, aegngrpc.UnimplementedError)
 
-		test.That(t, utils.TryClose(context.Background(), client), test.ShouldBeNil)
+		test.That(t, client.Close(context.Background()), test.ShouldBeNil)
 	}
 
 	t.Run("New client from connection", func(t *testing.T) {
 		ctx := context.Background()
 		conn, err := aegngrpc.Dial(ctx, listener.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
-		client := board.NewClientFromConn(ctx, conn, testBoardName, logger)
+		client := board.NewClientFromConn(ctx, conn, board.Named(testBoardName), logger)
 		test.That(t, err, test.ShouldBeNil)
 
 		testWorkingClient(t, client)
@@ -229,7 +230,7 @@ func TestClientWithStatus(t *testing.T) {
 
 	conn, err := aegngrpc.Dial(context.Background(), listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
-	client := board.NewClientFromConn(context.Background(), conn, testBoardName, logger)
+	client := board.NewClientFromConn(context.Background(), conn, board.Named(testBoardName), logger)
 
 	test.That(t, injectBoard.StatusCap()[1:], test.ShouldResemble, []interface{}{})
 
@@ -245,7 +246,7 @@ func TestClientWithStatus(t *testing.T) {
 	respI2Cs := client.I2CNames()
 	test.That(t, respI2Cs, test.ShouldResemble, []string{})
 
-	err = utils.TryClose(context.Background(), client)
+	err = client.Close(context.Background())
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, conn.Close(), test.ShouldBeNil)
 }
@@ -263,54 +264,29 @@ func TestClientWithoutStatus(t *testing.T) {
 	rpcServer, err := rpc.NewServer(logger, rpc.WithUnauthenticated())
 	test.That(t, err, test.ShouldBeNil)
 
-	boardSvc, err := subtype.New(map[resource.Name]interface{}{board.Named(testBoardName): injectBoard})
+	boardSvc, err := resource.NewSubtypeCollection(board.Subtype, map[resource.Name]board.Board{board.Named(testBoardName): injectBoard})
 	test.That(t, err, test.ShouldBeNil)
-	resourceSubtype := registry.ResourceSubtypeLookup(board.Subtype)
-	resourceSubtype.RegisterRPCService(context.Background(), rpcServer, boardSvc)
+	resourceSubtype, ok, err := resource.LookupSubtypeRegistration[board.Board](board.Subtype)
+	test.That(t, err, test.ShouldBeNil)
+	test.That(t, ok, test.ShouldBeTrue)
+	test.That(t, resourceSubtype.RegisterRPCService(context.Background(), rpcServer, boardSvc), test.ShouldBeNil)
 
 	go rpcServer.Serve(listener1)
 	defer rpcServer.Stop()
 
 	conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
-	rClient := resourceSubtype.RPCClient(context.Background(), conn, testBoardName, logger)
-	client, ok := rClient.(board.Board)
-	test.That(t, ok, test.ShouldBeTrue)
+	rClient, err := resourceSubtype.RPCClient(context.Background(), conn, board.Named(testBoardName), logger)
+	test.That(t, err, test.ShouldBeNil)
 
 	test.That(t, injectBoard.StatusCap()[1:], test.ShouldResemble, []interface{}{})
 
-	test.That(t, client.AnalogReaderNames(), test.ShouldResemble, []string{})
-	test.That(t, client.DigitalInterruptNames(), test.ShouldResemble, []string{})
-	test.That(t, client.SPINames(), test.ShouldResemble, []string{})
-	test.That(t, client.I2CNames(), test.ShouldResemble, []string{})
+	test.That(t, rClient.AnalogReaderNames(), test.ShouldResemble, []string{})
+	test.That(t, rClient.DigitalInterruptNames(), test.ShouldResemble, []string{})
+	test.That(t, rClient.SPINames(), test.ShouldResemble, []string{})
+	test.That(t, rClient.I2CNames(), test.ShouldResemble, []string{})
 
-	err = utils.TryClose(context.Background(), client)
+	err = rClient.Close(context.Background())
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, conn.Close(), test.ShouldBeNil)
-}
-
-func TestClientDialerOption(t *testing.T) {
-	logger := golog.NewTestLogger(t)
-	injectBoard := &inject.Board{}
-
-	listener, cleanup := setupService(t, injectBoard)
-	defer cleanup()
-
-	td := &testutils.TrackingDialer{Dialer: rpc.NewCachedDialer()}
-	ctx := rpc.ContextWithDialer(context.Background(), td)
-	conn1, err := aegngrpc.Dial(ctx, listener.Addr().String(), logger)
-	test.That(t, err, test.ShouldBeNil)
-	client1 := board.NewClientFromConn(ctx, conn1, testBoardName, logger)
-	test.That(t, td.NewConnections, test.ShouldEqual, 3)
-	conn2, err := aegngrpc.Dial(ctx, listener.Addr().String(), logger)
-	test.That(t, err, test.ShouldBeNil)
-	client2 := board.NewClientFromConn(ctx, conn2, testBoardName, logger)
-	test.That(t, td.NewConnections, test.ShouldEqual, 3)
-
-	err = utils.TryClose(context.Background(), client1)
-	test.That(t, err, test.ShouldBeNil)
-	err = utils.TryClose(context.Background(), client2)
-	test.That(t, err, test.ShouldBeNil)
-	test.That(t, conn1.Close(), test.ShouldBeNil)
-	test.That(t, conn2.Close(), test.ShouldBeNil)
 }

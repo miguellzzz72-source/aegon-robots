@@ -8,9 +8,9 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
 
-	"go.aegonrobots.com/rdk/config"
 	pc "go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision/segmentation"
 )
 
@@ -52,7 +52,7 @@ func TestVoxelSegmentMeans(t *testing.T) {
 
 	// Do voxel segmentation
 	expectedLabel := "test_label"
-	voxObjConfig := config.AttributeMap{
+	voxObjConfig := utils.AttributeMap{
 		"voxel_size":            1.0,
 		"lambda":                0.1,
 		"min_points_in_plane":   100,
