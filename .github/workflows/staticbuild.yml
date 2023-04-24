@@ -90,7 +90,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     strategy:
       matrix:
-        arch: [[x64, qemu-host], [arm64, qemu-host]]
+        arch: [[x64, qemu-host], [arm64, qemu-host], [arm64, pi4]]
     needs: static
     runs-on: ${{ matrix.arch }}
     timeout-minutes: 15
@@ -109,7 +109,7 @@ jobs:
         export TEST_DIR=`mktemp -d -t test-aegn-server-XXXXXX`
         cd $TEST_DIR
 
-        curl -o aegn-server http://packages.aegn.com/apps/aegn-server/testing/static/${{ needs.static.outputs.date }}/${{ github.sha }}/aegn-server-latest-`uname -m`
+        curl -o aegn-server https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/testing/static/${{ needs.static.outputs.date }}/${{ github.sha }}/aegn-server-latest-`uname -m`
         chmod 755 aegn-server
 
         export RAND_PORT=$((30000 + $RANDOM))

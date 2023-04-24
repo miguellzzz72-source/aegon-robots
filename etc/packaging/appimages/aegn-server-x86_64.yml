@@ -47,4 +47,4 @@ AppDir:
         AIX_TARGET: usr/bin/aegn-server
 AppImage:
   arch: x86_64
-  update-information: zsync|http://packages.aegn.com/apps/aegn-server/aegn-server-${BUILD_CHANNEL}-x86_64.AppImage.zsync
+  update-information: zsync|https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/aegn-server-${BUILD_CHANNEL}-x86_64.AppImage.zsync
