@@ -8,6 +8,7 @@ import (
 
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/utils"
@@ -17,6 +18,7 @@ import (
 
 // DetectionSegmenterConfig are the optional parameters to turn a detector into a segmenter.
 type DetectionSegmenterConfig struct {
+	resource.TriviallyValidateConfig
 	DetectorName     string  `json:"detector_name"`
 	ConfidenceThresh float64 `json:"confidence_threshold_pct"`
 	MeanK            int     `json:"mean_k"`

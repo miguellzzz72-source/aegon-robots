@@ -9,12 +9,14 @@ import (
 
 	"go.aegonrobots.com/rdk/components/camera"
 	pc "go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision"
 )
 
 // RadiusClusteringConfig specifies the necessary parameters for 3D object finding.
 type RadiusClusteringConfig struct {
+	resource.TriviallyValidateConfig
 	MinPtsInPlane      int     `json:"min_points_in_plane"`
 	MinPtsInSegment    int     `json:"min_points_in_segment"`
 	ClusteringRadiusMm float64 `json:"clustering_radius_mm"`

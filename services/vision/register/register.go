@@ -3,5 +3,8 @@ package register
 
 import (
 	// for vision models.
-	_ "go.aegonrobots.com/rdk/services/vision/builtin"
+	_ "go.aegonrobots.com/rdk/services/vision/colordetector"
+	_ "go.aegonrobots.com/rdk/services/vision/detectionstosegments"
+	_ "go.aegonrobots.com/rdk/services/vision/mlvision"
+	_ "go.aegonrobots.com/rdk/services/vision/radiusclustering"
 )
