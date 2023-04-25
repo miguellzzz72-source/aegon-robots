@@ -24,4 +24,4 @@ static-release: server-static
 	rm -rf etc/packaging/static/deploy/
 	mkdir -p etc/packaging/static/deploy/
 	cp $(BIN_OUTPUT_PATH)/aegn-server etc/packaging/static/deploy/aegn-server-${BUILD_CHANNEL}-$(shell uname -m)
-	cd etc/packaging/appimages && ./package_release.sh
+	cd etc/packaging/static && ./package_release.sh
