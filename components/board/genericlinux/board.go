@@ -28,7 +28,6 @@ import (
 	"go.aegonrobots.com/rdk/components/board"
 	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/utils"
 )
 
 // RegisterBoard registers a sysfs based board of the given model.
