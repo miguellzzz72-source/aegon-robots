@@ -52,6 +52,7 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/robot/client"
+	"go.aegonrobots.com/rdk/robot/framesystem"
 	framesystemparts "go.aegonrobots.com/rdk/robot/framesystem/parts"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
 	"go.aegonrobots.com/rdk/robot/packages"
@@ -2174,14 +2175,16 @@ func TestCheckMaxInstanceValid(t *testing.T) {
 	cfg := &config.Config{
 		Services: []resource.Config{
 			{
-				Name:  "fake1",
-				Model: resource.DefaultServiceModel,
-				API:   motion.API,
+				Name:      "fake1",
+				Model:     resource.DefaultServiceModel,
+				API:       motion.API,
+				DependsOn: []string{framesystem.InternalServiceName.String()},
 			},
 			{
-				Name:  "fake2",
-				Model: resource.DefaultServiceModel,
-				API:   motion.API,
+				Name:      "fake2",
+				Model:     resource.DefaultServiceModel,
+				API:       motion.API,
+				DependsOn: []string{framesystem.InternalServiceName.String()},
 			},
 		},
 		Components: []resource.Config{

@@ -12,7 +12,6 @@ import (
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/components/gripper"
-	"go.aegonrobots.com/rdk/resource"
 
 	// register.
 	commonpb "go.aegonrobots.com/api/common/v1"
@@ -22,7 +21,6 @@ import (
 	framesystemparts "go.aegonrobots.com/rdk/robot/framesystem/parts"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
 	"go.aegonrobots.com/rdk/services/motion"
-	"go.aegonrobots.com/rdk/services/motion/builtin"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
 
@@ -34,7 +32,7 @@ func setupMotionServiceFromConfig(t *testing.T, configFilename string) (motion.S
 	test.That(t, err, test.ShouldBeNil)
 	myRobot, err := robotimpl.New(ctx, cfg, logger)
 	test.That(t, err, test.ShouldBeNil)
-	svc, err := builtin.NewBuiltIn(ctx, myRobot, resource.Config{}, logger)
+	svc, err := motion.FromRobot(myRobot, "builtin")
 	test.That(t, err, test.ShouldBeNil)
 	return svc, func() {
 		myRobot.Close(context.Background())

@@ -15,6 +15,7 @@ import (
 	"go.aegonrobots.com/rdk/module/modmanager"
 	"go.aegonrobots.com/rdk/module/modmaninterface"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/framesystem"
 	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -198,6 +199,7 @@ func TestModularResources(t *testing.T) {
 			API:                 motion.API,
 			Model:               resource.DefaultServiceModel,
 			ConvertedAttributes: &fake.Config{},
+			DependsOn:           []string{framesystem.InternalServiceName.String()},
 		}
 		_, err = cfg3.Validate("test", resource.APITypeServiceName)
 		test.That(t, err, test.ShouldBeNil)
