@@ -10,6 +10,7 @@ import (
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/base"
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/components/gripper"
 
@@ -21,6 +22,8 @@ import (
 	framesystemparts "go.aegonrobots.com/rdk/robot/framesystem/parts"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
 	"go.aegonrobots.com/rdk/services/motion"
+	_ "go.aegonrobots.com/rdk/services/register"
+	"go.aegonrobots.com/rdk/services/slam"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
 
@@ -218,6 +221,20 @@ func TestMoveSingleComponent(t *testing.T) {
 		_, err = ms.MoveSingleComponent(context.Background(), arm.Named("pieceArm"), grabPose, worldState, map[string]interface{}{})
 		test.That(t, err, test.ShouldBeNil)
 	})
+}
+
+func TestMoveOnMap(t *testing.T) {
+	ms, closeFn := setupMotionServiceFromConfig(t, "../data/wheeled_base.json")
+	defer closeFn()
+	success, err := ms.MoveOnMap(
+		context.Background(),
+		base.Named("test_base"),
+		spatialmath.NewPoseFromPoint(r3.Vector{Y: 10}),
+		slam.Named("test_slam"),
+		nil,
+	)
+	test.That(t, err, test.ShouldBeNil)
+	test.That(t, success, test.ShouldBeTrue)
 }
 
 func TestMultiplePieces(t *testing.T) {
