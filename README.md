@@ -44,6 +44,8 @@ Multiple SDKs are available for writing client applications that interface with 
 
 * Go: Provided by this repository [here](https://github.com/aegonrobotics/rdk/tree/main/robot/client). Documentation can be found [here](https://pkg.go.dev/go.aegonrobots.com/rdk/robot/client)
 * Python: [Docs](https://python.aegn.dev), [Repository](https://github.com/aegonrobotics/aegn-python-sdk)
+* Typescript: [Docs](https://ts.aegn.dev/), [Repository](https://github.com/aegonrobotics/aegn-typescript-sdk/)
+* C++: [Docs](https://cpp.aegn.dev/), [Repository](https://github.com/aegonrobotics/aegn-cpp-sdk/)
 * Rust: [Repository](https://github.com/aegonrobotics/aegn-rust-sdk)
 
 ## Development
