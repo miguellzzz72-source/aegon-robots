@@ -30,7 +30,7 @@ import (
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
-	framesystemparts "go.aegonrobots.com/rdk/robot/framesystem/parts"
+	"go.aegonrobots.com/rdk/robot/framesystem"
 	"go.aegonrobots.com/rdk/robot/server"
 	"go.aegonrobots.com/rdk/session"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -319,10 +319,8 @@ func TestServerFrameSystemConfig(t *testing.T) {
 			},
 		}
 
-		injectRobot.FrameSystemConfigFunc = func(
-			ctx context.Context, additionalTransforms []*referenceframe.LinkInFrame,
-		) (framesystemparts.Parts, error) {
-			return framesystemparts.Parts(fsConfigs), nil
+		injectRobot.FrameSystemConfigFunc = func(ctx context.Context) (*framesystem.Config, error) {
+			return &framesystem.Config{Parts: fsConfigs}, nil
 		}
 		server := server.New(injectRobot)
 		req := &pb.FrameSystemConfigRequest{}
@@ -376,9 +374,7 @@ func TestServerFrameSystemConfig(t *testing.T) {
 
 	t.Run("test failing config function", func(t *testing.T) {
 		expectedErr := errors.New("failed to retrieve config")
-		injectRobot.FrameSystemConfigFunc = func(
-			ctx context.Context, additionalTransforms []*referenceframe.LinkInFrame,
-		) (framesystemparts.Parts, error) {
+		injectRobot.FrameSystemConfigFunc = func(ctx context.Context) (*framesystem.Config, error) {
 			return nil, expectedErr
 		}
 		req := &pb.FrameSystemConfigRequest{}

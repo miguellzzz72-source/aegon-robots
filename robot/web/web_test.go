@@ -37,10 +37,9 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	gizmopb "go.aegonrobots.com/rdk/examples/customresources/apis/proto/api/component/gizmo/v1"
 	rgrpc "go.aegonrobots.com/rdk/grpc"
-	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
-	framesystemparts "go.aegonrobots.com/rdk/robot/framesystem/parts"
+	"go.aegonrobots.com/rdk/robot/framesystem"
 	"go.aegonrobots.com/rdk/robot/web"
 	weboptions "go.aegonrobots.com/rdk/robot/web/options"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -802,8 +801,8 @@ func setupRobotCtx(t *testing.T) (context.Context, robot.Robot) {
 		return injectArm, nil
 	}
 	injectRobot.LoggerFunc = func() golog.Logger { return golog.NewTestLogger(t) }
-	injectRobot.FrameSystemConfigFunc = func(ctx context.Context, at []*referenceframe.LinkInFrame) (framesystemparts.Parts, error) {
-		return nil, nil
+	injectRobot.FrameSystemConfigFunc = func(ctx context.Context) (*framesystem.Config, error) {
+		return &framesystem.Config{}, nil
 	}
 
 	return context.Background(), injectRobot
