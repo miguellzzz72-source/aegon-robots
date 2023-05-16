@@ -14,12 +14,10 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 	v1 "go.aegonrobots.com/api/app/datasync/v1"
-	"go.aegonrobots.com/rdk/internal/cloud"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/datamanager/datacapture"
 	"go.aegonrobots.com/rdk/services/datamanager/datasync"
 	"go.aegonrobots.com/test"
-	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/grpc"
 )
 
@@ -715,21 +713,6 @@ func getTestSyncerConstructorMock(client mockDataSyncServiceClient) datasync.Man
 	return func(identity string, _ v1.DataSyncServiceClient, logger golog.Logger) (datasync.Manager, error) {
 		return datasync.NewManager(identity, client, logger)
 	}
-}
-
-var _ = cloud.ConnectionService(&noopCloudConnectionService{})
-
-type noopCloudConnectionService struct {
-	resource.Named
-	resource.AlwaysRebuild
-}
-
-func (noop *noopCloudConnectionService) AcquireConnection(ctx context.Context) (string, rpc.ClientConn, error) {
-	return "hello", nil, nil
-}
-
-func (noop *noopCloudConnectionService) Close(ctx context.Context) error {
-	return nil
 }
 
 func waitUntilNoFiles(dir string) {

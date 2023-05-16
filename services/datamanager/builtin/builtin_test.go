@@ -19,6 +19,7 @@ import (
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/internal/cloud"
+	cloudinject "go.aegonrobots.com/rdk/internal/testutils/inject"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/services/datamanager"
@@ -33,7 +34,7 @@ func getInjectedRobot() *inject.Robot {
 	r := &inject.Robot{}
 	rs := map[resource.Name]resource.Resource{}
 
-	rs[cloud.InternalServiceName] = &noopCloudConnectionService{
+	rs[cloud.InternalServiceName] = &cloudinject.CloudConnectionService{
 		Named: cloud.InternalServiceName.AsNamed(),
 	}
 
