@@ -38,6 +38,7 @@ import (
 	"go.aegonrobots.com/rdk/robot/packages"
 	"go.aegonrobots.com/rdk/session"
 	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils/contextutils"
 )
 
 var (
@@ -278,6 +279,7 @@ func New(ctx context.Context, address string, logger golog.Logger, opts ...Robot
 	// interceptors are applied in order from first to last
 	rc.dialOptions = append(
 		rc.dialOptions,
+		rpc.WithUnaryClientInterceptor(contextutils.ContextWithMetadataUnaryClientInterceptor),
 		// error handling
 		rpc.WithUnaryClientInterceptor(rc.handleUnaryDisconnect),
 		rpc.WithStreamClientInterceptor(rc.handleStreamDisconnect),

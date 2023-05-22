@@ -14,6 +14,8 @@ import (
 	datapb "go.aegonrobots.com/api/app/data/v1"
 	goutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.aegonrobots.com/rdk/components/camera"
@@ -21,6 +23,7 @@ import (
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/utils/contextutils"
 )
 
 // Model is the model of a replay camera.
@@ -146,8 +149,28 @@ func (replay *pcdCamera) NextPointCloud(ctx context.Context) (pointcloud.PointCl
 		return nil, errEndOfDataset
 	}
 
+	// If the caller is communicating with the replay camera over gRPC, set the timestamps on
+	// the gRPC header.
+	md := resp.GetData()[0].GetMetadata()
+	if stream := grpc.ServerTransportStreamFromContext(ctx); stream != nil {
+		var grpcMetadata metadata.MD = make(map[string][]string)
+
+		timeReq := md.GetTimeRequested()
+		if timeReq != nil {
+			grpcMetadata.Set(contextutils.TimeRequestedMetadataKey, timeReq.AsTime().Format(time.RFC3339Nano))
+		}
+		timeRec := md.GetTimeReceived()
+		if timeRec != nil {
+			grpcMetadata.Set(contextutils.TimeReceivedMetadataKey, timeRec.AsTime().Format(time.RFC3339Nano))
+		}
+
+		if err := grpc.SetHeader(ctx, grpcMetadata); err != nil {
+			return nil, err
+		}
+	}
+
 	replay.lastData = resp.GetLast()
-	data := resp.Data[0].GetBinary()
+	data := resp.GetData()[0].GetBinary()
 
 	r, err := gzip.NewReader(bytes.NewBuffer(data))
 	if err != nil {
