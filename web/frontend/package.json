@@ -1,6 +1,6 @@
 {
   "name": "@aegonrobotics/remote-control",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "license": "Apache-2.0",
   "type": "module",
   "files": [
@@ -24,7 +24,7 @@
   },
   "dependencies": {},
   "devDependencies": {
-    "@aegonrobotics/prime": "0.2.0",
+    "@aegonrobotics/prime": "0.2.4",
     "@improbable-eng/grpc-web": "0.15.0",
     "@aegonrobotics/rpc": "0.1.36",
     "@aegonrobotics/sdk": "0.0.56",
