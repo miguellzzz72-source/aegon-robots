@@ -7,19 +7,12 @@ import (
 	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
-	"go.aegonrobots.com/rdk/components/motor/fake"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestLimoBaseConstructor(t *testing.T) {
 	ctx := context.Background()
 	logger := golog.NewTestLogger(t)
-
-	fakeRobot := &inject.Robot{}
-	fakeRobot.ResourceByNameFunc = func(name resource.Name) (resource.Resource, error) {
-		return &fake.Motor{}, nil
-	}
 
 	c := make(chan []uint8, 100)
 
