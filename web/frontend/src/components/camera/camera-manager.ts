@@ -1,4 +1,4 @@
-import { CameraClient, ServiceError, StreamClient, type Client } from '@aegonrobotics/sdk';
+import { CameraClient, type ServiceError, StreamClient, type Client } from '@aegonrobotics/sdk';
 import { displayError } from '../../lib/error';
 
 export class CameraManager {
