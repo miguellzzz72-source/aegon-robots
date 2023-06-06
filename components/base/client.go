@@ -10,6 +10,7 @@ import (
 	pb "go.aegonrobots.com/api/component/base/v1"
 	"go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
+	"google.golang.org/protobuf/types/known/structpb"
 
 	rprotoutils "go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
@@ -132,4 +133,18 @@ func (c *client) IsMoving(ctx context.Context) (bool, error) {
 		return false, err
 	}
 	return resp.IsMoving, nil
+}
+
+func (c *client) Properties(ctx context.Context, extra map[string]interface{}) (Properties, error) {
+	ext, err := structpb.NewStruct(extra)
+	if err != nil {
+		return Properties{}, err
+	}
+
+	req := &pb.GetPropertiesRequest{Name: c.name, Extra: ext}
+	resp, err := c.client.GetProperties(ctx, req)
+	if err != nil {
+		return Properties{}, err
+	}
+	return ProtoFeaturesToProperties(resp), nil
 }
