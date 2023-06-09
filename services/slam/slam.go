@@ -3,6 +3,7 @@
 package slam
 
 import (
+	"bytes"
 	"context"
 	"io"
 
@@ -10,6 +11,8 @@ import (
 	"go.opencensus.io/trace"
 	pb "go.aegonrobots.com/api/service/slam/v1"
 
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -86,4 +89,21 @@ func GetInternalStateFull(ctx context.Context, slamSvc Service) ([]byte, error) 
 		return nil, err
 	}
 	return HelperConcatenateChunksToFull(callback)
+}
+
+// GetLimits returns the bounds of the slam map as a list of referenceframe.Limits.
+func GetLimits(ctx context.Context, svc Service) ([]referenceframe.Limit, error) {
+	data, err := GetPointCloudMapFull(ctx, svc)
+	if err != nil {
+		return nil, err
+	}
+	dims, err := pointcloud.GetPCDMetaData(bytes.NewReader(data))
+	if err != nil {
+		return nil, err
+	}
+
+	return []referenceframe.Limit{
+		{Min: dims.MinX, Max: dims.MaxX},
+		{Min: dims.MinY, Max: dims.MaxY},
+	}, nil
 }

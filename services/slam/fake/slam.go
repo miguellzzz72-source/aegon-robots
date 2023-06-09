@@ -2,11 +2,14 @@
 package fake
 
 import (
+	"bytes"
 	"context"
 
 	"github.com/edaniels/golog"
 	"go.opencensus.io/trace"
 
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/slam"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -86,4 +89,21 @@ func (slamSvc *SLAM) GetInternalState(ctx context.Context) (func() ([]byte, erro
 // with it at a time.
 func (slamSvc *SLAM) incrementDataCount() {
 	slamSvc.dataCount = ((slamSvc.dataCount + 1) % maxDataCount)
+}
+
+// GetLimits returns the bounds of the slam map as a list of referenceframe.Limits.
+func (slamSvc *SLAM) GetLimits(ctx context.Context) ([]referenceframe.Limit, error) {
+	data, err := slam.GetPointCloudMapFull(ctx, slamSvc)
+	if err != nil {
+		return nil, err
+	}
+	dims, err := pointcloud.GetPCDMetaData(bytes.NewReader(data))
+	if err != nil {
+		return nil, err
+	}
+
+	return []referenceframe.Limit{
+		{Min: dims.MinX, Max: dims.MaxX},
+		{Min: dims.MinY, Max: dims.MaxY},
+	}, nil
 }
