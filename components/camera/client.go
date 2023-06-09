@@ -8,7 +8,7 @@ import (
 	"sync"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/gostream"
+	"github.com/aegonrobotics/gostream"
 	"go.opencensus.io/trace"
 	pb "go.aegonrobots.com/api/component/camera/v1"
 	goutils "go.aegonrobots.com/utils"

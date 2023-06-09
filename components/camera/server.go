@@ -5,7 +5,7 @@ import (
 	"context"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/gostream"
+	"github.com/aegonrobotics/gostream"
 	"go.opencensus.io/trace"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/camera/v1"

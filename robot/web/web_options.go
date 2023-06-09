@@ -1,6 +1,6 @@
 package web
 
-import "github.com/edaniels/gostream"
+import "github.com/aegonrobotics/gostream"
 
 // options configures a web service.
 type options struct {

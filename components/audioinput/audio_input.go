@@ -5,8 +5,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/edaniels/gostream"
 	"github.com/pion/mediadevices/pkg/prop"
+	"github.com/aegonrobotics/gostream"
 	pb "go.aegonrobots.com/api/component/audioinput/v1"
 
 	"go.aegonrobots.com/rdk/resource"

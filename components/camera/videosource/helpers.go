@@ -9,8 +9,8 @@ import (
 	"strings"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/gostream"
 	"github.com/pkg/errors"
+	"github.com/aegonrobotics/gostream"
 	aegnutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/rimage"

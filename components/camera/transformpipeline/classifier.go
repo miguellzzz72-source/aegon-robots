@@ -4,8 +4,8 @@ import (
 	"context"
 	"image"
 
-	"github.com/edaniels/gostream"
 	"github.com/pkg/errors"
+	"github.com/aegonrobotics/gostream"
 	"go.opencensus.io/trace"
 
 	"go.aegonrobots.com/rdk/components/camera"

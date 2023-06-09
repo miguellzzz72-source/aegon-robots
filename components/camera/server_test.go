@@ -9,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/edaniels/gostream"
+	"github.com/aegonrobotics/gostream"
 	pb "go.aegonrobots.com/api/component/camera/v1"
 	"go.aegonrobots.com/test"
 

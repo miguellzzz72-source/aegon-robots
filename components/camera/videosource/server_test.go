@@ -11,7 +11,7 @@ import (
 	"testing"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/gostream"
+	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
 

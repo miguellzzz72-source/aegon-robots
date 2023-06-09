@@ -16,12 +16,12 @@ import (
 	"time"
 
 	"github.com/edaniels/golog"
-	"github.com/edaniels/gostream"
 	"github.com/golang/geo/r3"
 	"github.com/google/uuid"
 	"github.com/jhump/protoreflect/grpcreflect"
 	"github.com/mitchellh/mapstructure"
 	"github.com/pkg/errors"
+	"github.com/aegonrobotics/gostream"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	armpb "go.aegonrobots.com/api/component/arm/v1"
 	basepb "go.aegonrobots.com/api/component/base/v1"

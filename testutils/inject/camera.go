@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"github.com/edaniels/gostream"
 	"github.com/pkg/errors"
+	"github.com/aegonrobotics/gostream"
 
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/pointcloud"

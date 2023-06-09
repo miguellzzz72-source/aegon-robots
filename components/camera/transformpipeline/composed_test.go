@@ -6,7 +6,7 @@ import (
 	"image/color"
 	"testing"
 
-	"github.com/edaniels/gostream"
+	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/camera"

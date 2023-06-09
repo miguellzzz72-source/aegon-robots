@@ -6,9 +6,9 @@ import (
 	"image"
 	"sync"
 
-	"github.com/edaniels/gostream"
 	"github.com/pion/mediadevices/pkg/prop"
 	"github.com/pkg/errors"
+	"github.com/aegonrobotics/gostream"
 	"go.opencensus.io/trace"
 	"go.uber.org/multierr"
 	pb "go.aegonrobots.com/api/component/camera/v1"

@@ -5,8 +5,8 @@ import (
 	"image"
 	"testing"
 
-	"github.com/edaniels/gostream"
 	"github.com/pkg/errors"
+	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
 
