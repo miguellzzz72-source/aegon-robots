@@ -6,7 +6,7 @@
     commonApi,
     type ServiceError,
   } from '@aegonrobotics/sdk';
-  import { toast } from '@/lib/toast';
+  import { notify } from '@aegonrobotics/prime';
   import { resourceNameToString } from '@/lib/resource';
   import { rcLogConditionally } from '@/lib/log';
   import Collapse from '../collapse.svelte';
@@ -52,7 +52,7 @@
         response: sensorsApi.GetReadingsResponse | null
       ) => {
         if (error) {
-          toast.error(error.message);
+          notify.danger(error.message);
           return;
         }
 
