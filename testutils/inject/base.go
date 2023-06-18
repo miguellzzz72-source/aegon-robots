@@ -7,6 +7,7 @@ import (
 
 	"go.aegonrobots.com/rdk/components/base"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // Base is an injected base.
@@ -22,6 +23,7 @@ type Base struct {
 	SetPowerFunc     func(ctx context.Context, linear, angular r3.Vector, extra map[string]interface{}) error
 	SetVelocityFunc  func(ctx context.Context, linear, angular r3.Vector, extra map[string]interface{}) error
 	PropertiesFunc   func(ctx context.Context, extra map[string]interface{}) (base.Properties, error)
+	GeometriesFunc   func(ctx context.Context) ([]spatialmath.Geometry, error)
 }
 
 // NewBase returns a new injected base.
@@ -107,4 +109,12 @@ func (b *Base) Properties(ctx context.Context, extra map[string]interface{}) (ba
 		return b.Base.Properties(ctx, extra)
 	}
 	return b.PropertiesFunc(ctx, extra)
+}
+
+// Geometries returns the base's geometries.
+func (b *Base) Geometries(ctx context.Context) ([]spatialmath.Geometry, error) {
+	if b.DoFunc == nil {
+		return b.Base.Geometries(ctx)
+	}
+	return b.GeometriesFunc(ctx)
 }

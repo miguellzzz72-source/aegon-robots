@@ -9,8 +9,8 @@ import (
 	"github.com/edaniels/golog"
 	geo "github.com/kellydunn/golang-geo"
 	"go.aegonrobots.com/rdk/components/base"
-	_ "go.aegonrobots.com/rdk/components/base/fake"
 	fakebase "go.aegonrobots.com/rdk/components/base/fake"
+	"go.aegonrobots.com/rdk/components/base/kinematicbase"
 	_ "go.aegonrobots.com/rdk/components/movementsensor/fake"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -105,7 +105,7 @@ func TestStartWaypoint(t *testing.T) {
 
 	localizer, err := motion.NewLocalizer(ctx, fakeslam.NewSLAM(slam.Named("foo"), logger))
 
-	kinematicBase, err := fakeBase.(base.KinematicWrappable).WrapWithKinematics(ctx, localizer, limits)
+	kinematicBase, err := kinematicbase.WrapWithDifferentialDriveKinematics(ctx, fakeBase, localizer, limits)
 	test.That(t, err, test.ShouldBeNil)
 
 	injectMovementSensor := inject.NewMovementSensor("test_movement")
