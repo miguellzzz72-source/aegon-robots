@@ -15,6 +15,7 @@ import (
 	"go.aegonrobots.com/rdk/components/movementsensor"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
@@ -378,6 +379,10 @@ func (sb *sensorBase) IsMoving(ctx context.Context) (bool, error) {
 
 func (sb *sensorBase) Properties(ctx context.Context, extra map[string]interface{}) (base.Properties, error) {
 	return sb.wBase.Properties(ctx, extra)
+}
+
+func (sb *sensorBase) Geometries(ctx context.Context) ([]spatialmath.Geometry, error) {
+	return sb.wBase.Geometries(ctx)
 }
 
 func (sb *sensorBase) Close(ctx context.Context) error {
