@@ -12,8 +12,11 @@ import (
 
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
-
 	geo "github.com/kellydunn/golang-geo"
+	"go.aegonrobots.com/test"
+	goutils "go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/pexec"
+	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/base"
 	"go.aegonrobots.com/rdk/components/motor"
@@ -25,10 +28,6 @@ import (
 	"go.aegonrobots.com/rdk/services/navigation"
 	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/utils"
-	"go.aegonrobots.com/test"
-	goutils "go.aegonrobots.com/utils"
-	"go.aegonrobots.com/utils/pexec"
-	"go.aegonrobots.com/utils/rpc"
 )
 
 // This test ends up being a great validation of the logical clock on resource graph node
@@ -320,9 +319,6 @@ func modifyCfg(t *testing.T, cfgIn string, logger golog.Logger) (string, string,
 		return "", "", err
 	}
 	port := strconv.Itoa(p)
-	if err != nil {
-		return "", "", err
-	}
 
 	// workaround because config.Read can't validate a module config with a "missing" ExePath
 	touchFile("./complexmodule")

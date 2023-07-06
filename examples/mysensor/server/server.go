@@ -9,7 +9,6 @@ import (
 
 	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/resource"
-
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
 	"go.aegonrobots.com/rdk/robot/web"
 	weboptions "go.aegonrobots.com/rdk/robot/web/options"
@@ -62,6 +61,7 @@ func mainWithArgs(ctx context.Context, args []string, logger golog.Logger) (err 
 	if err != nil {
 		return err
 	}
+	//nolint:errcheck
 	defer myRobot.Close(ctx)
 	o := weboptions.New()
 	// the default bind address is localhost:8080, specifying a different bind address to avoid collisions.

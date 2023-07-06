@@ -8,6 +8,8 @@ import (
 
 	"github.com/edaniels/golog"
 	geo "github.com/kellydunn/golang-geo"
+	"go.aegonrobots.com/test"
+
 	"go.aegonrobots.com/rdk/components/base"
 	fakebase "go.aegonrobots.com/rdk/components/base/fake"
 	"go.aegonrobots.com/rdk/components/base/kinematicbase"
@@ -23,12 +25,6 @@ import (
 	fakeslam "go.aegonrobots.com/rdk/services/slam/fake"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/testutils/inject"
-	"go.aegonrobots.com/test"
-)
-
-const (
-	defaultAngularVelocityDegsPerSec  = 60  // degrees per second
-	defaultLinearVelocityMillisPerSec = 300 // mm per second
 )
 
 func setupNavigationServiceFromConfig(t *testing.T, configFilename string) (navigation.Service, func()) {

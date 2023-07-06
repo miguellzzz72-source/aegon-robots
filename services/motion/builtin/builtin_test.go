@@ -10,6 +10,8 @@ import (
 	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	geo "github.com/kellydunn/golang-geo"
+	// register.
+	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/artifact"
@@ -19,19 +21,15 @@ import (
 	"go.aegonrobots.com/rdk/components/base/fake"
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/components/gripper"
-	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/testutils/inject"
-
-	// register.
-	commonpb "go.aegonrobots.com/api/common/v1"
 	_ "go.aegonrobots.com/rdk/components/register"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
 	"go.aegonrobots.com/rdk/services/motion"
-
 	"go.aegonrobots.com/rdk/services/slam"
 	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func setupMotionServiceFromConfig(t *testing.T, configFilename string) (motion.Service, func()) {
@@ -220,6 +218,7 @@ func TestMoveSingleComponent(t *testing.T) {
 }
 
 func TestMoveOnMap(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	logger := golog.NewTestLogger(t)
 	injectSlam := inject.NewSLAMService("test_slam")
@@ -309,6 +308,7 @@ func TestMoveOnMap(t *testing.T) {
 }
 
 func TestInjectedMoveOnGlobe(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	logger := golog.NewTestLogger(t)
 
@@ -359,10 +359,15 @@ func TestInjectedMoveOnGlobe(t *testing.T) {
 
 	// need to create an injected framesystem service
 	injectedFS := inject.NewFrameSystemService("fake-FS")
-	injectedFS.FrameSystemFunc = func(ctx context.Context, additionalTransforms []*referenceframe.LinkInFrame) (referenceframe.FrameSystem, error) {
+	injectedFS.FrameSystemFunc = func(ctx context.Context,
+		additionalTransforms []*referenceframe.LinkInFrame,
+	) (referenceframe.FrameSystem, error) {
 		return newFS, nil
 	}
-	injectedFS.CurrentInputsFunc = func(ctx context.Context) (map[string][]referenceframe.Input, map[string]referenceframe.InputEnabled, error) {
+	injectedFS.CurrentInputsFunc = func(ctx context.Context) (map[string][]referenceframe.Input,
+		map[string]referenceframe.InputEnabled,
+		error,
+	) {
 		return referenceframe.StartPositions(newFS), nil, nil
 	}
 
@@ -408,7 +413,12 @@ func TestInjectedMoveOnGlobe(t *testing.T) {
 
 		localizer, ok := ms.(*builtIn).localizers[injectedMovementSensor.Name()]
 		test.That(t, ok, test.ShouldBeTrue)
-		currentPosition, dstPIF, err := ms.(*builtIn).getRelativePositionAndDestination(context.Background(), localizer, fakeBase.Name(), injectedMovementSensor.Name(), *destGP)
+		currentPosition, dstPIF, err := ms.(*builtIn).getRelativePositionAndDestination(context.Background(),
+			localizer,
+			fakeBase.Name(),
+			injectedMovementSensor.Name(),
+			*destGP,
+		)
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, currentPosition, test.ShouldResemble, r3.Vector{-10, 0, 0})
 		test.That(t, spatialmath.R3VectorAlmostEqual(dstPIF.Pose().Point(), r3.Vector{110, 0, 0}, 0.1), test.ShouldBeTrue)
@@ -427,10 +437,24 @@ func TestInjectedMoveOnGlobe(t *testing.T) {
 		localizer, err := motion.NewLocalizer(context.Background(), injectedMovementSensor)
 		test.That(t, err, test.ShouldBeNil)
 
-		currentPosition, dstPIF, err := ms.(*builtIn).getRelativePositionAndDestination(context.Background(), localizer, fakeBase.Name(), injectedMovementSensor.Name(), *destGP)
+		currentPosition, dstPIF, err := ms.(*builtIn).getRelativePositionAndDestination(context.Background(),
+			localizer,
+			fakeBase.Name(),
+			injectedMovementSensor.Name(),
+			*destGP,
+		)
 		test.That(t, err, test.ShouldBeNil)
 
-		plan, _, err := ms.(*builtIn).planMoveOnGlobe(context.Background(), fakeBase.Name(), currentPosition, dstPIF, localizer, []*spatialmath.GeoObstacle{geoObstacle}, defaultLinearVelocityMillisPerSec, defaultAngularVelocityDegsPerSec, motionCfg)
+		plan, _, err := ms.(*builtIn).planMoveOnGlobe(context.Background(),
+			fakeBase.Name(),
+			currentPosition,
+			dstPIF,
+			localizer,
+			[]*spatialmath.GeoObstacle{geoObstacle},
+			defaultLinearVelocityMillisPerSec,
+			defaultAngularVelocityDegsPerSec,
+			motionCfg,
+		)
 		test.That(t, len(plan), test.ShouldBeGreaterThan, 2)
 		test.That(t, err, test.ShouldBeNil)
 	})
