@@ -7,12 +7,14 @@ import (
 
 	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
+	"go.uber.org/multierr"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/gantry"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
+	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
 var model = resource.DefaultModelFamily.WithModel("multi-axis")
@@ -121,6 +123,7 @@ func (g *multiAxis) MoveToPosition(ctx context.Context, positions, speeds []floa
 		)
 	}
 
+	fs := []rdkutils.SimpleFunc{}
 	idx := 0
 	for _, subAx := range g.subAxes {
 		subAxNum, err := subAx.Lengths(ctx, extra)
@@ -138,9 +141,19 @@ func (g *multiAxis) MoveToPosition(ctx context.Context, positions, speeds []floa
 		}
 		idx += len(subAxNum)
 
-		err = subAx.MoveToPosition(ctx, pos, speed, extra)
-		if err != nil && !errors.Is(err, context.Canceled) {
-			return err
+		if g.moveSimultaneously {
+			singleGantry := subAx
+			fs = append(fs, func(ctx context.Context) error { return singleGantry.MoveToPosition(ctx, pos, speed, nil) })
+		} else {
+			err = subAx.MoveToPosition(ctx, pos, speed, extra)
+			if err != nil && !errors.Is(err, context.Canceled) {
+				return err
+			}
+		}
+	}
+	if g.moveSimultaneously {
+		if _, err := rdkutils.RunInParallel(ctx, fs); err != nil {
+			return multierr.Combine(err, g.Stop(ctx, nil))
 		}
 	}
 	return nil
