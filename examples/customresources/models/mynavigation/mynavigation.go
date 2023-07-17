@@ -11,6 +11,7 @@ import (
 
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/navigation"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // Model is the full model definition.
@@ -87,4 +88,8 @@ func (svc *navSvc) RemoveWaypoint(ctx context.Context, id primitive.ObjectID, ex
 	}
 	svc.waypoints = newWps
 	return nil
+}
+
+func (svc *navSvc) GetObstacles(ctx context.Context, extra map[string]interface{}) ([]*spatialmath.GeoObstacle, error) {
+	return []*spatialmath.GeoObstacle{}, nil
 }
