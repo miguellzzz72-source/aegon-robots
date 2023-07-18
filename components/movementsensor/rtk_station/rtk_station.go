@@ -17,7 +17,7 @@ import (
 
 	"go.aegonrobots.com/rdk/components/board"
 	"go.aegonrobots.com/rdk/components/movementsensor"
-	gpsrtk "go.aegonrobots.com/rdk/components/movementsensor/gpsrtk"
+	gpsrtk "go.aegonrobots.com/rdk/components/movementsensor/rtkutils"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
