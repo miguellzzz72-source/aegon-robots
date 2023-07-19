@@ -49,6 +49,7 @@ import (
 	_ "go.aegonrobots.com/rdk/services/sensors/builtin"
 	rdktestutils "go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/robottestutils"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 var (
@@ -3565,9 +3566,13 @@ func TestResourceConstructTimeout(t *testing.T) {
 
 	// create new cfg with wheeled base modified to trigger Reconfigure, set timeout
 	// to the shortest possible window to ensure timeout
+	defer func() {
+		test.That(t, os.Unsetenv(rutils.ResourceConfigurationTimeoutEnvVar),
+			test.ShouldBeNil)
+	}()
+	test.That(t, os.Setenv(rutils.ResourceConfigurationTimeoutEnvVar, "1ns"),
+		test.ShouldBeNil)
 
-	resourceConfigurationTimeout = time.Nanosecond
-	defer func() { resourceConfigurationTimeout = time.Minute }()
 	newestCfg := &config.Config{
 		Components: []resource.Config{
 			{
