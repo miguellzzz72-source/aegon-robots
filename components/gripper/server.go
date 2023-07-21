@@ -10,6 +10,7 @@ import (
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // serviceServer implements the GripperService from gripper.proto.
@@ -78,4 +79,16 @@ func (s *serviceServer) DoCommand(ctx context.Context,
 		return nil, err
 	}
 	return protoutils.DoFromResourceServer(ctx, gripper, req)
+}
+
+func (s *serviceServer) Geometries(ctx context.Context, req *commonpb.GetGeometriesRequest) (*commonpb.GetGeometriesResponse, error) {
+	res, err := s.coll.Resource(req.GetName())
+	if err != nil {
+		return nil, err
+	}
+	geometries, err := res.Geometries(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return &commonpb.GetGeometriesResponse{Geometries: spatialmath.NewGeometriesToProto(geometries)}, nil
 }

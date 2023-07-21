@@ -5,6 +5,7 @@ import (
 	"context"
 
 	"github.com/edaniels/golog"
+	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/gripper/v1"
 	"go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
@@ -12,6 +13,7 @@ import (
 	rprotoutils "go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // client implements GripperServiceClient.
@@ -95,4 +97,12 @@ func (c *client) IsMoving(ctx context.Context) (bool, error) {
 		return false, err
 	}
 	return resp.IsMoving, nil
+}
+
+func (c *client) Geometries(ctx context.Context) ([]spatialmath.Geometry, error) {
+	resp, err := c.client.GetGeometries(ctx, &commonpb.GetGeometriesRequest{Name: c.name})
+	if err != nil {
+		return nil, err
+	}
+	return spatialmath.NewGeometriesFromProto(resp.GetGeometries())
 }
