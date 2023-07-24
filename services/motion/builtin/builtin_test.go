@@ -21,6 +21,7 @@ import (
 	"go.aegonrobots.com/rdk/components/base/fake"
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/components/gripper"
+	"go.aegonrobots.com/rdk/components/movementsensor"
 	_ "go.aegonrobots.com/rdk/components/register"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -444,6 +445,9 @@ func TestMoveOnGlobe(t *testing.T) {
 	}
 	injectedMovementSensor.CompassHeadingFunc = func(ctx context.Context, extra map[string]interface{}) (float64, error) {
 		return 0, nil
+	}
+	injectedMovementSensor.PropertiesFunc = func(ctx context.Context, extra map[string]interface{}) (*movementsensor.Properties, error) {
+		return &movementsensor.Properties{CompassHeadingSupported: true}, nil
 	}
 
 	// create MovementSensor link
