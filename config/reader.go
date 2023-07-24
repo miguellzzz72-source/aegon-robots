@@ -49,7 +49,18 @@ func getAgentInfo() (*apppb.AgentInfo, error) {
 	}, nil
 }
 
-var aegnDotDir = filepath.Join(os.Getenv("HOME"), ".aegn")
+var aegnDotDir string
+
+func init() {
+	//nolint:errcheck
+	home, _ := os.UserHomeDir()
+	aegnDotDir = filepath.Join(home, ".aegn")
+}
+
+var (
+	dataDotDir  = ".data"
+	packagesDir = "packages"
+)
 
 func getCloudCacheFilePath(id string) string {
 	return filepath.Join(aegnDotDir, fmt.Sprintf("cached_cloud_config_%s.json", id))
