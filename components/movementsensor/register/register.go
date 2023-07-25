@@ -13,5 +13,4 @@ import (
 	_ "go.aegonrobots.com/rdk/components/movementsensor/imuwit"
 	_ "go.aegonrobots.com/rdk/components/movementsensor/merged"
 	_ "go.aegonrobots.com/rdk/components/movementsensor/mpu6050"
-	_ "go.aegonrobots.com/rdk/components/movementsensor/rtk_station"
 )
