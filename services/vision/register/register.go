@@ -7,5 +7,5 @@ import (
 	_ "go.aegonrobots.com/rdk/services/vision/detectionstosegments"
 	_ "go.aegonrobots.com/rdk/services/vision/mlvision"
 	_ "go.aegonrobots.com/rdk/services/vision/obstacledistance"
-	_ "go.aegonrobots.com/rdk/services/vision/radiusclustering"
+	_ "go.aegonrobots.com/rdk/services/vision/obstaclespointcloud"
 )
