@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/edaniels/golog"
+	v1 "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/arm/v1"
 	motionpb "go.aegonrobots.com/api/service/motion/v1"
 
@@ -107,15 +108,17 @@ func CreateStatus(ctx context.Context, a Arm) (*pb.Status, error) {
 		return nil, err
 	}
 	model := a.ModelFrame()
-	endPosition, err := motionplan.ComputeOOBPosition(model, jointPositions)
-	if err != nil {
-		return nil, err
+
+	var endPosition *v1.Pose
+	if endPose, err := motionplan.ComputeOOBPosition(model, jointPositions); err == nil {
+		endPosition = spatialmath.PoseToProtobuf(endPose)
 	}
+
 	isMoving, err := a.IsMoving(ctx)
 	if err != nil {
 		return nil, err
 	}
-	return &pb.Status{EndPosition: spatialmath.PoseToProtobuf(endPosition), JointPositions: jointPositions, IsMoving: isMoving}, nil
+	return &pb.Status{EndPosition: endPosition, JointPositions: jointPositions, IsMoving: isMoving}, nil
 }
 
 // Move is a helper function to abstract away movement for general arms.
