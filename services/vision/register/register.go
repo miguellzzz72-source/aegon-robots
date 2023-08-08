@@ -6,6 +6,7 @@ import (
 	_ "go.aegonrobots.com/rdk/services/vision/colordetector"
 	_ "go.aegonrobots.com/rdk/services/vision/detectionstosegments"
 	_ "go.aegonrobots.com/rdk/services/vision/mlvision"
-	_ "go.aegonrobots.com/rdk/services/vision/obstacledistance"
+	_ "go.aegonrobots.com/rdk/services/vision/obstaclesdepth"
+	_ "go.aegonrobots.com/rdk/services/vision/obstaclesdistance"
 	_ "go.aegonrobots.com/rdk/services/vision/obstaclespointcloud"
 )
