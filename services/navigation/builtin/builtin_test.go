@@ -25,6 +25,8 @@ import (
 	"go.aegonrobots.com/rdk/services/navigation"
 	"go.aegonrobots.com/rdk/services/slam"
 	fakeslam "go.aegonrobots.com/rdk/services/slam/fake"
+	_ "go.aegonrobots.com/rdk/services/vision"
+	_ "go.aegonrobots.com/rdk/services/vision/colordetector"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
@@ -108,6 +110,8 @@ func TestNavSetup(t *testing.T) {
 	obs, err := ns.GetObstacles(ctx, nil)
 	test.That(t, len(obs), test.ShouldEqual, 1)
 	test.That(t, err, test.ShouldBeNil)
+
+	test.That(t, len(ns.(*builtIn).visionServices), test.ShouldEqual, 1)
 }
 
 func TestStartWaypoint(t *testing.T) {
