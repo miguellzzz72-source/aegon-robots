@@ -4,7 +4,6 @@ package register
 import (
 	// Load all movementsensors.
 	_ "go.aegonrobots.com/rdk/components/movementsensor/adxl345"
-	_ "go.aegonrobots.com/rdk/components/movementsensor/cameramono"
 	_ "go.aegonrobots.com/rdk/components/movementsensor/fake"
 	_ "go.aegonrobots.com/rdk/components/movementsensor/gpsnmea"
 	_ "go.aegonrobots.com/rdk/components/movementsensor/gpsrtkpmtk"
