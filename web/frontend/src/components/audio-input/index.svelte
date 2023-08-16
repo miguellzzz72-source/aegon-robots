@@ -1,7 +1,6 @@
 <script lang='ts'>
 
-import { StreamClient } from '@aegonrobotics/sdk';
-import type { ServiceError } from '@aegonrobotics/sdk';
+import { StreamClient, type ServiceError } from '@aegonrobotics/sdk';
 import { displayError } from '@/lib/error';
 import Collapse from '@/lib/components/collapse.svelte';
 import { useRobotClient, useDisconnect } from '@/hooks/robot-client';

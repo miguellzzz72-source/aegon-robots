@@ -1,5 +1,4 @@
-import type { Client } from '@aegonrobotics/sdk';
-import { robotApi } from '@aegonrobotics/sdk';
+import { type Client, robotApi } from '@aegonrobotics/sdk';
 
 export const getOperations = async (robotClient: Client) => {
   const request = new robotApi.GetOperationsRequest();
