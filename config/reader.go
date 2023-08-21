@@ -52,19 +52,20 @@ func getAgentInfo() (*apppb.AgentInfo, error) {
 }
 
 var (
-	aegnDotDir      string
+	// AegonDotDir is the directory for Aegon's cached files.
+	AegonDotDir      string
 	aegnPackagesDir string
 )
 
 func init() {
 	//nolint:errcheck
 	home, _ := os.UserHomeDir()
-	aegnDotDir = filepath.Join(home, ".aegn")
-	aegnPackagesDir = filepath.Join(aegnDotDir, "packages")
+	AegonDotDir = filepath.Join(home, ".aegn")
+	aegnPackagesDir = filepath.Join(AegonDotDir, "packages")
 }
 
 func getCloudCacheFilePath(id string) string {
-	return filepath.Join(aegnDotDir, fmt.Sprintf("cached_cloud_config_%s.json", id))
+	return filepath.Join(AegonDotDir, fmt.Sprintf("cached_cloud_config_%s.json", id))
 }
 
 func readFromCache(id string) (*Config, error) {
@@ -87,7 +88,7 @@ func readFromCache(id string) (*Config, error) {
 }
 
 func storeToCache(id string, cfg *Config) error {
-	if err := os.MkdirAll(aegnDotDir, 0o700); err != nil {
+	if err := os.MkdirAll(AegonDotDir, 0o700); err != nil {
 		return err
 	}
 
