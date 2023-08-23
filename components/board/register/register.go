@@ -10,4 +10,5 @@ import (
 	_ "go.aegonrobots.com/rdk/components/board/numato"
 	_ "go.aegonrobots.com/rdk/components/board/pi"
 	_ "go.aegonrobots.com/rdk/components/board/ti"
+	_ "go.aegonrobots.com/rdk/components/board/upboard"
 )
