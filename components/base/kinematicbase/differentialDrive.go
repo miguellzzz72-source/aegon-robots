@@ -13,7 +13,7 @@ import (
 	utils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/base"
-	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/motionplan/ik"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -186,7 +186,7 @@ func (ddk *differentialDriveKinematics) GoToInputs(ctx context.Context, desired 
 		if prevInputs == nil {
 			prevInputs = currentInputs
 		}
-		positionChange := motionplan.L2InputMetric(&motionplan.Segment{
+		positionChange := ik.L2InputMetric(&ik.Segment{
 			StartConfiguration: prevInputs,
 			EndConfiguration:   currentInputs,
 		})

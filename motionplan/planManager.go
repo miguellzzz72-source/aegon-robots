@@ -14,14 +14,16 @@ import (
 	pb "go.aegonrobots.com/api/service/motion/v1"
 	"go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/motionplan/ik"
 	"go.aegonrobots.com/rdk/motionplan/tpspace"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 const (
-	defaultOptimalityMultiple = 2.0
-	defaultFallbackTimeout    = 1.5
+	defaultOptimalityMultiple      = 2.0
+	defaultFallbackTimeout         = 1.5
+	defaultTPspaceOrientationScale = 30.
 )
 
 // planManager is intended to be the single entry point to motion planners, wrapping all others, dealing with fallbacks, etc.
@@ -445,7 +447,7 @@ func (pm *planManager) plannerSetupFromMoveRequest(
 
 	// Start with normal options
 	opt := newBasicPlannerOptions(pm.frame)
-	opt.SetGoalMetric(NewSquaredNormMetric(to))
+	opt.SetGoalMetric(ik.NewSquaredNormMetric(to))
 
 	opt.extra = planningOpts
 
@@ -515,11 +517,8 @@ func (pm *planManager) plannerSetupFromMoveRequest(
 		// overwrite default with TP space
 		opt.PlannerConstructor = newTPSpaceMotionPlanner
 		// Distances are computed in cartesian space rather than configuration space
-		opt.DistanceFunc = SquaredNormSegmentMetric
+		opt.DistanceFunc = ik.NewSquaredNormSegmentMetric(defaultTPspaceOrientationScale)
 
-		// TODO: instead of using a default this should be set from the TP frame as a function of the resolution of
-		// the simulated trajectories
-		opt.GoalThreshold = defaultTPSpaceGoalDist
 		planAlg = "tpspace"
 	}
 
@@ -558,7 +557,7 @@ func (pm *planManager) plannerSetupFromMoveRequest(
 		opt.AddStateConstraint(defaultOrientationConstraintDesc, constraint)
 		opt.pathMetric = pathMetric
 	case PositionOnlyMotionProfile:
-		opt.SetGoalMetric(NewPositionOnlyMetric(to))
+		opt.SetGoalMetric(ik.NewPositionOnlyMetric(to))
 	case FreeMotionProfile:
 		// No restrictions on motion
 		fallthrough
