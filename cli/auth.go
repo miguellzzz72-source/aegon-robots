@@ -19,6 +19,7 @@ import (
 	"github.com/pkg/errors"
 	"github.com/urfave/cli/v2"
 	datapb "go.aegonrobots.com/api/app/data/v1"
+	packagepb "go.aegonrobots.com/api/app/packages/v1"
 	apppb "go.aegonrobots.com/api/app/v1"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
@@ -248,6 +249,7 @@ func (c *appClient) ensureLoggedIn() error {
 
 	c.client = apppb.NewAppServiceClient(conn)
 	c.dataClient = datapb.NewDataServiceClient(conn)
+	c.packageClient = packagepb.NewPackageServiceClient(conn)
 	return nil
 }
 
