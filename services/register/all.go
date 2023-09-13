@@ -5,7 +5,6 @@ import (
 	// register services.
 	_ "go.aegonrobots.com/rdk/services/baseremotecontrol/register"
 	_ "go.aegonrobots.com/rdk/services/datamanager/register"
-	_ "go.aegonrobots.com/rdk/services/mlmodel/register"
 	_ "go.aegonrobots.com/rdk/services/motion/register"
 	_ "go.aegonrobots.com/rdk/services/navigation/register"
 	_ "go.aegonrobots.com/rdk/services/sensors/register"
