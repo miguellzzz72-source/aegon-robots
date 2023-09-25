@@ -103,9 +103,9 @@ server: build-web
 server-static: build-web
 	rm -f $(BIN_OUTPUT_PATH)/aegn-server
 	AEGN_STATIC_BUILD=1 go build $(LDFLAGS) -o $(BIN_OUTPUT_PATH)/aegn-server web/cmd/server/main.go
-	if [ -z "${NO_UPX}" ]; then\
-		upx --best --lzma $(BIN_OUTPUT_PATH)/aegn-server;\
-	fi
+
+server-static-compressed: server-static
+	upx --best --lzma $(BIN_OUTPUT_PATH)/aegn-server
 
 $(NDK_ROOT):
 	# download ndk (used by server-android)
