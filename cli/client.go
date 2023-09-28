@@ -21,6 +21,7 @@ import (
 	"github.com/urfave/cli/v2"
 	"go.uber.org/zap"
 	datapb "go.aegonrobots.com/api/app/data/v1"
+	datasetpb "go.aegonrobots.com/api/app/dataset/v1"
 	packagepb "go.aegonrobots.com/api/app/packages/v1"
 	apppb "go.aegonrobots.com/api/app/v1"
 	"go.aegonrobots.com/utils"
@@ -44,6 +45,7 @@ type aegnClient struct {
 	client        apppb.AppServiceClient
 	dataClient    datapb.DataServiceClient
 	packageClient packagepb.PackageServiceClient
+	datasetClient datasetpb.DatasetServiceClient
 	baseURL       *url.URL
 	rpcOpts       []rpc.DialOption
 	authFlow      *authFlow
