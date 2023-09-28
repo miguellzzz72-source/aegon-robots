@@ -13,7 +13,6 @@ import (
 	"go.aegonrobots.com/rdk/components/arm/eva"
 	ur "go.aegonrobots.com/rdk/components/arm/universalrobots"
 	"go.aegonrobots.com/rdk/components/arm/xarm"
-	"go.aegonrobots.com/rdk/components/arm/yahboom"
 	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
@@ -38,8 +37,6 @@ func modelFromName(model, name string) (referenceframe.Model, error) {
 		return xarm.MakeModelFrame(name, model)
 	case ur.Model.Name:
 		return ur.MakeModelFrame(name)
-	case yahboom.Model.Name:
-		return yahboom.MakeModelFrame(name)
 	case eva.Model.Name:
 		return eva.MakeModelFrame(name)
 	default:

@@ -6,5 +6,4 @@ import (
 	_ "go.aegonrobots.com/rdk/components/gripper/fake"
 	_ "go.aegonrobots.com/rdk/components/gripper/robotiq"
 	_ "go.aegonrobots.com/rdk/components/gripper/softrobotics"
-	_ "go.aegonrobots.com/rdk/components/gripper/yahboom"
 )
