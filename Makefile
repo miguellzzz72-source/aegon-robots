@@ -33,7 +33,7 @@ cli: bin/$(GOOS)-$(GOARCH)/aegn-cli
 cli-ci: bin/$(GOOS)-$(GOARCH)/aegn-cli
 	if [ -n "$(CI_RELEASE)" ]; then \
 		mkdir -p bin/deploy-ci/; \
-		cp $< bin/deploy-ci/aegn-cli-$(CI_RELEASE)-$(GOOS)-$(GOARCH); \
+		cp $< bin/deploy-ci/aegn-cli-$(CI_RELEASE)-$(GOOS)-$(GOARCH)$(EXE_SUFFIX); \
 	fi
 
 build-web: web/runtime-shared/static/control.js
