@@ -22,6 +22,7 @@ import (
 	"go.uber.org/zap"
 	datapb "go.aegonrobots.com/api/app/data/v1"
 	datasetpb "go.aegonrobots.com/api/app/dataset/v1"
+	mltrainingpb "go.aegonrobots.com/api/app/mltraining/v1"
 	packagepb "go.aegonrobots.com/api/app/packages/v1"
 	apppb "go.aegonrobots.com/api/app/v1"
 	"go.aegonrobots.com/utils"
@@ -40,15 +41,16 @@ import (
 // aegnClient wraps a cli.Context and provides all the CLI command functionality
 // needed to talk to the app and data services but not directly to robot parts.
 type aegnClient struct {
-	c             *cli.Context
-	conf          *config
-	client        apppb.AppServiceClient
-	dataClient    datapb.DataServiceClient
-	packageClient packagepb.PackageServiceClient
-	datasetClient datasetpb.DatasetServiceClient
-	baseURL       *url.URL
-	rpcOpts       []rpc.DialOption
-	authFlow      *authFlow
+	c                *cli.Context
+	conf             *config
+	client           apppb.AppServiceClient
+	dataClient       datapb.DataServiceClient
+	packageClient    packagepb.PackageServiceClient
+	datasetClient    datasetpb.DatasetServiceClient
+	mlTrainingClient mltrainingpb.MLTrainingServiceClient
+	baseURL          *url.URL
+	rpcOpts          []rpc.DialOption
+	authFlow         *authFlow
 
 	selectedOrg *apppb.Organization
 	selectedLoc *apppb.Location
