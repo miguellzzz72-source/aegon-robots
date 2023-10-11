@@ -22,11 +22,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - arch: [ubuntu-latest]
-            image: ghcr.io/aegonrobotics/antique:amd64-cache
+          - arch: ubuntu-latest
+            image: ghcr.io/aegonrobotics/antique2:amd64-cache
             platform: linux/amd64
-          - arch: [buildjet-2vcpu-ubuntu-2204-arm]
-            image: ghcr.io/aegonrobotics/antique:arm64-cache
+          - arch: buildjet-2vcpu-ubuntu-2204-arm
+            image: ghcr.io/aegonrobotics/antique2:arm64-cache
             platform: linux/arm64
     runs-on: ${{ matrix.arch }}
     container:
