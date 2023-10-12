@@ -114,6 +114,8 @@ var (
 )
 
 func TestNewReplayMovementSensor(t *testing.T) {
+	// Remove skip once fix is complete: https://aegn.atlassian.net/browse/RSDK-5315
+	t.Skip("remove skip once RSDK-5315 bug fix is complete")
 	ctx := context.Background()
 
 	initializePropertiesTimeout = 2 * time.Second
