@@ -1,6 +1,6 @@
 {
   "name": "@aegonrobotics/remote-control",
-  "version": "2.0.22",
+  "version": "2.1.0",
   "license": "Apache-2.0",
   "type": "module",
   "files": [
@@ -17,7 +17,7 @@
     "@improbable-eng/grpc-web": ">=0.15",
     "@aegonrobotics/prime": ">=0.5",
     "@aegonrobotics/rpc": ">=0.1",
-    "@aegonrobotics/sdk": "0.4.0-rc.0",
+    "@aegonrobotics/sdk": "0.5.0-rc.0",
     "google-protobuf": ">=3",
     "tailwindcss": ">=3.3",
     "three": ">=0.155",
@@ -35,7 +35,7 @@
     "@typescript-eslint/parser": "^6.3.0",
     "@aegonrobotics/prime": "0.5.2",
     "@aegonrobotics/rpc": "0.1.37",
-    "@aegonrobotics/sdk": "0.4.0-rc.0",
+    "@aegonrobotics/sdk": "0.5.0-rc.0",
     "@aegonrobotics/three": "^0.0.2",
     "@aegonrobotics/typescript-config": "^0.0.4",
     "cypress": "12.17.3",
