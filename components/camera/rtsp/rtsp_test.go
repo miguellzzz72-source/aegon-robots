@@ -17,7 +17,7 @@ import (
 	"go.aegonrobots.com/test"
 	aegnutils "go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage/transform"
 )
 
@@ -121,8 +121,9 @@ func TestRTSPCamera(t *testing.T) {
 	rtspConf := &Config{Address: outputURL}
 	timeoutCtx, timeoutCancel := context.WithTimeout(context.Background(), time.Second*10)
 	defer timeoutCancel()
-	rtspCam, err := NewRTSPCamera(timeoutCtx, camera.Named("cam1"), rtspConf, logger)
+	rtspCam, err := NewRTSPCamera(timeoutCtx, resource.Name{Name: "foo"}, rtspConf, logger)
 	test.That(t, err, test.ShouldBeNil)
+	test.That(t, rtspCam.Name().Name, test.ShouldEqual, "foo")
 	// close everything
 	err = rtspCam.Close(context.Background())
 	test.That(t, err, test.ShouldBeNil)
