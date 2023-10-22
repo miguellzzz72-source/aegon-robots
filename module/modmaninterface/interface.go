@@ -5,6 +5,7 @@ import (
 	"context"
 
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/module"
 	"go.aegonrobots.com/rdk/resource"
 )
 
@@ -22,6 +23,7 @@ type ModuleManager interface {
 
 	Configs() []config.Module
 	Provides(cfg resource.Config) bool
+	Handles() map[string]module.HandlerMap
 
 	Close(ctx context.Context) error
 }
