@@ -8,9 +8,9 @@ import (
 	"context"
 
 	"github.com/pkg/errors"
-	"go.aegonrobots.com/rdk/logging"
 
 	"go.aegonrobots.com/rdk/components/input"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 )
 
