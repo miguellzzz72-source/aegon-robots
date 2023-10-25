@@ -10,9 +10,9 @@ import (
 	"math/rand"
 	"time"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/motionplan/ik"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -64,7 +64,7 @@ type cBiRRTMotionPlanner struct {
 func newCBiRRTMotionPlanner(
 	frame referenceframe.Frame,
 	seed *rand.Rand,
-	logger golog.Logger,
+	logger logging.Logger,
 	opt *plannerOptions,
 ) (motionPlanner, error) {
 	if opt == nil {

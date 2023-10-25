@@ -4,18 +4,18 @@ import (
 	"context"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	pb "go.aegonrobots.com/api/component/arm/v1"
 	"go.aegonrobots.com/test"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestCreateNloptIKSolver(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	m, err := referenceframe.ParseModelJSONFile(utils.ResolveFile("components/arm/xarm/xarm6_kinematics.json"), "")
 	test.That(t, err, test.ShouldBeNil)
 	ik, err := CreateNloptIKSolver(m, logger, -1, false)

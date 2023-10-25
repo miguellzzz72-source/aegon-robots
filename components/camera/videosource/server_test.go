@@ -10,12 +10,12 @@ import (
 	"os"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/utils"
@@ -57,7 +57,7 @@ func createTestRouter(t *testing.T) (*http.ServeMux, image.Image, []byte, image.
 }
 
 func TestServerSource(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	// intrinsics for the image
 	intrinsics := &transform.PinholeCameraIntrinsics{
 		Width:  128,
@@ -159,7 +159,7 @@ func TestServerSource(t *testing.T) {
 }
 
 func TestDualServerSource(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	router, _, expectedColorBytes, expectedDepth := createTestRouter(t)
 	svr := httptest.NewServer(router)
 	defer svr.Close()
@@ -216,7 +216,7 @@ func TestDualServerSource(t *testing.T) {
 }
 
 func TestServerError(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	//nolint:dogsled
 	router, _, _, _ := createTestRouter(t)
 	svr := httptest.NewServer(router)

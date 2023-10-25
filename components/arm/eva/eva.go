@@ -16,13 +16,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 	"go.uber.org/multierr"
 	pb "go.aegonrobots.com/api/component/arm/v1"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -45,7 +45,9 @@ var evamodeljson []byte
 
 func init() {
 	resource.RegisterComponent(arm.API, Model, resource.Registration[arm.Arm, *Config]{
-		Constructor: func(ctx context.Context, _ resource.Dependencies, conf resource.Config, logger golog.Logger) (arm.Arm, error) {
+		Constructor: func(
+			ctx context.Context, _ resource.Dependencies, conf resource.Config, logger logging.Logger,
+		) (arm.Arm, error) {
 			return NewEva(ctx, conf, logger)
 		},
 	})
@@ -86,7 +88,7 @@ type eva struct {
 	sessionToken string
 
 	moveLock sync.Mutex
-	logger   golog.Logger
+	logger   logging.Logger
 	model    referenceframe.Model
 
 	frameJSON []byte
@@ -95,7 +97,7 @@ type eva struct {
 }
 
 // NewEva TODO.
-func NewEva(ctx context.Context, conf resource.Config, logger golog.Logger) (arm.Arm, error) {
+func NewEva(ctx context.Context, conf resource.Config, logger logging.Logger) (arm.Arm, error) {
 	model, err := MakeModelFrame(conf.Name)
 	if err != nil {
 		return nil, err

@@ -7,12 +7,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	geo "github.com/kellydunn/golang-geo"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/testutils/inject"
@@ -156,7 +156,7 @@ func TestValidate(t *testing.T) {
 
 func TestCreation(t *testing.T) {
 	ctx := context.Background()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	// doesn't pass configuration
 	conf := setUpCfg(

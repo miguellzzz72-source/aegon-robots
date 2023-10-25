@@ -8,7 +8,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 	"go.uber.org/multierr"
@@ -17,6 +16,7 @@ import (
 	"go.aegonrobots.com/rdk/components/board"
 	"go.aegonrobots.com/rdk/components/gantry"
 	"go.aegonrobots.com/rdk/components/motor"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
@@ -103,13 +103,15 @@ type singleAxis struct {
 	frame r3.Vector
 
 	cancelFunc              func()
-	logger                  golog.Logger
+	logger                  logging.Logger
 	opMgr                   *operation.SingleOperationManager
 	activeBackgroundWorkers sync.WaitGroup
 }
 
 // newSingleAxis creates a new single axis gantry.
-func newSingleAxis(ctx context.Context, deps resource.Dependencies, conf resource.Config, logger golog.Logger) (gantry.Gantry, error) {
+func newSingleAxis(
+	ctx context.Context, deps resource.Dependencies, conf resource.Config, logger logging.Logger,
+) (gantry.Gantry, error) {
 	sAx := &singleAxis{
 		Named:  conf.ResourceName().AsNamed(),
 		logger: logger,

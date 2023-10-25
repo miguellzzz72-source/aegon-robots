@@ -8,9 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/edaniels/golog"
-
 	"go.aegonrobots.com/rdk/components/base/fake"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/motionplan/tpspace"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/services/motion"
@@ -132,7 +131,7 @@ type fakePTGKinematics struct {
 func WrapWithFakePTGKinematics(
 	ctx context.Context,
 	b *fake.Base,
-	logger golog.Logger,
+	logger logging.Logger,
 	localizer motion.Localizer,
 	options Options,
 	sensorNoise spatialmath.Pose,

@@ -5,13 +5,13 @@ import (
 	"context"
 	"time"
 
-	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 	"go.uber.org/multierr"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/board"
 	"go.aegonrobots.com/rdk/components/gripper"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
@@ -59,7 +59,7 @@ func init() {
 			ctx context.Context,
 			deps resource.Dependencies,
 			conf resource.Config,
-			logger golog.Logger,
+			logger logging.Logger,
 		) (gripper.Gripper, error) {
 			b, err := board.FromDependencies(deps, "local")
 			if err != nil {
@@ -85,13 +85,13 @@ type softGripper struct {
 
 	pinOpen, pinClose, pinPower board.GPIOPin
 
-	logger     golog.Logger
+	logger     logging.Logger
 	opMgr      *operation.SingleOperationManager
 	geometries []spatialmath.Geometry
 }
 
 // newGripper instantiates a new Gripper of softGripper type.
-func newGripper(b board.Board, conf resource.Config, logger golog.Logger) (gripper.Gripper, error) {
+func newGripper(b board.Board, conf resource.Config, logger logging.Logger) (gripper.Gripper, error) {
 	newConf, err := resource.NativeConfig[*Config](conf)
 	if err != nil {
 		return nil, err

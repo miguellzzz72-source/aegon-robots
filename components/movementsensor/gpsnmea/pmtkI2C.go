@@ -7,13 +7,13 @@ import (
 	"math"
 	"sync"
 
-	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	geo "github.com/kellydunn/golang-geo"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/board"
 	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
@@ -25,7 +25,7 @@ type PmtkI2CNMEAMovementSensor struct {
 	mu                      sync.RWMutex
 	cancelCtx               context.Context
 	cancelFunc              func()
-	logger                  golog.Logger
+	logger                  logging.Logger
 	data                    GPSData
 	activeBackgroundWorkers sync.WaitGroup
 
@@ -45,7 +45,7 @@ func NewPmtkI2CGPSNMEA(
 	deps resource.Dependencies,
 	name resource.Name,
 	conf *Config,
-	logger golog.Logger,
+	logger logging.Logger,
 ) (NmeaMovementSensor, error) {
 	b, err := board.FromDependencies(deps, conf.Board)
 	if err != nil {

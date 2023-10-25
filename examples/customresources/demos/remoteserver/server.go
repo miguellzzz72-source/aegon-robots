@@ -5,16 +5,16 @@ import (
 	"context"
 	"errors"
 
-	"github.com/edaniels/golog"
 	goutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/config"
 	_ "go.aegonrobots.com/rdk/examples/customresources/models/mygizmo"
+	"go.aegonrobots.com/rdk/logging"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
 	"go.aegonrobots.com/rdk/robot/web"
 )
 
-var logger = golog.NewDebugLogger("gizmoserver")
+var logger = logging.NewDebugLogger("gizmoserver")
 
 // Arguments for the command.
 type Arguments struct {
@@ -25,7 +25,7 @@ func main() {
 	goutils.ContextualMain(mainWithArgs, logger)
 }
 
-func mainWithArgs(ctx context.Context, args []string, logger golog.Logger) (err error) {
+func mainWithArgs(ctx context.Context, args []string, logger logging.Logger) (err error) {
 	var argsParsed Arguments
 	if err := goutils.ParseFlags(args, &argsParsed); err != nil {
 		return err

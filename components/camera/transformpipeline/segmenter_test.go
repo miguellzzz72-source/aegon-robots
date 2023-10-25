@@ -6,11 +6,11 @@ import (
 	"image/color"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/logging"
 	pc "go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/resource"
 	vizservices "go.aegonrobots.com/rdk/services/vision"
@@ -24,7 +24,7 @@ func TestTransformSegmenterProps(t *testing.T) {
 	r := &inject.Robot{}
 	cam := &inject.Camera{}
 	vizServ := &inject.VisionService{}
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	cam.StreamFunc = func(ctx context.Context,
 		errHandlers ...gostream.ErrorHandler,
@@ -88,7 +88,7 @@ func TestTransformSegmenterFunctionality(t *testing.T) {
 	r := &inject.Robot{}
 	cam := &inject.Camera{}
 	vizServ := &inject.VisionService{}
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	cam.StreamFunc = func(ctx context.Context,
 		errHandlers ...gostream.ErrorHandler,

@@ -5,15 +5,14 @@ import (
 	"context"
 	"math/rand"
 
-	"github.com/edaniels/golog"
-
 	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot/client"
 )
 
 func main() {
-	logger := golog.NewDevelopmentLogger("client")
+	logger := logging.NewDevelopmentLogger("client")
 
 	// Connect to the default localhost port for aegn-server.
 	robot, err := client.New(

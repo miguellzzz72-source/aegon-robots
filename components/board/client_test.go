@@ -6,7 +6,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/edaniels/golog"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	boardpb "go.aegonrobots.com/api/component/board/v1"
 	"go.aegonrobots.com/test"
@@ -14,6 +13,7 @@ import (
 
 	"go.aegonrobots.com/rdk/components/board"
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
@@ -26,10 +26,10 @@ var (
 
 func setupService(t *testing.T, injectBoard *inject.Board) (net.Listener, func()) {
 	t.Helper()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	listener, err := net.Listen("tcp", "localhost:0")
 	test.That(t, err, test.ShouldBeNil)
-	rpcServer, err := rpc.NewServer(logger, rpc.WithUnauthenticated())
+	rpcServer, err := rpc.NewServer(logger.AsZap(), rpc.WithUnauthenticated())
 	test.That(t, err, test.ShouldBeNil)
 
 	boardSvc, err := resource.NewAPIResourceCollection(board.API, map[resource.Name]board.Board{board.Named(testBoardName): injectBoard})
@@ -44,7 +44,7 @@ func setupService(t *testing.T, injectBoard *inject.Board) (net.Listener, func()
 }
 
 func TestFailingClient(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	injectBoard := &inject.Board{}
 
@@ -60,7 +60,7 @@ func TestFailingClient(t *testing.T) {
 }
 
 func TestWorkingClient(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	injectBoard := &inject.Board{}
 
 	listener, cleanup := setupService(t, injectBoard)
@@ -218,7 +218,7 @@ func TestWorkingClient(t *testing.T) {
 }
 
 func TestClientWithStatus(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	injectStatus := &commonpb.BoardStatus{
 		Analogs: map[string]*commonpb.AnalogStatus{
@@ -262,13 +262,13 @@ func TestClientWithStatus(t *testing.T) {
 }
 
 func TestClientWithoutStatus(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	injectBoard := &inject.Board{}
 
 	listener1, err := net.Listen("tcp", "localhost:0")
 	test.That(t, err, test.ShouldBeNil)
-	rpcServer, err := rpc.NewServer(logger, rpc.WithUnauthenticated())
+	rpcServer, err := rpc.NewServer(logger.AsZap(), rpc.WithUnauthenticated())
 	test.That(t, err, test.ShouldBeNil)
 
 	boardSvc, err := resource.NewAPIResourceCollection(board.API, map[resource.Name]board.Board{board.Named(testBoardName): injectBoard})

@@ -7,9 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/testutils"
+
+	"go.aegonrobots.com/rdk/logging"
 )
 
 type testReader struct {
@@ -45,7 +46,7 @@ func TestAnalogSmoother1(t *testing.T) {
 		testReader.stop = true
 	}()
 
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	as := SmoothAnalogReader(&testReader, AnalogReaderConfig{
 		AverageOverMillis: 10,
 		SamplesPerSecond:  10000,

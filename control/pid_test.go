@@ -6,14 +6,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestPIDConfig(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	for i, tc := range []struct {
 		conf BlockConfig
 		err  string
@@ -60,7 +60,7 @@ func TestPIDConfig(t *testing.T) {
 
 func TestPIDBasicIntegralWindup(t *testing.T) {
 	ctx := context.Background()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	cfg := BlockConfig{
 		Name: "PID1",
 		Attribute: utils.AttributeMap{
@@ -119,7 +119,7 @@ func TestPIDBasicIntegralWindup(t *testing.T) {
 
 func TestPIDTuner(t *testing.T) {
 	ctx := context.Background()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	cfg := BlockConfig{
 		Name: "PID1",
 		Attribute: utils.AttributeMap{

@@ -8,13 +8,13 @@ import (
 	"net/http"
 	"sync"
 
-	"github.com/edaniels/golog"
 	pb "go.aegonrobots.com/api/app/v1"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"go.aegonrobots.com/rdk/logging"
 	rutils "go.aegonrobots.com/rdk/utils"
 )
 
@@ -42,7 +42,7 @@ type configAndCerts struct {
 }
 
 // NewFakeCloudServer creates and starts a new grpc server for the Aegon Cloud.
-func NewFakeCloudServer(ctx context.Context, logger golog.Logger) (*FakeCloudServer, error) {
+func NewFakeCloudServer(ctx context.Context, logger logging.Logger) (*FakeCloudServer, error) {
 	listener, err := net.ListenTCP("tcp", &net.TCPAddr{Port: 0})
 	if err != nil {
 		return nil, err
@@ -53,7 +53,7 @@ func NewFakeCloudServer(ctx context.Context, logger golog.Logger) (*FakeCloudSer
 		deviceConfigs: map[string]*configAndCerts{},
 	}
 
-	server.rpcServer, err = rpc.NewServer(logger,
+	server.rpcServer, err = rpc.NewServer(logger.AsZap(),
 		rpc.WithDisableMulticastDNS(),
 		rpc.WithAuthHandler(rutils.CredentialsTypeRobotSecret, rpc.AuthHandlerFunc(
 			server.robotSecretAuthenticate,

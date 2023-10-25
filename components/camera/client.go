@@ -7,7 +7,6 @@ import (
 	"image"
 	"sync"
 
-	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 	"github.com/aegonrobotics/gostream"
 	"go.opencensus.io/trace"
@@ -16,6 +15,7 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
@@ -33,7 +33,7 @@ type client struct {
 	name                    string
 	conn                    rpc.ClientConn
 	client                  pb.CameraServiceClient
-	logger                  golog.Logger
+	logger                  logging.Logger
 	activeBackgroundWorkers sync.WaitGroup
 	cancelCtx               context.Context
 	cancel                  func()
@@ -45,7 +45,7 @@ func NewClientFromConn(
 	conn rpc.ClientConn,
 	remoteName string,
 	name resource.Name,
-	logger golog.Logger,
+	logger logging.Logger,
 ) (Camera, error) {
 	cancelCtx, cancel := context.WithCancel(context.Background())
 	c := pb.NewCameraServiceClient(conn)

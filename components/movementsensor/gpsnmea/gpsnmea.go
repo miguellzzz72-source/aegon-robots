@@ -16,11 +16,11 @@ import (
 	"context"
 	"strings"
 
-	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 )
 
@@ -133,7 +133,7 @@ func newNMEAGPS(
 	ctx context.Context,
 	deps resource.Dependencies,
 	conf resource.Config,
-	logger golog.Logger,
+	logger logging.Logger,
 ) (movementsensor.MovementSensor, error) {
 	newConf, err := resource.NativeConfig[*Config](conf)
 	if err != nil {

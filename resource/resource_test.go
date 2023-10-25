@@ -4,12 +4,12 @@ import (
 	"context"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/components/arm/fake"
 	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -662,7 +662,7 @@ func TestDependenciesLookup(t *testing.T) {
 	_, err = deps.Lookup(remoteArmName)
 	test.That(t, err, test.ShouldBeError, resource.DependencyNotFoundError(remoteArmName))
 
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	someArm, err := fake.NewArm(context.Background(), nil, resource.Config{ConvertedAttributes: &fake.Config{}}, logger)
 	test.That(t, err, test.ShouldBeNil)
 	deps[armName] = someArm

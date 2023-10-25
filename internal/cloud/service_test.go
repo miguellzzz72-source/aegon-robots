@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 	echopb "go.aegonrobots.com/utils/proto/rpc/examples/echo/v1"
 	"go.aegonrobots.com/utils/rpc"
@@ -16,11 +15,12 @@ import (
 
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/internal/cloud"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestNotCloudManaged(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	svc := cloud.NewCloudConnectionService(nil, logger)
 	_, _, err := svc.AcquireConnection(context.Background())
 	test.That(t, err, test.ShouldEqual, cloud.ErrNotCloudManaged)
@@ -30,9 +30,9 @@ func TestNotCloudManaged(t *testing.T) {
 }
 
 func TestCloudManaged(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
-	server, err := rpc.NewServer(logger, rpc.WithUnauthenticated())
+	server, err := rpc.NewServer(logger.AsZap(), rpc.WithUnauthenticated())
 	test.That(t, err, test.ShouldBeNil)
 
 	test.That(t, server.RegisterServiceServer(
@@ -143,10 +143,10 @@ func TestCloudManaged(t *testing.T) {
 }
 
 func TestCloudManagedWithAuth(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	server, err := rpc.NewServer(
-		logger,
+		logger.AsZap(),
 		rpc.WithAuthHandler(
 			utils.CredentialsTypeRobotSecret,
 			rpc.MakeSimpleMultiAuthHandler([]string{"foo"}, []string{"bar"}),

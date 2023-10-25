@@ -8,13 +8,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/edaniels/golog"
 	"github.com/pion/mediadevices/pkg/prop"
 	"github.com/pion/mediadevices/pkg/wave"
 	"github.com/pion/webrtc/v3"
 	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/test"
 
+	"go.aegonrobots.com/rdk/logging"
 	webstream "go.aegonrobots.com/rdk/robot/web/stream"
 )
 
@@ -80,7 +80,7 @@ func (mS *mockStream) AudioTrackLocal() (webrtc.TrackLocal, bool) {
 }
 
 func TestStreamSourceErrorBackoff(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	ctx, cancel := context.WithCancel(context.Background())
 
 	backoffOpts := &webstream.BackoffTuningOptions{

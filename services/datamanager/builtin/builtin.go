@@ -11,7 +11,6 @@ import (
 	"time"
 
 	clk "github.com/benbjohnson/clock"
-	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 	v1 "go.aegonrobots.com/api/app/datasync/v1"
 	goutils "go.aegonrobots.com/utils"
@@ -20,6 +19,7 @@ import (
 	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/internal"
 	"go.aegonrobots.com/rdk/internal/cloud"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/datamanager"
@@ -85,7 +85,7 @@ func (c *Config) Validate(path string) ([]string, error) {
 // builtIn initializes and orchestrates data capture collectors for registered component/methods.
 type builtIn struct {
 	resource.Named
-	logger                      golog.Logger
+	logger                      logging.Logger
 	captureDir                  string
 	captureDisabled             bool
 	collectors                  map[resourceMethodMetadata]*collectorAndConfig
@@ -112,7 +112,7 @@ func NewBuiltIn(
 	ctx context.Context,
 	deps resource.Dependencies,
 	conf resource.Config,
-	logger golog.Logger,
+	logger logging.Logger,
 ) (datamanager.Service, error) {
 	svc := &builtIn{
 		Named:                       conf.ResourceName().AsNamed(),

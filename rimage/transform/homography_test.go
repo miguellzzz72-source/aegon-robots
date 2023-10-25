@@ -5,10 +5,10 @@ import (
 	"image"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/rimage"
 )
 
@@ -22,7 +22,7 @@ func (h *homographyTestHelper) Process(
 	pCtx *rimage.ProcessorContext,
 	fn string,
 	img, img2 image.Image,
-	logger golog.Logger,
+	logger logging.Logger,
 ) error {
 	t.Helper()
 	var err error

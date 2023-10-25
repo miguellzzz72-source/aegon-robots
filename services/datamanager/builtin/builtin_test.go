@@ -10,7 +10,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/test"
@@ -20,6 +19,7 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/internal/cloud"
 	cloudinject "go.aegonrobots.com/rdk/internal/testutils/inject"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/services/datamanager"
@@ -74,7 +74,7 @@ func newTestDataManager(t *testing.T) (internal.DMService, robot.Robot) {
 		API:                 datamanager.API,
 		ConvertedAttributes: dmCfg,
 	}
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	// Create local robot with injected arm and remote.
 	r := getInjectedRobot()
@@ -94,7 +94,7 @@ func newTestDataManager(t *testing.T) (internal.DMService, robot.Robot) {
 
 func setupConfig(t *testing.T, relativePath string) (*Config, []string) {
 	t.Helper()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	testCfg, err := config.Read(context.Background(), utils.ResolveFile(relativePath), logger)
 	test.That(t, err, test.ShouldBeNil)
 	return getServiceConfig(t, testCfg)

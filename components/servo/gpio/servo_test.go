@@ -5,11 +5,11 @@ import (
 	"context"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils/inject"
 	"go.aegonrobots.com/rdk/utils"
@@ -157,7 +157,7 @@ func setupDependencies(t *testing.T) resource.Dependencies {
 }
 
 func TestServoMove(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	deps := setupDependencies(t)
 
 	ctx := context.Background()

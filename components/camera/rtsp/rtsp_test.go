@@ -13,16 +13,16 @@ import (
 	"github.com/aler9/gortsplib/v2/pkg/format"
 	"github.com/aler9/gortsplib/v2/pkg/headers"
 	"github.com/aler9/gortsplib/v2/pkg/media"
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 	aegnutils "go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage/transform"
 )
 
 func TestRTSPCamera(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	host := "127.0.0.1"
 	port := "32512"
 	outputURL := fmt.Sprintf("rtsp://%s:%s/mystream", host, port)

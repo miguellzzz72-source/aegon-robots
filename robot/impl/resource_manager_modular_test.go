@@ -5,7 +5,6 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"github.com/jhump/protoreflect/desc"
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
@@ -13,6 +12,7 @@ import (
 	"go.aegonrobots.com/rdk/components/motor"
 	"go.aegonrobots.com/rdk/components/motor/fake"
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/module/modmanager"
 	"go.aegonrobots.com/rdk/module/modmaninterface"
 	"go.aegonrobots.com/rdk/resource"
@@ -35,7 +35,7 @@ func TestModularResources(t *testing.T) {
 	)
 
 	setupTest := func(t *testing.T) (*localRobot, *dummyModMan, func()) {
-		logger := golog.NewTestLogger(t)
+		logger := logging.NewTestLogger(t)
 		compAPISvc, err := resource.NewAPIResourceCollection[resource.Resource](compAPI, nil)
 		test.That(t, err, test.ShouldBeNil)
 		svcAPISvc, err := resource.NewAPIResourceCollection[resource.Resource](svcAPI, nil)
@@ -58,7 +58,7 @@ func TestModularResources(t *testing.T) {
 				ctx context.Context,
 				deps resource.Dependencies,
 				conf resource.Config,
-				logger golog.Logger,
+				logger logging.Logger,
 			) (resource.Resource, error) {
 				return mod.AddResource(ctx, conf, modmanager.DepsToNames(deps))
 			},
@@ -68,7 +68,7 @@ func TestModularResources(t *testing.T) {
 				ctx context.Context,
 				deps resource.Dependencies,
 				conf resource.Config,
-				logger golog.Logger,
+				logger logging.Logger,
 			) (resource.Resource, error) {
 				return mod.AddResource(ctx, conf, modmanager.DepsToNames(deps))
 			},
@@ -81,7 +81,7 @@ func TestModularResources(t *testing.T) {
 				ctx context.Context,
 				deps resource.Dependencies,
 				conf resource.Config,
-				logger golog.Logger,
+				logger logging.Logger,
 			) (resource.Resource, error) {
 				return mod.AddResource(ctx, conf, modmanager.DepsToNames(deps))
 			},

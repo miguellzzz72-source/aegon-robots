@@ -10,11 +10,11 @@ import (
 	"math/rand"
 	"sync"
 
-	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	"go.uber.org/multierr"
 	"go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/motionplan/ik"
 	"go.aegonrobots.com/rdk/motionplan/tpspace"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -115,7 +115,7 @@ type tpSpaceRRTMotionPlanner struct {
 func newTPSpaceMotionPlanner(
 	frame referenceframe.Frame,
 	seed *rand.Rand,
-	logger golog.Logger,
+	logger logging.Logger,
 	opt *plannerOptions,
 ) (motionPlanner, error) {
 	if opt == nil {

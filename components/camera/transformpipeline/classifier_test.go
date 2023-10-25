@@ -7,12 +7,12 @@ import (
 	"os"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
 
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/robot"
@@ -24,7 +24,7 @@ import (
 	rutils "go.aegonrobots.com/rdk/utils"
 )
 
-func buildRobotWithClassifier(logger golog.Logger) (robot.Robot, error) {
+func buildRobotWithClassifier(logger logging.Logger) (robot.Robot, error) {
 	cfg := &config.Config{}
 
 	// create fake source camera
@@ -101,7 +101,7 @@ func buildRobotWithClassifier(logger golog.Logger) (robot.Robot, error) {
 
 //nolint:dupl
 func TestClassifierSource(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 

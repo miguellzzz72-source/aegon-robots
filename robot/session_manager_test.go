@@ -5,11 +5,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/testutils"
 
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/session"
 	"go.aegonrobots.com/rdk/testutils/inject"
@@ -17,10 +17,10 @@ import (
 
 func TestSessionManager(t *testing.T) {
 	ctx := context.Background()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	r := &inject.Robot{}
 
-	r.LoggerFunc = func() golog.Logger {
+	r.LoggerFunc = func() logging.Logger {
 		return logger
 	}
 
@@ -58,10 +58,10 @@ func TestSessionManager(t *testing.T) {
 
 func TestSessionManagerExpiredSessions(t *testing.T) {
 	ctx := context.Background()
-	logger, logs := golog.NewObservedTestLogger(t)
+	logger, logs := logging.NewObservedTestLogger(t)
 	r := &inject.Robot{}
 
-	r.LoggerFunc = func() golog.Logger {
+	r.LoggerFunc = func() logging.Logger {
 		return logger
 	}
 

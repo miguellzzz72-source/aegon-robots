@@ -4,7 +4,6 @@ import (
 	"context"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
@@ -13,6 +12,7 @@ import (
 	"go.aegonrobots.com/rdk/components/base"
 	fakebase "go.aegonrobots.com/rdk/components/base/fake"
 	"go.aegonrobots.com/rdk/components/input"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/baseremotecontrol"
 	"go.aegonrobots.com/rdk/testutils/inject"
@@ -20,7 +20,7 @@ import (
 
 func TestBaseRemoteControl(t *testing.T) {
 	ctx := context.Background()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	deps := make(resource.Dependencies)
 	cfg := &Config{
 		BaseName:            "baseTest",

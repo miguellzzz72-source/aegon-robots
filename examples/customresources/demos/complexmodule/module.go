@@ -4,7 +4,6 @@ package main
 import (
 	"context"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/base"
@@ -14,18 +13,19 @@ import (
 	"go.aegonrobots.com/rdk/examples/customresources/models/mygizmo"
 	"go.aegonrobots.com/rdk/examples/customresources/models/mynavigation"
 	"go.aegonrobots.com/rdk/examples/customresources/models/mysum"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/module"
 	"go.aegonrobots.com/rdk/services/navigation"
 )
 
 func main() {
-	// NewLoggerFromArgs will create a golog.Logger at "DebugLevel" if
+	// NewLoggerFromArgs will create a logging.Logger at "DebugLevel" if
 	// "--log-level=debug" is the third argument in os.Args and at "InfoLevel"
 	// otherwise.
 	utils.ContextualMain(mainWithArgs, module.NewLoggerFromArgs("complexmodule"))
 }
 
-func mainWithArgs(ctx context.Context, args []string, logger golog.Logger) (err error) {
+func mainWithArgs(ctx context.Context, args []string, logger logging.Logger) (err error) {
 	myMod, err := module.NewModuleFromArgs(ctx, logger)
 	if err != nil {
 		return err

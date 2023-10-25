@@ -11,12 +11,12 @@ import (
 	"time"
 
 	clk "github.com/benbjohnson/clock"
-	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 	v1 "go.aegonrobots.com/api/app/datasync/v1"
 	"go.aegonrobots.com/test"
 	"google.golang.org/grpc"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/datamanager/datacapture"
 	"go.aegonrobots.com/rdk/services/datamanager/datasync"
@@ -890,7 +890,7 @@ func (m *mockStreamingDCClient) CloseSend() error {
 }
 
 func getTestSyncerConstructorMock(client mockDataSyncServiceClient) datasync.ManagerConstructor {
-	return func(identity string, _ v1.DataSyncServiceClient, logger golog.Logger, aegnCaptureDotDir string) (datasync.Manager, error) {
+	return func(identity string, _ v1.DataSyncServiceClient, logger logging.Logger, aegnCaptureDotDir string) (datasync.Manager, error) {
 		return datasync.NewManager(identity, client, logger, aegnCaptureDotDir)
 	}
 }

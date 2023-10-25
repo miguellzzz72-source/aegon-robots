@@ -13,7 +13,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/edaniels/golog"
 	"github.com/fullstorydev/grpcurl"
 	"github.com/google/uuid"
 	"github.com/jhump/protoreflect/grpcreflect"
@@ -33,6 +32,7 @@ import (
 
 	rconfig "go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot/client"
 	"go.aegonrobots.com/rdk/services/shell"
@@ -334,9 +334,9 @@ func RobotsPartRunAction(c *cli.Context) error {
 	}
 
 	// Create logger based on presence of debugFlag.
-	logger := zap.NewNop().Sugar()
+	logger := logging.FromZapCompatible(zap.NewNop().Sugar())
 	if c.Bool(debugFlag) {
-		logger = golog.NewDebugLogger("cli")
+		logger = logging.NewDebugLogger("cli")
 	}
 
 	return client.runRobotPartCommand(
@@ -362,9 +362,9 @@ func RobotsPartShellAction(c *cli.Context) error {
 	}
 
 	// Create logger based on presence of debugFlag.
-	logger := zap.NewNop().Sugar()
+	logger := logging.FromZapCompatible(zap.NewNop().Sugar())
 	if c.Bool(debugFlag) {
-		logger = golog.NewDebugLogger("cli")
+		logger = logging.NewDebugLogger("cli")
 	}
 
 	return client.startRobotPartShell(
@@ -851,7 +851,7 @@ func (c *aegnClient) runRobotPartCommand(
 	svcMethod, data string,
 	streamDur time.Duration,
 	debug bool,
-	logger golog.Logger,
+	logger logging.Logger,
 ) error {
 	dialCtx, fqdn, rpcOpts, err := c.prepareDial(orgStr, locStr, robotStr, partStr, debug)
 	if err != nil {
@@ -946,7 +946,7 @@ func (c *aegnClient) runRobotPartCommand(
 func (c *aegnClient) startRobotPartShell(
 	orgStr, locStr, robotStr, partStr string,
 	debug bool,
-	logger golog.Logger,
+	logger logging.Logger,
 ) error {
 	dialCtx, fqdn, rpcOpts, err := c.prepareDial(orgStr, locStr, robotStr, partStr, debug)
 	if err != nil {

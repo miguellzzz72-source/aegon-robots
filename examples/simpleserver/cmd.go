@@ -4,24 +4,24 @@ package main
 import (
 	"context"
 
-	"github.com/edaniels/golog"
 	"github.com/aegonrobotics/gostream/codec/x264"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/components/arm/fake"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
 	"go.aegonrobots.com/rdk/robot/web"
 )
 
-var logger = golog.NewDebugLogger("simpleserver")
+var logger = logging.NewDebugLogger("simpleserver")
 
 func main() {
 	utils.ContextualMain(mainWithArgs, logger)
 }
 
-func mainWithArgs(ctx context.Context, args []string, logger golog.Logger) error {
+func mainWithArgs(ctx context.Context, args []string, logger logging.Logger) error {
 	arm1Name := arm.Named("arm1")
 	cfg := resource.Config{
 		Name:  arm1Name.Name,

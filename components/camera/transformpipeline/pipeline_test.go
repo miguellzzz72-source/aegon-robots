@@ -4,7 +4,6 @@ import (
 	"context"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"github.com/pion/mediadevices/pkg/prop"
 	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/test"
@@ -12,6 +11,7 @@ import (
 
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/components/camera/videosource"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/testutils/inject"
@@ -27,7 +27,7 @@ func TestTransformPipelineColor(t *testing.T) {
 		},
 	}
 	r := &inject.Robot{}
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	img, err := rimage.NewImageFromFile(artifact.MustPath("rimage/board1_small.png"))
 	test.That(t, err, test.ShouldBeNil)
@@ -74,7 +74,7 @@ func TestTransformPipelineDepth(t *testing.T) {
 		},
 	}
 	r := &inject.Robot{}
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	dm, err := rimage.NewDepthMapFromFile(context.Background(), artifact.MustPath("rimage/board1_gray_small.png"))
 	test.That(t, err, test.ShouldBeNil)
@@ -125,7 +125,7 @@ func TestTransformPipelineDepth2(t *testing.T) {
 		},
 	}
 	r := &inject.Robot{}
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	dm, err := rimage.NewDepthMapFromFile(
 		context.Background(), artifact.MustPath("rimage/board1_gray_small.png"))
@@ -156,7 +156,7 @@ func TestNullPipeline(t *testing.T) {
 		Pipeline: []Transformation{},
 	}
 	r := &inject.Robot{}
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	img, err := rimage.NewImageFromFile(artifact.MustPath("rimage/board1_small.png"))
 	test.That(t, err, test.ShouldBeNil)
@@ -181,7 +181,7 @@ func TestNullPipeline(t *testing.T) {
 
 func TestPipeIntoPipe(t *testing.T) {
 	r := &inject.Robot{}
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	img, err := rimage.NewImageFromFile(artifact.MustPath("rimage/board1_small.png"))
 	test.That(t, err, test.ShouldBeNil)

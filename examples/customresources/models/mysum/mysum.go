@@ -6,9 +6,8 @@ import (
 	"errors"
 	"sync"
 
-	"go.uber.org/zap"
-
 	"go.aegonrobots.com/rdk/examples/customresources/apis/summationapi"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 )
 
@@ -42,7 +41,7 @@ type mySum struct {
 func newMySum(ctx context.Context,
 	deps resource.Dependencies,
 	conf resource.Config,
-	logger *zap.SugaredLogger,
+	logger logging.Logger,
 ) (summationapi.Summation, error) {
 	summer := &mySum{
 		Named: conf.ResourceName().AsNamed(),

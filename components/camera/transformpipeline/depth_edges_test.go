@@ -7,7 +7,6 @@ import (
 	"image"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"github.com/pion/mediadevices/pkg/prop"
 	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/test"
@@ -15,6 +14,7 @@ import (
 
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/components/camera/videosource"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/depthadapter"
 	"go.aegonrobots.com/rdk/rimage/transform"
@@ -49,7 +49,7 @@ func (h *depthSourceTestHelper) Process(
 	fn string,
 	img image.Image,
 	img2 image.Image,
-	logger golog.Logger,
+	logger logging.Logger,
 ) error {
 	t.Helper()
 	dm, err := rimage.ConvertImageToDepthMap(context.Background(), img)

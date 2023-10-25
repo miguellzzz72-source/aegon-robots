@@ -7,7 +7,6 @@ import (
 	"net"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"github.com/nfnt/resize"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
@@ -15,6 +14,7 @@ import (
 	"gorgonia.org/tensor"
 
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/ml"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
@@ -193,10 +193,10 @@ func TestTFLiteCPUTextModel(t *testing.T) {
 }
 
 func TestTFLiteCPUClient(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	listener1, err := net.Listen("tcp", "localhost:0")
 	test.That(t, err, test.ShouldBeNil)
-	rpcServer, err := rpc.NewServer(logger, rpc.WithUnauthenticated())
+	rpcServer, err := rpc.NewServer(logger.AsZap(), rpc.WithUnauthenticated())
 	test.That(t, err, test.ShouldBeNil)
 
 	modelParams := TFLiteConfig{ // classifier config

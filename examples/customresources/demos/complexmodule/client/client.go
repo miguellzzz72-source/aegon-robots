@@ -5,19 +5,19 @@ import (
 	"context"
 	"time"
 
-	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	geo "github.com/kellydunn/golang-geo"
 
 	"go.aegonrobots.com/rdk/components/base"
 	"go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
 	"go.aegonrobots.com/rdk/examples/customresources/apis/summationapi"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/robot/client"
 	"go.aegonrobots.com/rdk/services/navigation"
 )
 
 func main() {
-	logger := golog.NewDevelopmentLogger("client")
+	logger := logging.NewDevelopmentLogger("client")
 	robot, err := client.New(
 		context.Background(),
 		"localhost:8080",

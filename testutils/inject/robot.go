@@ -7,11 +7,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/edaniels/golog"
 	"github.com/google/uuid"
 	"go.aegonrobots.com/utils/pexec"
 
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -34,7 +34,7 @@ type Robot struct {
 	ResourceRPCAPIsFunc    func() []resource.RPCAPI
 	ProcessManagerFunc     func() pexec.ProcessManager
 	ConfigFunc             func() *config.Config
-	LoggerFunc             func() golog.Logger
+	LoggerFunc             func() logging.Logger
 	CloseFunc              func(ctx context.Context) error
 	StopAllFunc            func(ctx context.Context, extra map[resource.Name]map[string]interface{}) error
 	FrameSystemConfigFunc  func(ctx context.Context) (*framesystem.Config, error)
@@ -175,7 +175,7 @@ func (r *Robot) Config() *config.Config {
 }
 
 // Logger calls the injected Logger or the real version.
-func (r *Robot) Logger() golog.Logger {
+func (r *Robot) Logger() logging.Logger {
 	r.Mu.RLock()
 	defer r.Mu.RUnlock()
 	if r.LoggerFunc == nil {

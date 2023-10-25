@@ -10,17 +10,17 @@ import (
 	"context"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 func TestGenericLinux(t *testing.T) {
 	ctx := context.Background()
 
 	b := &Board{
-		logger: golog.NewTestLogger(t),
+		logger: logging.NewTestLogger(t),
 	}
 
 	t.Run("test empty sysfs board", func(t *testing.T) {
@@ -50,7 +50,7 @@ func TestGenericLinux(t *testing.T) {
 		gpioMappings:  nil,
 		spis:          boardSPIs,
 		analogReaders: map[string]*wrappedAnalogReader{"an": {}},
-		logger:        golog.NewTestLogger(t),
+		logger:        logging.NewTestLogger(t),
 		cancelCtx:     ctx,
 		cancelFunc: func() {
 		},

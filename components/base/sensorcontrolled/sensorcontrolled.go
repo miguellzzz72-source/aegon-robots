@@ -6,7 +6,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/utils"
@@ -14,6 +13,7 @@ import (
 	"go.aegonrobots.com/rdk/components/base"
 	"go.aegonrobots.com/rdk/components/movementsensor"
 	"go.aegonrobots.com/rdk/control"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -57,7 +57,7 @@ func (cfg *Config) Validate(path string) ([]string, error) {
 
 type sensorBase struct {
 	resource.Named
-	logger golog.Logger
+	logger logging.Logger
 	mu     sync.Mutex
 
 	activeBackgroundWorkers sync.WaitGroup
@@ -87,7 +87,7 @@ func createSensorBase(
 	ctx context.Context,
 	deps resource.Dependencies,
 	conf resource.Config,
-	logger golog.Logger,
+	logger logging.Logger,
 ) (base.Base, error) {
 	sb := &sensorBase{
 		logger: logger,

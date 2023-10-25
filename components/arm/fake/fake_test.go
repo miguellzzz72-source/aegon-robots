@@ -4,16 +4,16 @@ import (
 	"context"
 	"testing"
 
-	"github.com/edaniels/golog"
 	pb "go.aegonrobots.com/api/component/arm/v1"
 	"go.aegonrobots.com/test"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 )
 
 func TestReconfigure(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	cfg := resource.Config{
 		Name: "testArm",

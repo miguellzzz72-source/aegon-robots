@@ -7,7 +7,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	"github.com/google/uuid"
 	"go.aegonrobots.com/test"
@@ -16,6 +15,7 @@ import (
 	"go.aegonrobots.com/rdk/components/base/fake"
 	"go.aegonrobots.com/rdk/components/input"
 	"go.aegonrobots.com/rdk/components/input/webgamepad"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/baseremotecontrol/builtin"
 	"go.aegonrobots.com/rdk/session"
@@ -24,7 +24,7 @@ import (
 
 func TestSafetyMonitoring(t *testing.T) {
 	ctx := context.Background()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	gamepadName := input.Named("barf")
 	gamepad, err := webgamepad.NewController(ctx, nil, resource.Config{}, logger)
@@ -100,7 +100,7 @@ func TestSafetyMonitoring(t *testing.T) {
 
 func TestConnectStopsBase(t *testing.T) {
 	ctx := context.Background()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	gamepadName := input.Named("barf")
 	gamepad, err := webgamepad.NewController(ctx, nil, resource.Config{}, logger)
@@ -178,7 +178,7 @@ func TestConnectStopsBase(t *testing.T) {
 
 func TestReconfigure(t *testing.T) {
 	ctx := context.Background()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	gamepadName := input.Named("barf")
 	gamepad, err := webgamepad.NewController(ctx, nil, resource.Config{}, logger)

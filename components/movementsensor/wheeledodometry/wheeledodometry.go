@@ -8,7 +8,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	geo "github.com/kellydunn/golang-geo"
 	"go.aegonrobots.com/utils"
@@ -16,6 +15,7 @@ import (
 	"go.aegonrobots.com/rdk/components/base"
 	"go.aegonrobots.com/rdk/components/motor"
 	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
 	rdkutils "go.aegonrobots.com/rdk/utils"
@@ -64,7 +64,7 @@ type odometry struct {
 	cancelFunc              func()
 	activeBackgroundWorkers sync.WaitGroup
 	mu                      sync.Mutex
-	logger                  golog.Logger
+	logger                  logging.Logger
 }
 
 func init() {
@@ -209,7 +209,7 @@ func newWheeledOdometry(
 	ctx context.Context,
 	deps resource.Dependencies,
 	conf resource.Config,
-	logger golog.Logger,
+	logger logging.Logger,
 ) (movementsensor.MovementSensor, error) {
 	o := &odometry{
 		Named:        conf.ResourceName().AsNamed(),

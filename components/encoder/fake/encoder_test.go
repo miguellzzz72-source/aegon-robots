@@ -4,11 +4,11 @@ import (
 	"context"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/testutils"
 
 	"go.aegonrobots.com/rdk/components/encoder"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 )
 
@@ -18,7 +18,7 @@ func TestEncoder(t *testing.T) {
 		UpdateRate: 100,
 	}
 	cfg := resource.Config{Name: "enc1", ConvertedAttributes: &ic}
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	e, _ := NewEncoder(ctx, cfg, logger)
 
 	// Get and set position

@@ -10,13 +10,13 @@ import (
 	"math"
 	"sync"
 
-	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	geo "github.com/kellydunn/golang-geo"
 
 	"go.aegonrobots.com/rdk/components/board"
 	"go.aegonrobots.com/rdk/components/movementsensor"
 	gpsnmea "go.aegonrobots.com/rdk/components/movementsensor/gpsnmea"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
@@ -25,7 +25,7 @@ import (
 type RTKMovementSensor struct {
 	resource.Named
 	resource.AlwaysRebuild
-	logger     golog.Logger
+	logger     logging.Logger
 	cancelCtx  context.Context
 	cancelFunc func()
 

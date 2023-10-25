@@ -4,12 +4,13 @@ import (
 	"math"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
+
+	"go.aegonrobots.com/rdk/logging"
 )
 
 func TestGetCorrectCameraPose(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	gt := readJSONGroundTruth(logger)
 
 	pts1 := convert2DSliceToVectorSlice(gt.Pts1)

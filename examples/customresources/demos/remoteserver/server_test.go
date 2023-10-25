@@ -9,7 +9,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 	goutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/pexec"
@@ -18,6 +17,7 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
 	_ "go.aegonrobots.com/rdk/examples/customresources/models/mygizmo"
+	"go.aegonrobots.com/rdk/logging"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
 	weboptions "go.aegonrobots.com/rdk/robot/web/options"
 	"go.aegonrobots.com/rdk/utils"
@@ -33,11 +33,11 @@ func TestGizmo(t *testing.T) {
 	addr2 := fmt.Sprintf("localhost:%d", port2)
 
 	ctx := context.Background()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	cfgServer, err := config.Read(ctx, utils.ResolveFile("./examples/customresources/demos/remoteserver/remote.json"), logger)
 	test.That(t, err, test.ShouldBeNil)
-	r0, err := robotimpl.New(ctx, cfgServer, logger.Named("gizmo.server"))
+	r0, err := robotimpl.New(ctx, cfgServer, logging.FromZapCompatible(logger.Named("gizmo.server")))
 	test.That(t, err, test.ShouldBeNil)
 	defer func() {
 		test.That(t, r0.Close(context.Background()), test.ShouldBeNil)
@@ -78,7 +78,7 @@ func TestGizmo(t *testing.T) {
 			},
 		},
 	}
-	r2, err := robotimpl.New(ctx, remoteConfig, logger.Named("gizmo.client"))
+	r2, err := robotimpl.New(ctx, remoteConfig, logging.FromZapCompatible(logger.Named("gizmo.client")))
 	defer func() {
 		test.That(t, r2.Close(context.Background()), test.ShouldBeNil)
 	}()

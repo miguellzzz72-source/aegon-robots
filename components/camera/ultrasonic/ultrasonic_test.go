@@ -4,13 +4,13 @@ import (
 	"context"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/board"
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/components/sensor/ultrasonic"
+	"go.aegonrobots.com/rdk/logging"
 	pointcloud "go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils/inject"
@@ -53,7 +53,7 @@ func TestNewCamera(t *testing.T) {
 	name := resource.Name{API: camera.API}
 	ctx := context.Background()
 	deps := setupDependencies(t)
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	_, err := newCamera(ctx, deps, name, fakecfg, logger)
 	test.That(t, err, test.ShouldBeNil)
 }
@@ -66,7 +66,7 @@ func TestUnderlyingSensor(t *testing.T) {
 	fakeUS.ReadingsFunc = func(ctx context.Context, extra map[string]interface{}) (map[string]interface{}, error) {
 		return map[string]interface{}{"distance": 3.2}, nil
 	}
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	cam, err := cameraFromSensor(ctx, name, fakeUS, logger)
 	test.That(t, err, test.ShouldBeNil)
 

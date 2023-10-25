@@ -8,13 +8,13 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/edaniels/golog"
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 	vutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/base"
 	"go.aegonrobots.com/rdk/components/input"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/baseremotecontrol"
 	"go.aegonrobots.com/rdk/session"
@@ -77,7 +77,7 @@ type builtIn struct {
 	config          *Config
 
 	state                   throttleState
-	logger                  golog.Logger
+	logger                  logging.Logger
 	cancel                  func()
 	cancelCtx               context.Context
 	activeBackgroundWorkers sync.WaitGroup
@@ -90,7 +90,7 @@ func NewBuiltIn(
 	ctx context.Context,
 	deps resource.Dependencies,
 	conf resource.Config,
-	logger golog.Logger,
+	logger logging.Logger,
 ) (baseremotecontrol.Service, error) {
 	cancelCtx, cancel := context.WithCancel(context.Background())
 	remoteSvc := &builtIn{

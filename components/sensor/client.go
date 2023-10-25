@@ -4,12 +4,12 @@ package sensor
 import (
 	"context"
 
-	"github.com/edaniels/golog"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/sensor/v1"
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/protobuf/types/known/structpb"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 )
@@ -21,7 +21,7 @@ type client struct {
 	resource.TriviallyCloseable
 	name   string
 	client pb.SensorServiceClient
-	logger golog.Logger
+	logger logging.Logger
 }
 
 // NewClientFromConn constructs a new Client from connection passed in.
@@ -30,7 +30,7 @@ func NewClientFromConn(
 	conn rpc.ClientConn,
 	remoteName string,
 	name resource.Name,
-	logger golog.Logger,
+	logger logging.Logger,
 ) (Sensor, error) {
 	c := pb.NewSensorServiceClient(conn)
 	return &client{

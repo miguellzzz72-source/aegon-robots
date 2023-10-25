@@ -4,12 +4,12 @@ import (
 	"context"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/gantry"
 	"go.aegonrobots.com/rdk/components/motor"
 	fm "go.aegonrobots.com/rdk/components/motor/fake"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
@@ -91,7 +91,7 @@ func TestValidate(t *testing.T) {
 
 func TestNewMultiAxis(t *testing.T) {
 	ctx := context.Background()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	deps := createFakeDeps()
 
@@ -374,7 +374,7 @@ func createComplexDeps() resource.Dependencies {
 
 func TestComplexMultiAxis(t *testing.T) {
 	ctx := context.Background()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	cfg := resource.Config{
 		Name: "complexGantry",
 		ConvertedAttributes: &Config{

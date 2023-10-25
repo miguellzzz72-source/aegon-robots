@@ -7,20 +7,19 @@ import (
 	"testing"
 	"time"
 
-	"github.com/edaniels/golog"
-	"go.uber.org/zap"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/testutils"
 
 	"go.aegonrobots.com/rdk/components/board"
 	fakeboard "go.aegonrobots.com/rdk/components/board/fake"
 	"go.aegonrobots.com/rdk/components/input"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 )
 
 type setupResult struct {
 	ctx                                            context.Context
-	logger                                         *zap.SugaredLogger
+	logger                                         logging.Logger
 	b                                              *fakeboard.Board
 	dev                                            input.Controller
 	btn1Callbacks, btn2Callbacks                   int64
@@ -34,7 +33,7 @@ func setup(t *testing.T) *setupResult {
 	s := setupResult{}
 
 	s.ctx = context.Background()
-	s.logger = golog.NewTestLogger(t)
+	s.logger = logging.NewTestLogger(t)
 
 	s.b = &fakeboard.Board{
 		Digitals:      map[string]*fakeboard.DigitalInterruptWrapper{},

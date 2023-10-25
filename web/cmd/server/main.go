@@ -3,17 +3,17 @@
 package main
 
 import (
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/utils"
 
 	// registers all components.
 	_ "go.aegonrobots.com/rdk/components/register"
+	"go.aegonrobots.com/rdk/logging"
 	// registers all services.
 	_ "go.aegonrobots.com/rdk/services/register"
 	"go.aegonrobots.com/rdk/web/server"
 )
 
-var logger = golog.NewDebugLogger("robot_server")
+var logger = logging.NewDebugLogger("robot_server")
 
 func main() {
 	utils.ContextualMain(server.RunServer, logger)

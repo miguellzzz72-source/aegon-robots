@@ -5,20 +5,19 @@ import (
 	"fmt"
 	"sync/atomic"
 
-	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
-	"go.uber.org/zap"
 	pb "go.aegonrobots.com/api/module/v1"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
 	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/module"
 	"go.aegonrobots.com/rdk/resource"
 )
 
 var (
-	logger     = golog.NewDevelopmentLogger("SimpleModule")
+	logger     = logging.NewDevelopmentLogger("SimpleModule")
 	ctx        = context.Background()
 	myModel    = resource.NewModel("acme", "demo", "mycounter")
 	socketPath = "/tmp/aegn-module-example.socket"
@@ -91,7 +90,7 @@ func newCounter(
 	ctx context.Context,
 	deps resource.Dependencies,
 	conf resource.Config,
-	logger *zap.SugaredLogger,
+	logger logging.Logger,
 ) (resource.Resource, error) {
 	return &counter{
 		name: conf.ResourceName(),

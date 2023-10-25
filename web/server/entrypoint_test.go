@@ -7,13 +7,13 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/edaniels/golog"
 	robotpb "go.aegonrobots.com/api/robot/v1"
 	"go.aegonrobots.com/test"
 	goutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/pexec"
 
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/robottestutils"
 	"go.aegonrobots.com/rdk/utils"
@@ -27,7 +27,7 @@ func TestNumResources(t *testing.T) {
 	if runtime.GOARCH == "arm" {
 		t.Skip("skipping on 32-bit ARM, subprocess build warnings cause failure")
 	}
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	cfgFilename := utils.ResolveFile("/etc/configs/fake.json")
 	cfg, err := config.Read(context.Background(), cfgFilename, logger)
 	test.That(t, err, test.ShouldBeNil)
@@ -48,7 +48,7 @@ func TestNumResources(t *testing.T) {
 		Args: []string{"-config", cfgFilename},
 		CWD:  utils.ResolveFile("./"),
 		Log:  true,
-	}, logger)
+	}, logger.AsZap())
 
 	err = server.Start(context.Background())
 	test.That(t, err, test.ShouldBeNil)

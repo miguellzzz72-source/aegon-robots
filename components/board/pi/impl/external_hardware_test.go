@@ -8,7 +8,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/board"
@@ -19,6 +18,7 @@ import (
 	"go.aegonrobots.com/rdk/components/motor"
 	"go.aegonrobots.com/rdk/components/motor/gpio"
 	"go.aegonrobots.com/rdk/components/servo"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 )
 
@@ -28,7 +28,7 @@ func TestPiHardware(t *testing.T) {
 		return
 	}
 	ctx := context.Background()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	cfg := genericlinux.Config{
 		DigitalInterrupts: []board.DigitalInterruptConfig{

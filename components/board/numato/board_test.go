@@ -5,10 +5,10 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/logging"
 	rutils "go.aegonrobots.com/rdk/utils"
 )
 
@@ -40,7 +40,7 @@ func TestFixPins(t *testing.T) {
 
 func TestNumato1(t *testing.T) {
 	ctx := context.Background()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	b, err := connect(
 		ctx,
 		board.Named("foo"),

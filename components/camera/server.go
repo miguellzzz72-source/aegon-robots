@@ -5,7 +5,6 @@ import (
 	"context"
 	"image"
 
-	"github.com/edaniels/golog"
 	"github.com/pkg/errors"
 	"github.com/aegonrobotics/gostream"
 	"go.opencensus.io/trace"
@@ -14,6 +13,7 @@ import (
 	"google.golang.org/genproto/googleapis/api/httpbody"
 
 	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
@@ -26,13 +26,13 @@ type serviceServer struct {
 	pb.UnimplementedCameraServiceServer
 	coll     resource.APIResourceCollection[Camera]
 	imgTypes map[string]ImageType
-	logger   golog.Logger
+	logger   logging.Logger
 }
 
 // NewRPCServiceServer constructs an camera gRPC service server.
 // It is intentionally untyped to prevent use outside of tests.
 func NewRPCServiceServer(coll resource.APIResourceCollection[Camera]) interface{} {
-	logger := golog.NewLogger("camserver")
+	logger := logging.NewLogger("camserver")
 	imgTypes := make(map[string]ImageType)
 	return &serviceServer{coll: coll, logger: logger, imgTypes: imgTypes}
 }

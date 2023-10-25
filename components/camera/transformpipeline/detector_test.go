@@ -8,12 +8,12 @@ import (
 	"os"
 	"testing"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
 
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/robot"
@@ -46,7 +46,7 @@ func writeTempConfig(cfg *config.Config) (string, error) {
 }
 
 // make a fake robot with a vision service.
-func buildRobotWithFakeCamera(logger golog.Logger) (robot.Robot, error) {
+func buildRobotWithFakeCamera(logger logging.Logger) (robot.Robot, error) {
 	// add a fake camera to the config
 	cfg, err := config.Read(context.Background(), artifact.MustPath("components/camera/transformpipeline/vision.json"), logger)
 	if err != nil {
@@ -150,7 +150,7 @@ func buildRobotWithFakeCamera(logger golog.Logger) (robot.Robot, error) {
 
 //nolint:dupl
 func TestColorDetectionSource(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
@@ -174,7 +174,7 @@ func TestColorDetectionSource(t *testing.T) {
 }
 
 func TestTFLiteDetectionSource(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
@@ -197,7 +197,7 @@ func TestTFLiteDetectionSource(t *testing.T) {
 }
 
 func BenchmarkColorDetectionSource(b *testing.B) {
-	logger := golog.NewTestLogger(b)
+	logger := logging.NewTestLogger(b)
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
@@ -219,7 +219,7 @@ func BenchmarkColorDetectionSource(b *testing.B) {
 }
 
 func BenchmarkTFLiteDetectionSource(b *testing.B) {
-	logger := golog.NewTestLogger(b)
+	logger := logging.NewTestLogger(b)
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 

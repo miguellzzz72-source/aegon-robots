@@ -12,10 +12,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/edaniels/golog"
 	pb "go.aegonrobots.com/api/service/motion/v1"
 	"go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/motionplan/ik"
 	"go.aegonrobots.com/rdk/motionplan/tpspace"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -43,7 +43,7 @@ type planManager struct {
 func newPlanManager(
 	frame *solverFrame,
 	fs referenceframe.FrameSystem,
-	logger golog.Logger,
+	logger logging.Logger,
 	seed int,
 ) (*planManager, error) {
 	anyPTG := false     // Whether PTG frames have been observed

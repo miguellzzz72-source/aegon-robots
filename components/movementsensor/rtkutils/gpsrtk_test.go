@@ -4,12 +4,12 @@ import (
 	"context"
 	"testing"
 
-	"github.com/edaniels/golog"
 	geo "github.com/kellydunn/golang-geo"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/movementsensor"
 	"go.aegonrobots.com/rdk/components/movementsensor/fake"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
@@ -80,7 +80,7 @@ const (
 		},
 	}
 
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	ctx := context.Background()
 
 	serialNMEA, _ := gpsnmea.NewSerialGPSNMEA(ctx, conf.ResourceName(), serialnmeaConf, logger)
@@ -152,7 +152,7 @@ func TestModelTypeCreators(t *testing.T) {
 // }
 
 // func TestConnect(t *testing.T) {
-// 	logger := golog.NewTestLogger(t)
+// 	logger := logging.NewTestLogger(t)
 // 	ctx := context.Background()
 // 	cancelCtx, cancelFunc := context.WithCancel(ctx)
 // 	g := RTKMovementSensor{
@@ -182,7 +182,7 @@ func TestModelTypeCreators(t *testing.T) {
 /* func TestNewRTKMovementSensor(t *testing.T) {
 	path := "somepath"
 	deps := setupDependencies(t)
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	ctx := context.Background()
 
 	t.Run("serial protocol", func(t *testing.T) {
@@ -319,7 +319,7 @@ func TestModelTypeCreators(t *testing.T) {
 } */
 
 func TestReadingsRTK(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	ctx := context.Background()
 	cancelCtx, cancelFunc := context.WithCancel(ctx)
 	g := RTKMovementSensor{
@@ -349,7 +349,7 @@ func TestReadingsRTK(t *testing.T) {
 }
 
 func TestCloseRTK(t *testing.T) {
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 	ctx := context.Background()
 	cancelCtx, cancelFunc := context.WithCancel(ctx)
 	g := RTKMovementSensor{

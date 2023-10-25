@@ -9,12 +9,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/edaniels/golog"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/base"
 	"go.aegonrobots.com/rdk/components/motor"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
@@ -96,7 +96,7 @@ func setPositions(left, right float64) {
 
 func TestNewWheeledOdometry(t *testing.T) {
 	ctx := context.Background()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	deps := make(resource.Dependencies)
 	deps[base.Named(baseName)] = createFakeBase(0.1, 0.1, 0.1)
@@ -120,7 +120,7 @@ func TestNewWheeledOdometry(t *testing.T) {
 
 func TestReconfigure(t *testing.T) {
 	ctx := context.Background()
-	logger := golog.NewTestLogger(t)
+	logger := logging.NewTestLogger(t)
 
 	deps := make(resource.Dependencies)
 	deps[base.Named(baseName)] = createFakeBase(0.1, 0.1, 0)

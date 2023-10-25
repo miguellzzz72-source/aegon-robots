@@ -4,14 +4,13 @@ package main
 import (
 	"context"
 
-	"github.com/edaniels/golog"
-
 	"go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/robot/client"
 )
 
 func main() {
-	logger := golog.NewDebugLogger("client")
+	logger := logging.NewDebugLogger("client")
 	robot, err := client.New(
 		context.Background(),
 		"localhost:8080",
