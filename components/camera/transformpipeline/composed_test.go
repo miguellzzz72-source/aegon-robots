@@ -6,10 +6,10 @@ import (
 	"image/color"
 	"testing"
 
-	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/rimage"

@@ -6,9 +6,9 @@ import (
 	"errors"
 
 	"github.com/pion/mediadevices/pkg/prop"
-	"github.com/aegonrobotics/gostream"
 	pb "go.aegonrobots.com/api/component/audioinput/v1"
 
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 )

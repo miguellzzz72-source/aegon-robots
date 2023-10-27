@@ -8,7 +8,6 @@ import (
 	"time"
 
 	"github.com/pkg/errors"
-	"github.com/aegonrobotics/gostream"
 	datapb "go.aegonrobots.com/api/app/data/v1"
 	goutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
@@ -17,6 +16,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/internal/cloud"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/pointcloud"

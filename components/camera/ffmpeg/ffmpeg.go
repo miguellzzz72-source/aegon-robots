@@ -12,12 +12,12 @@ import (
 	"sync/atomic"
 
 	ffmpeg "github.com/u2takey/ffmpeg-go"
-	"github.com/aegonrobotics/gostream"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapio"
 	aegnutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage/transform"

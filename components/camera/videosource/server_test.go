@@ -10,11 +10,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"

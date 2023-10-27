@@ -7,11 +7,11 @@ import (
 
 	"github.com/disintegration/imaging"
 	"github.com/pkg/errors"
-	"github.com/aegonrobotics/gostream"
 	"go.opencensus.io/trace"
 	"golang.org/x/image/draw"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"

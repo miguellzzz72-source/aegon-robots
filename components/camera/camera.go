@@ -11,13 +11,13 @@ import (
 
 	"github.com/pion/mediadevices/pkg/prop"
 	"github.com/pkg/errors"
-	"github.com/aegonrobotics/gostream"
 	"go.opencensus.io/trace"
 	"go.uber.org/multierr"
 	pb "go.aegonrobots.com/api/component/camera/v1"
 	aegnutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/resource"

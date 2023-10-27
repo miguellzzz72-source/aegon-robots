@@ -4,13 +4,13 @@ package main
 import (
 	"context"
 
-	"github.com/aegonrobotics/gostream"
-	"github.com/aegonrobotics/gostream/codec/x264"
 	"go.uber.org/multierr"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/components/camera/videosource"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/gostream/codec/x264"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	rutils "go.aegonrobots.com/rdk/utils"

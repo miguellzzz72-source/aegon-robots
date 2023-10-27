@@ -3,9 +3,9 @@
 package server
 
 import (
-	"github.com/aegonrobotics/gostream"
-	"github.com/aegonrobotics/gostream/codec/opus"
-	"github.com/aegonrobotics/gostream/codec/x264"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/gostream/codec/opus"
+	"go.aegonrobots.com/rdk/gostream/codec/x264"
 )
 
 func makeStreamConfig() gostream.StreamConfig {

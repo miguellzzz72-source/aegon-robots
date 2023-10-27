@@ -16,11 +16,11 @@ import (
 	"github.com/aler9/gortsplib/v2/pkg/url"
 	"github.com/pion/rtp"
 	"github.com/pkg/errors"
-	"github.com/aegonrobotics/gostream"
 	"go.uber.org/multierr"
 	goutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage/transform"

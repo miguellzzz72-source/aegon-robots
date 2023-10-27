@@ -8,13 +8,13 @@ import (
 	"sync"
 
 	"github.com/pkg/errors"
-	"github.com/aegonrobotics/gostream"
 	"go.opencensus.io/trace"
 	pb "go.aegonrobots.com/api/component/camera/v1"
 	goutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/protoutils"

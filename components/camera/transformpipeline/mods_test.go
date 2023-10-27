@@ -6,12 +6,12 @@ import (
 	"testing"
 
 	"github.com/pion/mediadevices/pkg/prop"
-	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
 
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/components/camera/videosource"
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/utils"
 )

@@ -13,10 +13,10 @@ import (
 
 	"github.com/pion/mediadevices/pkg/prop"
 	"github.com/pion/mediadevices/pkg/wave"
-	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/audioinput"
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 )

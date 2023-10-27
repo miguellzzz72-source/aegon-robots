@@ -11,9 +11,9 @@ import (
 	"github.com/pion/mediadevices/pkg/prop"
 	"github.com/pion/mediadevices/pkg/wave"
 	"github.com/pion/webrtc/v3"
-	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/test"
 
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/logging"
 	webstream "go.aegonrobots.com/rdk/robot/web/stream"
 )

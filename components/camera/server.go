@@ -6,13 +6,13 @@ import (
 	"image"
 
 	"github.com/pkg/errors"
-	"github.com/aegonrobotics/gostream"
 	"go.opencensus.io/trace"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/camera/v1"
 	"google.golang.org/genproto/googleapis/api/httpbody"
 
 	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/protoutils"

@@ -1,18 +1,20 @@
 # This file provides project-level configuration for the canon dev environment utility. https://github.com/aegonrobotics/canon
 aegn-rdk:
     default: true
-    image_amd64: ghcr.io/aegonrobotics/canon:amd64-cache
-    image_arm64: ghcr.io/aegonrobotics/canon:arm64-cache
-    minimum_date: 2023-04-20T00:00:00.0Z
+    image_amd64: ghcr.io/aegonrobotics/rdk-devenv:amd64-cache
+    image_arm64: ghcr.io/aegonrobotics/rdk-devenv:arm64-cache
+    image_arm: ghcr.io/aegonrobotics/rdk-devenv:armhf-cache
+    minimum_date: 2023-10-26T20:00:00.0Z
     update_interval: 168h0m0s
     user: testbot
     group: testbot
     persistent: true
 
 aegn-rdk-antique:
-    image_amd64: ghcr.io/aegonrobotics/antique:amd64-cache
-    image_arm64: ghcr.io/aegonrobotics/antique:arm64-cache
-    minimum_date: 2023-04-20T00:00:00.0Z
+    image_amd64: ghcr.io/aegonrobotics/antique2:amd64-cache
+    image_arm64: ghcr.io/aegonrobotics/antique2:arm64-cache
+    image_arm: ghcr.io/aegonrobotics/antique2:armhf-cache
+    minimum_date: 2023-10-26T20:00:00.0Z
     update_interval: 168h0m0s
     user: testbot
     group: testbot

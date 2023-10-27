@@ -11,12 +11,12 @@ import (
 	"time"
 
 	"github.com/golang/geo/r3"
-	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/internal/cloud"
 	cloudinject "go.aegonrobots.com/rdk/internal/testutils/inject"
 	"go.aegonrobots.com/rdk/logging"

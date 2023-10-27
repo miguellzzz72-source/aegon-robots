@@ -9,9 +9,9 @@ import (
 	"math"
 	"time"
 
-	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/logging"
 )
 

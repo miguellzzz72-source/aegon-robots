@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"image"
 
-	"github.com/aegonrobotics/gostream"
 	"go.opencensus.io/trace"
 	goutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"

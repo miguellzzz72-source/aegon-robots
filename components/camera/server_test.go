@@ -10,11 +10,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/aegonrobotics/gostream"
 	pb "go.aegonrobots.com/api/component/camera/v1"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"

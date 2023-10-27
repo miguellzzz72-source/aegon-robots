@@ -6,17 +6,17 @@ import (
 	"image/color"
 	"testing"
 
-	"github.com/aegonrobotics/gostream"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/logging"
 	pc "go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/resource"
 	vizservices "go.aegonrobots.com/rdk/services/vision"
 	"go.aegonrobots.com/rdk/testutils/inject"
 	"go.aegonrobots.com/rdk/utils"
-	vision "go.aegonrobots.com/rdk/vision"
+	"go.aegonrobots.com/rdk/vision"
 	segment "go.aegonrobots.com/rdk/vision/segmentation"
 )
 

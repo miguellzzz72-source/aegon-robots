@@ -5,9 +5,9 @@ import (
 
 	"github.com/invopop/jsonschema"
 	"github.com/pkg/errors"
-	"github.com/aegonrobotics/gostream"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/utils"
 )

@@ -3,8 +3,8 @@
 package server
 
 import (
-	"github.com/aegonrobotics/gostream"
-	"github.com/aegonrobotics/gostream/codec/opus"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/gostream/codec/opus"
 )
 
 func makeStreamConfig() gostream.StreamConfig {
