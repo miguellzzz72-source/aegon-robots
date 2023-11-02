@@ -83,3 +83,8 @@ func NewObservedTestLogger(tb testing.TB) (Logger, *observer.ObservedLogs) {
 	}))
 	return &zLogger{logger.Sugar()}, observedLogs
 }
+
+// NewAegonLogger creates an instance of the aegn logger in debug mode without any outputs.
+func NewAegonLogger(name string) Logger {
+	return &impl{name, DEBUG, []Appender{}}
+}
