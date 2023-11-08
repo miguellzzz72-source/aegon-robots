@@ -10,7 +10,10 @@ import (
 // Options configures a modManager.
 type Options struct {
 	UntrustedEnv bool
-
+	// AegonHomeDir is the root of Aegon server configuration. This is ~/.aegn for now but will become /opt/aegn as part of aegn-agent
+	AegonHomeDir string
+	// RobotCloudID is the ID of the robot in app.aegn.com. Empty if this is a local-only robot
+	RobotCloudID string
 	// RemoveOrphanedResources is a function that the module manager can call to
 	// remove orphaned resources from the resource graph.
 	RemoveOrphanedResources func(ctx context.Context, rNames []resource.Name)
