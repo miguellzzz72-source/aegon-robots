@@ -16,6 +16,7 @@ import (
 	"go.aegonrobots.com/rdk/logging"
 	rprotoutils "go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/referenceframe/urdf"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
@@ -194,7 +195,7 @@ func (c *client) updateKinematics(ctx context.Context, extra map[string]interfac
 	case commonpb.KinematicsFileFormat_KINEMATICS_FILE_FORMAT_SVA:
 		return referenceframe.UnmarshalModelJSON(data, c.name)
 	case commonpb.KinematicsFileFormat_KINEMATICS_FILE_FORMAT_URDF:
-		modelconf, err := referenceframe.ConvertURDFToConfig(data, c.name)
+		modelconf, err := urdf.ConvertURDFToConfig(data, c.name)
 		if err != nil {
 			return nil, err
 		}

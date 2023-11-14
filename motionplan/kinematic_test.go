@@ -11,6 +11,7 @@ import (
 	"gonum.org/v1/gonum/num/quat"
 
 	frame "go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/referenceframe/urdf"
 	spatial "go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -302,7 +303,7 @@ func TestKinematicsJSONvsURDF(t *testing.T) {
 
 	mJSON, err := frame.ParseModelJSONFile(utils.ResolveFile("components/arm/universalrobots/ur5e.json"), "")
 	test.That(t, err, test.ShouldBeNil)
-	mURDF, err := frame.ParseURDFFile(utils.ResolveFile("referenceframe/testurdf/ur5_aegn.urdf"), "")
+	mURDF, err := urdf.ParseXMLFile(utils.ResolveFile("referenceframe/urdf/testfiles/ur5_aegn.urdf"), "")
 	test.That(t, err, test.ShouldBeNil)
 
 	seed := rand.New(rand.NewSource(50))

@@ -3,6 +3,8 @@ package wrapper
 
 import (
 	"context"
+	"errors"
+	"strings"
 	"sync"
 
 	pb "go.aegonrobots.com/api/component/arm/v1"
@@ -13,6 +15,7 @@ import (
 	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/referenceframe/urdf"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
@@ -31,7 +34,7 @@ func (cfg *Config) Validate(path string) ([]string, error) {
 	if cfg.ArmName == "" {
 		return nil, goutils.NewConfigValidationFieldRequiredError(path, "arm-name")
 	}
-	if _, err := referenceframe.ModelFromPath(cfg.ModelFilePath, ""); err != nil {
+	if _, err := modelFromPath(cfg.ModelFilePath, ""); err != nil {
 		return nil, err
 	}
 	deps = append(deps, cfg.ArmName)
@@ -77,7 +80,7 @@ func (wrapper *Arm) Reconfigure(ctx context.Context, deps resource.Dependencies,
 	if err != nil {
 		return err
 	}
-	model, err := referenceframe.ModelFromPath(newConf.ModelFilePath, conf.Name)
+	model, err := modelFromPath(newConf.ModelFilePath, conf.Name)
 	if err != nil {
 		return err
 	}
@@ -195,4 +198,16 @@ func (wrapper *Arm) Geometries(ctx context.Context, extra map[string]interface{}
 		return nil, err
 	}
 	return gif.Geometries(), nil
+}
+
+// modelFromPath returns a Model from a given path.
+func modelFromPath(modelPath, name string) (referenceframe.Model, error) {
+	switch {
+	case strings.HasSuffix(modelPath, ".urdf"):
+		return urdf.ParseXMLFile(modelPath, name)
+	case strings.HasSuffix(modelPath, ".json"):
+		return referenceframe.ParseModelJSONFile(modelPath, name)
+	default:
+		return nil, errors.New("only files with .json and .urdf file extensions are supported")
+	}
 }
