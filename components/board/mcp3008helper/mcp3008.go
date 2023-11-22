@@ -8,13 +8,13 @@ import (
 	"go.uber.org/multierr"
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/components/board/genericlinux/buses"
 )
 
 // MCP3008AnalogReader implements a board.AnalogReader using an MCP3008 ADC via SPI.
 type MCP3008AnalogReader struct {
 	Channel int
-	Bus     board.SPI
+	Bus     buses.SPI
 	Chip    string
 }
 

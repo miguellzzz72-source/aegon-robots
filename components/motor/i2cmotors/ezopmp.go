@@ -14,8 +14,7 @@ import (
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/rdk/components/board"
-	"go.aegonrobots.com/rdk/components/board/genericlinux"
+	"go.aegonrobots.com/rdk/components/board/genericlinux/buses"
 	"go.aegonrobots.com/rdk/components/motor"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/operation"
@@ -72,7 +71,7 @@ type Ezopmp struct {
 	resource.Named
 	resource.AlwaysRebuild
 	resource.TriviallyCloseable
-	bus         board.I2C
+	bus         buses.I2C
 	I2CAddress  byte
 	maxReadBits int
 	logger      logging.Logger
@@ -95,7 +94,7 @@ const (
 func NewMotor(ctx context.Context, deps resource.Dependencies, c *Config, name resource.Name,
 	logger logging.Logger,
 ) (motor.Motor, error) {
-	bus, err := genericlinux.NewI2cBus(c.BusName)
+	bus, err := buses.NewI2cBus(c.BusName)
 	if err != nil {
 		return nil, err
 	}
