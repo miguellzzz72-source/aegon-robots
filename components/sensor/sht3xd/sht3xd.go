@@ -12,7 +12,6 @@ import (
 	"time"
 
 	"go.uber.org/multierr"
-	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/board/genericlinux/buses"
 	"go.aegonrobots.com/rdk/components/sensor"
@@ -41,7 +40,7 @@ type Config struct {
 func (conf *Config) Validate(path string) ([]string, error) {
 	var deps []string
 	if conf.I2cBus == "" {
-		return nil, utils.NewConfigValidationFieldRequiredError(path, "i2c_bus")
+		return nil, resource.NewConfigValidationFieldRequiredError(path, "i2c_bus")
 	}
 	return deps, nil
 }

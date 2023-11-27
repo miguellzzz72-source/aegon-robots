@@ -13,8 +13,6 @@ import (
 	"math"
 	"time"
 
-	"go.aegonrobots.com/utils"
-
 	"go.aegonrobots.com/rdk/components/board/genericlinux/buses"
 	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/logging"
@@ -94,7 +92,7 @@ type Config struct {
 func (conf *Config) Validate(path string) ([]string, error) {
 	var deps []string
 	if len(conf.I2CBus) == 0 {
-		return nil, utils.NewConfigValidationFieldRequiredError(path, "i2c bus")
+		return nil, resource.NewConfigValidationFieldRequiredError(path, "i2c bus")
 	}
 	return deps, nil
 }
