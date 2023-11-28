@@ -1,0 +1,43 @@
+package resource_test
+
+import (
+	"testing"
+
+	"go.aegonrobots.com/test"
+
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/motion"
+	"go.aegonrobots.com/rdk/testutils"
+)
+
+func TestMatchers(t *testing.T) {
+	armComponent := testutils.NewUnimplementedResource(arm.Named("arm"))
+	sensorService := testutils.NewUnimplementedResource(sensor.Named("sensor"))
+	motionService := testutils.NewUnimplementedResource(motion.Named("motion"))
+	t.Run("type matcher", func(t *testing.T) {
+		matcher := resource.TypeMatcher{Type: resource.APITypeComponentName}
+		test.That(t, matcher.IsMatch(armComponent), test.ShouldBeTrue)
+		test.That(t, matcher.IsMatch(motionService), test.ShouldBeFalse)
+	})
+
+	t.Run("subtype matcher", func(t *testing.T) {
+		matcher := resource.SubtypeMatcher{Subtype: sensor.SubtypeName}
+		test.That(t, matcher.IsMatch(sensorService), test.ShouldBeTrue)
+		test.That(t, matcher.IsMatch(motionService), test.ShouldBeFalse)
+	})
+
+	t.Run("interface matcher", func(t *testing.T) {
+		// define a resource that trivially satisfies the Actuator interface
+		type unimplActuator struct {
+			resource.Resource
+			resource.Actuator
+		}
+		var testActuator unimplActuator
+
+		matcher := resource.InterfaceMatcher{Interface: new(resource.Actuator)}
+		test.That(t, matcher.IsMatch(testActuator), test.ShouldBeTrue)
+		test.That(t, matcher.IsMatch(armComponent), test.ShouldBeFalse)
+	})
+}

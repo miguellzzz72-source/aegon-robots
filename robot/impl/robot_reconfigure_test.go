@@ -39,7 +39,6 @@ import (
 	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/components/servo"
 	"go.aegonrobots.com/rdk/config"
-	"go.aegonrobots.com/rdk/internal"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/datamanager"
@@ -2401,7 +2400,7 @@ func TestUpdateWeakDependents(t *testing.T) {
 					resources: deps,
 				}, nil
 			},
-			WeakDependencies: []internal.ResourceMatcher{internal.ComponentDependencyWildcardMatcher},
+			WeakDependencies: []resource.Matcher{resource.TypeMatcher{Type: resource.APITypeComponentName}},
 		})
 	defer func() {
 		resource.Deregister(weakAPI, weakModel)

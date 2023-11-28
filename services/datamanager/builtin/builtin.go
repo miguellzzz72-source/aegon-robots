@@ -18,7 +18,6 @@ import (
 
 	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/data"
-	"go.aegonrobots.com/rdk/internal"
 	"go.aegonrobots.com/rdk/internal/cloud"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/protoutils"
@@ -26,6 +25,7 @@ import (
 	"go.aegonrobots.com/rdk/services/datamanager"
 	"go.aegonrobots.com/rdk/services/datamanager/datacapture"
 	"go.aegonrobots.com/rdk/services/datamanager/datasync"
+	"go.aegonrobots.com/rdk/services/slam"
 	"go.aegonrobots.com/rdk/utils"
 )
 
@@ -47,9 +47,10 @@ func init() {
 
 				return nil
 			},
-			// NOTE(erd): this would be better as a weak dependencies returned through a more
-			// typed validate or different system.
-			WeakDependencies: []internal.ResourceMatcher{internal.ComponentDependencyWildcardMatcher, internal.SLAMDependencyWildcardMatcher},
+			WeakDependencies: []resource.Matcher{
+				resource.TypeMatcher{Type: resource.APITypeComponentName},
+				resource.SubtypeMatcher{Subtype: slam.SubtypeName},
+			},
 		})
 }
 

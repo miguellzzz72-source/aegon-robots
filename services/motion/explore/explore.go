@@ -18,7 +18,6 @@ import (
 	"go.aegonrobots.com/rdk/components/base"
 	"go.aegonrobots.com/rdk/components/base/kinematicbase"
 	"go.aegonrobots.com/rdk/components/camera"
-	"go.aegonrobots.com/rdk/internal"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/operation"
@@ -44,14 +43,16 @@ var (
 
 func init() {
 	resource.RegisterService(
-		motion.API, model,
+		motion.API,
+		model,
 		resource.Registration[motion.Service, *Config]{
 			Constructor: NewExplore,
-			WeakDependencies: []internal.ResourceMatcher{
-				internal.ComponentDependencyWildcardMatcher,
-				internal.VisionDependencyWildcardMatcher,
+			WeakDependencies: []resource.Matcher{
+				resource.TypeMatcher{Type: resource.APITypeComponentName},
+				resource.SubtypeMatcher{Subtype: vision.SubtypeName},
 			},
-		})
+		},
+	)
 }
 
 const (
