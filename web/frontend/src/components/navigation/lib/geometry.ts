@@ -1,4 +1,4 @@
-import type { Geometry, BoxGeometry, CapsuleGeometry, SphereGeometry } from '@/api/navigation';
+import type { Geometry, BoxGeometry, CapsuleGeometry, SphereGeometry } from '@aegonrobotics/prime-blocks';
 import type { Shapes } from './types';
 import { AegonObject3D } from '@aegonrobotics/three';
 
