@@ -24,6 +24,7 @@ import (
 	apppb "go.aegonrobots.com/api/app/v1"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
+	"golang.org/x/term"
 
 	"go.aegonrobots.com/rdk/logging"
 )
@@ -129,7 +130,10 @@ func (c *aegnClient) loginAction(cCtx *cli.Context) error {
 		already := "Already l"
 		if !alreadyLoggedIn {
 			already = "L"
-			aegnLogo(cCtx.App.Writer)
+			// only print the aegn logo if we are in an interative terminal
+			if term.IsTerminal(int(os.Stdout.Fd())) {
+				aegnLogo(cCtx.App.Writer)
+			}
 		}
 
 		printf(cCtx.App.Writer, "%sogged in as %q, expires %s", already, t.User.Email,
@@ -137,7 +141,7 @@ func (c *aegnClient) loginAction(cCtx *cli.Context) error {
 	}
 
 	if _, isAPIKey := c.conf.Auth.(*apiKey); isAPIKey {
-		warningf(c.c.App.Writer, "was logged in with an api-key. logging out")
+		warningf(c.c.App.ErrWriter, "was logged in with an api-key. logging out")
 		utils.UncheckedError(c.logout())
 	}
 	currentToken, _ := c.conf.Auth.(*token) // currentToken can be nil
