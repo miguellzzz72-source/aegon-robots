@@ -22,6 +22,7 @@ import (
 	"go.aegonrobots.com/rdk/components/movementsensor"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/framesystem"
 	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/services/motion/explore"
 	"go.aegonrobots.com/rdk/services/navigation"
@@ -54,7 +55,7 @@ const (
 
 	// desired speeds to maintain for the base.
 	defaultLinearVelocityMPerSec     = 0.5
-	defaultAngularVelocityDegsPerSec = 45.
+	defaultAngularVelocityDegsPerSec = 90.
 
 	// how far off the path must the robot be to trigger replanning.
 	defaultPlanDeviationM = 1e9
@@ -197,6 +198,9 @@ func (conf *Config) Validate(path string) ([]string, error) {
 			}
 		}
 	}
+
+	// add framesystem service as dependency to be used by builtin and explore motion service
+	deps = append(deps, framesystem.InternalServiceName.String())
 
 	return deps, nil
 }
