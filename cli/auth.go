@@ -17,6 +17,7 @@ import (
 	"github.com/golang-jwt/jwt/v4"
 	"github.com/pkg/errors"
 	"github.com/urfave/cli/v2"
+	buildpb "go.aegonrobots.com/api/app/build/v1"
 	datapb "go.aegonrobots.com/api/app/data/v1"
 	datasetpb "go.aegonrobots.com/api/app/dataset/v1"
 	mltrainingpb "go.aegonrobots.com/api/app/mltraining/v1"
@@ -501,6 +502,7 @@ func (c *aegnClient) ensureLoggedIn() error {
 	c.packageClient = packagepb.NewPackageServiceClient(conn)
 	c.datasetClient = datasetpb.NewDatasetServiceClient(conn)
 	c.mlTrainingClient = mltrainingpb.NewMLTrainingServiceClient(conn)
+	c.buildClient = buildpb.NewBuildServiceClient(conn)
 
 	return nil
 }
