@@ -24,6 +24,7 @@ import (
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/motion"
+	"go.aegonrobots.com/rdk/services/slam"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
@@ -67,6 +68,7 @@ func TestClient(t *testing.T) {
 	gripperName := gripper.Named("fake")
 	baseName := base.Named("test-base")
 	gpsName := movementsensor.Named("test-gps")
+	slamName := slam.Named("test-slam")
 
 	notYetImplementedErr := errors.New("Not yet implemented")
 
@@ -233,6 +235,74 @@ func TestClient(t *testing.T) {
 		_, err = client2.GetPose(context.Background(), arm.Named("arm1"), "foo", nil, map[string]interface{}{})
 		test.That(t, err.Error(), test.ShouldContainSubstring, passedErr.Error())
 		test.That(t, client2.Close(context.Background()), test.ShouldBeNil)
+		test.That(t, conn.Close(), test.ShouldBeNil)
+	})
+
+	t.Run("MoveOnMapNew", func(t *testing.T) {
+		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+
+		test.That(t, err, test.ShouldBeNil)
+
+		client, err := motion.NewClientFromConn(context.Background(), conn, "", testMotionServiceName, logger)
+		test.That(t, err, test.ShouldBeNil)
+
+		t.Run("returns error without calling client since destination is nil", func(t *testing.T) {
+			injectMS.MoveOnMapNewFunc = func(ctx context.Context, req motion.MoveOnMapReq) (motion.ExecutionID, error) {
+				t.Log("should not be called")
+				t.FailNow()
+				return uuid.Nil, errors.New("should not be reached")
+			}
+
+			req := motion.MoveOnMapReq{
+				ComponentName: baseName,
+				SlamName:      slamName,
+			}
+
+			// nil destination is can't be converted to proto
+			executionID, err := client.MoveOnMapNew(ctx, req)
+			test.That(t, err, test.ShouldNotBeNil)
+			test.That(t, err, test.ShouldBeError, errors.New("must provide a destination"))
+			test.That(t, executionID, test.ShouldResemble, uuid.Nil)
+		})
+
+		t.Run("returns error if client returns error", func(t *testing.T) {
+			errExpected := errors.New("some client error")
+			injectMS.MoveOnMapNewFunc = func(ctx context.Context, req motion.MoveOnMapReq) (motion.ExecutionID, error) {
+				return uuid.Nil, errExpected
+			}
+
+			req := motion.MoveOnMapReq{
+				ComponentName: baseName,
+				Destination:   spatialmath.NewZeroPose(),
+				SlamName:      slamName,
+				MotionCfg:     &motion.MotionConfiguration{},
+			}
+
+			executionID, err := client.MoveOnMapNew(ctx, req)
+			test.That(t, err, test.ShouldNotBeNil)
+			test.That(t, err.Error(), test.ShouldContainSubstring, errExpected.Error())
+			test.That(t, executionID, test.ShouldResemble, uuid.Nil)
+		})
+
+		t.Run("otherwise returns success with an executionID", func(t *testing.T) {
+			expectedExecutionID := uuid.New()
+			injectMS.MoveOnMapNewFunc = func(ctx context.Context, req motion.MoveOnMapReq) (motion.ExecutionID, error) {
+				return expectedExecutionID, nil
+			}
+
+			req := motion.MoveOnMapReq{
+				ComponentName: baseName,
+				Destination:   spatialmath.NewZeroPose(),
+				SlamName:      slamName,
+				MotionCfg:     &motion.MotionConfiguration{},
+			}
+
+			executionID, err := client.MoveOnMapNew(ctx, req)
+			test.That(t, err, test.ShouldBeNil)
+			test.That(t, executionID, test.ShouldEqual, expectedExecutionID)
+		})
+
+		test.That(t, client.Close(context.Background()), test.ShouldBeNil)
 		test.That(t, conn.Close(), test.ShouldBeNil)
 	})
 
