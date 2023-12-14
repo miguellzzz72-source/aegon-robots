@@ -10,12 +10,7 @@ import (
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"
-	"go.aegonrobots.com/rdk/utils"
 )
-
-func init() {
-	utils.ParallelFactor = 1
-}
 
 type chunkImageDebug struct{}
 
