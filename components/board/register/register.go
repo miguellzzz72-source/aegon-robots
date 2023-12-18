@@ -10,6 +10,7 @@ import (
 	_ "go.aegonrobots.com/rdk/components/board/jetson"
 	_ "go.aegonrobots.com/rdk/components/board/numato"
 	_ "go.aegonrobots.com/rdk/components/board/odroid"
+	_ "go.aegonrobots.com/rdk/components/board/orangepi"
 	_ "go.aegonrobots.com/rdk/components/board/pi5"
 	_ "go.aegonrobots.com/rdk/components/board/ti"
 	_ "go.aegonrobots.com/rdk/components/board/upboard"
