@@ -1,11 +1,12 @@
-//go:build cgo && arm64 && linux && !android
+//go:build cgo && linux && !(arm || android)
 
-// Package avutil is a thin wrapper around FFmpeg/release4.4.
-// See: https://github.com/FFmpeg/FFmpeg/tree/release/4.4
+// Package avutil is a wrapper around FFmpeg/release6.1.
+// See: https://github.com/FFmpeg/FFmpeg/tree/release/6.1
 package avutil
 
-//#cgo CFLAGS: -Wno-deprecated-declarations -I${SRCDIR}/../Linux-aarch64/include
-//#cgo LDFLAGS: -L${SRCDIR}/../Linux-aarch64/lib -lavutil -lswresample
+//#cgo CFLAGS: -I${SRCDIR}/../include
+//#cgo linux,arm64 LDFLAGS: -L${SRCDIR}/../Linux-aarch64/lib -lavformat -lavcodec -lavutil -lm
+//#cgo linux,amd64 LDFLAGS: -L${SRCDIR}/../Linux-x86_64/lib -lavformat -lavcodec -lavutil -lm
 //#include <libswresample/swresample.h>
 //#include <libavutil/error.h>
 //#include <stdlib.h>

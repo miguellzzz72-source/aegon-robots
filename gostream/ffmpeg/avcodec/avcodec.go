@@ -1,17 +1,23 @@
-//go:build cgo && arm64 && linux && !android
+//go:build cgo && linux && !(arm || android)
 
-// Package avcodec is a thin wrapper around FFmpeg/release4.4.
-// See: https://github.com/FFmpeg/FFmpeg/tree/release/4.4
+// Package avcodec is a wrapper around FFmpeg/release6.1.
+// See: https://github.com/FFmpeg/FFmpeg/tree/release/6.1
 package avcodec
 
-//#cgo CFLAGS: -Wno-deprecated-declarations -I${SRCDIR}/../Linux-aarch64/include
-//#cgo LDFLAGS: -L${SRCDIR}/../Linux-aarch64/lib -lavformat -lavcodec -lavutil
+//#cgo CFLAGS: -I${SRCDIR}/../include
+//#cgo linux,arm64 LDFLAGS: -L${SRCDIR}/../Linux-aarch64/lib -lavformat -lavcodec -lavutil -lm
+//#cgo linux,amd64 LDFLAGS: -L${SRCDIR}/../Linux-x86_64/lib -lavformat -lavcodec -lavutil -lm
 //#include <libavformat/avformat.h>
 //#include <libavcodec/avcodec.h>
 //#include <libavcodec/packet.h>
 //#include <libavutil/avutil.h>
 import "C"
-import "unsafe"
+
+import (
+	"unsafe"
+
+	"go.viam.com/rdk/gostream/ffmpeg/avlog"
+)
 
 // AvPixFmtYuv420p the pixel format AV_PIX_FMT_YUV420P
 const AvPixFmtYuv420p = C.AV_PIX_FMT_YUV420P
@@ -264,4 +270,28 @@ func (p *Packet) Data() *uint8 {
 // Size returns the packet size
 func (p *Packet) Size() int {
 	return int(p.size)
+}
+
+// EncoderIsAvailable returns true if the given encoder is available, false otherwise.
+func EncoderIsAvailable(enc string) bool {
+	// Quiet logging during function execution, but reset afterward.
+	lvl := avlog.GetLevel()
+	defer avlog.SetLevel(lvl)
+	avlog.SetLevel(avlog.LogQuiet)
+
+	codec := FindEncoderByName(enc)
+	if codec == nil {
+		return false
+	}
+
+	context := codec.AllocContext3()
+	if context == nil {
+		return false
+	}
+
+	// Only need positive values
+	context.SetEncodeParams(1, 1, AvPixFmtYuv420p, false, 1)
+	context.SetFramerate(1)
+
+	return context.Open2(codec, nil) == 0
 }
