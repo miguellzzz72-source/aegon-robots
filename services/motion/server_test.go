@@ -19,6 +19,7 @@ import (
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/components/gripper"
 	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
@@ -634,7 +635,7 @@ func TestServerGetPlan(t *testing.T) {
 		planID2 := uuid.New()
 
 		base1 := base.Named("base1")
-		steps := []motion.PlanStep{{base1: spatialmath.NewZeroPose()}}
+		steps := []motionplan.PlanStep{{base1: spatialmath.NewZeroPose()}}
 
 		plan1 := motion.Plan{
 			ID:            planID1,

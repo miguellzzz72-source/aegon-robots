@@ -23,6 +23,7 @@ import (
 	_ "go.aegonrobots.com/rdk/components/movementsensor/fake"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
@@ -655,7 +656,7 @@ func TestPaths(t *testing.T) {
 				{
 					Plan: motion.Plan{
 						ExecutionID: executionID,
-						Steps: []motion.PlanStep{map[resource.Name]spatialmath.Pose{
+						Steps: []motionplan.PlanStep{map[resource.Name]spatialmath.Pose{
 							s.base.Name(): spatialmath.NewPose(r3.Vector{X: expectedLng, Y: expectedLat}, nil),
 						}},
 					},
