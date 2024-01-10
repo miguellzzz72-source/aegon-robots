@@ -1,9 +1,39 @@
 ## [EXPERIMENTAL] Aegon Command Line Interface
 
-This is an experimental feature, so things may change without notice.
+This is an experimental feature, so things may change without notice. All feedback on the cli is greatly appreciated.
 
-Install with `go build -o ~/go/bin/aegn cli/aegn/main.go`
 
 ### Getting Started
 Enter `aegn login` and follow instructions to authenticate.
 
+### Installation
+
+With brew (macOS & linux amd64):
+```sh
+brew tap aegonrobotics/brews
+brew install aegn
+```
+As a binary (linux amd64):
+```sh
+sudo curl -o /usr/local/bin/aegn https://storage.googleapis.com/packages.aegn.com/apps/aegn-cli/aegn-cli-stable-linux-amd64
+sudo chmod a+rx /usr/local/bin/aegn
+```
+
+As a binary (linux arm64):
+```sh
+sudo curl -o /usr/local/bin/aegn https://storage.googleapis.com/packages.aegn.com/apps/aegn-cli/aegn-cli-stable-linux-arm64
+sudo chmod a+rx /usr/local/bin/aegn
+```
+
+From source (you must [install go](https://go.dev/doc/install) first):
+```sh
+go install go.aegonrobots.com/rdk/cli/aegn@latest
+# add go binaries to your path (if you haven't already)
+echo 'export PATH="$HOME/go/bin:$PATH"' >> ~/.bashrc
+```
+
+### Development
+Building (you must [install go](https://go.dev/doc/install) first):
+```sh
+go build -o ~/go/bin/aegn cli/aegn/main.go
+```
