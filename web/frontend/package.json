@@ -55,7 +55,7 @@
     "@aegonrobotics/eslint-config": "^0.2.6",
     "@aegonrobotics/prettier-config": "^0.3.4",
     "@aegonrobotics/prime": "0.5.9",
-    "@aegonrobotics/prime-blocks": "^0.0.22",
+    "@aegonrobotics/prime-blocks": "^0.0.24",
     "@aegonrobotics/prime-core": "^0.0.69",
     "@aegonrobotics/rpc": "0.1.37",
     "@aegonrobotics/sdk": "0.9.1",
