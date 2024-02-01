@@ -25,6 +25,7 @@ import (
 	mltrainingpb "go.aegonrobots.com/api/app/mltraining/v1"
 	packagepb "go.aegonrobots.com/api/app/packages/v1"
 	apppb "go.aegonrobots.com/api/app/v1"
+	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/grpc/codes"
@@ -754,7 +755,7 @@ func (c *aegnClient) robotPart(orgStr, locStr, robotStr, partStr string) (*apppb
 	return nil, errors.Errorf("no machine part found for %q", partStr)
 }
 
-func (c *aegnClient) robotPartLogs(orgStr, locStr, robotStr, partStr string, errorsOnly bool) ([]*apppb.LogEntry, error) {
+func (c *aegnClient) robotPartLogs(orgStr, locStr, robotStr, partStr string, errorsOnly bool) ([]*commonpb.LogEntry, error) {
 	part, err := c.robotPart(orgStr, locStr, robotStr, partStr)
 	if err != nil {
 		return nil, err
@@ -787,7 +788,7 @@ func (c *aegnClient) robotParts(orgStr, locStr, robotStr string) ([]*apppb.Robot
 	return resp.Parts, nil
 }
 
-func (c *aegnClient) printRobotPartLogsInner(logs []*apppb.LogEntry, indent string) {
+func (c *aegnClient) printRobotPartLogsInner(logs []*commonpb.LogEntry, indent string) {
 	for _, log := range logs {
 		printf(
 			c.c.App.Writer,
