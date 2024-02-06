@@ -19,6 +19,7 @@ import (
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/motion"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 // Waypoints represent the waypoints of the plan.
@@ -487,8 +488,8 @@ func (s *State) ListPlanStatuses(req motion.ListPlanStatusesReq) ([]motion.PlanS
 
 	statuses := []motion.PlanStatusWithID{}
 	componentNames := maps.Keys(s.componentStateByComponent)
-	slices.SortFunc(componentNames, func(a, b resource.Name) bool {
-		return a.String() < b.String()
+	slices.SortFunc(componentNames, func(a, b resource.Name) int {
+		return rutils.Compare(a.String(), b.String())
 	})
 
 	if req.OnlyActivePlans {
