@@ -1,6 +1,6 @@
 {
   "name": "@aegonrobotics/remote-control",
-  "version": "2.10.1",
+  "version": "2.10.2",
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
@@ -57,7 +57,7 @@
     "@aegonrobotics/prettier-config": "^0.3.4",
     "@aegonrobotics/prime": "0.5.9",
     "@aegonrobotics/prime-blocks": "^0.0.27",
-    "@aegonrobotics/prime-core": "^0.0.69",
+    "@aegonrobotics/prime-core": "^0.0.87",
     "@aegonrobotics/rpc": "0.2.3",
     "@aegonrobotics/sdk": "0.10.0-rc.0",
     "@aegonrobotics/three": "^0.0.3",
