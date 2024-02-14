@@ -10,6 +10,7 @@ import (
 
 	"go.aegonrobots.com/rdk/components/base/fake"
 	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/motionplan/tpspace"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/services/motion"
@@ -100,11 +101,7 @@ func (fk *fakeDiffDriveKinematics) GoToInputs(ctx context.Context, inputSteps ..
 	return nil
 }
 
-func (fk *fakeDiffDriveKinematics) ErrorState(
-	ctx context.Context,
-	plan [][]referenceframe.Input,
-	currentNode int,
-) (spatialmath.Pose, error) {
+func (fk *fakeDiffDriveKinematics) ErrorState(ctx context.Context, plan motionplan.Plan, currentNode int) (spatialmath.Pose, error) {
 	return fk.sensorNoise, nil
 }
 
@@ -228,11 +225,7 @@ func (fk *fakePTGKinematics) GoToInputs(ctx context.Context, inputSteps ...[]ref
 	return nil
 }
 
-func (fk *fakePTGKinematics) ErrorState(
-	ctx context.Context,
-	plan [][]referenceframe.Input,
-	currentNode int,
-) (spatialmath.Pose, error) {
+func (fk *fakePTGKinematics) ErrorState(ctx context.Context, plan motionplan.Plan, currentNode int) (spatialmath.Pose, error) {
 	return fk.sensorNoise, nil
 }
 
