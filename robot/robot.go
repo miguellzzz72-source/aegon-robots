@@ -14,6 +14,7 @@ import (
 
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/internal/cloud"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/pointcloud"
@@ -79,6 +80,9 @@ type Robot interface {
 
 	// Status takes a list of resource names and returns their corresponding statuses. If no names are passed in, return all statuses.
 	Status(ctx context.Context, resourceNames []resource.Name) ([]Status, error)
+
+	// GetCloudMetadata returns app-related information about the robot.
+	GetCloudMetadata(ctx context.Context) (cloud.Metadata, error)
 
 	// Close attempts to cleanly close down all constituent parts of the robot.
 	Close(ctx context.Context) error

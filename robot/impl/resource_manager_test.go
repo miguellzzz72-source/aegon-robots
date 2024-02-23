@@ -45,6 +45,7 @@ import (
 	fakeservo "go.aegonrobots.com/rdk/components/servo/fake"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/internal/cloud"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/module/modmaninterface"
 	"go.aegonrobots.com/rdk/operation"
@@ -1836,6 +1837,10 @@ func (rr *dummyRobot) PackageManager() packages.Manager {
 
 func (rr *dummyRobot) Logger() logging.Logger {
 	return rr.robot.Logger()
+}
+
+func (rr *dummyRobot) GetCloudMetadata(ctx context.Context) (cloud.Metadata, error) {
+	return rr.robot.GetCloudMetadata(ctx)
 }
 
 func (rr *dummyRobot) Close(ctx context.Context) error {
