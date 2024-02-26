@@ -13,6 +13,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/components/movementsensor/rtkutils"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -35,7 +36,7 @@ type NMEAMovementSensor struct {
 	cancelCtx               context.Context
 	cancelFunc              func()
 	logger                  logging.Logger
-	data                    GPSData
+	data                    rtkutils.GPSData
 	activeBackgroundWorkers sync.WaitGroup
 
 	err                movementsensor.LastError
