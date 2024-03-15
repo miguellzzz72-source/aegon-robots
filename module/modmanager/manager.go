@@ -19,6 +19,7 @@ import (
 	pb "go.aegonrobots.com/api/module/v1"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/pexec"
+	"go.aegonrobots.com/utils/rpc"
 	"golang.org/x/exp/slices"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
@@ -839,7 +840,7 @@ func (m *module) dial() error {
 	if err != nil {
 		return errors.WithMessage(err, "module startup failed")
 	}
-	m.conn.ReplaceConn(conn)
+	m.conn.ReplaceConn(rpc.GrpcOverHTTPClientConn{ClientConn: conn})
 	m.client = pb.NewModuleServiceClient(&m.conn)
 	return nil
 }
