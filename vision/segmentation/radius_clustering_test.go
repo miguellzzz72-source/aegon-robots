@@ -9,6 +9,7 @@ import (
 
 	"go.aegonrobots.com/rdk/logging"
 	pc "go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/testutils/inject"
 	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision"
@@ -117,7 +118,7 @@ func testSegmentation(t *testing.T, segments []*vision.Object, expectedLabel str
 		}
 		test.That(t, box, test.ShouldNotBeNil)
 		test.That(t, err, test.ShouldBeNil)
-		test.That(t, box.AlmostEqual(seg.Geometry), test.ShouldBeTrue)
+		test.That(t, spatialmath.GeometriesAlmostEqual(box, seg.Geometry), test.ShouldBeTrue)
 		test.That(t, box.Label(), test.ShouldEqual, expectedLabel)
 	}
 }
