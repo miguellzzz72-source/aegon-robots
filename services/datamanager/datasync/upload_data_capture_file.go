@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/docker/go-units"
-	mapstructure "github.com/mitchellh/mapstructure"
+	"github.com/go-viper/mapstructure/v2"
 	"github.com/pkg/errors"
 	v1 "go.aegonrobots.com/api/app/datasync/v1"
 	pb "go.aegonrobots.com/api/component/camera/v1"

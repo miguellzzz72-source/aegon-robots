@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/mitchellh/mapstructure"
+	"github.com/go-viper/mapstructure/v2"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/protoutils"

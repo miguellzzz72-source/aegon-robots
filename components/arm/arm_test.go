@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/go-viper/mapstructure/v2"
 	"github.com/golang/geo/r3"
-	"github.com/mitchellh/mapstructure"
 	pb "go.aegonrobots.com/api/component/arm/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/protoutils"
