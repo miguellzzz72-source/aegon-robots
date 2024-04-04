@@ -32,8 +32,8 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.aegonrobots.com/rdk/cloud"
 	"go.aegonrobots.com/rdk/grpc"
-	"go.aegonrobots.com/rdk/internal/cloud"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/pointcloud"
@@ -954,8 +954,9 @@ func (rc *RobotClient) CloudMetadata(ctx context.Context) (cloud.Metadata, error
 	if err != nil {
 		return cloudMD, err
 	}
-	cloudMD.RobotPartID = resp.RobotPartId
 	cloudMD.PrimaryOrgID = resp.PrimaryOrgId
 	cloudMD.LocationID = resp.LocationId
+	cloudMD.MachineID = resp.MachineId
+	cloudMD.MachinePartID = resp.MachinePartId
 	return cloudMD, nil
 }

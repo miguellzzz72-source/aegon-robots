@@ -26,6 +26,7 @@ import (
 	"go.aegonrobots.com/utils/testutils"
 	"google.golang.org/protobuf/testing/protocmp"
 
+	"go.aegonrobots.com/rdk/cloud"
 	"go.aegonrobots.com/rdk/components/arm"
 	fakearm "go.aegonrobots.com/rdk/components/arm/fake"
 	"go.aegonrobots.com/rdk/components/base"
@@ -45,7 +46,6 @@ import (
 	fakeservo "go.aegonrobots.com/rdk/components/servo/fake"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/grpc"
-	"go.aegonrobots.com/rdk/internal/cloud"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/module/modmaninterface"
 	"go.aegonrobots.com/rdk/operation"

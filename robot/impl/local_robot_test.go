@@ -31,6 +31,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"go.aegonrobots.com/rdk/cloud"
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/components/arm/fake"
 	"go.aegonrobots.com/rdk/components/audioinput"
@@ -49,7 +50,6 @@ import (
 	"go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
 	"go.aegonrobots.com/rdk/examples/customresources/apis/summationapi"
 	rgrpc "go.aegonrobots.com/rdk/grpc"
-	"go.aegonrobots.com/rdk/internal/cloud"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
@@ -3421,6 +3421,7 @@ func TestCloudMetadata(t *testing.T) {
 				ID:           "the-robot-part",
 				LocationID:   "the-location",
 				PrimaryOrgID: "the-primary-org",
+				MachineID:    "the-machine",
 			},
 		}
 		robot, shutdown := initTestRobot(t, ctx, cfg, logger)
@@ -3428,9 +3429,10 @@ func TestCloudMetadata(t *testing.T) {
 		md, err := robot.CloudMetadata(ctx)
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, md, test.ShouldResemble, cloud.Metadata{
-			RobotPartID:  "the-robot-part",
-			PrimaryOrgID: "the-primary-org",
-			LocationID:   "the-location",
+			PrimaryOrgID:  "the-primary-org",
+			LocationID:    "the-location",
+			MachineID:     "the-machine",
+			MachinePartID: "the-robot-part",
 		})
 	})
 }
