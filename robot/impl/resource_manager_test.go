@@ -33,6 +33,7 @@ import (
 	fakebase "go.aegonrobots.com/rdk/components/base/fake"
 	"go.aegonrobots.com/rdk/components/board"
 	fakeboard "go.aegonrobots.com/rdk/components/board/fake"
+	"go.aegonrobots.com/rdk/components/board/pinwrappers"
 	"go.aegonrobots.com/rdk/components/camera"
 	fakecamera "go.aegonrobots.com/rdk/components/camera/fake"
 	"go.aegonrobots.com/rdk/components/gripper"
@@ -481,7 +482,7 @@ func TestManagerAdd(t *testing.T) {
 		return &fakeboard.AnalogReader{}, true
 	}
 	injectBoard.DigitalInterruptByNameFunc = func(name string) (board.DigitalInterrupt, bool) {
-		return &board.BasicDigitalInterrupt{}, true
+		return &pinwrappers.BasicDigitalInterrupt{}, true
 	}
 
 	cfg = &resource.Config{

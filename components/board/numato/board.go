@@ -23,6 +23,7 @@ import (
 	"go.aegonrobots.com/utils/serial"
 
 	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/components/board/pinwrappers"
 	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
@@ -406,7 +407,7 @@ func connect(ctx context.Context, name resource.Name, conf *Config, logger loggi
 	b.analogs = map[string]board.AnalogReader{}
 	for _, c := range conf.Analogs {
 		r := &analogReader{b, c.Pin}
-		b.analogs[c.Name] = board.SmoothAnalogReader(r, c, logger)
+		b.analogs[c.Name] = pinwrappers.SmoothAnalogReader(r, c, logger)
 	}
 
 	b.lines = make(chan string)
