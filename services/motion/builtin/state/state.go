@@ -3,8 +3,10 @@
 package state
 
 import (
+	"cmp"
 	"context"
 	"fmt"
+	"slices"
 	"sync"
 	"time"
 
@@ -12,14 +14,12 @@ import (
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/utils"
 	"golang.org/x/exp/maps"
-	"golang.org/x/exp/slices"
 
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/spatialmath"
-	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 // PlannerExecutor implements Plan and Execute.
@@ -481,7 +481,7 @@ func (s *State) ListPlanStatuses(req motion.ListPlanStatusesReq) ([]motion.PlanS
 	statuses := []motion.PlanStatusWithID{}
 	componentNames := maps.Keys(s.componentStateByComponent)
 	slices.SortFunc(componentNames, func(a, b resource.Name) int {
-		return rutils.Compare(a.String(), b.String())
+		return cmp.Compare(a.String(), b.String())
 	})
 
 	if req.OnlyActivePlans {

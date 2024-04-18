@@ -8,6 +8,7 @@ import (
 	"math"
 	"net/http"
 	"runtime"
+	"slices"
 	"sync"
 	"time"
 
@@ -16,7 +17,6 @@ import (
 	streampb "go.aegonrobots.com/api/stream/v1"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
-	"golang.org/x/exp/slices"
 
 	"go.aegonrobots.com/rdk/components/audioinput"
 	"go.aegonrobots.com/rdk/components/camera"

@@ -8,13 +8,13 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"testing"
 	"time"
 
 	pb "go.aegonrobots.com/api/app/packages/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
-	"golang.org/x/exp/slices"
 
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/logging"

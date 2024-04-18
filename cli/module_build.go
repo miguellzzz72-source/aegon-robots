@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"slices"
 	"strings"
 	"text/tabwriter"
 	"time"
@@ -14,7 +15,6 @@ import (
 	buildpb "go.aegonrobots.com/api/app/build/v1"
 	"go.aegonrobots.com/utils/pexec"
 	"golang.org/x/exp/maps"
-	"golang.org/x/exp/slices"
 
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/utils"

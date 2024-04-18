@@ -5,9 +5,9 @@ import (
 	"context"
 	"encoding/json"
 	"reflect"
+	"slices"
 
 	servicepb "go.aegonrobots.com/api/service/datamanager/v1"
-	"golang.org/x/exp/slices"
 
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/utils"
