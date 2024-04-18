@@ -10,6 +10,7 @@ import (
 	goutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -139,4 +140,8 @@ func (as *AnalogSmoother) Start(ctx context.Context) {
 			}
 		}
 	}, as.activeBackgroundWorkers.Done)
+}
+
+func (as *AnalogSmoother) Write(ctx context.Context, value int, extra map[string]interface{}) error {
+	return grpc.UnimplementedError
 }
