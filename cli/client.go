@@ -943,6 +943,33 @@ func (c *aegnClient) robotPart(orgStr, locStr, robotStr, partStr string) (*apppb
 	return nil, errors.Errorf("no machine part found for machine: %q part: %q", robotStr, partStr)
 }
 
+// getRobotPart wraps GetRobotPart API.
+// note: overlaps with aegnClient.robotPart, which wraps GetRobotParts.
+// Use this variant if you don't know the robot ID.
+func (c *aegnClient) getRobotPart(partID string) (*apppb.GetRobotPartResponse, error) {
+	if err := c.ensureLoggedIn(); err != nil {
+		return nil, err
+	}
+	return c.client.GetRobotPart(c.c.Context, &apppb.GetRobotPartRequest{Id: partID})
+}
+
+func (c *aegnClient) updateRobotPart(part *apppb.RobotPart, confMap map[string]any) error {
+	if err := c.ensureLoggedIn(); err != nil {
+		return err
+	}
+	confStruct, err := structpb.NewStruct(confMap)
+	if err != nil {
+		return errors.Wrap(err, "in NewStruct")
+	}
+	req := apppb.UpdateRobotPartRequest{
+		Id:          part.Id,
+		Name:        part.Name,
+		RobotConfig: confStruct,
+	}
+	_, err = c.client.UpdateRobotPart(c.c.Context, &req)
+	return err
+}
+
 func (c *aegnClient) robotPartLogs(orgStr, locStr, robotStr, partStr string, errorsOnly bool,
 	numLogs int,
 ) ([]*commonpb.LogEntry, error) {
