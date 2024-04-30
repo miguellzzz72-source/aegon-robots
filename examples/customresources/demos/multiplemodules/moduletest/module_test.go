@@ -14,7 +14,6 @@ import (
 
 	"go.aegonrobots.com/test"
 	goutils "go.aegonrobots.com/utils"
-	"go.aegonrobots.com/utils/pexec"
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/config"
@@ -39,18 +38,7 @@ func TestMultipleModules(t *testing.T) {
 		port = portLocal
 		test.That(t, err, test.ShouldBeNil)
 
-		serverPath := testutils.BuildTempModule(t, "web/cmd/server/")
-
-		// start the aegn server with a temporary home directory so that it doesn't collide with
-		// the user's real aegn home directory
-		testTempHome := t.TempDir()
-		server := pexec.NewManagedProcess(pexec.ProcessConfig{
-			Name:        serverPath,
-			Args:        []string{"-config", cfgFilename},
-			CWD:         utils.ResolveFile("./"),
-			Environment: map[string]string{"HOME": testTempHome},
-			Log:         true,
-		}, logger.AsZap())
+		server := robottestutils.ServerAsSeparateProcess(t, cfgFilename, logger)
 
 		err = server.Start(context.Background())
 		test.That(t, err, test.ShouldBeNil)

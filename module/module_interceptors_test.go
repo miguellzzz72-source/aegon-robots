@@ -13,7 +13,6 @@ import (
 	robotpb "go.aegonrobots.com/api/robot/v1"
 	"go.aegonrobots.com/test"
 	goutils "go.aegonrobots.com/utils"
-	"go.aegonrobots.com/utils/pexec"
 	"go.aegonrobots.com/utils/testutils"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/metadata"
@@ -25,7 +24,6 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 	rtestutils "go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/robottestutils"
-	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestOpID(t *testing.T) {
@@ -46,13 +44,7 @@ func TestOpID(t *testing.T) {
 			test.That(t, os.Remove(cfgFilename), test.ShouldBeNil)
 		}()
 
-		server := pexec.NewManagedProcess(pexec.ProcessConfig{
-			Name: rtestutils.BuildTempModule(t, "web/cmd/server/"),
-			Args: []string{"-config", cfgFilename},
-			CWD:  utils.ResolveFile("./"),
-			Log:  true,
-		}, logger.AsZap())
-
+		server := robottestutils.ServerAsSeparateProcess(t, cfgFilename, logger)
 		err = server.Start(context.Background())
 		test.That(t, err, test.ShouldBeNil)
 

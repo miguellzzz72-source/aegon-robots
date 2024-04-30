@@ -1,11 +1,16 @@
 package robotimpl
 
-import "go.aegonrobots.com/rdk/robot/web"
+import (
+	"go.aegonrobots.com/rdk/robot/web"
+)
 
 // options configures a Robot.
 type options struct {
 	// webOptions are used to initially configure the web service.
 	webOptions []web.Option
+
+	// aegnHomeDir is used to configure the Aegon home directory.
+	aegnHomeDir string
 
 	// revealSensitiveConfigDiffs will display config diffs - which may contain secret
 	// information - in log statements
@@ -48,5 +53,12 @@ func WithWebOptions(opts ...web.Option) Option {
 func WithRevealSensitiveConfigDiffs() Option {
 	return newFuncOption(func(o *options) {
 		o.revealSensitiveConfigDiffs = true
+	})
+}
+
+// WithAegonHomeDir returns a Option which sets the Aegon home directory.
+func WithAegonHomeDir(homeDir string) Option {
+	return newFuncOption(func(o *options) {
+		o.aegnHomeDir = homeDir
 	})
 }
