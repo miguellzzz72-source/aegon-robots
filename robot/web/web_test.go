@@ -35,6 +35,8 @@ import (
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/config"
 	gizmopb "go.aegonrobots.com/rdk/examples/customresources/apis/proto/api/component/gizmo/v1"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/gostream/codec/opus"
 	"go.aegonrobots.com/rdk/gostream/codec/x264"
 	rgrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
@@ -871,7 +873,10 @@ func TestWebWithStreams(t *testing.T) {
 	logger := logging.NewTestLogger(t)
 	robot.LoggerFunc = func() logging.Logger { return logger }
 	options, _, addr := robottestutils.CreateBaseOptionsAndListener(t)
-	svc := web.New(robot, logger, web.WithStreamConfig(x264.DefaultStreamConfig))
+	svc := web.New(robot, logger, web.WithStreamConfig(gostream.StreamConfig{
+		AudioEncoderFactory: opus.NewEncoderFactory(),
+		VideoEncoderFactory: x264.NewEncoderFactory(),
+	}))
 	err := svc.Start(ctx, options)
 	test.That(t, err, test.ShouldBeNil)
 
