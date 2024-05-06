@@ -279,7 +279,7 @@ func (svc *webService) StartModule(ctx context.Context) error {
 	var lis net.Listener
 	var addr string
 	if err := module.MakeSelfOwnedFilesFunc(func() error {
-		dir, err := os.MkdirTemp("", "aegn-module-*")
+		dir, err := rutils.PlatformMkdirTemp("", "aegn-module-*")
 		if err != nil {
 			return errors.WithMessage(err, "module startup failed")
 		}

@@ -32,7 +32,7 @@ import (
 	rutils "go.aegonrobots.com/rdk/utils"
 )
 
-var aegnDotDir = filepath.Join(os.Getenv("HOME"), ".aegn")
+var aegnDotDir = filepath.Join(rutils.PlatformHomeDir(), ".aegn")
 
 // Arguments for the command.
 type Arguments struct {

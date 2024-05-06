@@ -82,8 +82,7 @@ var (
 )
 
 func init() {
-	//nolint:errcheck
-	home, _ := os.UserHomeDir()
+	home := rutils.PlatformHomeDir()
 	AegonDotDir = filepath.Join(home, ".aegn")
 	aegnPackagesDir = filepath.Join(AegonDotDir, "packages")
 }
