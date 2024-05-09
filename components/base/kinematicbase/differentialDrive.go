@@ -16,6 +16,7 @@ import (
 
 	"go.aegonrobots.com/rdk/components/base"
 	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/motionplan/ik"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/services/motion"
@@ -393,4 +394,8 @@ func (ddk *differentialDriveKinematics) ErrorState(ctx context.Context) (spatial
 	nominalPose = spatialmath.NewPose(nominalPoint, &spatialmath.OrientationVector{OZ: 1, Theta: desiredHeading})
 
 	return spatialmath.PoseBetween(nominalPose, actualPIF.Pose()), nil
+}
+
+func (ddk *differentialDriveKinematics) ExecutionState(ctx context.Context) (motionplan.ExecutionState, error) {
+	return motionplan.ExecutionState{}, errors.New("differentialDriveKinematics does not support executionState")
 }
