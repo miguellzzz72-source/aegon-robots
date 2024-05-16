@@ -9,6 +9,7 @@ import (
 	viz "go.aegonrobots.com/rdk/vision"
 	"go.aegonrobots.com/rdk/vision/classification"
 	"go.aegonrobots.com/rdk/vision/objectdetection"
+	"go.aegonrobots.com/rdk/vision/viscapture"
 )
 
 // VisionService represents a fake instance of a vision service.
@@ -29,7 +30,12 @@ type VisionService struct {
 	// segmentation functions
 	GetObjectPointCloudsFunc func(ctx context.Context, cameraName string, extra map[string]interface{}) ([]*viz.Object, error)
 	GetPropertiesFunc        func(ctx context.Context, extra map[string]interface{}) (*vision.Properties, error)
-	DoCommandFunc            func(ctx context.Context,
+	CaptureAllFromCameraFunc func(ctx context.Context,
+		cameraName string,
+		opts viscapture.CaptureOptions,
+		extra map[string]interface{},
+	) (viscapture.VisCapture, error)
+	DoCommandFunc func(ctx context.Context,
 		cmd map[string]interface{}) (map[string]interface{}, error)
 	CloseFunc func(ctx context.Context) error
 }
@@ -102,6 +108,18 @@ func (vs *VisionService) GetProperties(
 		return vs.Service.GetProperties(ctx, extra)
 	}
 	return vs.GetPropertiesFunc(ctx, extra)
+}
+
+// CaptureAllFromCamera calls the injected CaptureAllFromCamera or the real variant.
+func (vs *VisionService) CaptureAllFromCamera(ctx context.Context,
+	cameraName string,
+	opts viscapture.CaptureOptions,
+	extra map[string]interface{},
+) (viscapture.VisCapture, error) {
+	if vs.CaptureAllFromCameraFunc == nil {
+		return vs.Service.CaptureAllFromCamera(ctx, cameraName, opts, extra)
+	}
+	return vs.CaptureAllFromCameraFunc(ctx, cameraName, opts, extra)
 }
 
 // DoCommand calls the injected DoCommand or the real variant.
