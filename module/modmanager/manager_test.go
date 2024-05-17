@@ -108,7 +108,7 @@ func TestModManagerFunctions(t *testing.T) {
 		logger:  logger,
 	}
 
-	err = mod.startProcess(ctx, parentAddr, nil, logger, aegnHomeTemp)
+	err = mod.startProcess(ctx, parentAddr, nil, logger, aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"))
 	test.That(t, err, test.ShouldBeNil)
 
 	err = mod.dial()
@@ -145,7 +145,7 @@ func TestModManagerFunctions(t *testing.T) {
 	oldAddr := mod.addr
 	oldClient := mod.client
 
-	utils.UncheckedError(mod.startProcess(ctx, parentAddr, nil, logger, aegnHomeTemp))
+	utils.UncheckedError(mod.startProcess(ctx, parentAddr, nil, logger, aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages")))
 	err = mod.dial()
 	test.That(t, err, test.ShouldBeNil)
 

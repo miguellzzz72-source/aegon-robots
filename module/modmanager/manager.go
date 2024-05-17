@@ -34,6 +34,7 @@ import (
 	"go.aegonrobots.com/rdk/module/modmaninterface"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/packages"
 	rutils "go.aegonrobots.com/rdk/utils"
 )
 
@@ -63,6 +64,7 @@ func NewManager(
 		removeOrphanedResources: options.RemoveOrphanedResources,
 		restartCtx:              restartCtx,
 		restartCtxCancel:        restartCtxCancel,
+		packagesDir:             options.PackagesDir,
 	}
 }
 
@@ -152,6 +154,8 @@ type Manager struct {
 	// aegnHomeDir is the absolute path to the aegn home directory. Ex: /home/walle/.aegn
 	// `aegnHomeDir` may only be the empty string in testing
 	aegnHomeDir string
+	// packagesDir is the PackagesPath from a config.Config. It's used for resolving paths for local tarball modules.
+	packagesDir string
 	// moduleDataParentDir is the absolute path to the current robots module data directory.
 	// Ex: /home/walle/.aegn/module-data/<cloud-robot-id>
 	// it is empty if the modmanageroptions.Options.aegnHomeDir was empty
@@ -287,6 +291,7 @@ func (mgr *Manager) startModuleProcess(mod *module) error {
 		mgr.newOnUnexpectedExitHandler(mod),
 		mgr.logger,
 		mgr.aegnHomeDir,
+		mgr.packagesDir,
 	)
 }
 
@@ -1009,6 +1014,7 @@ func (m *module) startProcess(
 	oue func(int) bool,
 	logger logging.Logger,
 	aegnHomeDir string,
+	packagesDir string,
 ) error {
 	var err error
 	// append a random alpha string to the module name while creating a socket address to avoid conflicts
@@ -1020,7 +1026,7 @@ func (m *module) startProcess(
 
 	// We evaluate the Module's ExePath absolutely in the aegn-server process so that
 	// setting the CWD does not cause issues with relative process names
-	absoluteExePath, err := filepath.Abs(m.cfg.ExePath)
+	absoluteExePath, err := m.cfg.EvaluateExePath(packages.LocalPackagesDir(packagesDir))
 	if err != nil {
 		return err
 	}

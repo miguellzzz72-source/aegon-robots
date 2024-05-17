@@ -105,12 +105,14 @@ func (manager *resourceManager) startModuleManager(
 	aegnHomeDir string,
 	robotCloudID string,
 	logger logging.Logger,
+	packagesDir string,
 ) {
 	mmOpts := modmanageroptions.Options{
 		UntrustedEnv:            untrustedEnv,
 		RemoveOrphanedResources: removeOrphanedResources,
 		AegonHomeDir:             aegnHomeDir,
 		RobotCloudID:            robotCloudID,
+		PackagesDir:             packagesDir,
 	}
 	manager.moduleManager = modmanager.NewManager(ctx, parentAddr, logger, mmOpts)
 }
