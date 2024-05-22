@@ -8,6 +8,7 @@ import (
 	_ "go.aegonrobots.com/rdk/components/encoder/register"
 	_ "go.aegonrobots.com/rdk/components/gantry/register"
 	_ "go.aegonrobots.com/rdk/components/generic/register"
+	_ "go.aegonrobots.com/rdk/components/gripper/register"
 	_ "go.aegonrobots.com/rdk/components/input/register"
 	_ "go.aegonrobots.com/rdk/components/motor/register"
 	_ "go.aegonrobots.com/rdk/components/movementsensor/register"
