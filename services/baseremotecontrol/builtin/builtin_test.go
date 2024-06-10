@@ -7,7 +7,6 @@ import (
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
-	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/base"
 	fakebase "go.aegonrobots.com/rdk/components/base/fake"
@@ -15,6 +14,7 @@ import (
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/baseremotecontrol"
+	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
@@ -30,7 +30,7 @@ func TestBaseRemoteControl(t *testing.T) {
 
 	depNames, err := cfg.Validate("")
 	test.That(t, err, test.ShouldBeNil)
-	test.That(t, utils.NewStringSet(depNames...), test.ShouldResemble, utils.NewStringSet("baseTest", "inputTest"))
+	testutils.VerifySameElements(t, depNames, []string{"baseTest", "inputTest"})
 
 	fakeController := &inject.InputController{}
 	fakeBase := &fakebase.Base{}
