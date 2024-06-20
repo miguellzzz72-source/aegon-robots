@@ -3,8 +3,7 @@ package inject
 import (
 	"context"
 
-	servicepb "go.aegonrobots.com/api/service/motion/v1"
-
+	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/motion"
@@ -20,7 +19,7 @@ type MotionService struct {
 		componentName resource.Name,
 		grabPose *referenceframe.PoseInFrame,
 		worldState *referenceframe.WorldState,
-		constraints *servicepb.Constraints,
+		constraints *motionplan.Constraints,
 		extra map[string]interface{},
 	) (bool, error)
 	MoveOnMapFunc func(
@@ -71,7 +70,7 @@ func (mgs *MotionService) Move(
 	componentName resource.Name,
 	destination *referenceframe.PoseInFrame,
 	worldState *referenceframe.WorldState,
-	constraints *servicepb.Constraints,
+	constraints *motionplan.Constraints,
 	extra map[string]interface{},
 ) (bool, error) {
 	if mgs.MoveFunc == nil {

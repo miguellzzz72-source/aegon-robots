@@ -19,7 +19,6 @@ import (
 	boardpb "go.aegonrobots.com/api/component/board/v1"
 	camerapb "go.aegonrobots.com/api/component/camera/v1"
 	gripperpb "go.aegonrobots.com/api/component/gripper/v1"
-	motionpb "go.aegonrobots.com/api/service/motion/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/pexec"
@@ -50,6 +49,7 @@ import (
 	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/module/modmaninterface"
+	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -467,7 +467,7 @@ func TestManagerAdd(t *testing.T) {
 		componentName resource.Name,
 		grabPose *referenceframe.PoseInFrame,
 		worldState *referenceframe.WorldState,
-		constraints *motionpb.Constraints,
+		constraints *motionplan.Constraints,
 		extra map[string]interface{},
 	) (bool, error) {
 		return false, nil

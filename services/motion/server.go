@@ -7,6 +7,7 @@ import (
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/service/motion/v1"
 
+	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
@@ -38,7 +39,7 @@ func (server *serviceServer) Move(ctx context.Context, req *pb.MoveRequest) (*pb
 		protoutils.ResourceNameFromProto(req.GetComponentName()),
 		referenceframe.ProtobufToPoseInFrame(req.GetDestination()),
 		worldState,
-		req.GetConstraints(),
+		motionplan.ConstraintsFromProtobuf(req.GetConstraints()),
 		req.Extra.AsMap(),
 	)
 	return &pb.MoveResponse{Success: success}, err
