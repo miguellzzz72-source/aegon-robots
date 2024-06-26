@@ -10,6 +10,7 @@ import (
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/components/motor"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils/inject"
@@ -186,32 +187,52 @@ func TestFunctions(t *testing.T) {
 	m := mm.(*uln28byj)
 
 	t.Run("test goMath", func(t *testing.T) {
-		targetPos, stepperdelay := m.goMath(ctx, 100, 100)
+		targetPos, stepperdelay := m.goMath(100, 100)
 		test.That(t, targetPos, test.ShouldEqual, 10000)
 		test.That(t, stepperdelay, test.ShouldEqual, (6 * time.Millisecond))
 
-		targetPos, stepperdelay = m.goMath(ctx, -100, 100)
+		targetPos, stepperdelay = m.goMath(-100, 100)
 		test.That(t, targetPos, test.ShouldEqual, -10000)
 		test.That(t, stepperdelay, test.ShouldEqual, (6 * time.Millisecond))
 
-		targetPos, stepperdelay = m.goMath(ctx, -100, -100)
+		targetPos, stepperdelay = m.goMath(-100, -100)
 		test.That(t, targetPos, test.ShouldEqual, 10000)
 		test.That(t, stepperdelay, test.ShouldEqual, (6 * time.Millisecond))
 
-		targetPos, stepperdelay = m.goMath(ctx, -2, 50)
+		targetPos, stepperdelay = m.goMath(-2, 50)
 		test.That(t, targetPos, test.ShouldEqual, -5000)
 		test.That(t, stepperdelay, test.ShouldEqual, (300 * time.Millisecond))
 
-		targetPos, stepperdelay = m.goMath(ctx, 1, 400)
+		targetPos, stepperdelay = m.goMath(1, 400)
 		test.That(t, targetPos, test.ShouldEqual, 40000)
 		test.That(t, stepperdelay, test.ShouldEqual, (600 * time.Millisecond))
 
-		targetPos, stepperdelay = m.goMath(ctx, 400, 2)
+		targetPos, stepperdelay = m.goMath(400, 2)
 		test.That(t, targetPos, test.ShouldEqual, 200)
 		test.That(t, stepperdelay, test.ShouldEqual, (1500 * time.Microsecond))
 
-		targetPos, stepperdelay = m.goMath(ctx, 0, 2)
+		targetPos, stepperdelay = m.goMath(0, 2)
 		test.That(t, targetPos, test.ShouldEqual, 200)
+		test.That(t, stepperdelay, test.ShouldEqual, (100 * time.Microsecond))
+	})
+
+	t.Run("test calcStepperDelay", func(t *testing.T) {
+		stepperdelay := m.calcStepperDelay(100)
+		test.That(t, stepperdelay, test.ShouldEqual, (6 * time.Millisecond))
+
+		stepperdelay = m.calcStepperDelay(-100)
+		test.That(t, stepperdelay, test.ShouldEqual, (6 * time.Millisecond))
+
+		stepperdelay = m.calcStepperDelay(-2)
+		test.That(t, stepperdelay, test.ShouldEqual, (300 * time.Millisecond))
+
+		stepperdelay = m.calcStepperDelay(1)
+		test.That(t, stepperdelay, test.ShouldEqual, (600 * time.Millisecond))
+
+		stepperdelay = m.calcStepperDelay(400)
+		test.That(t, stepperdelay, test.ShouldEqual, (1500 * time.Microsecond))
+
+		stepperdelay = m.calcStepperDelay(0)
 		test.That(t, stepperdelay, test.ShouldEqual, (100 * time.Microsecond))
 	})
 
@@ -247,6 +268,11 @@ func TestFunctions(t *testing.T) {
 		allObs = obs.All()
 		latestLoggedEntry = allObs[len(allObs)-1]
 		test.That(t, fmt.Sprint(latestLoggedEntry), test.ShouldContainSubstring, "nearly the max")
+	})
+
+	t.Run("test SetRPM", func(t *testing.T) {
+		err := m.SetRPM(ctx, 0, nil)
+		test.That(t, err, test.ShouldBeError, motor.NewSetRPMUnsupportedError(m.Name().ShortName()))
 	})
 
 	cancel()
