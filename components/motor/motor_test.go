@@ -10,8 +10,10 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/protoutils"
 
+	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/components/motor"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
@@ -129,4 +131,29 @@ func TestCreateStatus(t *testing.T) {
 		_, err := motor.CreateStatus(context.Background(), injectMotor)
 		test.That(t, err, test.ShouldBeError, errFail)
 	})
+}
+
+func TestFromRobot(t *testing.T) {
+	r := &inject.Robot{}
+	rs := map[resource.Name]resource.Resource{
+		motor.Named("m1"):  inject.NewMotor("m1"),
+		motor.Named("m2"):  inject.NewMotor("m2"),
+		generic.Named("g"): inject.NewGenericComponent("g"),
+	}
+	r.MockResourcesFromMap(rs)
+
+	expected := []string{"m1", "m2"}
+	testutils.VerifySameElements(t, motor.NamesFromRobot(r), expected)
+
+	_, err := motor.FromRobot(r, "m1")
+	test.That(t, err, test.ShouldBeNil)
+
+	_, err = motor.FromRobot(r, "m2")
+	test.That(t, err, test.ShouldBeNil)
+
+	_, err = motor.FromRobot(r, "m0")
+	test.That(t, err, test.ShouldNotBeNil)
+
+	_, err = motor.FromRobot(r, "g")
+	test.That(t, err, test.ShouldNotBeNil)
 }

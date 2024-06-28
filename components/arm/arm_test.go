@@ -15,11 +15,13 @@ import (
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/components/arm/fake"
 	ur "go.aegonrobots.com/rdk/components/arm/universalrobots"
+	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -585,4 +587,25 @@ func locationCheckTestHelper(geomList []spatialmath.Geometry, checkMap map[strin
 		}
 	}
 	return true
+}
+
+func TestFromRobot(t *testing.T) {
+	r := &inject.Robot{}
+	rs := map[resource.Name]resource.Resource{
+		arm.Named("arm1"):  inject.NewArm("arm1"),
+		generic.Named("g"): inject.NewGenericComponent("g"),
+	}
+	r.MockResourcesFromMap(rs)
+
+	expected := []string{"arm1"}
+	testutils.VerifySameElements(t, arm.NamesFromRobot(r), expected)
+
+	_, err := arm.FromRobot(r, "arm1")
+	test.That(t, err, test.ShouldBeNil)
+
+	_, err = arm.FromRobot(r, "arm0")
+	test.That(t, err, test.ShouldNotBeNil)
+
+	_, err = arm.FromRobot(r, "g")
+	test.That(t, err, test.ShouldNotBeNil)
 }

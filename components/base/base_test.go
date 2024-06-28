@@ -10,7 +10,9 @@ import (
 	"go.aegonrobots.com/utils/protoutils"
 
 	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
@@ -77,4 +79,29 @@ func TestCreateStatus(t *testing.T) {
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, status1, test.ShouldResemble, status)
 	})
+}
+
+func TestFromRobot(t *testing.T) {
+	r := &inject.Robot{}
+	rs := map[resource.Name]resource.Resource{
+		base.Named("base1"): inject.NewBase("base1"),
+		base.Named("base2"): inject.NewBase("base2"),
+		generic.Named("g"):  inject.NewGenericComponent("g"),
+	}
+	r.MockResourcesFromMap(rs)
+
+	expected := []string{"base1", "base2"}
+	testutils.VerifySameElements(t, base.NamesFromRobot(r), expected)
+
+	_, err := base.FromRobot(r, "base1")
+	test.That(t, err, test.ShouldBeNil)
+
+	_, err = base.FromRobot(r, "base2")
+	test.That(t, err, test.ShouldBeNil)
+
+	_, err = base.FromRobot(r, "base0")
+	test.That(t, err, test.ShouldNotBeNil)
+
+	_, err = base.FromRobot(r, "g")
+	test.That(t, err, test.ShouldNotBeNil)
 }
