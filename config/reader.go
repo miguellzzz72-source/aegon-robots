@@ -36,6 +36,10 @@ var (
 const (
 	initialReadTimeout = 1 * time.Second
 	readTimeout        = 5 * time.Second
+	// PackagesDirName is where packages go underneath aegnDotDir.
+	PackagesDirName = "packages"
+	// LocalPackagesSuffix is used by the local package manager.
+	LocalPackagesSuffix = "-local"
 )
 
 func getAgentInfo() (*apppb.AgentInfo, error) {
@@ -84,7 +88,7 @@ var (
 func init() {
 	home := rutils.PlatformHomeDir()
 	AegonDotDir = filepath.Join(home, ".aegn")
-	aegnPackagesDir = filepath.Join(AegonDotDir, "packages")
+	aegnPackagesDir = filepath.Join(AegonDotDir, PackagesDirName)
 }
 
 func getCloudCacheFilePath(id string) string {
