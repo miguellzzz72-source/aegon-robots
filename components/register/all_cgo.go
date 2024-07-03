@@ -6,5 +6,4 @@ import (
 	// blank import registration pattern.
 	_ "go.aegonrobots.com/rdk/components/arm/register"
 	_ "go.aegonrobots.com/rdk/components/audioinput/register"
-	_ "go.aegonrobots.com/rdk/components/base/register"
 )
