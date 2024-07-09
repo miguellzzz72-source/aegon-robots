@@ -1,7 +1,7 @@
 // Package grpc provides grpc utilities.
 package grpc
 
-import "github.com/pion/webrtc/v3"
+import "github.com/aegonrobotics/webrtc/v3"
 
 // DefaultWebRTCConfiguration is the default configuration to use.
 var DefaultWebRTCConfiguration = webrtc.Configuration{
