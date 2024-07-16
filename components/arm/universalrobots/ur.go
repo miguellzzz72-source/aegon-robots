@@ -24,10 +24,10 @@ import (
 
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/logging"
-	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/spatialmath"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )
@@ -346,11 +346,11 @@ func (ua *urArm) JointPositions(ctx context.Context, extra map[string]interface{
 
 // EndPosition computes and returns the current cartesian position.
 func (ua *urArm) EndPosition(ctx context.Context, extra map[string]interface{}) (spatialmath.Pose, error) {
-	joints, err := ua.JointPositions(ctx, extra)
+	joints, err := ua.CurrentInputs(ctx)
 	if err != nil {
 		return nil, err
 	}
-	return motionplan.ComputeOOBPosition(ua.model, joints)
+	return referenceframe.ComputeOOBPosition(ua.model, joints)
 }
 
 // MoveToPosition moves the arm to the specified cartesian position.
@@ -372,7 +372,7 @@ func (ua *urArm) MoveToPosition(ctx context.Context, pos spatialmath.Pose, extra
 	if usingHostedKinematics {
 		return ua.moveWithURHostedKinematics(ctx, pos)
 	}
-	return arm.Move(ctx, ua.logger, ua, pos)
+	return motion.MoveArm(ctx, ua.logger, ua, pos)
 }
 
 // MoveToJointPositions moves the UR arm to the specified joint positions.

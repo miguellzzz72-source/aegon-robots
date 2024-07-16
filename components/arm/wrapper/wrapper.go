@@ -11,11 +11,11 @@ import (
 
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/logging"
-	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/referenceframe/urdf"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
 
@@ -109,18 +109,18 @@ func (wrapper *Arm) EndPosition(ctx context.Context, extra map[string]interface{
 	wrapper.mu.RLock()
 	defer wrapper.mu.RUnlock()
 
-	joints, err := wrapper.JointPositions(ctx, extra)
+	joints, err := wrapper.CurrentInputs(ctx)
 	if err != nil {
 		return nil, err
 	}
-	return motionplan.ComputeOOBPosition(wrapper.model, joints)
+	return referenceframe.ComputeOOBPosition(wrapper.model, joints)
 }
 
 // MoveToPosition sets the position.
 func (wrapper *Arm) MoveToPosition(ctx context.Context, pos spatialmath.Pose, extra map[string]interface{}) error {
 	ctx, done := wrapper.opMgr.New(ctx)
 	defer done()
-	return arm.Move(ctx, wrapper.logger, wrapper, pos)
+	return motion.MoveArm(ctx, wrapper.logger, wrapper, pos)
 }
 
 // MoveToJointPositions sets the joints.
