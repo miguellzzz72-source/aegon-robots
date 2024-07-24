@@ -8,7 +8,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/edaniels/golog"
 	"github.com/google/uuid"
 	"github.com/pion/mediadevices/pkg/prop"
 	"github.com/pion/mediadevices/pkg/wave"
@@ -17,6 +16,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/gostream/codec"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/rimage"
 	utils2 "go.aegonrobots.com/rdk/utils"
 )
@@ -60,11 +60,7 @@ type MediaReleasePair[T any] struct {
 
 // NewStream returns a newly configured stream that can begin to handle
 // new connections.
-func NewStream(config StreamConfig) (Stream, error) {
-	logger := config.Logger
-	if logger == nil {
-		logger = golog.Global()
-	}
+func NewStream(config StreamConfig, logger logging.Logger) (Stream, error) {
 	if config.VideoEncoderFactory == nil && config.AudioEncoderFactory == nil {
 		return nil, errors.New("at least one audio or video encoder factory must be set")
 	}
@@ -142,7 +138,7 @@ type basicStream struct {
 	shutdownCtx             context.Context
 	shutdownCtxCancel       func()
 	activeBackgroundWorkers sync.WaitGroup
-	logger                  golog.Logger
+	logger                  logging.Logger
 }
 
 func (bs *basicStream) Name() string {

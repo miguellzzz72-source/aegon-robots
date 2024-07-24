@@ -3,10 +3,9 @@
 package h264
 
 import (
-	"github.com/edaniels/golog"
-
 	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/gostream/codec"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // DefaultStreamConfig configures h264 as the encoder for a stream.
@@ -23,7 +22,7 @@ func NewEncoderFactory() codec.VideoEncoderFactory {
 
 type factory struct{}
 
-func (f *factory) New(width, height, keyFrameInterval int, logger golog.Logger) (codec.VideoEncoder, error) {
+func (f *factory) New(width, height, keyFrameInterval int, logger logging.Logger) (codec.VideoEncoder, error) {
 	return NewEncoder(width, height, keyFrameInterval, logger)
 }
 
