@@ -33,6 +33,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.aegonrobots.com/rdk/cloud"
+	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/operation"
@@ -1027,11 +1028,19 @@ func (rc *RobotClient) MachineStatus(ctx context.Context) (robot.MachineStatus, 
 		return mStatus, err
 	}
 
+	if resp.Config != nil {
+		mStatus.Config = config.Revision{
+			Revision:    resp.Config.Revision,
+			LastUpdated: resp.Config.LastUpdated.AsTime(),
+		}
+	}
+
 	mStatus.Resources = make([]resource.Status, 0, len(resp.Resources))
 	for _, pbResStatus := range resp.Resources {
 		resStatus := resource.Status{
 			Name:        rprotoutils.ResourceNameFromProto(pbResStatus.Name),
 			LastUpdated: pbResStatus.LastUpdated.AsTime(),
+			Revision:    pbResStatus.Revision,
 		}
 
 		switch pbResStatus.State {
