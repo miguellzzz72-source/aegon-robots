@@ -14,7 +14,6 @@ import (
 	pc "go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
-	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/services/vision"
 	"go.aegonrobots.com/rdk/testutils/inject"
 	"go.aegonrobots.com/rdk/vision/objectdetection"
@@ -41,8 +40,8 @@ func Test3DSegmentsFromDetector(t *testing.T) {
 	cam.ImagesFunc = func(ctx context.Context) ([]camera.NamedImage, resource.ResponseMetadata, error) {
 		return nil, resource.ResponseMetadata{}, errors.New("no images")
 	}
-	cam.ProjectorFunc = func(ctx context.Context) (transform.Projector, error) {
-		return &transform.ParallelProjection{}, nil
+	cam.PropertiesFunc = func(ctx context.Context) (camera.Properties, error) {
+		return camera.Properties{}, nil
 	}
 	r.ResourceNamesFunc = func() []resource.Name {
 		return []resource.Name{camera.Named("fakeCamera"), name}
