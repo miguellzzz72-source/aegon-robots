@@ -27,7 +27,7 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.aegonrobots.com/rdk/services/datamanager/datacapture"
+	"go.aegonrobots.com/rdk/data"
 )
 
 const (
@@ -578,7 +578,7 @@ func filenameForDownload(meta *datapb.BinaryMetadata) string {
 	}
 
 	// Replace reserved characters.
-	fileName = datacapture.FilePathWithReplacedReservedChars(fileName)
+	fileName = data.CaptureFilePathWithReplacedReservedChars(fileName)
 
 	return fileName
 }

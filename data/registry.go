@@ -10,7 +10,6 @@ import (
 
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/services/datamanager/datacapture"
 )
 
 // CollectorConstructor contains a function for constructing an instance of a Collector.
@@ -21,7 +20,7 @@ type CollectorParams struct {
 	ComponentName string
 	Interval      time.Duration
 	MethodParams  map[string]*anypb.Any
-	Target        datacapture.BufferedWriter
+	Target        CaptureBufferedWriter
 	QueueSize     int
 	BufferSize    int
 	Logger        logging.Logger

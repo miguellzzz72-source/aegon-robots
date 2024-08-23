@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"strings"
 
+	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/logging"
-	"go.aegonrobots.com/rdk/services/datamanager/datacapture"
 	"go.aegonrobots.com/rdk/services/datamanager/datasync"
 	"go.aegonrobots.com/rdk/utils/diskusage"
 )
@@ -120,7 +120,7 @@ func deleteFiles(ctx context.Context, syncer datasync.Manager, deleteEveryNth in
 				}
 				return err
 			}
-			isCompletedDataCaptureFile := strings.Contains(fileInfo.Name(), datacapture.FileExt)
+			isCompletedDataCaptureFile := strings.Contains(fileInfo.Name(), data.CompletedCaptureFileExt)
 			// if at nth file and the file is not currently being written, mark as in progress if possible
 			if isCompletedDataCaptureFile && index%deleteEveryNth == 0 {
 				if syncer != nil && !syncer.MarkInProgress(path) {
