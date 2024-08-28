@@ -25,6 +25,7 @@ import (
 
 	modconfig "go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/module"
 	"go.aegonrobots.com/rdk/module/modmanager"
 	modmanageroptions "go.aegonrobots.com/rdk/module/modmanager/options"
 	"go.aegonrobots.com/rdk/utils"
@@ -742,11 +743,11 @@ func readModels(path string, logger logging.Logger) ([]ModuleComponent, error) {
 	parentAddr := tmpdir + "/parent.sock"
 
 	// allows a module to start without connecting to a parent
-	if err := os.Setenv("AEGN_NO_MODULE_PARENT", "true"); err != nil {
+	if err := os.Setenv(module.NoModuleParentEnvVar, "true"); err != nil {
 		return nil, err
 	}
 	//nolint:errcheck
-	defer os.Unsetenv("AEGN_NO_MODULE_PARENT")
+	defer os.Unsetenv(module.NoModuleParentEnvVar)
 
 	cfg := modconfig.Module{
 		Name:    "xxxx",
