@@ -15,6 +15,7 @@ import (
 	"github.com/pkg/errors"
 	"go.uber.org/multierr"
 	pb "go.aegonrobots.com/api/component/board/v1"
+	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/board"
 	"go.aegonrobots.com/rdk/components/board/genericlinux/buses"
@@ -23,7 +24,6 @@ import (
 	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/utils"
 )
 
 // RegisterBoard registers a sysfs based board of the given model.
@@ -55,7 +55,7 @@ func NewBoard(
 		convertConfig: convertConfig,
 
 		logger:  logger,
-		workers: utils.NewStoppableWorkers(),
+		workers: utils.NewBackgroundStoppableWorkers(),
 
 		analogReaders: map[string]*wrappedAnalogReader{},
 		gpios:         map[string]*gpioPin{},
@@ -343,7 +343,7 @@ func (b *Board) createGpioPin(mapping GPIOBoardMapping) *gpioPin {
 		logger:               b.logger,
 		startSoftwarePWMChan: &startSoftwarePWMChan,
 	}
-	pin.softwarePwm = utils.NewStoppableWorkers(pin.softwarePwmLoop)
+	pin.softwarePwm = utils.NewBackgroundStoppableWorkers(pin.softwarePwmLoop)
 	if mapping.HWPWMSupported {
 		pin.hwPwm = newPwmDevice(mapping.PWMSysFsDir, mapping.PWMID, b.logger)
 	}
@@ -363,7 +363,7 @@ type Board struct {
 	gpios      map[string]*gpioPin
 	interrupts map[string]*digitalInterrupt
 
-	workers utils.StoppableWorkers
+	workers *utils.StoppableWorkers
 }
 
 // AnalogByName returns the analog pin by the given name if it exists.
@@ -477,7 +477,7 @@ func (b *Board) StreamTicks(ctx context.Context, interrupts []board.DigitalInter
 		i.AddChannel(ch)
 	}
 
-	b.workers.AddWorkers(func(cancelCtx context.Context) {
+	b.workers.Add(func(cancelCtx context.Context) {
 		// Wait until it's time to shut down then remove callbacks.
 		select {
 		case <-ctx.Done():

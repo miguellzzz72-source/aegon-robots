@@ -17,11 +17,11 @@ import (
 	"time"
 
 	slib "github.com/jacobsa/go-serial/serial"
+	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/movementsensor"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/utils"
 )
 
 var model905 = resource.DefaultModelFamily.WithModel("imu-wit-hwt905")
@@ -77,7 +77,7 @@ func newWit905(
 
 func (imu *wit) start905UpdateLoop(portReader *bufio.Reader, logger logging.Logger) {
 	imu.hasMagnetometer = false
-	imu.workers = utils.NewStoppableWorkers(func(cancelCtx context.Context) {
+	imu.workers = utils.NewBackgroundStoppableWorkers(func(cancelCtx context.Context) {
 		for {
 			if cancelCtx.Err() != nil {
 				return
