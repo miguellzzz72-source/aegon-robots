@@ -8,7 +8,7 @@ import (
 	"go.aegonrobots.com/utils/artifact"
 
 	"go.aegonrobots.com/rdk/components/camera"
-	"go.aegonrobots.com/rdk/components/camera/videosource"
+	"go.aegonrobots.com/rdk/components/camera/fake"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/utils"
@@ -24,7 +24,7 @@ func TestColorObjects(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	params, err := transform.NewDepthColorIntrinsicsExtrinsicsFromJSONFile(intel515ParamsPath)
 	test.That(t, err, test.ShouldBeNil)
-	c := &videosource.StaticSource{ColorImg: img, DepthImg: dm, Proj: &params.ColorCamera}
+	c := &fake.StaticSource{ColorImg: img, DepthImg: dm, Proj: &params.ColorCamera}
 	src, err := camera.NewVideoSourceFromReader(
 		context.Background(),
 		c,

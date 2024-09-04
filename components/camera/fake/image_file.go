@@ -1,14 +1,13 @@
 //go:build !no_cgo
 
-package videosource
+package fake
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"image"
 	"time"
-
-	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/logging"
