@@ -13,6 +13,7 @@ import (
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/robot/framesystem"
 	"go.aegonrobots.com/rdk/services/motion"
 )
 
@@ -20,7 +21,7 @@ import (
 type KinematicBase interface {
 	base.Base
 	motion.Localizer
-	referenceframe.InputEnabled
+	framesystem.InputEnabled
 
 	Kinematics() referenceframe.Frame
 	LocalizationFrame() referenceframe.Frame
