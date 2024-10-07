@@ -18,7 +18,7 @@ declare global {
     host: string;
     bakedAuth: {
       authEntity: string;
-      creds: import('@aegonrobotics/rpc/src/dial').Credentials;
+      creds: import('@aegonrobotics/sdk').Credential;
     };
     rcDebug: boolean;
     supportedAuthTypes: string[];

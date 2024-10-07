@@ -1,20 +1,7 @@
-import { sensorsApi, Client } from '@aegonrobotics/sdk';
+import { Client, sensorsApi } from '@aegonrobotics/sdk';
 
 export const getSensors = async (robotClient: Client, name: string) => {
-  const request = new sensorsApi.GetSensorsRequest();
-  request.setName(name);
-
-  const response = await new Promise<sensorsApi.GetSensorsResponse | null>(
-    (resolve, reject) => {
-      robotClient.sensorsService.getSensors(request, (error, res) => {
-        if (error) {
-          reject(error);
-        } else {
-          resolve(res);
-        }
-      });
-    }
-  );
-
-  return response?.toObject().sensorNamesList ?? [];
+  const request = new sensorsApi.GetSensorsRequest({ name });
+  const resp = await robotClient.sensorsService.getSensors(request);
+  return resp.sensorNames;
 };
