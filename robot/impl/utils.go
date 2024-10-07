@@ -8,7 +8,9 @@ import (
 
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/testutils"
 )
 
 func setupLocalRobot(
@@ -31,4 +33,14 @@ func setupLocalRobot(
 		lRobot.reconfigureWorkers.Wait()
 	})
 	return r
+}
+
+func verifyReachableResourceNames(tb testing.TB, r robot.LocalRobot, expected []resource.Name) {
+	tb.Helper()
+
+	lRobot, ok := r.(*localRobot)
+	test.That(tb, ok, test.ShouldBeTrue)
+
+	reachable := lRobot.manager.reachableResourceNames()
+	testutils.VerifySameResourceNames(tb, reachable, expected)
 }

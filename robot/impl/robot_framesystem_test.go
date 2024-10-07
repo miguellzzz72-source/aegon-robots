@@ -22,7 +22,6 @@ import (
 	"go.aegonrobots.com/rdk/services/sensors"
 	_ "go.aegonrobots.com/rdk/services/sensors/builtin"
 	"go.aegonrobots.com/rdk/spatialmath"
-	rdktestutils "go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/robottestutils"
 	rutils "go.aegonrobots.com/rdk/utils"
 )
@@ -135,7 +134,7 @@ func TestFrameSystemConfigWithRemote(t *testing.T) {
 		gripper.Named("myParentIsRemote"),
 	}
 	testutils.WaitForAssertionWithSleep(t, time.Millisecond*100, 300, func(tb testing.TB) {
-		rdktestutils.VerifySameResourceNames(tb, r2.ResourceNames(), finalSet)
+		verifyReachableResourceNames(tb, r2, finalSet)
 	})
 
 	fsCfg, err = r2.FrameSystemConfig(context.Background())
