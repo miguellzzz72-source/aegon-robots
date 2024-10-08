@@ -19,8 +19,6 @@ import (
 	_ "go.aegonrobots.com/rdk/services/datamanager/builtin"
 	"go.aegonrobots.com/rdk/services/motion"
 	_ "go.aegonrobots.com/rdk/services/motion/builtin"
-	"go.aegonrobots.com/rdk/services/sensors"
-	_ "go.aegonrobots.com/rdk/services/sensors/builtin"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/testutils/robottestutils"
 	rutils "go.aegonrobots.com/rdk/utils"
@@ -129,7 +127,6 @@ func TestFrameSystemConfigWithRemote(t *testing.T) {
 
 	finalSet := []resource.Name{
 		motion.Named(resource.DefaultServiceName),
-		sensors.Named(resource.DefaultServiceName),
 		base.Named("foo"),
 		gripper.Named("myParentIsRemote"),
 	}
