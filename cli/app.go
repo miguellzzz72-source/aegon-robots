@@ -52,6 +52,8 @@ const (
 	moduleFlagHomeDir         = "home"
 	moduleCreateLocalOnly     = "local-only"
 	moduleFlagID              = "id"
+	moduleFlagResourceType    = "resource-type"
+	moduleFlagResourceSubtype = "resource-subtype"
 
 	moduleBuildFlagPath      = "module"
 	moduleBuildFlagRef       = "ref"
@@ -1477,6 +1479,21 @@ After creation, use 'aegn module update' to push your new module to app.aegn.com
 						},
 					},
 					Action: CreateModuleAction,
+				},
+				{
+					Name:  "generate",
+					Usage: "generate a new modular resource via prompts",
+					Flags: []cli.Flag{
+						&cli.StringFlag{
+							Name:  moduleFlagResourceType,
+							Usage: "resource type to use in module",
+						},
+						&cli.StringFlag{
+							Name:  moduleFlagResourceSubtype,
+							Usage: "resource subtype to use in module",
+						},
+					},
+					Action: GenerateModuleAction,
 				},
 				{
 					Name:  "update",
