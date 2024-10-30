@@ -17,7 +17,6 @@ import (
 	"github.com/benbjohnson/clock"
 	"github.com/pkg/errors"
 	v1 "go.aegonrobots.com/api/app/datasync/v1"
-	v1Arm "go.aegonrobots.com/api/component/arm/v1"
 	"go.aegonrobots.com/test"
 	goutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
@@ -33,6 +32,7 @@ import (
 	"go.aegonrobots.com/rdk/internal/cloud"
 	cloudinject "go.aegonrobots.com/rdk/internal/testutils/inject"
 	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/datamanager"
 	"go.aegonrobots.com/rdk/services/datamanager/builtin/capture"
@@ -284,8 +284,11 @@ func TestFileDeletion(t *testing.T) {
 			JointPositionsFunc: func(
 				ctx context.Context,
 				extra map[string]interface{},
-			) (*v1Arm.JointPositions, error) {
-				return &v1Arm.JointPositions{Values: []float64{1.0, 2.0, 3.0, 4.0}}, nil
+			) ([]referenceframe.Input, error) {
+				return referenceframe.FloatsToInputs([]float64{1.0, 2.0, 3.0, 4.0}), nil
+			},
+			ModelFrameFunc: func() referenceframe.Model {
+				return nil
 			},
 		},
 		gantry.Named("gantry1"): &inject.Gantry{
