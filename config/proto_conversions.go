@@ -9,6 +9,7 @@ import (
 	"github.com/pkg/errors"
 	packagespb "go.aegonrobots.com/api/app/packages/v1"
 	pb "go.aegonrobots.com/api/app/v1"
+	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/pexec"
 	"go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
@@ -309,7 +310,7 @@ func ModuleConfigToProto(module *Module) (*pb.ModuleConfig, error) {
 		ModuleId:        module.ModuleID,
 		Env:             module.Environment,
 		Status:          status,
-		FirstRunTimeout: durationpb.New(module.FirstRunTimeout),
+		FirstRunTimeout: durationpb.New(module.FirstRunTimeout.Unwrap()),
 	}
 
 	return &proto, nil
@@ -330,7 +331,7 @@ func ModuleConfigFromProto(proto *pb.ModuleConfig) (*Module, error) {
 		ModuleID:        proto.GetModuleId(),
 		Environment:     proto.GetEnv(),
 		Status:          status,
-		FirstRunTimeout: proto.GetFirstRunTimeout().AsDuration(),
+		FirstRunTimeout: utils.Duration(proto.GetFirstRunTimeout().AsDuration()),
 	}
 	return &module, nil
 }

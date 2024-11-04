@@ -14,6 +14,7 @@ import (
 	packagespb "go.aegonrobots.com/api/app/packages/v1"
 	pb "go.aegonrobots.com/api/app/v1"
 	"go.aegonrobots.com/test"
+	goutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/jwks"
 	"go.aegonrobots.com/utils/pexec"
 	"go.aegonrobots.com/utils/rpc"
@@ -207,7 +208,7 @@ var testModuleWithTimeout = Module{
 	Type:            ModuleTypeLocal,
 	ModuleID:        "a:b",
 	Environment:     map[string]string{"SOME_VAR": "value"},
-	FirstRunTimeout: time.Minute,
+	FirstRunTimeout: goutils.Duration(time.Minute),
 }
 
 var testPackageConfig = PackageConfig{
