@@ -10,6 +10,7 @@ import (
 	"go.uber.org/multierr"
 	"go.aegonrobots.com/utils"
 
+	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -356,6 +357,29 @@ func (x *xArm) MoveToJointPositions(ctx context.Context, newPositions []referenc
 	ctx, done := x.opMgr.New(ctx)
 	defer done()
 	return x.GoToInputs(ctx, newPositions)
+}
+
+func (x *xArm) MoveThroughJointPositions(
+	ctx context.Context,
+	positions [][]referenceframe.Input,
+	_ *arm.MoveOptions,
+	_ map[string]interface{},
+) error {
+	for _, goal := range positions {
+		// check that joint positions are not out of bounds
+		if err := arm.CheckDesiredJointPositions(ctx, x, goal); err != nil {
+			return err
+		}
+	}
+	curPos, err := x.JointPositions(ctx, nil)
+	if err != nil {
+		return err
+	}
+	armRawSteps, err := x.createRawJointSteps(curPos, positions)
+	if err != nil {
+		return err
+	}
+	return x.executeInputs(ctx, armRawSteps)
 }
 
 // Using the configured moveHz, joint speed, and joint acceleration, create the series of joint positions for the arm to follow,
