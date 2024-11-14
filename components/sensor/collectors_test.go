@@ -5,33 +5,32 @@ import (
 	"testing"
 	"time"
 
-	clk "github.com/benbjohnson/clock"
+	"github.com/benbjohnson/clock"
+	datasyncpb "go.aegonrobots.com/api/app/datasync/v1"
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/data"
-	du "go.aegonrobots.com/rdk/data/testutils"
 	"go.aegonrobots.com/rdk/logging"
 	tu "go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 const (
-	captureInterval = time.Second
-	numRetries      = 5
+	captureInterval = time.Millisecond
 )
 
 var readingMap = map[string]any{"reading1": false, "reading2": "test"}
 
-func TestSensorCollector(t *testing.T) {
-	mockClock := clk.NewMock()
-	buf := tu.MockBuffer{}
+func TestCollectors(t *testing.T) {
+	start := time.Now()
+	buf := tu.NewMockBuffer()
 	params := data.CollectorParams{
 		ComponentName: "sensor",
 		Interval:      captureInterval,
 		Logger:        logging.NewTestLogger(t),
-		Target:        &buf,
-		Clock:         mockClock,
+		Target:        buf,
+		Clock:         clock.New(),
 	}
 
 	sens := newSensor()
@@ -40,13 +39,19 @@ func TestSensorCollector(t *testing.T) {
 
 	defer col.Close()
 	col.Collect()
-	mockClock.Add(captureInterval)
 
-	tu.Retry(func() bool {
-		return buf.Length() != 0
-	}, numRetries)
-	test.That(t, buf.Length(), test.ShouldBeGreaterThan, 0)
-	test.That(t, buf.Writes[0].GetStruct().AsMap(), test.ShouldResemble, du.GetExpectedReadingsStruct(readingMap).AsMap())
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+	tu.CheckMockBufferWrites(t, ctx, start, buf.Writes, &datasyncpb.SensorData{
+		Metadata: &datasyncpb.SensorMetadata{},
+		Data: &datasyncpb.SensorData_Struct{Struct: tu.ToStructPBStruct(t, map[string]any{
+			"readings": map[string]any{
+				"reading1": false,
+				"reading2": "test",
+			},
+		})},
+	})
+	buf.Close()
 }
 
 func newSensor() sensor.Sensor {
