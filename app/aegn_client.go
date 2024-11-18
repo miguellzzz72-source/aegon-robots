@@ -14,7 +14,8 @@ import (
 
 // AegonClient is a gRPC client for method calls to Aegon app.
 type AegonClient struct {
-	conn rpc.ClientConn
+	conn       rpc.ClientConn
+	dataClient *DataClient
 }
 
 // Options has the options necessary to connect through gRPC.
@@ -60,6 +61,16 @@ func CreateAegonClientWithAPIKey(
 		Payload: apiKey,
 	}
 	return CreateAegonClientWithOptions(ctx, options, logger)
+}
+
+// DataClient initializes and returns a DataClient instance used to make data method calls.
+// To use DataClient, you must first instantiate a AegonClient.
+func (c *AegonClient) DataClient() *DataClient {
+	if c.dataClient != nil {
+		return c.dataClient
+	}
+	c.dataClient = NewDataClient(c.conn)
+	return c.dataClient
 }
 
 // Close closes the gRPC connection.
