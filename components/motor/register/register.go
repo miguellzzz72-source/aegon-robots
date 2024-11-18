@@ -7,7 +7,6 @@ import (
 	_ "go.aegonrobots.com/rdk/components/motor/fake"
 	_ "go.aegonrobots.com/rdk/components/motor/gpio"
 	_ "go.aegonrobots.com/rdk/components/motor/gpiostepper"
-	_ "go.aegonrobots.com/rdk/components/motor/i2cmotors"
 	_ "go.aegonrobots.com/rdk/components/motor/tmcstepper"
 	_ "go.aegonrobots.com/rdk/components/motor/ulnstepper"
 )
