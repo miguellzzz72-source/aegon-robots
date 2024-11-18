@@ -3,7 +3,5 @@ package register
 
 import (
 	// for Sensors.
-	_ "go.aegonrobots.com/rdk/components/sensor/bme280"
 	_ "go.aegonrobots.com/rdk/components/sensor/fake"
-	_ "go.aegonrobots.com/rdk/components/sensor/sht3xd"
 )
