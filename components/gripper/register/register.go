@@ -4,5 +4,4 @@ package register
 import (
 	// for grippers.
 	_ "go.aegonrobots.com/rdk/components/gripper/fake"
-	_ "go.aegonrobots.com/rdk/components/gripper/robotiq"
 )
