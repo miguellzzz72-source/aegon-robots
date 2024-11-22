@@ -6,6 +6,7 @@ import (
 
 	"github.com/aegonrobotics/webrtc/v3"
 	pb "go.aegonrobots.com/api/app/data/v1"
+	syncPb "go.aegonrobots.com/api/app/datasync/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
@@ -138,10 +139,13 @@ func TestNewDataClient(t *testing.T) {
 	dataClient := client.DataClient()
 	test.That(t, dataClient, test.ShouldNotBeNil)
 	test.That(t, dataClient, test.ShouldHaveSameTypeAs, &DataClient{})
-	test.That(t, dataClient.client, test.ShouldImplement, (*pb.DataServiceClient)(nil))
+	test.That(t, dataClient.dataClient, test.ShouldImplement, (*pb.DataServiceClient)(nil))
 
 	// Testing that a second call to DataClient() returns the same instance
 	dataClient2 := client.DataClient()
 	test.That(t, dataClient2, test.ShouldNotBeNil)
 	test.That(t, dataClient, test.ShouldResemble, dataClient2)
+
+	// Add test for dataSyncClient
+	test.That(t, dataClient.dataSyncClient, test.ShouldImplement, (*syncPb.DataSyncServiceClient)(nil))
 }
