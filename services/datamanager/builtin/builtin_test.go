@@ -28,12 +28,12 @@ import (
 	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/data"
-	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/internal/cloud"
 	cloudinject "go.aegonrobots.com/rdk/internal/testutils/inject"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/services/datamanager"
 	"go.aegonrobots.com/rdk/services/datamanager/builtin/capture"
 	datasync "go.aegonrobots.com/rdk/services/datamanager/builtin/sync"
@@ -449,11 +449,16 @@ func TestSync(t *testing.T) {
 			if tc.dataType == v1.DataType_DATA_TYPE_BINARY_SENSOR {
 				r = setupRobot(tc.cloudConnectionErr, map[resource.Name]resource.Resource{
 					camera.Named("c1"): &inject.Camera{
-						StreamFunc: func(
+						ImageFunc: func(
 							ctx context.Context,
-							errHandlers ...gostream.ErrorHandler,
-						) (gostream.VideoStream, error) {
-							return newVideoStream(imgPng), nil
+							mimeType string,
+							extra map[string]interface{},
+						) ([]byte, camera.ImageMetadata, error) {
+							outBytes, err := rimage.EncodeImage(ctx, imgPng, mimeType)
+							if err != nil {
+								return nil, camera.ImageMetadata{}, err
+							}
+							return outBytes, camera.ImageMetadata{MimeType: mimeType}, nil
 						},
 					},
 				})
