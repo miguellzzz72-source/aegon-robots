@@ -57,6 +57,25 @@ type robotServer struct {
 	registry *logging.Registry
 }
 
+func logAegonEnvVariables(logger logging.Logger) {
+	var aegnEnvVariables []interface{}
+	if value, exists := os.LookupEnv("AEGN_MODULE_ROOT"); exists {
+		aegnEnvVariables = append(aegnEnvVariables, "AEGN_MODULE_ROOT", value)
+	}
+	if value, exists := os.LookupEnv("AEGN_RESOURCE_CONFIGURATION_TIMEOUT"); exists {
+		aegnEnvVariables = append(aegnEnvVariables, "AEGN_RESOURCE_CONFIGURATION_TIMEOUT", value)
+	}
+	if value, exists := os.LookupEnv("AEGN_MODULE_STARTUP_TIMEOUT"); exists {
+		aegnEnvVariables = append(aegnEnvVariables, "AEGN_MODULE_STARTUP_TIMEOUT", value)
+	}
+	if rutils.PlatformHomeDir() != "" {
+		aegnEnvVariables = append(aegnEnvVariables, "HOME", rutils.PlatformHomeDir())
+	}
+	if len(aegnEnvVariables) != 0 {
+		logger.Infow("Starting aegn-server with following environment variables", aegnEnvVariables...)
+	}
+}
+
 func logVersion(logger logging.Logger) {
 	var versionFields []interface{}
 	if config.Version != "" {
@@ -70,6 +89,11 @@ func logVersion(logger logging.Logger) {
 	} else {
 		logger.Info("Aegon RDK built from source; version unknown")
 	}
+}
+
+func logStartupInfo(logger logging.Logger) {
+	logVersion(logger)
+	logAegonEnvVariables(logger)
 }
 
 // RunServer is an entry point to starting the web server that can be called by main in a code
@@ -94,17 +118,17 @@ func RunServer(ctx context.Context, args []string, _ logging.Logger) (err error)
 	config.InitLoggingSettings(logger, argsParsed.Debug)
 
 	if argsParsed.Version {
-		// log version here and return if version flag.
-		logVersion(logger)
+		// log startup info here and return if version flag.
+		logStartupInfo(logger)
 		return
 	}
 
-	// log version locally if server fails and exits while attempting to start up
-	var versionLogged bool
+	// log startup info locally if server fails and exits while attempting to start up
+	var startupInfoLogged bool
 	defer func() {
-		if !versionLogged {
+		if !startupInfoLogged {
 			logger.CInfo(ctx, "error starting aegn-server, logging version and exiting")
-			logVersion(logger)
+			logStartupInfo(logger)
 		}
 	}()
 
@@ -160,9 +184,9 @@ func RunServer(ctx context.Context, args []string, _ logging.Logger) (err error)
 
 		registry.AddAppenderToAll(netAppender)
 	}
-	// log version after netlogger is initialized so it's captured in cloud machine logs.
-	logVersion(logger)
-	versionLogged = true
+	// log startup info after netlogger is initialized so it's captured in cloud machine logs.
+	logStartupInfo(logger)
+	startupInfoLogged = true
 
 	server := robotServer{
 		logger:   logger,
