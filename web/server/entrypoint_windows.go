@@ -4,12 +4,9 @@ package server
 
 import (
 	"go.aegonrobots.com/rdk/gostream"
-	"go.aegonrobots.com/rdk/gostream/codec/opus"
 )
 
 func makeStreamConfig() gostream.StreamConfig {
-	var streamConfig gostream.StreamConfig
 	// TODO(RSDK-1771): support video on windows
-	streamConfig.AudioEncoderFactory = opus.NewEncoderFactory()
-	return streamConfig
+	return gostream.StreamConfig{}
 }
