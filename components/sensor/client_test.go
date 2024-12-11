@@ -12,7 +12,6 @@ import (
 	aegngrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/services/sensors"
 	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
@@ -45,9 +44,10 @@ func TestClient(t *testing.T) {
 	}
 
 	sensorSvc, err := resource.NewAPIResourceCollection(
-		sensors.API,
+		sensor.API,
 		map[resource.Name]sensor.Sensor{sensor.Named(testSensorName): injectSensor, sensor.Named(failSensorName): injectSensor2},
 	)
+
 	test.That(t, err, test.ShouldBeNil)
 	resourceAPI, ok, err := resource.LookupAPIRegistration[sensor.Sensor](sensor.API)
 	test.That(t, err, test.ShouldBeNil)
