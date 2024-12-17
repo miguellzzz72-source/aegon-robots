@@ -6,6 +6,7 @@ import (
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/powersensor/v1"
 
+	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 )
@@ -32,6 +33,9 @@ func (s *serviceServer) GetReadings(
 	readings, err := sensorDevice.Readings(ctx, req.Extra.AsMap())
 	if err != nil {
 		return nil, err
+	}
+	if readings == nil {
+		return nil, sensor.ErrReadingsNil("power-sensor", req.Name)
 	}
 	m, err := protoutils.ReadingGoToProto(readings)
 	if err != nil {
