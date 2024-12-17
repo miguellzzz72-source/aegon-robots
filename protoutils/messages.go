@@ -6,8 +6,7 @@ import (
 	"strconv"
 
 	"github.com/golang/geo/r3"
-	//nolint:staticcheck
-	protov1 "github.com/golang/protobuf/proto"
+	protov1 "github.com/golang/protobuf/proto" //nolint:staticcheck
 	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/utils/protoutils"
 	"google.golang.org/grpc"
