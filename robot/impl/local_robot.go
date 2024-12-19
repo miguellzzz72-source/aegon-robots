@@ -26,6 +26,7 @@ import (
 	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/ftdc"
+	"go.aegonrobots.com/rdk/ftdc/sys"
 	icloud "go.aegonrobots.com/rdk/internal/cloud"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/operation"
@@ -323,6 +324,9 @@ func newWithResources(
 		//   constructed to get a valid copy of its stats object (for the schema's sake). Even if
 		//   the web service has not been "started".
 		ftdcWorker = ftdc.New(ftdc.DefaultDirectory(config.AegonDotDir, partID), logger.Sublogger("ftdc"))
+		if statser, err := sys.NewSelfSysUsageStatser(); err == nil {
+			ftdcWorker.Add("aegn-server", statser)
+		}
 	}
 
 	closeCtx, cancel := context.WithCancel(ctx)
