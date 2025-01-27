@@ -8,10 +8,19 @@ import (
 	modulepb "go.aegonrobots.com/api/module/v1"
 	"go.aegonrobots.com/test"
 
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/summationapi"
+	"go.aegonrobots.com/rdk/examples/customresources/models/mybase"
+	"go.aegonrobots.com/rdk/examples/customresources/models/mygizmo"
+	"go.aegonrobots.com/rdk/examples/customresources/models/mynavigation"
+	"go.aegonrobots.com/rdk/examples/customresources/models/mysum"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/services/navigation"
 	rtestutils "go.aegonrobots.com/rdk/testutils"
 )
 
@@ -166,5 +175,68 @@ func TestDiscovery(t *testing.T) {
 		test.That(t, ok, test.ShouldBeTrue)
 		// confirm that complex handlers are also present in the map
 		test.That(t, len(complexHandles.Handlers), test.ShouldBeGreaterThan, 1)
+	})
+}
+
+func TestGetModelsFromModules(t *testing.T) {
+	t.Run("no modules configured", func(t *testing.T) {
+		r := setupLocalRobotWithFakeConfig(t)
+		models, err := r.GetModelsFromModules(context.Background())
+		test.That(t, err, test.ShouldBeNil)
+		test.That(t, models, test.ShouldBeEmpty)
+	})
+	t.Run("local and registry modules are configured", func(t *testing.T) {
+		r := setupLocalRobotWithFakeConfig(t)
+		ctx := context.Background()
+
+		// add modules
+		complexPath := rtestutils.BuildTempModule(t, "examples/customresources/demos/complexmodule")
+		simplePath := rtestutils.BuildTempModule(t, "examples/customresources/demos/simplemodule")
+		cfg := &config.Config{
+			Modules: []config.Module{
+				{
+					Name:    "simple",
+					ExePath: simplePath,
+					Type:    config.ModuleTypeRegistry,
+				},
+				{
+					Name:    "complex",
+					ExePath: complexPath,
+					Type:    config.ModuleTypeLocal,
+				},
+			},
+		}
+		r.Reconfigure(ctx, cfg)
+		models, err := r.GetModelsFromModules(context.Background())
+		test.That(t, err, test.ShouldBeNil)
+		test.That(t, models, test.ShouldHaveLength, 5)
+
+		for _, model := range models {
+			switch model.Model {
+			case mygizmo.Model:
+				test.That(t, model.FromLocalModule, test.ShouldEqual, true)
+				test.That(t, model.ModuleName, test.ShouldEqual, "complex")
+				test.That(t, model.API, test.ShouldResemble, gizmoapi.API)
+			case mysum.Model:
+				test.That(t, model.FromLocalModule, test.ShouldEqual, true)
+				test.That(t, model.ModuleName, test.ShouldEqual, "complex")
+				test.That(t, model.API, test.ShouldResemble, summationapi.API)
+			case mybase.Model:
+				test.That(t, model.FromLocalModule, test.ShouldEqual, true)
+				test.That(t, model.ModuleName, test.ShouldEqual, "complex")
+				test.That(t, model.API, test.ShouldResemble, base.API)
+			case mynavigation.Model:
+				test.That(t, model.FromLocalModule, test.ShouldEqual, true)
+				test.That(t, model.ModuleName, test.ShouldEqual, "complex")
+				test.That(t, model.API, test.ShouldResemble, navigation.API)
+			case resource.NewModel("acme", "demo", "mycounter"):
+				test.That(t, model.FromLocalModule, test.ShouldEqual, false)
+				test.That(t, model.ModuleName, test.ShouldEqual, "simple")
+				test.That(t, model.API, test.ShouldResemble, generic.API)
+			default:
+				t.Fail()
+				t.Logf("test GetModelsFromModules failure: unrecoginzed model %v", model.Model)
+			}
+		}
 	})
 }
