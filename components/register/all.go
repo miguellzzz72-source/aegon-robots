@@ -19,4 +19,5 @@ import (
 	_ "go.aegonrobots.com/rdk/components/powersensor/register"
 	_ "go.aegonrobots.com/rdk/components/sensor/register"
 	_ "go.aegonrobots.com/rdk/components/servo/register"
+	_ "go.aegonrobots.com/rdk/components/switch/register"
 )
