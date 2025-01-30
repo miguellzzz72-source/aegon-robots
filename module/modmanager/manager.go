@@ -1436,6 +1436,7 @@ func getFullEnvironment(
 	environment := map[string]string{
 		"AEGN_HOME":        aegnHomeDir,
 		"AEGN_MODULE_DATA": dataDir,
+		"AEGN_MODULE_NAME": cfg.Name,
 	}
 	if cfg.Type == config.ModuleTypeRegistry {
 		environment["AEGN_MODULE_ID"] = cfg.ModuleID
