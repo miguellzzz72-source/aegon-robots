@@ -21,6 +21,12 @@ func TestFilenameForDownload(t *testing.T) {
 	inAegonCaptureFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "/.aegn/capture/2024-01-30Twhatever.jpg"})
 	test.That(t, inAegonCaptureFolder, test.ShouldEqual, "2024-01-30Twhatever.jpg")
 
+	nestedAegonCaptureFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "Users/hi/.aegn/capture/2024-01-30Twhatever.jpg"})
+	test.That(t, nestedAegonCaptureFolder, test.ShouldEqual, "2024-01-30Twhatever.jpg")
+
+	nestedDirAegonCaptureFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "Users/hi/.aegn/capture/dir/2024-01-30Twhatever.jpg"})
+	test.That(t, nestedDirAegonCaptureFolder, test.ShouldEqual, "dir/2024-01-30Twhatever.jpg")
+
 	gzAtRoot := filenameForDownload(&datapb.BinaryMetadata{FileName: "whatever.gz"})
 	test.That(t, gzAtRoot, test.ShouldEqual, expectedUTC+"_whatever")
 
