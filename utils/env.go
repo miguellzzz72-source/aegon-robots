@@ -2,6 +2,7 @@ package utils
 
 import (
 	"os"
+	"path/filepath"
 	"regexp"
 	"runtime"
 	"slices"
@@ -63,6 +64,9 @@ var EnvTrueValues = []string{"true", "yes", "1", "TRUE", "YES"}
 
 // TCPRegex tests whether a module address is TCP (vs unix sockets). See also AegonTCPSockets().
 var TCPRegex = regexp.MustCompile(`:\d+$`)
+
+// AegonDotDir is the directory for Aegon's cached files.
+var AegonDotDir = filepath.Join(PlatformHomeDir(), ".aegn")
 
 // GetResourceConfigurationTimeout calculates the resource configuration
 // timeout (env variable value if set, DefaultResourceConfigurationTimeout

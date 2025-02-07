@@ -17,6 +17,7 @@ import (
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/config/testutils"
+	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	rutils "go.aegonrobots.com/rdk/utils"
@@ -24,7 +25,7 @@ import (
 
 func TestNewWatcherNoop(t *testing.T) {
 	logger := logging.NewTestLogger(t)
-	watcher, err := config.NewWatcher(context.Background(), &config.Config{}, logger)
+	watcher, err := config.NewWatcher(context.Background(), &config.Config{}, logger, nil)
 	test.That(t, err, test.ShouldBeNil)
 
 	timer := time.NewTimer(time.Second)
@@ -45,7 +46,7 @@ func TestNewWatcherFile(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	defer os.Remove(temp.Name())
 
-	watcher, err := config.NewWatcher(context.Background(), &config.Config{ConfigFilePath: temp.Name()}, logger)
+	watcher, err := config.NewWatcher(context.Background(), &config.Config{ConfigFilePath: temp.Name()}, logger, nil)
 	test.That(t, err, test.ShouldBeNil)
 
 	writeConf := func(conf *config.Config) {
@@ -271,7 +272,11 @@ func TestNewWatcherCloud(t *testing.T) {
 
 	storeConfigInServer(confToReturn)
 
-	watcher, err := config.NewWatcher(context.Background(), &config.Config{Cloud: newCloudConf()}, logger)
+	appConn, err := grpc.NewAppConn(context.Background(), confToReturn.Cloud.AppAddress, confToReturn.Cloud.Secret, confToReturn.Cloud.ID,
+		logger)
+	test.That(t, err, test.ShouldBeNil)
+	defer appConn.Close()
+	watcher, err := config.NewWatcher(context.Background(), &config.Config{Cloud: newCloudConf()}, logger, appConn)
 	test.That(t, err, test.ShouldBeNil)
 
 	confToExpect := confToReturn
