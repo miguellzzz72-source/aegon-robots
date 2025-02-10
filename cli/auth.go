@@ -21,6 +21,7 @@ import (
 	buildpb "go.aegonrobots.com/api/app/build/v1"
 	datapb "go.aegonrobots.com/api/app/data/v1"
 	datasetpb "go.aegonrobots.com/api/app/dataset/v1"
+	mlinferencepb "go.aegonrobots.com/api/app/mlinference/v1"
 	mltrainingpb "go.aegonrobots.com/api/app/mltraining/v1"
 	packagepb "go.aegonrobots.com/api/app/packages/v1"
 	apppb "go.aegonrobots.com/api/app/v1"
@@ -544,6 +545,7 @@ func (c *aegnClient) ensureLoggedInInner() error {
 	c.packageClient = packagepb.NewPackageServiceClient(conn)
 	c.datasetClient = datasetpb.NewDatasetServiceClient(conn)
 	c.mlTrainingClient = mltrainingpb.NewMLTrainingServiceClient(conn)
+	c.mlInferenceClient = mlinferencepb.NewMLInferenceServiceClient(conn)
 	c.buildClient = buildpb.NewBuildServiceClient(conn)
 
 	return nil

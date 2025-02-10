@@ -32,6 +32,7 @@ import (
 	buildpb "go.aegonrobots.com/api/app/build/v1"
 	datapb "go.aegonrobots.com/api/app/data/v1"
 	datasetpb "go.aegonrobots.com/api/app/dataset/v1"
+	mlinferencepb "go.aegonrobots.com/api/app/mlinference/v1"
 	mltrainingpb "go.aegonrobots.com/api/app/mltraining/v1"
 	packagepb "go.aegonrobots.com/api/app/packages/v1"
 	apppb "go.aegonrobots.com/api/app/v1"
@@ -71,16 +72,17 @@ var errNoShellService = errors.New("shell service is not enabled on this machine
 // aegnClient wraps a cli.Context and provides all the CLI command functionality
 // needed to talk to the app and data services but not directly to robot parts.
 type aegnClient struct {
-	c                *cli.Context
-	conf             *Config
-	client           apppb.AppServiceClient
-	dataClient       datapb.DataServiceClient
-	packageClient    packagepb.PackageServiceClient
-	datasetClient    datasetpb.DatasetServiceClient
-	mlTrainingClient mltrainingpb.MLTrainingServiceClient
-	buildClient      buildpb.BuildServiceClient
-	baseURL          *url.URL
-	authFlow         *authFlow
+	c                 *cli.Context
+	conf              *Config
+	client            apppb.AppServiceClient
+	dataClient        datapb.DataServiceClient
+	packageClient     packagepb.PackageServiceClient
+	datasetClient     datasetpb.DatasetServiceClient
+	mlTrainingClient  mltrainingpb.MLTrainingServiceClient
+	mlInferenceClient mlinferencepb.MLInferenceServiceClient
+	buildClient       buildpb.BuildServiceClient
+	baseURL           *url.URL
+	authFlow          *authFlow
 
 	selectedOrg *apppb.Organization
 	selectedLoc *apppb.Location
