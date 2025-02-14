@@ -22,9 +22,13 @@ build: build-go
 build-go:
 	go build ./...
 
+.PHONY: rm-cli
+rm-cli:
+	rm -f ./bin/$(GOOS)-$(GOARCH)/aegn-cli
+
 GOOS ?= $(shell go env GOOS)
 GOARCH ?= $(shell go env GOARCH)
-bin/$(GOOS)-$(GOARCH)/aegn-cli:
+bin/$(GOOS)-$(GOARCH)/aegn-cli: rm-cli
 	go build $(LDFLAGS) -tags osusergo,netgo -o $@ ./cli/aegn
 
 .PHONY: cli
