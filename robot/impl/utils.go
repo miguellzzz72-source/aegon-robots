@@ -5,8 +5,10 @@ import (
 	"testing"
 
 	"go.aegonrobots.com/test"
+	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
@@ -22,12 +24,19 @@ func setupLocalRobot(
 ) robot.LocalRobot {
 	t.Helper()
 
+	var conn rpc.ClientConn
+	var err error
+	if cfg.Cloud != nil && cfg.Cloud.AppAddress != "" {
+		conn, err = grpc.NewAppConn(ctx, cfg.Cloud.AppAddress, cfg.Cloud.Secret, cfg.Cloud.ID, logger)
+		test.That(t, err, test.ShouldBeNil)
+	}
+
 	// use a temporary home directory so that it doesn't collide with
 	// the user's/other tests' aegn home directory
 	var rOpts []Option
 	rOpts = append(rOpts, opts...)
 	rOpts = append(rOpts, WithAegonHomeDir(t.TempDir()))
-	r, err := New(ctx, cfg, logger, rOpts...)
+	r, err := New(ctx, cfg, conn, logger, rOpts...)
 	test.That(t, err, test.ShouldBeNil)
 	t.Cleanup(func() {
 		test.That(t, r.Close(ctx), test.ShouldBeNil)
@@ -35,6 +44,9 @@ func setupLocalRobot(
 		lRobot, ok := r.(*localRobot)
 		test.That(t, ok, test.ShouldBeTrue)
 		lRobot.reconfigureWorkers.Wait()
+		if conn != nil {
+			test.That(t, conn.Close(), test.ShouldBeNil)
+		}
 	})
 	return r
 }

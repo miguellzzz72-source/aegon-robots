@@ -6,9 +6,11 @@ import (
 	"errors"
 
 	goutils "go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/config"
 	_ "go.aegonrobots.com/rdk/examples/customresources/models/mygizmo"
+	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
 	"go.aegonrobots.com/rdk/robot/web"
@@ -40,7 +42,17 @@ func mainWithArgs(ctx context.Context, args []string, logger logging.Logger) (er
 		return err
 	}
 
-	myRobot, err := robotimpl.RobotFromConfig(ctx, cfg, logger)
+	var appConn rpc.ClientConn
+	if cfg.Cloud != nil && cfg.Cloud.AppAddress != "" {
+		appConn, err = grpc.NewAppConn(ctx, cfg.Cloud.AppAddress, cfg.Cloud.Secret, cfg.Cloud.ID, logger)
+		if err != nil {
+			return nil
+		}
+
+		defer goutils.UncheckedErrorFunc(appConn.Close)
+	}
+
+	myRobot, err := robotimpl.RobotFromConfig(ctx, cfg, appConn, logger)
 	if err != nil {
 		return err
 	}
