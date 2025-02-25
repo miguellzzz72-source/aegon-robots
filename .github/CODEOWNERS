@@ -3,4 +3,5 @@
 /cli/app.go @aegonrobotics/sdk-netcode
 /cli/CONTRIBUTING.md @aegonrobotics/sdk-netcode
 /cli/STYLEGUIDE.md @aegonrobotics/sdk-netcode
+/cli/internal/ @aegonrobotics/sdk-netcode
 
