@@ -1,7 +1,7 @@
 package main
 
 import (
-	"{{.ModuleName}}/models"
+	"{{.ModuleLowercase}}"
 	"go.aegonrobots.com/rdk/module"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/{{.ResourceType}}s/{{.ResourceSubtype}}"
@@ -9,5 +9,5 @@ import (
 
 func main() {
 	// ModularMain can take multiple APIModel arguments, if your module implements multiple models.
-	module.ModularMain(resource.APIModel{ {{.ResourceSubtype}}.API, models.{{.ModelPascal}}})
+	module.ModularMain(resource.APIModel{ {{.ResourceSubtype}}.API, {{.ModuleLowercase}}.{{.ModelPascal}}})
 }

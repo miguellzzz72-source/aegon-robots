@@ -1,8 +1,8 @@
-package models
+package {{.Module.ModuleLowercase}}
 
 import (
-    "go.aegonrobots.com/rdk/{{ .Module.ResourceType }}s/{{ .Module.ResourceSubtype}}"
-	{{.Imports}}
+  "go.aegonrobots.com/rdk/{{ .Module.ResourceType }}s/{{ .Module.ResourceSubtype}}"
+  {{.Imports}}
 )
 
 var (
