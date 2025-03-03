@@ -21,6 +21,7 @@ import (
 	"go.aegonrobots.com/rdk/cloud"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/ftdc"
+	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/module/modmanager"
 	modmanageroptions "go.aegonrobots.com/rdk/module/modmanager/options"
@@ -122,6 +123,7 @@ func (manager *resourceManager) startModuleManager(
 	robotCloudID string,
 	logger logging.Logger,
 	packagesDir string,
+	modPeerConnTracker *grpc.ModPeerConnTracker,
 ) {
 	mmOpts := modmanageroptions.Options{
 		UntrustedEnv:            untrustedEnv,
@@ -130,6 +132,7 @@ func (manager *resourceManager) startModuleManager(
 		RobotCloudID:            robotCloudID,
 		PackagesDir:             packagesDir,
 		FTDC:                    manager.opts.ftdc,
+		ModPeerConnTracker:      modPeerConnTracker,
 	}
 	modmanager := modmanager.NewManager(ctx, parentAddr, logger, mmOpts)
 	manager.modManagerLock.Lock()
