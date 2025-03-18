@@ -150,6 +150,9 @@ func createMockCloudDependencies(ctx context.Context, t *testing.T, logger loggi
 
 	conn, err := aegngrpc.Dial(ctx, listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
+	t.Cleanup(func() {
+		utils.UncheckedErrorFunc(conn.Close)
+	})
 
 	mockCloudConnectionService := &cloudinject.CloudConnectionService{
 		Named: cloud.InternalServiceName.AsNamed(),
