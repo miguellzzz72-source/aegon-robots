@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"os"
 	"testing"
 
 	"github.com/aegonrobotics/webrtc/v3"
@@ -17,6 +18,7 @@ import (
 	"google.golang.org/grpc"
 
 	"go.aegonrobots.com/rdk/logging"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 var (
@@ -82,6 +84,36 @@ func TestCreateAegonClientWithOptions(t *testing.T) {
 				},
 			}
 			client, err := CreateAegonClientWithOptions(context.Background(), opts, logger)
+			if (err != nil) != tt.expectErr {
+				t.Errorf("Expected error: %v, got: %v", tt.expectErr, err)
+			}
+			if !tt.expectErr {
+				if client == nil {
+					t.Error("Expected a valid client, got nil")
+				} else {
+					client.Close()
+				}
+			}
+		})
+	}
+}
+
+func TestCreateAegonClientFromEnvVarsTests(t *testing.T) {
+	apiKeyTests := []struct {
+		name      string
+		apiKey    string
+		apiKeyID  string
+		expectErr bool
+	}{
+		{"Valid API Key", testAPIKey, testAPIKeyID, false},
+		{"Empty API Key", "", testAPIKeyID, true},
+		{"Empty API Key ID", testAPIKey, "", true},
+	}
+	for _, tt := range apiKeyTests {
+		t.Run(tt.name, func(t *testing.T) {
+			os.Setenv(rutils.APIKeyEnvVar, tt.apiKey)
+			os.Setenv(rutils.APIKeyIDEnvVar, tt.apiKeyID)
+			client, err := CreateAegonClientFromEnvVars(context.Background(), &Options{}, logger)
 			if (err != nil) != tt.expectErr {
 				t.Errorf("Expected error: %v, got: %v", tt.expectErr, err)
 			}

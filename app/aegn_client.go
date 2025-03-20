@@ -4,12 +4,15 @@ package app
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/url"
+	"os"
 	"strings"
 
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // AegonClient is a gRPC client for method calls to Aegon app.
@@ -65,6 +68,24 @@ func CreateAegonClientWithAPIKey(
 		Payload: apiKey,
 	}
 	return CreateAegonClientWithOptions(ctx, options, logger)
+}
+
+// CreateAegonClientFromEnvVars creates a AegonClient using credentials set in the environment
+// as `AEGN_API_KEY` and `AEGN_API_KEY_ID`. These will typically be set by the module manager
+// and this API is primarily intended for use within modular resources, though can be used
+// in another context so long as the user manually sets the appropriate env vars.
+func CreateAegonClientFromEnvVars(ctx context.Context, options *Options, logger logging.Logger) (*AegonClient, error) {
+	if options == nil {
+		options = &Options{}
+	}
+
+	apiKey := os.Getenv(utils.APIKeyEnvVar)
+	apiKeyID := os.Getenv(utils.APIKeyIDEnvVar)
+	if apiKey == "" || apiKeyID == "" {
+		return nil, fmt.Errorf("api key (%s) and/or api key ID (%s) were set improperly, cannot be empty", apiKey, apiKeyID)
+	}
+
+	return CreateAegonClientWithAPIKey(ctx, *options, apiKey, apiKeyID, logger)
 }
 
 // AppClient initializes and returns an AppClient instance used to make app method calls.
