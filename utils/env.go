@@ -122,8 +122,7 @@ func AegonTCPSockets() bool {
 	// note: unix sockets have been supported on windows for a while, but go-grpc does not support them.
 	// 2017 support announcement: https://devblogs.microsoft.com/commandline/af_unix-comes-to-windows/
 	// go grpc client bug on win: https://github.com/dotnet/aspnetcore/issues/47043
-	return runtime.GOOS == "windows" ||
-		slices.Contains(EnvTrueValues, os.Getenv("AEGN_TCP_SOCKETS"))
+	return slices.Contains(EnvTrueValues, os.Getenv("AEGN_TCP_SOCKETS"))
 }
 
 // LogAegonEnvVariables logs the list of aegn environment variables in [os.Environ] along with the env passed in.
