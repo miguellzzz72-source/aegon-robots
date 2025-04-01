@@ -9,6 +9,7 @@ import (
 	"github.com/pkg/errors"
 	"go.opencensus.io/trace"
 
+	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
@@ -65,5 +66,11 @@ func register3DSegmenterFromDetector(
 	if err != nil {
 		return nil, errors.Wrap(err, "cannot create 3D segmenter from detector")
 	}
-	return vision.NewService(name, r, nil, nil, detector, segmenter)
+	if conf.DefaultCamera != "" {
+		_, err = camera.FromRobot(r, conf.DefaultCamera)
+		if err != nil {
+			return nil, errors.Errorf("could not find camera %q", conf.DefaultCamera)
+		}
+	}
+	return vision.NewService(name, r, nil, nil, detector, segmenter, conf.DefaultCamera)
 }

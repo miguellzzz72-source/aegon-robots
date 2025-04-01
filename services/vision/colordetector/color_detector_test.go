@@ -7,6 +7,8 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
 
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/services/vision"
 	"go.aegonrobots.com/rdk/testutils/inject"
@@ -53,4 +55,37 @@ func TestColorDetector(t *testing.T) {
 	// with error - nil parameters
 	_, err = registerColorDetector(ctx, name, nil, r)
 	test.That(t, err.Error(), test.ShouldContainSubstring, "cannot be nil")
+}
+
+func TestRegistrationWithDefaultCamera(t *testing.T) {
+	ctx := context.Background()
+	serviceName := vision.Named("color_detector")
+	cameraName := camera.Named("test")
+	modelCfg := objectdetection.ColorDetectorConfig{
+		SegmentSize:       150000,
+		HueTolerance:      0.44,
+		DetectColorString: "#4F3815",
+	}
+
+	r := &inject.Robot{}
+	r.ResourceByNameFunc = func(name resource.Name) (resource.Resource, error) {
+		if name == cameraName {
+			return inject.NewCamera(cameraName.Name), nil
+		}
+		return nil, resource.NewNotFoundError(name)
+	}
+
+	service, err := registerColorDetector(ctx, serviceName, &modelCfg, r)
+	test.That(t, err, test.ShouldBeNil)
+	test.That(t, service, test.ShouldNotBeNil)
+
+	modelCfg.DefaultCamera = cameraName.Name
+	service, err = registerColorDetector(ctx, serviceName, &modelCfg, r)
+	test.That(t, err, test.ShouldBeNil)
+	test.That(t, service, test.ShouldNotBeNil)
+
+	modelCfg.DefaultCamera = "not-camera"
+	_, err = registerColorDetector(ctx, serviceName, &modelCfg, r)
+	test.That(t, err, test.ShouldNotBeNil)
+	test.That(t, err.Error(), test.ShouldContainSubstring, "could not find camera \"not-camera\"")
 }

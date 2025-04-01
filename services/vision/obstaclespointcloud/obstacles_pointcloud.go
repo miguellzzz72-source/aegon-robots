@@ -8,6 +8,7 @@ import (
 	"github.com/pkg/errors"
 	"go.opencensus.io/trace"
 
+	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
@@ -53,5 +54,11 @@ func registerOPSegmenter(
 		return nil, errors.Wrap(err, "obstacles pointcloud segmenter config error")
 	}
 	segmenter := segmentation.Segmenter(conf.ErCCLAlgorithm)
-	return vision.NewService(name, r, nil, nil, nil, segmenter)
+	if conf.DefaultCamera != "" {
+		_, err := camera.FromRobot(r, conf.DefaultCamera)
+		if err != nil {
+			return nil, errors.Errorf("could not find camera %q", conf.DefaultCamera)
+		}
+	}
+	return vision.NewService(name, r, nil, nil, nil, segmenter, conf.DefaultCamera)
 }
