@@ -27,7 +27,7 @@ import (
 	"go.aegonrobots.com/rdk/services/slam"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/testutils"
-	"go.aegonrobots.com/rdk/testutils/inject"
+	injectmotion "go.aegonrobots.com/rdk/testutils/inject/motion"
 )
 
 var (
@@ -43,7 +43,7 @@ func TestClient(t *testing.T) {
 	rpcServer, err := rpc.NewServer(logger, rpc.WithUnauthenticated())
 	test.That(t, err, test.ShouldBeNil)
 
-	injectMS := &inject.MotionService{}
+	injectMS := injectmotion.NewMotionService("test")
 	resources := map[resource.Name]motion.Service{
 		testMotionServiceName: injectMS,
 	}
