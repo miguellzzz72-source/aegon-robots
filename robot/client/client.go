@@ -23,7 +23,6 @@ import (
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/robot/v1"
 	"go.aegonrobots.com/utils"
-	"go.aegonrobots.com/utils/pexec"
 	"go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
 	googlegrpc "google.golang.org/grpc"
@@ -826,13 +825,6 @@ func (rc *RobotClient) updateRemoteNameMap() {
 // RemoteNames returns the names of all known remotes.
 func (rc *RobotClient) RemoteNames() []string {
 	return nil
-}
-
-// ProcessManager returns a useless process manager for the sake of
-// satisfying the robot.Robot interface. Maybe it should not be part
-// of the interface!
-func (rc *RobotClient) ProcessManager() pexec.ProcessManager {
-	return pexec.NoopProcessManager
 }
 
 // OperationManager returns nil.
