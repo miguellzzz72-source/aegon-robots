@@ -7,7 +7,6 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/artifact"
 
-	"go.aegonrobots.com/rdk/logging"
 	pc "go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/testutils/inject"
 	"go.aegonrobots.com/rdk/utils"
@@ -45,10 +44,9 @@ func TestClusteringVoxelConfig(t *testing.T) {
 }
 
 func TestVoxelSegmentMeans(t *testing.T) {
-	logger := logging.NewTestLogger(t)
 	cam := &inject.Camera{}
 	cam.NextPointCloudFunc = func(ctx context.Context) (pc.PointCloud, error) {
-		return pc.NewFromLASFile(artifact.MustPath("pointcloud/test.las"), logger)
+		return pc.NewFromFile(artifact.MustPath("pointcloud/test.las"), "")
 	}
 
 	// Do voxel segmentation

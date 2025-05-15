@@ -10,6 +10,7 @@ import (
 	"go.aegonrobots.com/rdk/components/camera"
 	pc "go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision"
 )
@@ -105,10 +106,12 @@ func (rcc *RadiusClusteringConfig) RadiusClustering(ctx context.Context, src cam
 		if err != nil {
 			return nil, err
 		}
-		nonPlane, err = filter(nonPlane)
+		out := nonPlane.CreateNewRecentered(spatialmath.NewZeroPose())
+		err = filter(nonPlane, out)
 		if err != nil {
 			return nil, err
 		}
+		nonPlane = out
 	}
 	// do the segmentation
 	segments, err := segmentPointCloudObjects(nonPlane, rcc.ClusteringRadiusMm, rcc.MinPtsInSegment)
