@@ -9,7 +9,12 @@ PATH_WITH_TOOLS="`pwd`/$(TOOL_BIN):`pwd`/node_modules/.bin:${PATH}"
 GIT_REVISION = $(shell git rev-parse HEAD | tr -d '\n')
 TAG_VERSION?=$(shell ./etc/dev-version.sh | sed 's/^v//')
 DATE_COMPILED?=$(shell date +'%Y-%m-%d')
-COMMON_LDFLAGS = -s -w -X 'go.aegonrobots.com/rdk/config.Version=${TAG_VERSION}' -X 'go.aegonrobots.com/rdk/config.GitRevision=${GIT_REVISION}' -X 'go.aegonrobots.com/rdk/config.DateCompiled=${DATE_COMPILED}'
+COMMON_LDFLAGS = -X 'go.aegonrobots.com/rdk/config.Version=${TAG_VERSION}' -X 'go.aegonrobots.com/rdk/config.GitRevision=${GIT_REVISION}' -X 'go.aegonrobots.com/rdk/config.DateCompiled=${DATE_COMPILED}'
+ifdef BUILD_DEBUG
+	GCFLAGS = -gcflags "-N -l"
+else
+	COMMON_LDFLAGS += -s -w
+endif
 LDFLAGS = -ldflags "-extld=$(shell pwd)/etc/ld_wrapper.sh $(COMMON_LDFLAGS)"
 
 default: build lint server
@@ -29,7 +34,7 @@ GOARCH ?= $(shell go env GOARCH)
 bin/$(GOOS)-$(GOARCH)/aegn-cli: $(GO_FILES) Makefile go.mod go.sum
 	# no_cgo necessary here because of motionplan -> nlopt dependency.
 	# can be removed if you can run CGO_ENABLED=0 go build ./cli/aegn on your local machine.
-	go build $(LDFLAGS) -tags osusergo,netgo,no_cgo -o $@ ./cli/aegn
+	go build $(GCFLAGS) $(LDFLAGS) -tags osusergo,netgo,no_cgo -o $@ ./cli/aegn
 
 .PHONY: cli
 cli: bin/$(GOOS)-$(GOARCH)/aegn-cli
@@ -75,19 +80,19 @@ test-go-no-race: tool-install
 
 server:
 	rm -f $(BIN_OUTPUT_PATH)/aegn-server
-	go build $(LDFLAGS) -o $(BIN_OUTPUT_PATH)/aegn-server web/cmd/server/main.go
+	go build $(GCFLAGS) $(LDFLAGS) -o $(BIN_OUTPUT_PATH)/aegn-server web/cmd/server/main.go
 
 server-static:
 	rm -f $(BIN_OUTPUT_PATH)/aegn-server
-	AEGN_STATIC_BUILD=1 GOFLAGS=$(GOFLAGS) go build $(LDFLAGS) -o $(BIN_OUTPUT_PATH)/aegn-server web/cmd/server/main.go
+	AEGN_STATIC_BUILD=1 GOFLAGS=$(GOFLAGS) go build $(GCFLAGS) $(LDFLAGS) -o $(BIN_OUTPUT_PATH)/aegn-server web/cmd/server/main.go
 
 full-static:
 	mkdir -p bin/static
-	go build -tags no_cgo,osusergo,netgo -ldflags="-extldflags=-static $(COMMON_LDFLAGS)" -o bin/static/aegn-server-$(shell go env GOARCH) ./web/cmd/server
+	go build -tags no_cgo,osusergo,netgo $(GCFLAGS) -ldflags="-extldflags=-static $(COMMON_LDFLAGS)" -o bin/static/aegn-server-$(shell go env GOARCH) ./web/cmd/server
 
 windows:
 	mkdir -p bin/windows
-	GOOS=windows go build -tags no_cgo -ldflags="-extldflags=-static $(COMMON_LDFLAGS)" -o bin/windows/aegn-server-$(shell go env GOARCH).exe ./web/cmd/server
+	GOOS=windows go build -tags no_cgo $(GCFLAGS) -ldflags="-extldflags=-static $(COMMON_LDFLAGS)" -o bin/windows/aegn-server-$(shell go env GOARCH).exe ./web/cmd/server
 	cd bin/windows && zip aegn.zip aegn-server-$(shell go env GOARCH).exe
 
 server-static-compressed: server-static
