@@ -10,7 +10,6 @@ import (
 	pb "go.aegonrobots.com/api/component/gantry/v1"
 
 	"go.aegonrobots.com/rdk/data"
-	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/robot/framesystem"
@@ -96,7 +95,6 @@ func Named(name string) resource.Name {
 type Gantry interface {
 	resource.Resource
 	resource.Actuator
-	referenceframe.ModelFramer
 	framesystem.InputEnabled
 
 	// Position returns the position in meters.

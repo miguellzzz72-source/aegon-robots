@@ -12,6 +12,7 @@ import (
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/framesystem"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
 
@@ -63,7 +64,7 @@ type Gripper interface {
 	resource.Resource
 	resource.Shaped
 	resource.Actuator
-	referenceframe.ModelFramer
+	framesystem.InputEnabled
 
 	// Open opens the gripper.
 	// This will block until done or a new operation cancels this one.
@@ -96,7 +97,7 @@ func MakeModel(name string, geometries []spatialmath.Geometry) (referenceframe.M
 	if len(geometries) == 0 {
 		return referenceframe.NewSimpleModel(name), nil
 	}
-	cfg := &referenceframe.ModelConfig{
+	cfg := &referenceframe.ModelConfigJSON{
 		Name:  name,
 		Links: []referenceframe.LinkConfig{},
 	}
