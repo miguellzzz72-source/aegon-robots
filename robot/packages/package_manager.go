@@ -3,9 +3,9 @@ package packages
 
 import (
 	"context"
+	"errors"
 
 	"github.com/docker/go-units"
-	"github.com/pkg/errors"
 
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/resource"
