@@ -14,6 +14,7 @@ import (
 	pb "go.aegonrobots.com/api/service/motion/v1"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/motionplan"
 	rprotoutils "go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -29,6 +30,10 @@ func init() {
 		RPCServiceDesc:              &pb.MotionService_ServiceDesc,
 		RPCClient:                   NewClientFromConn,
 	})
+	data.RegisterCollector(data.MethodMetadata{
+		API:        API,
+		MethodName: doCommand.String(),
+	}, newDoCommandCollector)
 }
 
 // PlanHistoryReq describes the request to PlanHistory().

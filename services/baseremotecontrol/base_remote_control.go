@@ -8,6 +8,7 @@ import (
 	"context"
 
 	"go.aegonrobots.com/rdk/components/input"
+	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 )
@@ -30,6 +31,10 @@ func FromRobot(r robot.Robot, name string) (Service, error) {
 
 func init() {
 	resource.RegisterAPI(API, resource.APIRegistration[Service]{})
+	data.RegisterCollector(data.MethodMetadata{
+		API:        API,
+		MethodName: doCommand.String(),
+	}, newDoCommandCollector)
 }
 
 // A Service is the basis for the base remote control.

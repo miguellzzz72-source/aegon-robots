@@ -9,6 +9,7 @@ import (
 
 	pb "go.aegonrobots.com/api/component/gripper/v1"
 
+	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
@@ -23,6 +24,10 @@ func init() {
 		RPCServiceDesc:              &pb.GripperService_ServiceDesc,
 		RPCClient:                   NewClientFromConn,
 	})
+	data.RegisterCollector(data.MethodMetadata{
+		API:        API,
+		MethodName: doCommand.String(),
+	}, newDoCommandCollector)
 }
 
 // SubtypeName is a constant that identifies the component resource API string.
