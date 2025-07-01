@@ -11,6 +11,7 @@ import (
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/logging"
 	pc "go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
@@ -29,9 +30,10 @@ func (s *simpleDetector) Detect(context.Context, image.Image) ([]objectdetection
 
 func Test3DSegmentsFromDetector(t *testing.T) {
 	r := &inject.Robot{}
+	r.LoggerFunc = func() logging.Logger { return nil }
 	m := &simpleDetector{}
 	name := vision.Named("testDetector")
-	svc, err := vision.NewService(name, r, nil, nil, m.Detect, nil, "")
+	svc, err := vision.DeprecatedNewService(name, r, nil, nil, m.Detect, nil, "")
 	test.That(t, err, test.ShouldBeNil)
 	cam := &inject.Camera{}
 	cam.NextPointCloudFunc = func(ctx context.Context) (pc.PointCloud, error) {

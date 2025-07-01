@@ -7,6 +7,7 @@ import (
 
 	"go.aegonrobots.com/test"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/vision"
 	"go.aegonrobots.com/rdk/testutils/inject"
@@ -25,6 +26,9 @@ func TestFromRobot(t *testing.T) {
 		return []objectdetection.Detection{det1}, nil
 	}
 	var r inject.Robot
+	r.LoggerFunc = func() logging.Logger {
+		return nil
+	}
 	r.ResourceByNameFunc = func(name resource.Name) (resource.Resource, error) {
 		return svc1, nil
 	}

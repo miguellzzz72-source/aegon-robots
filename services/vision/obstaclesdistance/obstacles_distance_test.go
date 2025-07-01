@@ -10,6 +10,7 @@ import (
 	"go.aegonrobots.com/utils/artifact"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/logging"
 	pc "go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
@@ -36,6 +37,9 @@ func TestObstacleDist(t *testing.T) {
 
 	cam.NextPointCloudFunc = func(ctx context.Context) (pc.PointCloud, error) {
 		return nil, errors.New("no pointcloud")
+	}
+	r.LoggerFunc = func() logging.Logger {
+		return nil
 	}
 	r.ResourceNamesFunc = func() []resource.Name {
 		return []resource.Name{camera.Named("fakeCamera")}
@@ -139,6 +143,9 @@ func TestRegistrationWithDefaultCamera(t *testing.T) {
 	}
 
 	r := &inject.Robot{}
+	r.LoggerFunc = func() logging.Logger {
+		return nil
+	}
 	r.ResourceByNameFunc = func(name resource.Name) (resource.Resource, error) {
 		if name == cameraName {
 			return inject.NewCamera(cameraName.Name), nil

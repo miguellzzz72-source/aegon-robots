@@ -10,6 +10,7 @@ import (
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/logging"
 	pc "go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/vision"
@@ -19,6 +20,7 @@ import (
 
 func TestRadiusClusteringSegmentation(t *testing.T) {
 	r := &inject.Robot{}
+	r.LoggerFunc = func() logging.Logger { return nil }
 	cam := &inject.Camera{}
 	cam.NextPointCloudFunc = func(ctx context.Context) (pc.PointCloud, error) {
 		return nil, errors.New("no pointcloud")
