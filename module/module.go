@@ -30,6 +30,8 @@ import (
 	reflectpb "google.golang.org/grpc/reflection/grpc_reflection_v1alpha"
 
 	"go.aegonrobots.com/rdk/components/camera/rtppassthrough"
+	// Register component APIs.
+	_ "go.aegonrobots.com/rdk/components/register_apis"
 	"go.aegonrobots.com/rdk/config"
 	rgrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
@@ -38,6 +40,8 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot/client"
 	"go.aegonrobots.com/rdk/services/discovery"
+	// Register service APIs.
+	_ "go.aegonrobots.com/rdk/services/register_apis"
 	rutils "go.aegonrobots.com/rdk/utils"
 )
 
