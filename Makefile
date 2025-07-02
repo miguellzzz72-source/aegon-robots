@@ -34,7 +34,8 @@ GOARCH ?= $(shell go env GOARCH)
 bin/$(GOOS)-$(GOARCH)/aegn-cli: $(GO_FILES) Makefile go.mod go.sum
 	# no_cgo necessary here because of motionplan -> nlopt dependency.
 	# can be removed if you can run CGO_ENABLED=0 go build ./cli/aegn on your local machine.
-	go build $(GCFLAGS) $(LDFLAGS) -tags osusergo,netgo,no_cgo -o $@ ./cli/aegn
+	# CGO_ENABLED=0 is necessary after bedf954b to prevent go from sneakily doing a cgo build
+	CGO_ENABLED=0 go build $(GCFLAGS) $(LDFLAGS) -tags osusergo,netgo,no_cgo -o $@ ./cli/aegn
 
 .PHONY: cli
 cli: bin/$(GOOS)-$(GOARCH)/aegn-cli
