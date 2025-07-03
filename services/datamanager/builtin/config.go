@@ -11,6 +11,7 @@ import (
 	"go.aegonrobots.com/rdk/internal/cloud"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/services/datamanager/builtin/capture"
+	"go.aegonrobots.com/rdk/services/datamanager/builtin/shared"
 	datasync "go.aegonrobots.com/rdk/services/datamanager/builtin/sync"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -91,7 +92,7 @@ func (c *Config) Validate(path string) ([]string, []string, error) {
 }
 
 func (c *Config) getCaptureDir(logger logging.Logger) string {
-	captureDir := aegnCaptureDotDir
+	captureDir := shared.AegonCaptureDotDir
 	if c.CaptureDir != "" {
 		captureDir = c.CaptureDir
 		if strings.HasPrefix(captureDir, "~") {

@@ -36,6 +36,7 @@ import (
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/services/datamanager"
 	"go.aegonrobots.com/rdk/services/datamanager/builtin/capture"
+	"go.aegonrobots.com/rdk/services/datamanager/builtin/shared"
 	datasync "go.aegonrobots.com/rdk/services/datamanager/builtin/sync"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/testutils/inject"
@@ -143,7 +144,7 @@ func TestNew(t *testing.T) {
 		t.Run("returns successfully if config uses the default capture dir", func(t *testing.T) {
 			mockDeps := mockDeps(nil, nil)
 			c := &Config{}
-			test.That(t, c.getCaptureDir(logger), test.ShouldResemble, aegnCaptureDotDir)
+			test.That(t, c.getCaptureDir(logger), test.ShouldResemble, shared.AegonCaptureDotDir)
 			b, err := New(
 				ctx,
 				mockDeps,
@@ -225,7 +226,7 @@ func TestReconfigure(t *testing.T) {
 		t.Run("returns successfully if config uses the default capture dir", func(t *testing.T) {
 			mockDeps := mockDeps(nil, nil)
 			c := &Config{}
-			test.That(t, c.getCaptureDir(logger), test.ShouldResemble, aegnCaptureDotDir)
+			test.That(t, c.getCaptureDir(logger), test.ShouldResemble, shared.AegonCaptureDotDir)
 			err := b.Reconfigure(ctx, mockDeps, resource.Config{ConvertedAttributes: c})
 			test.That(t, err, test.ShouldBeNil)
 		})
