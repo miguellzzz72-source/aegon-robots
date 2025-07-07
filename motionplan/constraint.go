@@ -8,6 +8,7 @@ import (
 	"github.com/golang/geo/r3"
 	motionpb "go.aegonrobots.com/api/service/motion/v1"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/motionplan/ik"
 	"go.aegonrobots.com/rdk/referenceframe"
 	spatial "go.aegonrobots.com/rdk/spatialmath"
@@ -213,6 +214,9 @@ func NewCollisionConstraint(
 	if err != nil {
 		return nil, err
 	}
+	for _, collision := range zeroCG.collisions(collisionBufferMM) {
+		logging.Global().Debugf("whitelisting collision between %s and %s\n", collision.name1, collision.name2)
+	}
 
 	// create constraint from reference collision graph
 	constraint := func(state *ik.State) error {
@@ -268,6 +272,10 @@ func NewCollisionConstraintFS(
 	if err != nil {
 		return nil, err
 	}
+	for _, collision := range zeroCG.collisions(collisionBufferMM) {
+		logging.Global().Debugf("whitelisting collision between %s and %s\n", collision.name1, collision.name2)
+	}
+
 	movingMap := map[string]spatial.Geometry{}
 	for _, geom := range moving {
 		movingMap[geom.Label()] = geom
