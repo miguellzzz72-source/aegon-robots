@@ -4,6 +4,5 @@ package register
 import (
 	// register arms.
 	_ "go.aegonrobots.com/rdk/components/arm/fake"
-	_ "go.aegonrobots.com/rdk/components/arm/universalrobots"
 	_ "go.aegonrobots.com/rdk/components/arm/wrapper"
 )

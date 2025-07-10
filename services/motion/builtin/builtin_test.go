@@ -19,7 +19,6 @@ import (
 
 	"go.aegonrobots.com/rdk/components/arm"
 	armFake "go.aegonrobots.com/rdk/components/arm/fake"
-	ur "go.aegonrobots.com/rdk/components/arm/universalrobots"
 	"go.aegonrobots.com/rdk/components/base"
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/components/gripper"
@@ -38,6 +37,7 @@ import (
 	"go.aegonrobots.com/rdk/services/vision"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/utils"
 	viz "go.aegonrobots.com/rdk/vision"
 )
 
@@ -542,11 +542,11 @@ func TestStoppableMoveFunctions(t *testing.T) {
 		injectArm.GoToInputsFunc = func(ctx context.Context, goal ...[]referenceframe.Input) error {
 			return failToReachGoalError
 		}
-		injectArm.KinematicsFunc = func(ctx context.Context) (referenceframe.Model, error) {
-			return ur.MakeModelFrame("ur5e")
-		}
 		injectArm.MoveToPositionFunc = func(ctx context.Context, to spatialmath.Pose, extra map[string]interface{}) error {
 			return failToReachGoalError
+		}
+		injectArm.KinematicsFunc = func(ctx context.Context) (referenceframe.Model, error) {
+			return referenceframe.ParseModelJSONFile(utils.ResolveFile("components/arm/example_kinematics/ur5e.json"), "")
 		}
 
 		// create arm link
