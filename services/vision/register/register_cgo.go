@@ -7,6 +7,5 @@ import (
 	// for vision models.
 	_ "go.aegonrobots.com/rdk/services/vision/detectionstosegments"
 	_ "go.aegonrobots.com/rdk/services/vision/obstaclesdepth"
-	_ "go.aegonrobots.com/rdk/services/vision/obstaclesdistance"
 	_ "go.aegonrobots.com/rdk/services/vision/obstaclespointcloud"
 )
