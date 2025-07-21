@@ -5,11 +5,9 @@ package registerapis
 import (
 	// Register components.
 	_ "go.aegonrobots.com/rdk/components/arm"
-	_ "go.aegonrobots.com/rdk/components/audioinput"
 	_ "go.aegonrobots.com/rdk/components/base"
 	_ "go.aegonrobots.com/rdk/components/board"
 	_ "go.aegonrobots.com/rdk/components/button"
-	_ "go.aegonrobots.com/rdk/components/camera"
 	_ "go.aegonrobots.com/rdk/components/encoder"
 	_ "go.aegonrobots.com/rdk/components/gantry"
 	_ "go.aegonrobots.com/rdk/components/generic"
