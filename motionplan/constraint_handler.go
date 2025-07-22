@@ -6,6 +6,7 @@ import (
 
 	"github.com/pkg/errors"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/motionplan/ik"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -33,6 +34,7 @@ func newEmptyConstraintHandler() *ConstraintHandler {
 
 func newConstraintHandler(
 	opt *PlannerOptions,
+	logger logging.Logger,
 	constraints *Constraints,
 	from, to *PlanState,
 	fs *referenceframe.FrameSystem,
@@ -119,6 +121,7 @@ func newConstraintHandler(
 		boundingRegions,
 		allowedCollisions,
 		opt.CollisionBufferMM,
+		logger,
 	)
 	if err != nil {
 		return nil, err
