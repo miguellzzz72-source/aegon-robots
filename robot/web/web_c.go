@@ -12,31 +12,9 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/gostream"
-	"go.aegonrobots.com/rdk/grpc"
-	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/robot"
 	webstream "go.aegonrobots.com/rdk/robot/web/stream"
 )
-
-// New returns a new web service for the given robot.
-func New(r robot.Robot, logger logging.Logger, opts ...Option) Service {
-	var wOpts options
-	for _, opt := range opts {
-		opt.apply(&wOpts)
-	}
-	webSvc := &webService{
-		Named:              InternalServiceName.AsNamed(),
-		r:                  r,
-		logger:             logger,
-		rpcServer:          nil,
-		streamServer:       nil,
-		services:           map[resource.API]resource.APIResourceCollection[resource.Resource]{},
-		modPeerConnTracker: grpc.NewModPeerConnTracker(),
-		opts:               wOpts,
-	}
-	return webSvc
-}
 
 // Reconfigure pulls resources and updates the stream server audio and video streams with the new resources.
 func (svc *webService) Reconfigure(ctx context.Context, deps resource.Dependencies, _ resource.Config) error {
