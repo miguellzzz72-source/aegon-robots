@@ -17,7 +17,7 @@ import (
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/components/movementsensor"
 	_ "go.aegonrobots.com/rdk/components/register"
-	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/motionplan/armplanning"
 	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/services/slam"
 	"go.aegonrobots.com/rdk/services/vision"
@@ -500,7 +500,7 @@ func TestMoveCallInputs(t *testing.T) {
 				Heading:            90,
 				Destination:        dst,
 				Extra: map[string]interface{}{
-					"motion_profile": motionplan.PositionOnlyMotionProfile,
+					"motion_profile": armplanning.PositionOnlyMotionProfile,
 					"timeout":        5.,
 					"smooth_iter":    5.,
 				},
@@ -520,7 +520,7 @@ func TestMoveCallInputs(t *testing.T) {
 				Heading:            90,
 				Destination:        dst,
 				Extra: map[string]interface{}{
-					"motion_profile": motionplan.PositionOnlyMotionProfile,
+					"motion_profile": armplanning.PositionOnlyMotionProfile,
 					"timeout":        5.,
 					"smooth_iter":    5.,
 				},

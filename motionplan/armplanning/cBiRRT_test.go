@@ -1,4 +1,4 @@
-package motionplan
+package armplanning
 
 import (
 	"context"
@@ -10,7 +10,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/logging"
-	"go.aegonrobots.com/rdk/motionplan/ik"
+	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/spatialmath"
 	rutils "go.aegonrobots.com/rdk/utils"
@@ -84,7 +84,7 @@ func TestSimpleLinearMotion(t *testing.T) {
 	})
 	goalReached := <-m1chan
 	dist := cbirrt.configurationDistanceFunc(
-		&ik.SegmentFS{StartConfiguration: seedReached.Q(), EndConfiguration: goalReached.Q()},
+		&motionplan.SegmentFS{StartConfiguration: seedReached.Q(), EndConfiguration: goalReached.Q()},
 	)
 	test.That(t, dist < cbirrt.planOpts.InputIdentDist, test.ShouldBeTrue)
 

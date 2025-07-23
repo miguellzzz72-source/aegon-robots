@@ -15,7 +15,7 @@ import (
 	_ "go.aegonrobots.com/rdk/components/register"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/logging"
-	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/motionplan/armplanning"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
@@ -155,7 +155,7 @@ func TestMoveOnMapStaticObs(t *testing.T) {
 	ctx := context.Background()
 	logger := logging.NewTestLogger(t)
 	extra := map[string]interface{}{
-		"motion_profile": motionplan.PositionOnlyMotionProfile,
+		"motion_profile": armplanning.PositionOnlyMotionProfile,
 		"timeout":        5.,
 		"smooth_iter":    10.,
 	}
@@ -277,7 +277,7 @@ func TestMoveOnMapStaticObs(t *testing.T) {
 			},
 		}
 
-		baseExecutionState, err := motionplan.NewExecutionState(
+		baseExecutionState, err := armplanning.NewExecutionState(
 			plan, 1, currentInputs,
 			map[string]*referenceframe.PoseInFrame{
 				mr.kinematicBase.LocalizationFrame().Name(): referenceframe.NewPoseInFrame(referenceframe.World, spatialmath.NewPose(
@@ -294,7 +294,7 @@ func TestMoveOnMapStaticObs(t *testing.T) {
 		wrapperFrame := mr.localizingFS.Frame(mr.kinematicBase.Name().Name)
 
 		test.That(t, err, test.ShouldBeNil)
-		err = motionplan.CheckPlan(
+		err = armplanning.CheckPlan(
 			wrapperFrame,
 			augmentedBaseExecutionState,
 			wrldSt,

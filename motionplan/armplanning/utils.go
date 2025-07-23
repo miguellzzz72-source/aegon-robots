@@ -1,11 +1,11 @@
-package motionplan
+package armplanning
 
 import (
 	"errors"
 	"fmt"
 	"math"
 
-	"go.aegonrobots.com/rdk/motionplan/ik"
+	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/motionplan/tpspace"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -419,5 +419,5 @@ func uniqInPlaceSlice(s []referenceframe.Frame) []referenceframe.Frame {
 type NodeDistanceMetric func(node, node) float64
 
 func nodeConfigurationDistanceFunc(node1, node2 node) float64 {
-	return ik.FSConfigurationL2Distance(&ik.SegmentFS{StartConfiguration: node1.Q(), EndConfiguration: node2.Q()})
+	return motionplan.FSConfigurationL2Distance(&motionplan.SegmentFS{StartConfiguration: node1.Q(), EndConfiguration: node2.Q()})
 }
