@@ -17,8 +17,6 @@ import (
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	_ "go.aegonrobots.com/rdk/services/datamanager/builtin"
-	"go.aegonrobots.com/rdk/services/motion"
-	_ "go.aegonrobots.com/rdk/services/motion/builtin"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/testutils/robottestutils"
 	rutils "go.aegonrobots.com/rdk/utils"
@@ -125,7 +123,6 @@ func TestFrameSystemConfigWithRemote(t *testing.T) {
 	rr.triggerConfig <- struct{}{}
 
 	finalSet := []resource.Name{
-		motion.Named(resource.DefaultServiceName),
 		base.Named("foo"),
 		gripper.Named("myParentIsRemote"),
 	}

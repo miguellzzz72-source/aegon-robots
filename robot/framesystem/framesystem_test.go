@@ -9,12 +9,12 @@ import (
 	"github.com/pkg/errors"
 	"go.aegonrobots.com/test"
 
-	_ "go.aegonrobots.com/rdk/components/register"
+	_ "go.aegonrobots.com/rdk/components/arm/fake"
+	_ "go.aegonrobots.com/rdk/components/gripper/fake"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/referenceframe"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
-	_ "go.aegonrobots.com/rdk/services/register"
 	"go.aegonrobots.com/rdk/spatialmath"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )

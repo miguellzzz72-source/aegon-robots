@@ -26,6 +26,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	_ "go.aegonrobots.com/rdk/components/arm/wrapper" // this is special
 	"go.aegonrobots.com/rdk/components/generic"
 	_ "go.aegonrobots.com/rdk/components/register"
 	"go.aegonrobots.com/rdk/config"
@@ -33,6 +34,7 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/robot/client"
+	_ "go.aegonrobots.com/rdk/services/motion/builtin" // this is special
 	_ "go.aegonrobots.com/rdk/services/register"
 	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/robottestutils"
