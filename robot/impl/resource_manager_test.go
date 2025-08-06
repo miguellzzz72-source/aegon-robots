@@ -49,7 +49,7 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
-	modif "go.aegonrobots.com/rdk/module/modmaninterface"
+	"go.aegonrobots.com/rdk/module/modmanager"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -64,7 +64,6 @@ import (
 	"go.aegonrobots.com/rdk/session"
 	rdktestutils "go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
-	injectmod "go.aegonrobots.com/rdk/testutils/inject/modmanager"
 	"go.aegonrobots.com/rdk/testutils/robottestutils"
 	rutils "go.aegonrobots.com/rdk/utils"
 	viz "go.aegonrobots.com/rdk/vision"
@@ -685,13 +684,10 @@ func TestManagerNewComponent(t *testing.T) {
 	test.That(t, err.Error(), test.ShouldContainSubstring, "board3")
 }
 
-func managerForTest(t *testing.T, m modif.ModuleManager, l logging.Logger) *resourceManager {
+func managerForTest(t *testing.T, l logging.Logger) *resourceManager {
 	t.Helper()
 	injectRobot := setupInjectRobot(l)
 	manager := managerForDummyRobot(t, injectRobot)
-	// replace the module manager with an injected one
-	manager.moduleManager.Close(context.Background())
-	manager.moduleManager = m
 
 	manager.addRemote(
 		context.Background(),
@@ -712,8 +708,7 @@ func TestManagerMarkRemoved(t *testing.T) {
 	logger := logging.NewTestLogger(t)
 
 	ctx, cancel := context.WithCancel(context.Background())
-	modmanager := &injectmod.ModuleManager{}
-	manager := managerForTest(t, modmanager, logger)
+	manager := managerForTest(t, logger)
 	test.That(t, manager, test.ShouldNotBeNil)
 
 	checkEmpty := func(
@@ -792,8 +787,7 @@ func TestManagerMarkRemoved(t *testing.T) {
 	cancel()
 
 	ctx, cancel = context.WithCancel(context.Background())
-	modmanager = &injectmod.ModuleManager{}
-	manager = managerForTest(t, modmanager, logger)
+	manager = managerForTest(t, logger)
 	test.That(t, manager, test.ShouldNotBeNil)
 
 	_, markedResourceNames, _ = manager.markRemoved(ctx, &config.Config{
@@ -873,8 +867,7 @@ func TestManagerMarkRemoved(t *testing.T) {
 	cancel()
 
 	ctx, cancel = context.WithCancel(context.Background())
-	modmanager = &injectmod.ModuleManager{}
-	manager = managerForTest(t, modmanager, logger)
+	manager = managerForTest(t, logger)
 	test.That(t, manager, test.ShouldNotBeNil)
 
 	_, markedResourceNames, _ = manager.markRemoved(ctx, &config.Config{
@@ -987,8 +980,7 @@ func TestManagerMarkRemoved(t *testing.T) {
 	cancel()
 
 	ctx, cancel = context.WithCancel(context.Background())
-	modmanager = &injectmod.ModuleManager{}
-	manager = managerForTest(t, modmanager, logger)
+	manager = managerForTest(t, logger)
 	test.That(t, manager, test.ShouldNotBeNil)
 
 	_, markedResourceNames, _ = manager.markRemoved(ctx, &config.Config{
@@ -1790,7 +1782,7 @@ type dummyRobot struct {
 	mu         sync.Mutex
 	robot      robot.Robot
 	manager    *resourceManager
-	modmanager modif.ModuleManager
+	modmanager *modmanager.Manager
 
 	offline bool
 }
@@ -1913,7 +1905,7 @@ func (rr *dummyRobot) OperationManager() *operation.Manager {
 	panic("change to return nil")
 }
 
-func (rr *dummyRobot) ModuleManager() modif.ModuleManager {
+func (rr *dummyRobot) ModuleManager() *modmanager.Manager {
 	return rr.modmanager
 }
 

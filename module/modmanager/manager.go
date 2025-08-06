@@ -24,7 +24,6 @@ import (
 	"go.aegonrobots.com/rdk/logging"
 	modlib "go.aegonrobots.com/rdk/module"
 	modmanageroptions "go.aegonrobots.com/rdk/module/modmanager/options"
-	"go.aegonrobots.com/rdk/module/modmaninterface"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot/packages"
 	rutils "go.aegonrobots.com/rdk/utils"
@@ -43,7 +42,7 @@ var (
 // NewManager returns a Manager.
 func NewManager(
 	ctx context.Context, parentAddrs config.ParentSockAddrs, logger logging.Logger, options modmanageroptions.Options,
-) (modmaninterface.ModuleManager, error) {
+) (*Manager, error) {
 	var err error
 	parentAddrs.UnixAddr, err = rutils.CleanWindowsSocketPath(runtime.GOOS, parentAddrs.UnixAddr)
 	if err != nil {

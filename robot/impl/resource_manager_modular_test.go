@@ -14,7 +14,6 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/module/modmanager"
-	"go.aegonrobots.com/rdk/module/modmaninterface"
 	"go.aegonrobots.com/rdk/resource"
 	rtestutils "go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/utils"
@@ -352,7 +351,7 @@ type dummyRes struct {
 }
 
 type dummyModMan struct {
-	modmaninterface.ModuleManager
+	*modmanager.Manager
 	mu         sync.Mutex
 	add        []resource.Config
 	reconf     []resource.Config

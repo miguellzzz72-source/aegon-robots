@@ -29,7 +29,6 @@ import (
 	rdkgrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	modlib "go.aegonrobots.com/rdk/module"
-	"go.aegonrobots.com/rdk/module/modmaninterface"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot/packages"
@@ -327,7 +326,7 @@ func (m *module) killProcessGroup() {
 	m.process.KillGroup()
 }
 
-func (m *module) registerResourceModels(mgr modmaninterface.ModuleManager) {
+func (m *module) registerResourceModels(mgr *Manager) {
 	for api, models := range m.handles {
 		if _, ok := resource.LookupGenericAPIRegistration(api.API); !ok {
 			resource.RegisterAPI(
