@@ -5,7 +5,7 @@ import (
 	"{{.ModuleLowercase}}"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/{{.ResourceType}}s/{{.ResourceSubtype}}"
+	{{.ResourceSubtypeAlias}} "go.aegonrobots.com/rdk/{{.ResourceType}}s/{{.ResourceSubtype}}"
 )
 
 func main() {
@@ -24,7 +24,7 @@ func realMain() error {
 
 	cfg := {{.ModuleLowercase}}.Config{}
 
-	thing, err := {{.ModuleLowercase}}.New{{.ModelPascal}}(ctx, deps, {{.ResourceSubtype}}.Named("foo"), &cfg, logger)
+	thing, err := {{.ModuleLowercase}}.New{{.ModelPascal}}(ctx, deps, {{.ResourceSubtypeAlias}}.Named("foo"), &cfg, logger)
 	if err != nil {
 		return err
 	}
