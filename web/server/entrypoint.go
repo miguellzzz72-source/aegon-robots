@@ -77,6 +77,9 @@ func logAegonEnvVariables(logger logging.Logger) {
 	if value, exists := os.LookupEnv("AEGN_MODULE_STARTUP_TIMEOUT"); exists {
 		aegnEnvVariables = append(aegnEnvVariables, "AEGN_MODULE_STARTUP_TIMEOUT", value)
 	}
+	if value, exists := os.LookupEnv("AEGN_CONFIG_READ_TIMEOUT"); exists {
+		aegnEnvVariables = append(aegnEnvVariables, "AEGN_CONFIG_READ_TIMEOUT", value)
+	}
 	if value, exists := os.LookupEnv("CWD"); exists {
 		aegnEnvVariables = append(aegnEnvVariables, "CWD", value)
 	}
