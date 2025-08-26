@@ -7,6 +7,10 @@ import (
 	camerapb "go.aegonrobots.com/api/component/camera/v1"
 )
 
+// Make sure that all mime types are registered in rimage/image_file.go with the appropriate
+// format registration name i.e. "vnd.aegn.rgba" are trailing substrings of its corresponding
+// MIME type e.g. "image/vnd.aegn.rgba" in mime.go. This is crucial to make sure
+// that our mime type handling is 1:1 with the registered formats.
 const (
 	// MimeTypeSuffixLazy is used to indicate a lazy loading of data.
 	MimeTypeSuffixLazy = "lazy"
