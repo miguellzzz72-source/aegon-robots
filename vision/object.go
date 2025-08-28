@@ -7,6 +7,7 @@ import (
 	commonpb "go.aegonrobots.com/api/common/v1"
 
 	pc "go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/spatialmath"
 )
 
@@ -37,7 +38,7 @@ func NewObjectWithLabel(cloud pc.PointCloud, label string, geometry *commonpb.Ge
 	if label != "" { // will override geometry proto label with given label (unless empty)
 		geometry.Label = label
 	}
-	geom, err := spatialmath.NewGeometryFromProto(geometry)
+	geom, err := referenceframe.NewGeometryFromProto(geometry)
 	if err != nil {
 		return nil, err
 	}

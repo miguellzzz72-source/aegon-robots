@@ -10,8 +10,8 @@ import (
 	pb "go.aegonrobots.com/api/service/navigation/v1"
 
 	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // serviceServer implements the contract from navigation.proto.
@@ -150,7 +150,7 @@ func (server *serviceServer) GetObstacles(ctx context.Context, req *pb.GetObstac
 	}
 	protoObs := []*commonpb.GeoGeometry{}
 	for _, obstacle := range obstacles {
-		protoObs = append(protoObs, spatialmath.GeoGeometryToProtobuf(obstacle))
+		protoObs = append(protoObs, referenceframe.GeoGeometryToProtobuf(obstacle))
 	}
 	return &pb.GetObstaclesResponse{Obstacles: protoObs}, nil
 }
