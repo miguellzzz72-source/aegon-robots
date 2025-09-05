@@ -1024,14 +1024,13 @@ func (mgr *Manager) FirstRun(ctx context.Context, conf config.Module) error {
 			return err
 		}
 	}
-	env := getFullEnvironment(conf, pkgsDir, dataDir, mgr.aegnHomeDir)
+	env := getFullEnvironment(conf, dataDir, mgr.aegnHomeDir)
 
 	return conf.FirstRun(ctx, pkgsDir, dataDir, env, mgr.logger)
 }
 
 func getFullEnvironment(
 	cfg config.Module,
-	packagesDir string,
 	dataDir string,
 	aegnHomeDir string,
 ) map[string]string {
@@ -1043,18 +1042,8 @@ func getFullEnvironment(
 	if cfg.Type == config.ModuleTypeRegistry {
 		environment["AEGN_MODULE_ID"] = cfg.ModuleID
 	}
-
-	// For local modules, we set AEGN_MODULE_ROOT to the parent directory of the unpacked module.
-	// AEGN_MODULE_ROOT is filled out by app.aegn.com in cloud robots.
-	if cfg.Type == config.ModuleTypeLocal {
-		moduleRoot, err := cfg.ExeDir(packagesDir)
-		// err should never not be nil since we are working with local modules
-		if err == nil {
-			environment["AEGN_MODULE_ROOT"] = moduleRoot
-		}
-	}
-
 	// Overwrite the base environment variables with the module's environment variables (if specified)
+	// AEGN_MODULE_ROOT is filled out by app.aegn.com in cloud robots.
 	for key, value := range cfg.Environment {
 		environment[key] = value
 	}
