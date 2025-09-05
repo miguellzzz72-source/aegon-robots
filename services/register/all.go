@@ -10,4 +10,5 @@ import (
 	_ "go.aegonrobots.com/rdk/services/shell/register"
 	_ "go.aegonrobots.com/rdk/services/slam/register"
 	_ "go.aegonrobots.com/rdk/services/vision/register"
+	_ "go.aegonrobots.com/rdk/services/worldstatestore/register"
 )
