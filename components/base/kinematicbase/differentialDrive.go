@@ -17,7 +17,7 @@ import (
 	"go.aegonrobots.com/rdk/components/base"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/motionplan"
-	"go.aegonrobots.com/rdk/motionplan/armplanning"
+	"go.aegonrobots.com/rdk/motionplan/baseplanning"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -368,6 +368,6 @@ func (ddk *differentialDriveKinematics) newValidRegionCapsule(starting, desired 
 	return capsule, nil
 }
 
-func (ddk *differentialDriveKinematics) ExecutionState(ctx context.Context) (armplanning.ExecutionState, error) {
-	return armplanning.ExecutionState{}, errors.New("differentialDriveKinematics does not support executionState")
+func (ddk *differentialDriveKinematics) ExecutionState(ctx context.Context) (baseplanning.ExecutionState, error) {
+	return baseplanning.ExecutionState{}, errors.New("differentialDriveKinematics does not support executionState")
 }

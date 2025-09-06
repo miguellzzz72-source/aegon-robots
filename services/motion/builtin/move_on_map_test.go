@@ -15,7 +15,7 @@ import (
 	_ "go.aegonrobots.com/rdk/components/register"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/logging"
-	"go.aegonrobots.com/rdk/motionplan/armplanning"
+	"go.aegonrobots.com/rdk/motionplan/baseplanning"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
@@ -76,7 +76,7 @@ func TestMoveOnMap(t *testing.T) {
 			Extra:         map[string]interface{}{"timeout": 0.01},
 		}
 
-		timeoutCtx, timeoutFn := context.WithTimeout(ctx, time.Second*5)
+		timeoutCtx, timeoutFn := context.WithTimeout(ctx, time.Millisecond)
 		defer timeoutFn()
 		executionID, err := ms.(*builtIn).MoveOnMap(timeoutCtx, req)
 		test.That(t, err, test.ShouldNotBeNil)
@@ -276,7 +276,7 @@ func TestMoveOnMapStaticObs(t *testing.T) {
 			},
 		}
 
-		baseExecutionState, err := armplanning.NewExecutionState(
+		baseExecutionState, err := baseplanning.NewExecutionState(
 			plan, 1, currentInputs,
 			map[string]*referenceframe.PoseInFrame{
 				mr.kinematicBase.LocalizationFrame().Name(): referenceframe.NewPoseInFrame(referenceframe.World, spatialmath.NewPose(
@@ -293,7 +293,7 @@ func TestMoveOnMapStaticObs(t *testing.T) {
 		wrapperFrame := mr.localizingFS.Frame(mr.kinematicBase.Name().Name)
 
 		test.That(t, err, test.ShouldBeNil)
-		err = armplanning.CheckPlan(
+		err = baseplanning.CheckPlan(
 			wrapperFrame,
 			augmentedBaseExecutionState,
 			wrldSt,
