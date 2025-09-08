@@ -16,6 +16,7 @@ import (
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/connectivity"
 
 	"go.aegonrobots.com/rdk/logging"
 	rutils "go.aegonrobots.com/rdk/utils"
@@ -43,7 +44,10 @@ func (m *MockConn) Invoke(ctx context.Context, method string, args, reply any, o
 	return nil
 }
 func (m *MockConn) PeerConn() *webrtc.PeerConnection { return nil }
-func (m *MockConn) Close() error                     { return nil }
+
+func (m *MockConn) GetState() connectivity.State { return rpc.Unknown }
+
+func (m *MockConn) Close() error { return nil }
 func mockDialDirectGRPC(
 	ctx context.Context,
 	address string,
