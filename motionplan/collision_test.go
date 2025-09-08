@@ -1,4 +1,4 @@
-package baseplanning
+package motionplan
 
 import (
 	"testing"

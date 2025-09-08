@@ -1,11 +1,10 @@
-package baseplanning
+package motionplan
 
 import (
 	"fmt"
 	"math"
 	"strconv"
 
-	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/referenceframe"
 	spatial "go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/utils"
@@ -53,7 +52,7 @@ func collisionListsAlmostEqual(cs1, cs2 []Collision) bool {
 }
 
 func collisionSpecifications(
-	pbConstraint []motionplan.CollisionSpecification,
+	pbConstraint []CollisionSpecification,
 	frameSystemGeometries map[string]*referenceframe.GeometriesInFrame,
 	frameNames, validGeoms map[string]bool,
 ) (allowedCollisions []*Collision, err error) {
