@@ -10,7 +10,6 @@ import (
 
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/gostream"
-	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/robot"
 )
@@ -19,7 +18,7 @@ import (
 // an error if it has no camera.
 func Camera(robot robot.Robot, stream gostream.Stream) (camera.Camera, error) {
 	// Stream names are slightly modified versions of the resource short name
-	shortName := resource.SDPTrackNameToShortName(stream.Name())
+	shortName := stream.Name()
 	cam, err := camera.FromRobot(robot, shortName)
 	if err != nil {
 		return nil, err
