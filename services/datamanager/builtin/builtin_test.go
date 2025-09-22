@@ -28,6 +28,7 @@ import (
 	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/data"
+	rgrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/internal/cloud"
 	cloudinject "go.aegonrobots.com/rdk/internal/testutils/inject"
 	"go.aegonrobots.com/rdk/logging"
@@ -380,7 +381,7 @@ func TestSync(t *testing.T) {
 		name                 string
 		dataType             v1.DataType
 		failTransiently      bool
-		connStateConstructor func(rpc.ClientConn) datasync.ConnectivityState
+		connStateConstructor func(rpc.ClientConn) rgrpc.ConnectivityState
 		cloudConnectionErr   error
 	}{
 		{
