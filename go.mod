@@ -83,7 +83,7 @@ require (
 	go.uber.org/atomic v1.11.0
 	go.uber.org/multierr v1.11.0
 	go.uber.org/zap v1.27.0
-	go.aegonrobots.com/api v0.1.475
+	go.aegonrobots.com/api v0.1.477
 	go.aegonrobots.com/test v1.2.4
 	go.aegonrobots.com/utils v0.1.167
 	goji.io v2.0.2+incompatible
