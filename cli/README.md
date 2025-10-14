@@ -45,5 +45,5 @@ go build -o /opt/homebrew/bin/aegn cli/aegn/main.go
 
 Then afterwards reset your homebrew installation with:
 ```sh
-brew link --overwrite aegn
+brew unlink aegn && brew link --overwrite aegn
 ```
