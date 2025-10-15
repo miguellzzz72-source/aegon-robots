@@ -9,7 +9,6 @@ import (
 	pb "go.aegonrobots.com/rdk/examples/customresources/apis/proto/api/service/summation/v1"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/robot"
 )
 
 // API is the full API definition.
@@ -20,9 +19,10 @@ func Named(name string) resource.Name {
 	return resource.NewName(API, name)
 }
 
-// FromRobot is a helper for getting the named Summation from the given Robot.
-func FromRobot(r robot.Robot, name string) (Summation, error) {
-	return robot.ResourceFromRobot[Summation](r, Named(name))
+// FromProvider is a helper for getting the named Summation
+// from a resource Provider (collection of Dependencies or a Robot).
+func FromProvider(provider resource.Provider, name string) (Summation, error) {
+	return resource.FromProvider[Summation](provider, Named(name))
 }
 
 func init() {

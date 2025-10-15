@@ -12,7 +12,6 @@ import (
 	pb "go.aegonrobots.com/rdk/examples/customresources/apis/proto/api/component/gizmo/v1"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
-	"go.aegonrobots.com/rdk/robot"
 )
 
 // API is the full API definition.
@@ -23,9 +22,10 @@ func Named(name string) resource.Name {
 	return resource.NewName(API, name)
 }
 
-// FromRobot is a helper for getting the named Gizmo from the given Robot.
-func FromRobot(r robot.Robot, name string) (Gizmo, error) {
-	return robot.ResourceFromRobot[Gizmo](r, Named(name))
+// FromProvider is a helper for getting the named Gizmo
+// from a resource Provider (collection of Dependencies or a Robot).
+func FromProvider(provider resource.Provider, name string) (Gizmo, error) {
+	return resource.FromProvider[Gizmo](provider, Named(name))
 }
 
 func init() {
