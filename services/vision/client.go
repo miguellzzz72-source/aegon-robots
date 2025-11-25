@@ -7,11 +7,11 @@ import (
 	"image"
 
 	"github.com/pkg/errors"
-	"go.opencensus.io/trace"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/service/vision/v1"
 	"go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
+	"go.aegonrobots.com/utils/trace"
 
 	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/logging"

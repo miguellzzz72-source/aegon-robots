@@ -14,13 +14,13 @@ import (
 
 	"github.com/pion/rtp"
 	"github.com/aegonrobotics/webrtc/v3"
-	"go.opencensus.io/trace"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/camera/v1"
 	streampb "go.aegonrobots.com/api/stream/v1"
 	goutils "go.aegonrobots.com/utils"
 	goprotoutils "go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
+	"go.aegonrobots.com/utils/trace"
 	"golang.org/x/exp/slices"
 
 	"go.aegonrobots.com/rdk/components/camera/rtppassthrough"

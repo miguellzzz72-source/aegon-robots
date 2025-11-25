@@ -6,7 +6,7 @@ import (
 	"context"
 	"time"
 
-	"go.opencensus.io/trace"
+	"go.aegonrobots.com/utils/trace"
 
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/pointcloud"

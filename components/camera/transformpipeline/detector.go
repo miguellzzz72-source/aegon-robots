@@ -6,7 +6,7 @@ import (
 	"image"
 	"strings"
 
-	"go.opencensus.io/trace"
+	"go.aegonrobots.com/utils/trace"
 
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/resource"

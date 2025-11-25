@@ -11,8 +11,8 @@ import (
 	"io"
 
 	"github.com/pkg/errors"
-	"go.opencensus.io/trace"
 	pb "go.aegonrobots.com/api/service/slam/v1"
+	"go.aegonrobots.com/utils/trace"
 
 	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/pointcloud"

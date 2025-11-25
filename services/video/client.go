@@ -7,10 +7,10 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"go.opencensus.io/trace"
 	pb "go.aegonrobots.com/api/service/video/v1"
 	"go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
+	"go.aegonrobots.com/utils/trace"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.aegonrobots.com/rdk/logging"

@@ -5,11 +5,11 @@ import (
 	"context"
 	"image"
 
-	"go.opencensus.io/trace"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	camerapb "go.aegonrobots.com/api/component/camera/v1"
 	pb "go.aegonrobots.com/api/service/vision/v1"
 	"go.aegonrobots.com/utils/protoutils"
+	"go.aegonrobots.com/utils/trace"
 
 	"go.aegonrobots.com/rdk/pointcloud"
 	rprotoutils "go.aegonrobots.com/rdk/protoutils"

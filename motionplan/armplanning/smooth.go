@@ -6,7 +6,7 @@ import (
 	"time"
 
 	// "go.aegonrobots.com/rdk/motionplan".
-	"go.opencensus.io/trace"
+	"go.aegonrobots.com/utils/trace"
 
 	"go.aegonrobots.com/rdk/referenceframe"
 )

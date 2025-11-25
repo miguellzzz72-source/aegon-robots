@@ -11,8 +11,8 @@ import (
 
 	"github.com/golang/geo/r3"
 	"github.com/shirou/gopsutil/v3/mem"
-	"go.opencensus.io/trace"
 	"go.uber.org/multierr"
+	"go.aegonrobots.com/utils/trace"
 
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/referenceframe"

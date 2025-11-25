@@ -7,10 +7,10 @@ import (
 
 	"github.com/pion/rtp"
 	"github.com/aegonrobotics/webrtc/v3"
-	"go.opencensus.io/trace"
 	"go.uber.org/multierr"
 	streampb "go.aegonrobots.com/api/stream/v1"
 	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/trace"
 	"golang.org/x/exp/maps"
 
 	"go.aegonrobots.com/rdk/components/camera/rtppassthrough"

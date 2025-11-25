@@ -6,7 +6,7 @@ import (
 
 	"github.com/pion/mediadevices/pkg/prop"
 	"github.com/pkg/errors"
-	"go.opencensus.io/trace"
+	"go.aegonrobots.com/utils/trace"
 
 	"go.aegonrobots.com/rdk/components/camera/rtppassthrough"
 	"go.aegonrobots.com/rdk/gostream"

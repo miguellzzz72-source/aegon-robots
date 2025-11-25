@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"go.opencensus.io/trace"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/service/video/v1"
+	"go.aegonrobots.com/utils/trace"
 
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"

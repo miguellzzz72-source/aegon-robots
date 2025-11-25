@@ -6,9 +6,9 @@ import (
 	"sync"
 
 	"github.com/pkg/errors"
-	"go.opencensus.io/trace"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/camera/v1"
+	"go.aegonrobots.com/utils/trace"
 	"google.golang.org/genproto/googleapis/api/httpbody"
 
 	"go.aegonrobots.com/rdk/logging"

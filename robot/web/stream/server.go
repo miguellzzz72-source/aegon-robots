@@ -10,11 +10,11 @@ import (
 
 	"github.com/pkg/errors"
 	"github.com/aegonrobotics/webrtc/v3"
-	"go.opencensus.io/trace"
 	"go.uber.org/multierr"
 	streampb "go.aegonrobots.com/api/stream/v1"
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
+	"go.aegonrobots.com/utils/trace"
 
 	"go.aegonrobots.com/rdk/components/audioinput"
 	"go.aegonrobots.com/rdk/components/camera"

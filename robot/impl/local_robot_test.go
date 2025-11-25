@@ -18,11 +18,13 @@ import (
 
 	"github.com/golang/geo/r3"
 	"go.mongodb.org/mongo-driver/bson/primitive"
-	"go.opencensus.io/trace"
+	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/perf"
 	"go.aegonrobots.com/utils/rpc"
 	"go.aegonrobots.com/utils/testutils"
+	"go.aegonrobots.com/utils/trace"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
@@ -4232,9 +4234,15 @@ func TestModuleLogging(t *testing.T) {
 	// fields themselves. Even if the RDK is configured at INFO level, assert
 	// that modular resources can log at their own, configured levels.
 
+	// Set up a real trace provider + exporter so we get real trace IDs.
+	sdktrace.NewTracerProvider()
+	devExporter := perf.NewOtelDevelopmentExporter()
+	test.That(t, devExporter.Start(), test.ShouldBeNil)
+	defer devExporter.Stop()
+
 	ctx, span := trace.StartSpan(context.Background(), "TestModuleLogging")
 	defer span.End()
-	traceID := span.SpanContext().TraceID.String()
+	traceID := span.SpanContext().TraceID().String()
 	test.That(t, traceID, test.ShouldNotBeEmpty)
 	logger, observer, registry := logging.NewObservedTestLoggerWithRegistry(t, "rdk")
 	logger.SetLevel(logging.INFO)

@@ -5,11 +5,11 @@ import (
 	"errors"
 	"io"
 
-	"go.opencensus.io/trace"
 	commonPB "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/service/worldstatestore/v1"
 	"go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
+	"go.aegonrobots.com/utils/trace"
 
 	"go.aegonrobots.com/rdk/logging"
 	rprotoutils "go.aegonrobots.com/rdk/protoutils"

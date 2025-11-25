@@ -17,9 +17,9 @@ import (
 	"github.com/lmittmann/ppm"
 	"github.com/pkg/errors"
 	"github.com/xfmoulet/qoi"
-	"go.opencensus.io/trace"
 	"go.uber.org/multierr"
 	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/trace"
 
 	ut "go.aegonrobots.com/rdk/utils"
 )

@@ -5,9 +5,9 @@ import (
 	"errors"
 	"io"
 
-	"go.opencensus.io/trace"
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/service/worldstatestore/v1"
+	"go.aegonrobots.com/utils/trace"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
 	"go.aegonrobots.com/rdk/protoutils"

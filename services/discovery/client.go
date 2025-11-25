@@ -3,10 +3,10 @@ package discovery
 import (
 	"context"
 
-	"go.opencensus.io/trace"
 	pb "go.aegonrobots.com/api/service/discovery/v1"
 	"go.aegonrobots.com/utils/protoutils"
 	"go.aegonrobots.com/utils/rpc"
+	"go.aegonrobots.com/utils/trace"
 
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/logging"

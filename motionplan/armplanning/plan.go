@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 
-	"go.opencensus.io/trace"
 	commonpb "go.aegonrobots.com/api/common/v1"
+	"go.aegonrobots.com/utils/trace"
 
 	"go.aegonrobots.com/rdk/referenceframe"
 )
