@@ -3,6 +3,8 @@ package register
 
 import (
 	// register components.
+	_ "go.aegonrobots.com/rdk/components/audioin/register"
+	_ "go.aegonrobots.com/rdk/components/audioout/register"
 	_ "go.aegonrobots.com/rdk/components/base/register"
 	_ "go.aegonrobots.com/rdk/components/board/register"
 	_ "go.aegonrobots.com/rdk/components/button/register"
