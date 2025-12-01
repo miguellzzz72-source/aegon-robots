@@ -44,6 +44,7 @@ import (
 	"go.aegonrobots.com/rdk/module"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/client"
 	grpcserver "go.aegonrobots.com/rdk/robot/server"
 	weboptions "go.aegonrobots.com/rdk/robot/web/options"
 	webstream "go.aegonrobots.com/rdk/robot/web/stream"
@@ -265,6 +266,11 @@ func (svc *webService) startProtocolModuleParentServer(ctx context.Context, tcpM
 	// Attach the module name (as defined by the robot config) to the handler context. Can be
 	// accessed via `grpc.GetModuleName`.
 	unaryInterceptors = append(unaryInterceptors, svc.modPeerConnTracker.ModInfoUnaryServerInterceptor)
+
+	// Attach the Aegon client info to the handler context. Can be accessed via
+	// client.GetAegonClientInfo. Helpful for seeing the language, SDK version, and API
+	// version of the module.
+	unaryInterceptors = append(unaryInterceptors, client.AegonClientInfoUnaryServerInterceptor)
 
 	unaryInterceptors = append(unaryInterceptors, svc.requestCounter.UnaryInterceptor)
 	streamInterceptors = append(streamInterceptors, svc.requestCounter.StreamInterceptor)
@@ -582,6 +588,8 @@ func (svc *webService) initRPCOptions(listenerTCPAddr *net.TCPAddr, options webo
 		streamInterceptors []googlegrpc.StreamServerInterceptor
 	)
 	unaryInterceptors = append(unaryInterceptors, grpc.EnsureTimeoutUnaryServerInterceptor)
+
+	unaryInterceptors = append(unaryInterceptors, client.AegonClientInfoUnaryServerInterceptor)
 
 	unaryInterceptors = append(unaryInterceptors, svc.requestCounter.UnaryInterceptor)
 	streamInterceptors = append(streamInterceptors, svc.requestCounter.StreamInterceptor)
