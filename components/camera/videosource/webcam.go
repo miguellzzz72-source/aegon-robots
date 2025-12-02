@@ -21,6 +21,7 @@ import (
 	goutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/resource"
@@ -404,7 +405,7 @@ func (c *webcam) Images(
 		return nil, resource.ResponseMetadata{}, errors.Wrap(err, "monitoredWebcam: call to get Images failed")
 	}
 
-	namedImg, err := camera.NamedImageFromImage(img, c.Name().Name, utils.MimeTypeJPEG)
+	namedImg, err := camera.NamedImageFromImage(img, c.Name().Name, utils.MimeTypeJPEG, data.Annotations{})
 	if err != nil {
 		return nil, resource.ResponseMetadata{}, err
 	}

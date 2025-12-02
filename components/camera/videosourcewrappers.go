@@ -9,6 +9,7 @@ import (
 	"go.aegonrobots.com/utils/trace"
 
 	"go.aegonrobots.com/rdk/components/camera/rtppassthrough"
+	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/pointcloud"
@@ -255,7 +256,7 @@ func (vs *videoSource) Images(
 		}
 	}()
 	ts := time.Now()
-	namedImg, err := NamedImageFromImage(img, "", utils.MimeTypeJPEG)
+	namedImg, err := NamedImageFromImage(img, "", utils.MimeTypeJPEG, data.Annotations{})
 	if err != nil {
 		return nil, resource.ResponseMetadata{}, err
 	}

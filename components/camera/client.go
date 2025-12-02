@@ -24,6 +24,7 @@ import (
 	"golang.org/x/exp/slices"
 
 	"go.aegonrobots.com/rdk/components/camera/rtppassthrough"
+	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
@@ -236,7 +237,7 @@ func (c *client) Images(
 			// format. We will remove this once we remove the format field from the proto.
 			img.MimeType = utils.FormatToMimeType[img.Format]
 		}
-		namedImg, err := NamedImageFromBytes(img.Image, img.SourceName, img.MimeType)
+		namedImg, err := NamedImageFromBytes(img.Image, img.SourceName, img.MimeType, data.AnnotationsFromProto(img.Annotations))
 		if err != nil {
 			return nil, resource.ResponseMetadata{}, err
 		}
