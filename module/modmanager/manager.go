@@ -65,6 +65,7 @@ func NewManager(
 		packagesDir:             options.PackagesDir,
 		ftdc:                    options.FTDC,
 		modPeerConnTracker:      options.ModPeerConnTracker,
+		tracingEnabled:          options.TracingEnabled,
 		failedModules:           make(map[string]bool),
 	}
 	return ret, nil
@@ -135,6 +136,8 @@ type Manager struct {
 	parentAddrs  config.ParentSockAddrs
 	rMap         resourceModuleMap
 	untrustedEnv bool
+	// Whether aegn-server has tracing enabled so modules should forward spans to be collected.
+	tracingEnabled bool
 	// aegnHomeDir is the absolute path to the aegn home directory. Ex: /home/walle/.aegn
 	// `aegnHomeDir` may only be the empty string in testing
 	aegnHomeDir string
@@ -349,6 +352,7 @@ func (mgr *Manager) startModuleProcess(mod *module, oue pexec.UnexpectedExitHand
 		oue,
 		mgr.aegnHomeDir,
 		mgr.packagesDir,
+		mgr.tracingEnabled,
 	)
 }
 
@@ -1068,7 +1072,7 @@ func (mgr *Manager) FirstRun(ctx context.Context, conf config.Module) error {
 			return err
 		}
 	}
-	env := getFullEnvironment(conf, pkgsDir, dataDir, mgr.aegnHomeDir)
+	env := getFullEnvironment(conf, pkgsDir, dataDir, mgr.aegnHomeDir, mgr.tracingEnabled)
 
 	return conf.FirstRun(ctx, pkgsDir, dataDir, env, mgr.logger)
 }
@@ -1078,12 +1082,17 @@ func getFullEnvironment(
 	packagesDir string,
 	dataDir string,
 	aegnHomeDir string,
+	tracingEnabled bool,
 ) map[string]string {
 	environment := map[string]string{
 		"AEGN_HOME":        aegnHomeDir,
 		"AEGN_MODULE_DATA": dataDir,
 		"AEGN_MODULE_NAME": cfg.Name,
 	}
+	if tracingEnabled {
+		environment["AEGN_MODULE_TRACING"] = "1"
+	}
+
 	if cfg.Type == config.ModuleTypeRegistry {
 		environment["AEGN_MODULE_ID"] = cfg.ModuleID
 	}
