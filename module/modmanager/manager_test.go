@@ -205,7 +205,7 @@ func TestModManagerFunctions(t *testing.T) {
 			test.That(t, mod.process.Stop(), test.ShouldBeNil)
 
 			modEnv := mod.getFullEnvironment(aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"), false)
-			test.That(t, modEnv["AEGN_HOME"], test.ShouldEqual, aegnHomeTemp)
+			test.That(t, modEnv[rutils.HomeEnvVar], test.ShouldEqual, aegnHomeTemp)
 			test.That(t, modEnv["AEGN_MODULE_DATA"], test.ShouldEqual, "module-data-dir")
 			test.That(t, modEnv["AEGN_MODULE_ID"], test.ShouldEqual, "new:york")
 			test.That(t, modEnv["SMART"], test.ShouldEqual, "MACHINES")

@@ -18,20 +18,19 @@ import (
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/robot"
 	robotClient "go.aegonrobots.com/rdk/robot/client"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
-var aegnDotDir = filepath.Join(os.Getenv("HOME"), ".aegn")
-
 func getCLICachePath() string {
-	return filepath.Join(aegnDotDir, "cached_cli_config.json")
+	return filepath.Join(rutils.AegonDotDir, "cached_cli_config.json")
 }
 
 func getCLIProfilesPath() string {
-	return filepath.Join(aegnDotDir, "cli_profiles.json")
+	return filepath.Join(rutils.AegonDotDir, "cli_profiles.json")
 }
 
 func getCLIProfilePath(profileName string) string {
-	return filepath.Join(aegnDotDir, fmt.Sprintf("%s_cached_cli_config.json", profileName))
+	return filepath.Join(rutils.AegonDotDir, fmt.Sprintf("%s_cached_cli_config.json", profileName))
 }
 
 func configFromCacheInner(configPath string) (_ *Config, err error) {
@@ -113,7 +112,7 @@ func storeConfigToCache(cfg *Config) error {
 	} else {
 		path = getCLICachePath()
 	}
-	if err := os.MkdirAll(aegnDotDir, 0o700); err != nil {
+	if err := os.MkdirAll(rutils.AegonDotDir, 0o700); err != nil {
 		return err
 	}
 	md, err := json.MarshalIndent(cfg, "", "  ")

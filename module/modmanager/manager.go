@@ -1085,7 +1085,7 @@ func getFullEnvironment(
 	tracingEnabled bool,
 ) map[string]string {
 	environment := map[string]string{
-		"AEGN_HOME":        aegnHomeDir,
+		rutils.HomeEnvVar:  aegnHomeDir,
 		"AEGN_MODULE_DATA": dataDir,
 		"AEGN_MODULE_NAME": cfg.Name,
 	}

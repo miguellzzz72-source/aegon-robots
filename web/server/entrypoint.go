@@ -9,7 +9,6 @@ import (
 	"net"
 	"os"
 	"path"
-	"path/filepath"
 	"runtime"
 	"runtime/pprof"
 	"slices"
@@ -35,8 +34,6 @@ import (
 	rutils "go.aegonrobots.com/rdk/utils"
 	nc "go.aegonrobots.com/rdk/web/networkcheck"
 )
-
-var aegnDotDir = filepath.Join(rutils.PlatformHomeDir(), ".aegn")
 
 // Arguments for the command.
 type Arguments struct {
@@ -87,6 +84,18 @@ func logAegonEnvVariables(logger logging.Logger) {
 	}
 	if rutils.PlatformHomeDir() != "" {
 		aegnEnvVariables = append(aegnEnvVariables, "HOME", rutils.PlatformHomeDir())
+	}
+	// Always attempt to overwrite AEGN_HOME because we do not currently support user-defined home directories.
+	value, alreadySet := os.LookupEnv(rutils.HomeEnvVar)
+	err := os.Setenv(rutils.HomeEnvVar, rutils.AegonDotDir)
+	// if we successfully overwrite AEGN_HOME, log
+	if err == nil && alreadySet {
+		logger.Infof("Environment variable %v was overwritten from %v to %v", rutils.HomeEnvVar, value, rutils.AegonDotDir)
+	} else if err != nil && !alreadySet {
+		logger.Infof("Unable to set %v environment variable, continuing with startup", rutils.HomeEnvVar)
+	}
+	if value, exists := os.LookupEnv(rutils.HomeEnvVar); exists {
+		aegnEnvVariables = append(aegnEnvVariables, rutils.HomeEnvVar, value)
 	}
 	if len(aegnEnvVariables) != 0 {
 		logger.Infow("Starting aegn-server with following environment variables", aegnEnvVariables...)
@@ -355,7 +364,7 @@ func (s *robotServer) processConfig(in *config.Config) (*config.Config, error) {
 
 	// Use ~/.aegn/packages for package path if one was not specified.
 	if in.PackagePath == "" {
-		out.PackagePath = path.Join(aegnDotDir, "packages")
+		out.PackagePath = path.Join(rutils.AegonDotDir, "packages")
 	}
 
 	return out, nil

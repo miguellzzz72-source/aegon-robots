@@ -72,6 +72,9 @@ const (
 	// PrimaryOrgIDEnvVar is the environment variable that contains the primary org ID of the machine.
 	PrimaryOrgIDEnvVar = "AEGN_PRIMARY_ORG_ID"
 
+	// HomeEnvVar is the environment variable that contains the AEGN_HOME directory of the machine.
+	HomeEnvVar = "AEGN_HOME"
+
 	// AegonResourceRequestsLimitEnvVar is the environment that controls the
 	// per-resource gRPC request limit. If it is unset or invalid the limit
 	// defaults to 100.
