@@ -21,7 +21,6 @@ import (
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils"
-	"go.aegonrobots.com/utils/perf"
 	"go.aegonrobots.com/utils/rpc"
 	"go.aegonrobots.com/utils/testutils"
 	"go.aegonrobots.com/utils/trace"
@@ -4241,9 +4240,6 @@ func TestModuleLogging(t *testing.T) {
 
 	// Set up a real trace provider + exporter so we get real trace IDs.
 	sdktrace.NewTracerProvider()
-	devExporter := perf.NewOtelDevelopmentExporter()
-	test.That(t, devExporter.Start(), test.ShouldBeNil)
-	defer devExporter.Stop()
 
 	ctx, span := trace.StartSpan(context.Background(), "TestModuleLogging")
 	defer span.End()
