@@ -40,6 +40,7 @@ import (
 	icloud "go.aegonrobots.com/rdk/internal/cloud"
 	"go.aegonrobots.com/rdk/internal/otlpfile"
 	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/module/modmanager"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -1061,11 +1062,7 @@ func (r *localRobot) updateWeakAndOptionalDependents(ctx context.Context) {
 		// would be a modular resource that has optional dependencies.
 		isModular := r.manager.moduleManager.Provides(conf)
 		if isModular {
-			var depStrings []string
-			for dep := range deps {
-				depStrings = append(depStrings, dep.String())
-			}
-			err = r.manager.moduleManager.ReconfigureResource(ctx, conf, depStrings)
+			err = r.manager.moduleManager.ReconfigureResource(ctx, conf, modmanager.DepsToNames(deps))
 		} else {
 			err = res.Reconfigure(ctx, deps, conf)
 		}
