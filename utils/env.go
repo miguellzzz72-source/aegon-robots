@@ -83,6 +83,12 @@ const (
 	// GetImagesInStreamServerEnvVar is the environment variable that enables the GetImages feature flag in stream server.
 	GetImagesInStreamServerEnvVar = "AEGN_GET_IMAGES_IN_STREAM_SERVER"
 
+	// AegonModuleTracingEnvVar is the environment variable that configures
+	// modules to record trace spans and send them to their parent aegn-server
+	// process. Any non-empty string other than "0" or "false" enables module
+	// tracing.
+	AegonModuleTracingEnvVar = "AEGN_MODULE_TRACING"
+
 	// AegonAgentHandlesNeedsRestartChecking is the environment variable that aegn-agent will
 	// set before starting aegn-server to indicate that agent is a new enough version to
 	// have its own background loop that runs NeedsRestart against app.aegn.com to determine

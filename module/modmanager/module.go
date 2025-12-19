@@ -219,7 +219,6 @@ func (m *module) startProcess(
 	oue pexec.UnexpectedExitHandler,
 	aegnHomeDir string,
 	packagesDir string,
-	tracingEnabled bool,
 ) error {
 	var err error
 
@@ -249,7 +248,7 @@ func (m *module) startProcess(
 	if err != nil {
 		return err
 	}
-	moduleEnvironment := m.getFullEnvironment(aegnHomeDir, packagesDir, tracingEnabled)
+	moduleEnvironment := m.getFullEnvironment(aegnHomeDir, packagesDir)
 	// Prefer AEGN_MODULE_ROOT as the current working directory if present but fallback to the directory of the exepath
 	moduleWorkingDirectory, ok := moduleEnvironment["AEGN_MODULE_ROOT"]
 	if !ok {
@@ -473,8 +472,8 @@ func (m *module) cleanupAfterCrash(mgr *Manager) {
 	}
 }
 
-func (m *module) getFullEnvironment(aegnHomeDir, packagesDir string, tracingEnabled bool) map[string]string {
-	return getFullEnvironment(m.cfg, packagesDir, m.dataDir, aegnHomeDir, tracingEnabled)
+func (m *module) getFullEnvironment(aegnHomeDir, packagesDir string) map[string]string {
+	return getFullEnvironment(m.cfg, packagesDir, m.dataDir, aegnHomeDir)
 }
 
 func (m *module) getFTDCName() string {

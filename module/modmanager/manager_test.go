@@ -183,7 +183,7 @@ func TestModManagerFunctions(t *testing.T) {
 				logger:  logger,
 			}
 
-			err = mod.startProcess(ctx, parentAddr, nil, aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"), false)
+			err = mod.startProcess(ctx, parentAddr, nil, aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"))
 			test.That(t, err, test.ShouldBeNil)
 
 			err = mod.dial()
@@ -204,7 +204,7 @@ func TestModManagerFunctions(t *testing.T) {
 
 			test.That(t, mod.process.Stop(), test.ShouldBeNil)
 
-			modEnv := mod.getFullEnvironment(aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"), false)
+			modEnv := mod.getFullEnvironment(aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"))
 			test.That(t, modEnv[rutils.HomeEnvVar], test.ShouldEqual, aegnHomeTemp)
 			test.That(t, modEnv["AEGN_MODULE_DATA"], test.ShouldEqual, "module-data-dir")
 			test.That(t, modEnv["AEGN_MODULE_ID"], test.ShouldEqual, "new:york")
@@ -212,14 +212,14 @@ func TestModManagerFunctions(t *testing.T) {
 
 			// Test that AEGN_MODULE_ID is unset and AEGN_MODULE_ROOT is set correctly for local modules
 			mod.cfg.Type = config.ModuleTypeLocal
-			modEnv = mod.getFullEnvironment(aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"), false)
+			modEnv = mod.getFullEnvironment(aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"))
 			_, ok = modEnv["AEGN_MODULE_ID"]
 			test.That(t, ok, test.ShouldBeFalse)
 			test.That(t, modEnv["AEGN_MODULE_ROOT"], test.ShouldNotBeEmpty)
 
 			originalPath := mod.cfg.ExePath
 			mod.cfg.ExePath = filepath.Join(originalPath, "fake.tar.gz")
-			modEnv = mod.getFullEnvironment(aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"), false)
+			modEnv = mod.getFullEnvironment(aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"))
 			test.That(t, strings.Contains(modEnv["AEGN_MODULE_ROOT"], filepath.Join(aegnHomeTemp, "packages-local")), test.ShouldBeTrue)
 			mod.cfg.ExePath = originalPath
 
@@ -227,7 +227,7 @@ func TestModManagerFunctions(t *testing.T) {
 			oldAddr := mod.addr
 			oldClient := mod.client
 
-			utils.UncheckedError(mod.startProcess(ctx, parentAddr, nil, aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"), false))
+			utils.UncheckedError(mod.startProcess(ctx, parentAddr, nil, aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages")))
 			err = mod.dial()
 			test.That(t, err, test.ShouldBeNil)
 
