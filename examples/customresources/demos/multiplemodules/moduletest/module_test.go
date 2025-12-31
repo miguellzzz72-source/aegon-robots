@@ -34,11 +34,7 @@ import (
 
 func TestMultipleModules(t *testing.T) {
 	logger, observer := logging.NewObservedTestLogger(t)
-	// testAegonHome := t.TempDir()
-	testAegonHome, _ := os.MkdirTemp("", "")
-	t.Cleanup(func() {
-		t.Logf("AEGN TEST HOME: %v", testAegonHome)
-	})
+	testAegonHome := t.TempDir()
 	var port int
 	success := false
 	for portTryNum := 0; portTryNum < 10; portTryNum++ {
