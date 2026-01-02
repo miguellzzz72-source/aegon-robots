@@ -553,7 +553,6 @@ type reloadModuleArgs struct {
 	NoBuild    bool
 	Local      bool
 	NoProgress bool
-	CloudBuild bool
 
 	// CloudConfig is a path to the `aegn.json`, or the config containing the robot ID.
 	CloudConfig  string
