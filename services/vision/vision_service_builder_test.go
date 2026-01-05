@@ -5,10 +5,12 @@ import (
 	"errors"
 	"image"
 	"testing"
+	"time"
 
 	"go.aegonrobots.com/test"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
@@ -63,11 +65,17 @@ func TestDefaultCameraSettings(t *testing.T) {
 	var s simpleSegmenter
 
 	fakeCamera := &inject.Camera{
-		ImageFunc: func(ctx context.Context, mimeType string, extra map[string]interface{}) ([]byte, camera.ImageMetadata, error) {
+		ImagesFunc: func(
+			ctx context.Context,
+			filterSourceNames []string,
+			extra map[string]interface{},
+		) ([]camera.NamedImage, resource.ResponseMetadata, error) {
 			sourceImg := image.NewRGBA(image.Rect(0, 0, 3, 3))
 			imgBytes, err := rimage.EncodeImage(ctx, sourceImg, utils.MimeTypePNG)
 			test.That(t, err, test.ShouldBeNil)
-			return imgBytes, camera.ImageMetadata{MimeType: utils.MimeTypePNG}, nil
+			namedImg, err := camera.NamedImageFromBytes(imgBytes, "", utils.MimeTypePNG, data.Annotations{})
+			test.That(t, err, test.ShouldBeNil)
+			return []camera.NamedImage{namedImg}, resource.ResponseMetadata{CapturedAt: time.Now()}, nil
 		},
 	}
 

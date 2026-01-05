@@ -191,13 +191,6 @@ func newCamera(
 	pcd pointcloud.PointCloud,
 ) camera.Camera {
 	v := &inject.Camera{}
-	v.ImageFunc = func(ctx context.Context, mimeType string, extra map[string]interface{}) ([]byte, camera.ImageMetadata, error) {
-		aegnLogoJpegBytes, err := io.ReadAll(base64.NewDecoder(base64.StdEncoding, bytes.NewReader(aegnLogoJpegB64)))
-		if err != nil {
-			return nil, camera.ImageMetadata{}, err
-		}
-		return aegnLogoJpegBytes, camera.ImageMetadata{MimeType: mimeType}, nil
-	}
 
 	v.NextPointCloudFunc = func(ctx context.Context, extra map[string]interface{}) (pointcloud.PointCloud, error) {
 		return pcd, nil
