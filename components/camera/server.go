@@ -14,6 +14,7 @@ import (
 	"go.aegonrobots.com/utils/trace"
 	"google.golang.org/genproto/googleapis/api/httpbody"
 
+	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/protoutils"
@@ -63,7 +64,16 @@ func (s *serviceServer) GetImage(
 			if peerInfo.RemoteAddress != "" {
 				clientIP = peerInfo.RemoteAddress
 			}
-			s.logger.CWarnf(ctx, "GetImage is deprecated; please use GetImages instead; camera name: %s, client IP: %s", req.Name, clientIP)
+
+			if moduleName := grpc.GetModuleName(ctx); moduleName != "" {
+				s.logger.CWarnf(ctx, "GetImage is deprecated; please use GetImages instead; "+
+					"camera name: %s, client IP: %s, caller module name: %s",
+					req.Name, clientIP, moduleName)
+			} else {
+				s.logger.CWarnf(ctx, "GetImage is deprecated; please use GetImages instead; "+
+					"camera name: %s, client IP: %s",
+					req.Name, clientIP)
+			}
 		}
 	}
 	ctx, span := trace.StartSpan(ctx, "camera::server::GetImage")
