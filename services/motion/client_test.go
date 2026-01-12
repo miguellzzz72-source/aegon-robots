@@ -11,6 +11,7 @@ import (
 	"github.com/google/uuid"
 	geo "github.com/kellydunn/golang-geo"
 	"github.com/pkg/errors"
+	pb "go.aegonrobots.com/api/robot/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/rpc"
 
@@ -19,9 +20,11 @@ import (
 	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/server"
 	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 	injectmotion "go.aegonrobots.com/rdk/testutils/inject/motion"
 )
 
@@ -48,6 +51,12 @@ func TestClient(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, ok, test.ShouldBeTrue)
 	test.That(t, resourceAPI.RegisterRPCService(context.Background(), rpcServer, svc, logger), test.ShouldBeNil)
+
+	injectRobot := &inject.Robot{
+		GetPoseFunc: injectMS.GetPose,
+	}
+	err = rpcServer.RegisterServiceServer(ctx, &pb.RobotService_ServiceDesc, server.New(injectRobot))
+	test.That(t, err, test.ShouldBeNil)
 
 	go func() {
 		test.That(t, rpcServer.Serve(listener1), test.ShouldBeNil)
