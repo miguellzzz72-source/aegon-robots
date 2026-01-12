@@ -9,6 +9,7 @@ import (
 	pb "go.aegonrobots.com/api/service/slam/v1"
 	"go.aegonrobots.com/utils/trace"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -22,7 +23,7 @@ type serviceServer struct {
 
 // NewRPCServiceServer constructs a the slam gRPC service server.
 // It is intentionally untyped to prevent use outside of tests.
-func NewRPCServiceServer(coll resource.APIResourceGetter[Service]) interface{} {
+func NewRPCServiceServer(coll resource.APIResourceGetter[Service], logger logging.Logger) interface{} {
 	return &serviceServer{coll: coll}
 }
 

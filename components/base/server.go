@@ -8,6 +8,7 @@ import (
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/base/v1"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -27,7 +28,7 @@ type serviceServer struct {
 
 // NewRPCServiceServer constructs a base gRPC service server.
 // It is intentionally untyped to prevent use outside of tests.
-func NewRPCServiceServer(coll resource.APIResourceGetter[Base]) interface{} {
+func NewRPCServiceServer(coll resource.APIResourceGetter[Base], logger logging.Logger) interface{} {
 	return &serviceServer{coll: coll}
 }
 

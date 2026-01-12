@@ -9,6 +9,7 @@ import (
 	pb "go.aegonrobots.com/api/component/gripper/v1"
 	"go.aegonrobots.com/utils/protoutils"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/operation"
 	rprotoutils "go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -28,7 +29,7 @@ type serviceServer struct {
 
 // NewRPCServiceServer constructs an gripper gRPC service server.
 // It is intentionally untyped to prevent use outside of tests.
-func NewRPCServiceServer(coll resource.APIResourceGetter[Gripper]) interface{} {
+func NewRPCServiceServer(coll resource.APIResourceGetter[Gripper], logger logging.Logger) interface{} {
 	return &serviceServer{coll: coll}
 }
 

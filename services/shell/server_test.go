@@ -9,18 +9,19 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/protoutils"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/shell"
 	"go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
-func newServer(sMap map[resource.Name]shell.Service) (pb.ShellServiceServer, error) {
+func newServer(sMap map[resource.Name]shell.Service, logger logging.Logger) (pb.ShellServiceServer, error) {
 	coll, err := resource.NewAPIResourceCollection(shell.API, sMap)
 	if err != nil {
 		return nil, err
 	}
-	return shell.NewRPCServiceServer(coll).(pb.ShellServiceServer), nil
+	return shell.NewRPCServiceServer(coll, logger).(pb.ShellServiceServer), nil
 }
 
 func TestServerDoCommand(t *testing.T) {
@@ -29,7 +30,7 @@ func TestServerDoCommand(t *testing.T) {
 			DoCommandFunc: testutils.EchoFunc,
 		},
 	}
-	server, err := newServer(resourceMap)
+	server, err := newServer(resourceMap, logging.NewTestLogger(t))
 	test.That(t, err, test.ShouldBeNil)
 
 	cmd, err := protoutils.StructToStructPb(testutils.TestCommand)

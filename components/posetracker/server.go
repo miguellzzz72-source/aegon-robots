@@ -6,6 +6,7 @@ import (
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/posetracker/v1"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
@@ -18,7 +19,7 @@ type serviceServer struct {
 
 // NewRPCServiceServer constructs a pose tracker gRPC service server.
 // It is intentionally untyped to prevent use outside of tests.
-func NewRPCServiceServer(coll resource.APIResourceGetter[PoseTracker]) interface{} {
+func NewRPCServiceServer(coll resource.APIResourceGetter[PoseTracker], logger logging.Logger) interface{} {
 	return &serviceServer{coll: coll}
 }
 

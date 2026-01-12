@@ -8,6 +8,7 @@ import (
 	genericpb "go.aegonrobots.com/api/service/generic/v1"
 	"go.aegonrobots.com/utils/protoutils"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 )
 
@@ -18,7 +19,7 @@ type serviceServer struct {
 }
 
 // NewRPCServiceServer constructs an generic gRPC service serviceServer.
-func NewRPCServiceServer(coll resource.APIResourceGetter[resource.Resource]) interface{} {
+func NewRPCServiceServer(coll resource.APIResourceGetter[resource.Resource], logger logging.Logger) interface{} {
 	return &serviceServer{coll: coll}
 }
 

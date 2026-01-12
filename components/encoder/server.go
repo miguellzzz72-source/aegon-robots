@@ -7,6 +7,7 @@ import (
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/encoder/v1"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 )
@@ -17,7 +18,7 @@ type serviceServer struct {
 }
 
 // NewRPCServiceServer constructs an Encoder gRPC service serviceServer.
-func NewRPCServiceServer(coll resource.APIResourceGetter[Encoder]) interface{} {
+func NewRPCServiceServer(coll resource.APIResourceGetter[Encoder], logger logging.Logger) interface{} {
 	return &serviceServer{coll: coll}
 }
 

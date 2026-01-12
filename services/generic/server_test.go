@@ -10,6 +10,7 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/protoutils"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/generic"
 	"go.aegonrobots.com/rdk/testutils"
@@ -18,7 +19,7 @@ import (
 
 var errDoFailed = errors.New("do failed")
 
-func newServer() (genericpb.GenericServiceServer, *inject.GenericService, *inject.GenericService, error) {
+func newServer(logger logging.Logger) (genericpb.GenericServiceServer, *inject.GenericService, *inject.GenericService, error) {
 	injectGeneric := &inject.GenericService{}
 	injectGeneric2 := &inject.GenericService{}
 	resourceMap := map[resource.Name]resource.Resource{
@@ -29,11 +30,11 @@ func newServer() (genericpb.GenericServiceServer, *inject.GenericService, *injec
 	if err != nil {
 		return nil, nil, nil, err
 	}
-	return generic.NewRPCServiceServer(injectSvc).(genericpb.GenericServiceServer), injectGeneric, injectGeneric2, nil
+	return generic.NewRPCServiceServer(injectSvc, logger).(genericpb.GenericServiceServer), injectGeneric, injectGeneric2, nil
 }
 
 func TestGenericDo(t *testing.T) {
-	genericServer, workingGeneric, failingGeneric, err := newServer()
+	genericServer, workingGeneric, failingGeneric, err := newServer(logging.NewTestLogger(t))
 	test.That(t, err, test.ShouldBeNil)
 
 	workingGeneric.DoFunc = func(

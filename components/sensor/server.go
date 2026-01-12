@@ -8,6 +8,7 @@ import (
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/sensor/v1"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 )
@@ -24,7 +25,7 @@ type serviceServer struct {
 }
 
 // NewRPCServiceServer constructs an sensor gRPC service serviceServer.
-func NewRPCServiceServer(coll resource.APIResourceGetter[Sensor]) interface{} {
+func NewRPCServiceServer(coll resource.APIResourceGetter[Sensor], logger logging.Logger) interface{} {
 	return &serviceServer{coll: coll}
 }
 

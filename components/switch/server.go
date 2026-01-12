@@ -9,6 +9,7 @@ import (
 	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/component/switch/v1"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 )
@@ -26,7 +27,7 @@ type serviceServer struct {
 
 // NewRPCServiceServer constructs a switch gRPC service server.
 // It is intentionally untyped to prevent use outside of tests.
-func NewRPCServiceServer(coll resource.APIResourceGetter[Switch]) interface{} {
+func NewRPCServiceServer(coll resource.APIResourceGetter[Switch], logger logging.Logger) interface{} {
 	return &serviceServer{coll: coll}
 }
 

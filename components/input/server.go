@@ -10,6 +10,7 @@ import (
 	pb "go.aegonrobots.com/api/component/inputcontroller/v1"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 )
@@ -33,7 +34,7 @@ type serviceServer struct {
 
 // NewRPCServiceServer constructs an input controller gRPC service server.
 // It is intentionally untyped to prevent use outside of tests.
-func NewRPCServiceServer(coll resource.APIResourceGetter[Controller]) interface{} {
+func NewRPCServiceServer(coll resource.APIResourceGetter[Controller], logger logging.Logger) interface{} {
 	return &serviceServer{coll: coll}
 }
 

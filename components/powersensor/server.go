@@ -7,6 +7,7 @@ import (
 	pb "go.aegonrobots.com/api/component/powersensor/v1"
 
 	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 )
@@ -17,7 +18,7 @@ type serviceServer struct {
 }
 
 // NewRPCServiceServer constructs a PowerSesnsor gRPC service serviceServer.
-func NewRPCServiceServer(coll resource.APIResourceGetter[PowerSensor]) interface{} {
+func NewRPCServiceServer(coll resource.APIResourceGetter[PowerSensor], logger logging.Logger) interface{} {
 	return &serviceServer{coll: coll}
 }
 
