@@ -16,7 +16,6 @@ import (
 	"go.aegonrobots.com/rdk/components/camera/fake"
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/gostream"
-	"go.aegonrobots.com/rdk/gostream/codec/opus"
 	"go.aegonrobots.com/rdk/gostream/codec/x264"
 	rgrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
@@ -39,10 +38,8 @@ func setupRealRobot(t *testing.T, robotConfig *config.Config, logger logging.Log
 	robot, err := robotimpl.RobotFromConfig(ctx, robotConfig, nil, logger)
 	test.That(t, err, test.ShouldBeNil)
 
-	// We initialize with a stream config such that the stream server is capable of creating video stream and
-	// audio stream data.
+	// We initialize with a stream config such that the stream server is capable of creating video stream.
 	webSvc := web.New(robot, logger, web.WithStreamConfig(gostream.StreamConfig{
-		AudioEncoderFactory: opus.NewEncoderFactory(),
 		VideoEncoderFactory: x264.NewEncoderFactory(),
 	}))
 	options, _, addr := robottestutils.CreateBaseOptionsAndListener(t)
