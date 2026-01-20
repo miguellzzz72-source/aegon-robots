@@ -106,6 +106,21 @@ func CreateAegonClientFromEnvVars(ctx context.Context, options *Options, logger 
 	return CreateAegonClientWithAPIKey(ctx, *options, apiKey, apiKeyID, logger)
 }
 
+// ConnectFromCLIToken creates a AegonClient using cached CLI credentials.
+func ConnectFromCLIToken(ctx context.Context, logger logging.Logger) (*AegonClient, error) {
+	c, err := utils.ConfigFromPath(utils.GetCLICachePath())
+	if err != nil {
+		return nil, err
+	}
+
+	dopts, err := c.DialOptions()
+	if err != nil {
+		return nil, err
+	}
+
+	return CreateAegonClientWithOptions(ctx, WithDialOptions(dopts...), logger)
+}
+
 // AppClient initializes and returns an AppClient instance used to make app method calls.
 // To use AppClient, you must first instantiate a AegonClient.
 func (c *AegonClient) AppClient() *AppClient {
