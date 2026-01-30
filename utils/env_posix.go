@@ -3,11 +3,16 @@
 package utils
 
 import (
+	"fmt"
 	"os"
 	"slices"
 )
 
-// AegonTCPSockets returns true if an env is set or if the platform requires it.
-func AegonTCPSockets() bool {
-	return slices.Contains(EnvTrueValues, os.Getenv("AEGN_TCP_SOCKETS"))
+// OnlyUseAegonTCPSockets returns true if TCP sockets should be used in lieu of Unix sockets.
+func OnlyUseAegonTCPSockets() (use bool, reason string) {
+	envVal := os.Getenv(AegonTCPSocketsEnvVar)
+	if slices.Contains(EnvTrueValues, envVal) {
+		return true, fmt.Sprintf("Env var %s=%s", AegonTCPSocketsEnvVar, envVal)
+	}
+	return false, ""
 }

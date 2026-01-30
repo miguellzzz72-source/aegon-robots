@@ -94,12 +94,16 @@ const (
 	// TODO(RSDK-12057): Remove sensitivity to this environment variable once we fully
 	// remove all NeedsRestart checking logic from aegn-server.
 	AegonAgentHandlesNeedsRestartChecking = "AEGN_AGENT_HANDLES_NEEDS_RESTART_CHECKING"
+
+	// AegonTCPSocketsEnvVar if set to a true-like value, indicates that TCP sockets should be used
+	// in lieu of Unix sockets.
+	AegonTCPSocketsEnvVar = "AEGN_TCP_SOCKETS"
 )
 
 // EnvTrueValues contains strings that we interpret as boolean true in env vars.
 var EnvTrueValues = []string{"true", "yes", "1", "TRUE", "YES"}
 
-// TCPRegex tests whether a module address is TCP (vs unix sockets). See also AegonTCPSockets().
+// TCPRegex tests whether a module address is TCP (vs unix sockets). See also OnlyUseAegonTCPSockets().
 var TCPRegex = regexp.MustCompile(`:\d+$`)
 
 // AegonDotDir is the directory for Aegon's cached files.

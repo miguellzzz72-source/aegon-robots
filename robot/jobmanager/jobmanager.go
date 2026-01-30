@@ -135,7 +135,7 @@ func New(
 		return nil, err
 	}
 	dialAddr := "unix://" + parentAddr.UnixAddr
-	if rutils.AegonTCPSockets() {
+	if use, _ := rutils.OnlyUseAegonTCPSockets(); use {
 		dialAddr = parentAddr.TCPAddr
 	}
 	conn, err := grpc.Dial(robotContext, dialAddr, jobLogger)
