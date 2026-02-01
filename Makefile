@@ -88,26 +88,40 @@ test-go: tool-install
 test-go-no-race: tool-install
 	PATH=$(PATH_WITH_TOOLS) ./etc/test.sh
 
-server:
-	rm -f $(BIN_OUTPUT_PATH)/aegn-server
-	go build $(GCFLAGS) $(LDFLAGS) -o $(BIN_OUTPUT_PATH)/aegn-server ./web/cmd/server
+$(BIN_OUTPUT_PATH)/aegn-server: $(GO_FILES) Makefile go.mod go.sum
+	go build $(GCFLAGS) $(LDFLAGS) -o $@ ./web/cmd/server
 
-server-static:
-	rm -f $(BIN_OUTPUT_PATH)/aegn-server
-	AEGN_STATIC_BUILD=1 GOFLAGS=$(GOFLAGS) go build $(GCFLAGS) $(LDFLAGS) -o $(BIN_OUTPUT_PATH)/aegn-server ./web/cmd/server
+.PHONY: server
+server: $(BIN_OUTPUT_PATH)/aegn-server
 
-full-static:
-	mkdir -p bin/static
-	go build -tags no_cgo,osusergo,netgo $(GCFLAGS) -ldflags="-extldflags=-static $(COMMON_LDFLAGS)" -o bin/static/aegn-server-$(shell go env GOARCH) ./web/cmd/server
+$(BIN_OUTPUT_PATH)/aegn-server-static: $(GO_FILES) Makefile go.mod go.sum
+	AEGN_STATIC_BUILD=1 GOFLAGS=$(GOFLAGS) go build $(GCFLAGS) $(LDFLAGS) -o $@ ./web/cmd/server
+
+.PHONY: server-static
+server-static: $(BIN_OUTPUT_PATH)/aegn-server-static
+
+bin/static/aegn-server-$(GOARCH): $(GO_FILES) Makefile go.mod go.sum
+	mkdir -p $(dir $@)
+	go build -tags no_cgo,osusergo,netgo $(GCFLAGS) -ldflags="-extldflags=-static $(COMMON_LDFLAGS)" -o $@ ./web/cmd/server
+
+.PHONY: full-static
+full-static: bin/static/aegn-server-$(GOARCH)
 
 # should be kept in sync with the windows build in the BuildAegonServer helper in testutils/file_utils.go
-windows:
-	mkdir -p bin/windows
-	GOOS=windows GOARCH=amd64 go build -tags no_cgo $(GCFLAGS) -ldflags="-extldflags=-static $(COMMON_LDFLAGS)" -o bin/windows/aegn-server-amd64.exe ./web/cmd/server
+bin/windows/aegn-server-amd64.exe: $(GO_FILES) Makefile go.mod go.sum
+	mkdir -p $(dir $@)
+	GOOS=windows GOARCH=amd64 go build -tags no_cgo $(GCFLAGS) -ldflags="-extldflags=-static $(COMMON_LDFLAGS)" -o $@ ./web/cmd/server
+
+.PHONY: windows
+windows: bin/windows/aegn-server-amd64.exe
 	cd bin/windows && zip aegn.zip aegn-server-amd64.exe
 
-server-static-compressed: server-static
-	upx --best --lzma $(BIN_OUTPUT_PATH)/aegn-server
+$(BIN_OUTPUT_PATH)/aegn-server-static-compressed: $(BIN_OUTPUT_PATH)/aegn-server-static
+	cp $< $@
+	upx --best --lzma $@
+
+.PHONY: server-static-compressed
+server-static-compressed: $(BIN_OUTPUT_PATH)/aegn-server-static-compressed
 
 clean-all:
 	git clean -fxd

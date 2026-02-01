@@ -51,7 +51,7 @@ func BuildAegonServer(tb testing.TB) string {
 	tb.Helper()
 
 	buildOutputPath := tb.TempDir()
-	serverPath := filepath.Join(buildOutputPath, "aegn-server")
+	serverPath := filepath.Join(buildOutputPath, "aegn-server-static")
 
 	var builder *exec.Cmd
 
@@ -59,6 +59,7 @@ func BuildAegonServer(tb testing.TB) string {
 		command := "server-static"
 		if runtime.GOOS == osDarwin {
 			command = "server"
+			serverPath = filepath.Join(buildOutputPath, "aegn-server")
 		}
 		builder = exec.Command("make", command)
 		builder.Env = append(os.Environ(), "TESTBUILD_OUTPUT_PATH="+buildOutputPath)
