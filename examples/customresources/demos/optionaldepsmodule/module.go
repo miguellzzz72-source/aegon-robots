@@ -13,6 +13,7 @@ import (
 	"go.aegonrobots.com/rdk/components/motor"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/module/trace"
 	"go.aegonrobots.com/rdk/resource"
 )
 
@@ -73,6 +74,8 @@ func newFoo(ctx context.Context,
 	conf resource.Config,
 	logger logging.Logger,
 ) (resource.Resource, error) {
+	ctx, span := trace.StartSpan(ctx, "optionaldepsmodule::newFoo")
+	defer span.End()
 	f := &foo{
 		Named:  conf.ResourceName().AsNamed(),
 		logger: logger,

@@ -10,10 +10,10 @@ import (
 	"go.uber.org/multierr"
 	streampb "go.aegonrobots.com/api/stream/v1"
 	"go.aegonrobots.com/utils"
-	"go.aegonrobots.com/utils/trace"
 	"golang.org/x/exp/maps"
 
 	"go.aegonrobots.com/rdk/components/camera/rtppassthrough"
+	"go.aegonrobots.com/rdk/module/trace"
 	"go.aegonrobots.com/rdk/resource"
 )
 
