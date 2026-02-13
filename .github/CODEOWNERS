@@ -1,7 +1,9 @@
 # Team SDK is responsible for CLI best practices and wishes to maintain insight into any
 # changes currently being made to the CLI codebase.
-/cli/app.go @aegonrobotics/sdk-netcode
-/cli/CONTRIBUTING.md @aegonrobotics/sdk-netcode
-/cli/STYLEGUIDE.md @aegonrobotics/sdk-netcode
-/cli/internal/ @aegonrobotics/sdk-netcode
-
+/cli/app.go @aegonrobotics/sdk
+/cli/CONTRIBUTING.md @aegonrobotics/sdk
+/cli/STYLEGUIDE.md @aegonrobotics/sdk
+/cli/internal/ @aegonrobotics/sdk
+/components/ @aegonrobotics/sdk
+/services/ @aegonrobotics/sdk
+/app/ @aegonrobotics/sdk
