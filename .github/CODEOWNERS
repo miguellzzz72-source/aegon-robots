@@ -4,6 +4,6 @@
 /cli/CONTRIBUTING.md @aegonrobotics/sdk
 /cli/STYLEGUIDE.md @aegonrobotics/sdk
 /cli/internal/ @aegonrobotics/sdk
-/components/ @aegonrobotics/sdk
-/services/ @aegonrobotics/sdk
+/components/**/client.go @aegonrobotics/sdk
+/services/**/client.go @aegonrobotics/sdk
 /app/ @aegonrobotics/sdk
