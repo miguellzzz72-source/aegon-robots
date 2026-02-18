@@ -182,7 +182,7 @@ jobs:
         export TEST_DIR=`mktemp -d -t test-aegn-server-XXXXXX`
         cd $TEST_DIR
 
-        curl -o aegn-server https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/testing/static/${{ needs.static.outputs.date }}/${{ github.sha }}/aegn-server-${channel}-`uname -m`
+        curl -f -o aegn-server https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/testing/static/${{ needs.static.outputs.date }}/${{ github.sha }}/aegn-server-${channel}-`uname -m`
         chmod 755 aegn-server
 
         export RAND_PORT=$((30000 + $RANDOM))
