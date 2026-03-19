@@ -64,24 +64,12 @@ type robotServer struct {
 }
 
 func logAegonEnvVariables(logger logging.Logger) {
-	var aegnEnvVariables []interface{}
-	if value, exists := os.LookupEnv("AEGN_MODULE_ROOT"); exists {
-		aegnEnvVariables = append(aegnEnvVariables, "AEGN_MODULE_ROOT", value)
-	}
-	if value, exists := os.LookupEnv("AEGN_RESOURCE_CONFIGURATION_TIMEOUT"); exists {
-		aegnEnvVariables = append(aegnEnvVariables, "AEGN_RESOURCE_CONFIGURATION_TIMEOUT", value)
-	}
-	if value, exists := os.LookupEnv("AEGN_MODULE_STARTUP_TIMEOUT"); exists {
-		aegnEnvVariables = append(aegnEnvVariables, "AEGN_MODULE_STARTUP_TIMEOUT", value)
-	}
-	if value, exists := os.LookupEnv("AEGN_CONFIG_READ_TIMEOUT"); exists {
-		aegnEnvVariables = append(aegnEnvVariables, "AEGN_CONFIG_READ_TIMEOUT", value)
-	}
+	aegnEnvVariables := make(map[string]string)
 	if value, exists := os.LookupEnv("CWD"); exists {
-		aegnEnvVariables = append(aegnEnvVariables, "CWD", value)
+		aegnEnvVariables["CWD"] = value
 	}
 	if rutils.PlatformHomeDir() != "" {
-		aegnEnvVariables = append(aegnEnvVariables, "HOME", rutils.PlatformHomeDir())
+		aegnEnvVariables["HOME"] = rutils.PlatformHomeDir()
 	}
 	// Always attempt to overwrite AEGN_HOME because we do not currently support user-defined home directories.
 	value, alreadySet := os.LookupEnv(rutils.HomeEnvVar)
@@ -92,12 +80,7 @@ func logAegonEnvVariables(logger logging.Logger) {
 	} else if err != nil && !alreadySet {
 		logger.Infof("Unable to set %v environment variable, continuing with startup", rutils.HomeEnvVar)
 	}
-	if value, exists := os.LookupEnv(rutils.HomeEnvVar); exists {
-		aegnEnvVariables = append(aegnEnvVariables, rutils.HomeEnvVar, value)
-	}
-	if len(aegnEnvVariables) != 0 {
-		logger.Infow("Starting aegn-server with following environment variables", aegnEnvVariables...)
-	}
+	rutils.LogAegonEnvVariables("Started with the following Aegon environment variables", aegnEnvVariables, logger)
 }
 
 func logVersion(logger logging.Logger) {
