@@ -1496,6 +1496,7 @@ func AegonClientInfoUnaryServerInterceptor(
 	values := meta.Get(aegnClientInfoMetadataKey)
 	if len(values) == 1 {
 		ctx = context.WithValue(ctx, aegnClientInfoKeyID, values[0])
+		ctx = metadata.AppendToOutgoingContext(ctx, aegnClientInfoMetadataKey, values[0])
 	}
 
 	return handler(ctx, req)

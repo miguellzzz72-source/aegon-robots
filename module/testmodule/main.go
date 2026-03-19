@@ -18,6 +18,7 @@ import (
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/module"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/client"
 	"go.aegonrobots.com/rdk/robot/framesystem"
 	genericservice "go.aegonrobots.com/rdk/services/generic"
 )
@@ -248,6 +249,11 @@ func (h *helper) DoCommand(ctx context.Context, req map[string]interface{}) (map
 	case "get_trace_id":
 		traceID := trace.FromContext(ctx).SpanContext().TraceID().String()
 		return map[string]any{"trace_id": traceID}, nil
+	case "get_aegn_client_info":
+		if clientInfo, ok := client.GetAegonClientInfo(ctx); ok {
+			return map[string]any{"aegn_client_info": clientInfo}, nil
+		}
+		return nil, fmt.Errorf("no aegn client info in ctx")
 	default:
 		return nil, fmt.Errorf("unknown command string %s", cmd)
 	}
