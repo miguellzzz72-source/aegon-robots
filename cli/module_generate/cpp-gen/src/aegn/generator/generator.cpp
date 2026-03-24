@@ -93,13 +93,11 @@ void Generator::header_prefix() {
 
     const char* fmt =
         R"--(
-class {0} : public aegn::sdk::{1}, public aegn::sdk::Reconfigurable {{
+class {0} : public aegn::sdk::{1} {{
 public:
     {0}(const aegn::sdk::Dependencies& deps, const aegn::sdk::ResourceConfig& cfg);
 
     static std::vector<std::string> validate(const aegn::sdk::ResourceConfig& cfg);
-
-    void reconfigure(const aegn::sdk::Dependencies& deps, const aegn::sdk::ResourceConfig& cfg) override;
 
 )--";
 
@@ -121,7 +119,7 @@ namespace {1} {
     const char* ctorFmt = R"--(
 {0}::{0}(const aegn::sdk::Dependencies& deps, const aegn::sdk::ResourceConfig& cfg)
     : {1}(cfg.name()) {{
-    this->reconfigure(deps, cfg);
+    throw std::runtime_error("constructor not implemented");
 }
 
 )--";
@@ -129,10 +127,6 @@ namespace {1} {
              << llvm::formatv(R"--(
 std::vector<std::string> {0}::validate(const aegn::sdk::ResourceConfig& cfg) {{
     throw std::runtime_error("\"validate\" not implemented");
-}
-
-void {0}::reconfigure(const aegn::sdk::Dependencies& deps, const aegn::sdk::ResourceConfig& cfg) {{
-    throw std::runtime_error("\"reconfigure\" not implemented");
 }
 
 )--",
@@ -146,7 +140,6 @@ const char* Generator::include_fmt<Generator::ResourceType::component>() {
 #include <aegn/sdk/{0}>
 #include <aegn/sdk/config/resource.hpp>
 #include <aegn/sdk/module/service.hpp>
-#include <aegn/sdk/resource/reconfigurable.hpp>
 
 )--";
 
@@ -159,7 +152,6 @@ const char* Generator::include_fmt<Generator::ResourceType::service>() {
 #include <aegn/sdk/common/proto_value.hpp>
 #include <aegn/sdk/config/resource.hpp>
 #include <aegn/sdk/module/service.hpp>
-#include <aegn/sdk/resource/reconfigurable.hpp>
 #include <aegn/sdk/{0}>
 
 )--";
