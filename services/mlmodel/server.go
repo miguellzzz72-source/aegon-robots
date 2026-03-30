@@ -3,10 +3,12 @@ package mlmodel
 import (
 	"context"
 
+	commonpb "go.aegonrobots.com/api/common/v1"
 	pb "go.aegonrobots.com/api/service/mlmodel/v1"
 
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/ml"
+	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 )
 
@@ -63,4 +65,13 @@ func (server *serviceServer) Metadata(
 		return nil, err
 	}
 	return &pb.MetadataResponse{Metadata: metadata}, nil
+}
+
+// GetStatus returns the status of the mlmodel service.
+func (server *serviceServer) GetStatus(ctx context.Context, req *commonpb.GetStatusRequest) (*commonpb.GetStatusResponse, error) {
+	res, err := server.coll.Resource(req.GetName())
+	if err != nil {
+		return nil, err
+	}
+	return protoutils.GetStatusFromResourceServer(ctx, res, req)
 }
