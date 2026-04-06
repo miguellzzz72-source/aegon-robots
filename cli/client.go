@@ -4430,10 +4430,23 @@ func newAegonClient(ctx context.Context, cmd *cli.Command) (*aegnClient, error) 
 	return client, nil
 }
 
+func isTLSLocalhost(url *url.URL) bool {
+	if url.Scheme != "https" || url.Port() == "443" {
+		return false
+	}
+	return strings.HasPrefix(url.Host, "0.0.0.0") || strings.HasPrefix(url.Host, "localhost")
+}
+
 func newAegonClientInner(ctx context.Context, cmd *cli.Command, disableBrowserOpen bool) (*aegnClient, error) {
 	baseURL, conf, err := getBaseURL(cmd)
 	if err != nil {
 		return nil, err
+	}
+	if isTLSLocalhost(baseURL) {
+		warningf(
+			cmd.Root().ErrWriter,
+			"you are trying to log into localhost with a TLS connection."+
+				" This will likely result in a hang; please try logging in to http localhost instead")
 	}
 
 	if err = conf.checkUpdate(cmd); err != nil {
