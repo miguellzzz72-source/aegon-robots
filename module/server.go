@@ -23,6 +23,7 @@ import (
 	"google.golang.org/grpc/reflection"
 	reflectpb "google.golang.org/grpc/reflection/grpc_reflection_v1alpha"
 
+	aegngrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/discovery"
@@ -40,6 +41,7 @@ func NewServer(opts ...grpc.ServerOption) rpc.Server {
 	)
 	grpcHandler := grpc.StatsHandler(otelHandler)
 	opts = append(opts, grpcHandler)
+	opts = append(opts, grpc.ChainUnaryInterceptor(aegngrpc.ResourceNameTaggingUnaryServerInterceptor))
 
 	s := &Server{server: grpc.NewServer(opts...)}
 	reflection.Register(s.server)

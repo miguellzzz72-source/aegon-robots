@@ -660,7 +660,7 @@ func buildRCKey(clientMsg any, method apiMethod) string {
 
 func buildResourceLimitKey(clientMsg any, method apiMethod) string {
 	if method.shortPath == "" {
-		// Ignore for nun-Aegon APIs
+		// Ignore for non-Aegon APIs
 		return ""
 	}
 	if name := method.getResourceName(clientMsg); name != "" {
