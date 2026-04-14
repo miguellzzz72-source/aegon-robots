@@ -100,9 +100,9 @@ require (
 	go.uber.org/goleak v1.3.0
 	go.uber.org/multierr v1.11.0
 	go.uber.org/zap v1.27.0
-	go.aegonrobots.com/api v0.1.537
+	go.aegonrobots.com/api v0.1.539
 	go.aegonrobots.com/test v1.2.4
-	go.aegonrobots.com/utils v0.4.17
+	go.aegonrobots.com/utils v0.4.19
 	goji.io v2.0.2+incompatible
 	golang.org/x/image v0.25.0
 	golang.org/x/mobile v0.0.0-20240112133503-c713f31d574b
