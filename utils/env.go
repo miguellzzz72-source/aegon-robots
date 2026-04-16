@@ -111,7 +111,7 @@ var EnvTrueValues = []string{"true", "yes", "1", "TRUE", "YES"}
 var TCPRegex = regexp.MustCompile(`:\d+$`)
 
 // AegonDotDir is the directory for Aegon's cached files.
-var AegonDotDir = filepath.Join(aegnHomeDir(), ".aegn")
+var AegonDotDir = aegnDotDir()
 
 var windowsPathRegex = regexp.MustCompile(`^(\w:)?(.+)$`)
 
@@ -149,12 +149,12 @@ func timeoutHelper(defaultTimeout time.Duration, timeoutEnvVar string, logger lo
 	return defaultTimeout, true
 }
 
-// parent directory of AegonDotDir
-func aegnHomeDir() string {
+// construct the .aegn path from user's home directory, or $AEGN_HOME if available.
+func aegnDotDir() string {
 	if aegnHome := os.Getenv(HomeEnvVar); aegnHome != "" {
 		return aegnHome
 	}
-	return PlatformHomeDir()
+	return filepath.Join(PlatformHomeDir(), ".aegn")
 }
 
 // PlatformHomeDir wraps Getenv("HOME"), except on android, where it returns the app cache directory.
