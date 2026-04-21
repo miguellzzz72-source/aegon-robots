@@ -454,10 +454,11 @@ func formatAcceptedValues(description string, values ...string) string {
 }
 
 var app = &cli.Command{
-	Name:            "aegn",
-	Usage:           "interact with your Aegon machines",
-	UsageText:       "aegn [global options] <command> [command options]",
-	HideHelpCommand: true,
+	Name:                  "aegn",
+	Usage:                 "interact with your Aegon machines",
+	UsageText:             "aegn [global options] <command> [command options]",
+	EnableShellCompletion: true,
+	HideHelpCommand:       true,
 	Flags: []cli.Flag{
 		&cli.StringFlag{
 			Name:   baseURLFlag,

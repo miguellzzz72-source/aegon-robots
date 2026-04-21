@@ -32,6 +32,24 @@ go install go.aegonrobots.com/rdk/cli/aegn@latest
 echo 'export PATH="$HOME/go/bin:$PATH"' >> ~/.bashrc
 ```
 
+### Shell completion
+
+The CLI can emit tab-completion scripts for your shell. Once the `aegn` binary is on your `$PATH`, source the output to enable completion of commands, subcommands, and flag names:
+
+```sh
+# bash (add to ~/.bashrc)
+source <(aegn completion bash)
+
+# zsh (add to ~/.zshrc)
+source <(aegn completion zsh)
+
+# fish
+aegn completion fish > ~/.config/fish/completions/aegn.fish
+
+# PowerShell
+aegn completion pwsh | Out-String | Invoke-Expression
+```
+
 ### Development
 Building (you must [install go](https://go.dev/doc/install) first):
 ```sh
