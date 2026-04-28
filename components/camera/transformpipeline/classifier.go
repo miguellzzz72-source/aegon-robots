@@ -9,6 +9,7 @@ import (
 	"go.aegonrobots.com/utils/trace"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage/transform"
 	"go.aegonrobots.com/rdk/robot"
@@ -95,7 +96,11 @@ func (cs *classifierSource) Read(ctx context.Context) (image.Image, func(), erro
 	if err != nil {
 		return nil, nil, errors.Wrap(err, "could not get next source image")
 	}
-	classifications, err := srv.Classifications(ctx, img, int(cs.maxClassifications), map[string]interface{}{})
+	namedImg, err := camera.NamedImageFromImage(img, "", utils.MimeTypeJPEG, data.Annotations{})
+	if err != nil {
+		return nil, nil, errors.Wrap(err, "could not create named image")
+	}
+	classifications, err := srv.Classifications(ctx, &namedImg, int(cs.maxClassifications), map[string]interface{}{})
 	if err != nil {
 		return nil, nil, errors.Wrap(err, "could not get classifications")
 	}

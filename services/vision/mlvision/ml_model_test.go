@@ -10,11 +10,13 @@ import (
 	"go.aegonrobots.com/utils/artifact"
 
 	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/ml"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/vision/classification"
 )
 
@@ -41,9 +43,12 @@ func BenchmarkUseMLVisionModel(b *testing.B) {
 	ctx := context.Background()
 	out := mockEffDetModel("myMLModel", "")
 	name := out.Name()
-	pic, err := rimage.NewImageFromFile(artifact.MustPath("vision/tflite/dogscute.jpeg"))
+	rawPic, err := rimage.NewImageFromFile(artifact.MustPath("vision/tflite/dogscute.jpeg"))
 	test.That(b, err, test.ShouldBeNil)
-	test.That(b, pic, test.ShouldNotBeNil)
+	test.That(b, rawPic, test.ShouldNotBeNil)
+	namedPic, err := camera.NamedImageFromImage(rawPic, "", utils.MimeTypeJPEG, data.Annotations{})
+	test.That(b, err, test.ShouldBeNil)
+	pic := &namedPic
 	modelCfg := MLModelConfig{ModelName: name.Name}
 
 	r := inject.Robot{}

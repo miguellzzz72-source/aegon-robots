@@ -7,9 +7,12 @@ import (
 
 	"go.aegonrobots.com/test"
 
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/services/vision"
 	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestFakeVision(t *testing.T) {
@@ -22,7 +25,11 @@ func TestFakeVision(t *testing.T) {
 	srv, err := registerFake(name, r)
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, srv.Name(), test.ShouldResemble, name)
-	img := image.NewRGBA(image.Rect(0, 0, 100, 200))
+	namedImg, err := camera.NamedImageFromImage(
+		image.NewRGBA(image.Rect(0, 0, 100, 200)), "", utils.MimeTypeJPEG, data.Annotations{},
+	)
+	test.That(t, err, test.ShouldBeNil)
+	img := &namedImg
 
 	// Test properties
 	props, err := srv.GetProperties(ctx, nil)
