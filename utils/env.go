@@ -102,6 +102,12 @@ const (
 	// AegonModuleAddress is used to pass the address a module should listen on to
 	// the module process.
 	AegonModuleAddress = "AEGN_MODULE_ADDRESS"
+
+	// AegonNoWindowsEventLoggerEnvVar if set will not write logs to the Windows Event Logger.
+	AegonNoWindowsEventLoggerEnvVar = "AEGN_NO_WINDOWS_EVENT_LOGGER"
+
+	// AegonLogFileEnvVar if set will write logs to the specified file (same as -log-file cli argument).
+	AegonLogFileEnvVar = "AEGN_LOGFILE"
 )
 
 // EnvTrueValues contains strings that we interpret as boolean true in env vars.
