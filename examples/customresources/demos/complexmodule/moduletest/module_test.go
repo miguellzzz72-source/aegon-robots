@@ -15,6 +15,8 @@ import (
 	"go.aegonrobots.com/test"
 	goutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	"go.aegonrobots.com/rdk/components/base"
 	"go.aegonrobots.com/rdk/components/motor"
@@ -305,7 +307,7 @@ func connect(port int, logger logging.Logger) (robot.Robot, error) {
 			client.WithDisableSessions(), // TODO(PRODUCT-343): add session support to modules
 		)
 		dialCancel()
-		if !errors.Is(err, context.DeadlineExceeded) {
+		if !errors.Is(err, context.DeadlineExceeded) && status.Code(err) != codes.DeadlineExceeded {
 			return rc, err
 		}
 		select {
