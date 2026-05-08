@@ -6,6 +6,7 @@ import (
 
 	pb "go.aegonrobots.com/api/component/audioout/v1"
 
+	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/utils"
@@ -18,6 +19,10 @@ func init() {
 		RPCServiceDesc:              &pb.AudioOutService_ServiceDesc,
 		RPCClient:                   NewClientFromConn,
 	})
+	data.RegisterCollector(data.MethodMetadata{
+		API:        API,
+		MethodName: getWorldPose.String(),
+	}, newGetWorldPoseCollector)
 }
 
 // SubtypeName is a constant that identifies the audio out resource subtype string.

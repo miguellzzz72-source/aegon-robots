@@ -10,6 +10,7 @@ import (
 	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/internal/cloud"
 	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/robot/framesystem"
 	"go.aegonrobots.com/rdk/services/datamanager/builtin/capture"
 	"go.aegonrobots.com/rdk/services/datamanager/builtin/shared"
 	datasync "go.aegonrobots.com/rdk/services/datamanager/builtin/sync"
@@ -100,7 +101,7 @@ func (c *Config) Validate(path string) ([]string, []string, error) {
 	if c.CaptureDirDeletionThreshold < 0 {
 		return nil, nil, errors.New("capture_dir_deletion_threshold can't be negative")
 	}
-	return []string{cloud.InternalServiceName.String()}, nil, nil
+	return []string{cloud.InternalServiceName.String()}, []string{framesystem.InternalServiceName.String()}, nil
 }
 
 func (c *Config) getCaptureDir(logger logging.Logger) string {
