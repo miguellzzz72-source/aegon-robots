@@ -106,7 +106,7 @@ const (
 	// AegonNoWindowsEventLoggerEnvVar if set will not write logs to the Windows Event Logger.
 	AegonNoWindowsEventLoggerEnvVar = "AEGN_NO_WINDOWS_EVENT_LOGGER"
 
-	// AegonLogFileEnvVar if set will write logs to the specified file (same as -log-file cli argument).
+	// AegonLogFileEnvVar if set will write logs to the specified file in addition to stdout (use -log-file cli arg to disable stdout).
 	AegonLogFileEnvVar = "AEGN_LOGFILE"
 )
 
