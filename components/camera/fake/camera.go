@@ -28,6 +28,7 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/rimage"
 	"go.aegonrobots.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 var (
@@ -188,6 +189,12 @@ type Camera struct {
 	cacheImage              image.Image
 	cachePointCloud         pointcloud.PointCloud
 	logger                  logging.Logger
+}
+
+// Geometries returns Geometries.
+func (c *Camera) Geometries(context.Context, map[string]interface{}) ([]spatialmath.Geometry, error) {
+	box, err := spatialmath.NewBox(spatialmath.NewZeroPose(), r3.Vector{X: 40, Y: 40, Z: 10}, "box")
+	return []spatialmath.Geometry{box}, err
 }
 
 // Read always returns the same image of a yellow to blue gradient.
