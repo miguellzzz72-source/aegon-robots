@@ -378,6 +378,7 @@ jobs:
           go.aegonrobots.com/rdk/web/server
           go.aegonrobots.com/rdk/module
           go.aegonrobots.com/rdk/logging
+          go.aegonrobots.com/rdk/cli
         )
         WINDOWS_PATTERN=$(IFS='|'; echo "${WORKING_WINDOWS_TESTS[*]}")
         TEST_TARGET=$(echo "$TEST_TARGET" | grep -E "^(${WINDOWS_PATTERN})$")

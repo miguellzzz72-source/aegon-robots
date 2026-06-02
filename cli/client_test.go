@@ -29,6 +29,7 @@ import (
 	commonpb "go.aegonrobots.com/api/common/v1"
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/protoutils"
+	"go.aegonrobots.com/utils/rpc"
 	"go.aegonrobots.com/utils/testutils"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
@@ -39,6 +40,7 @@ import (
 	robotconfig "go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/client"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
 	"go.aegonrobots.com/rdk/services/shell"
 	_ "go.aegonrobots.com/rdk/services/shell/register"
@@ -220,6 +222,12 @@ func setupWithRunningPart(
 	ac.conf.BaseURL = fmt.Sprintf("http://%s", addr)
 	ac.baseURL, _, err = utils.ParseBaseURL(ac.conf.BaseURL, false)
 	test.That(t, err, test.ShouldBeNil)
+
+	ac.dialOverride = func(ctx context.Context, fqdn string, rpcOpts []rpc.DialOption, logger logging.Logger) (*client.RobotClient, error) {
+		return client.New(ctx, addr, logger,
+			client.WithDialOptions(append(rpcOpts, rpc.WithForceDirectGRPC())...),
+		)
+	}
 
 	t.Cleanup(func() {
 		test.That(t, r.Close(context.Background()), test.ShouldBeNil)
@@ -636,7 +644,7 @@ func TestDataExportTabularAction(t *testing.T) {
 		// Test that the data.ndjson file was removed.
 		filePath := utils.ResolveFile(dataFileName)
 		_, err = os.ReadFile(filePath)
-		test.That(t, err, test.ShouldBeError, fmt.Errorf("open %s: no such file or directory", filePath))
+		test.That(t, errors.Is(err, fs.ErrNotExist), test.ShouldBeTrue)
 	})
 }
 
@@ -976,6 +984,9 @@ func TestMachinesPartHistoryAction(t *testing.T) {
 }
 
 func TestShellFileCopy(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("RSDK-11617")
+	}
 	logger := logging.NewTestLogger(t)
 
 	listOrganizationsFunc := func(ctx context.Context, in *apppb.ListOrganizationsRequest,
