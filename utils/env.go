@@ -103,7 +103,7 @@ const (
 	// the module process.
 	AegonModuleAddress = "AEGN_MODULE_ADDRESS"
 
-	// AegonNoWindowsEventLoggerEnvVar if set will not write logs to the Windows Event Logger.
+	// AegonNoWindowsEventLoggerEnvVar if set will not write logs to the Windows Event Logger or Event Tracing for Windows (ETW).
 	AegonNoWindowsEventLoggerEnvVar = "AEGN_NO_WINDOWS_EVENT_LOGGER"
 
 	// AegonLogFileEnvVar if set will write logs to the specified file in addition to stdout (use -log-file cli arg to disable stdout).
