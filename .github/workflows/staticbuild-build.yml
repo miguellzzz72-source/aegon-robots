@@ -228,6 +228,7 @@ jobs:
       run: |
         brew update
         brew tap aegonrobotics/brews
+        brew trust aegonrobotics/brews
         brew install nlopt-static
         brew install x264
 

@@ -410,6 +410,7 @@ jobs:
       run: |
         brew update
         brew tap aegonrobotics/brews
+        brew trust aegonrobotics/brews
         brew install nlopt-static
         brew install x264
         # While it's not a requirement to actually run the aegn-server binary, ffmpeg is
