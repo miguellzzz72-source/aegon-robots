@@ -22,13 +22,20 @@ import (
 	"go.aegonrobots.com/rdk/services/shell"
 )
 
-var tracesPath = path.Join("~", ".aegn", "trace")
+// traces are stored at AEGN_HOME/trace/[part-id]/traces
+const tracesRelativePath = "trace"
+
+var (
+	tracesRootDir     = path.Join("~", ".aegn")
+	defaultTracesPath = path.Join(tracesRootDir, tracesRelativePath)
+)
 
 type traceGetRemoteArgs struct {
 	Organization string
 	Location     string
 	Machine      string
 	Part         string
+	AegonHomeDir  string
 }
 
 type traceImportRemoteArgs struct {
@@ -100,7 +107,11 @@ func (c *aegnClient) tracesGetRemoteAction(
 	// Intentional use of path instead of filepath: Windows understands both / and
 	// \ as path separators, and we don't want a cli running on Windows to send
 	// a path using \ to a *NIX machine.
-	src := path.Join(tracesPath, part.Id)
+	src := path.Join(defaultTracesPath, part.Id)
+	// if target part has a non-default AEGN_HOME, the caller can specify it.
+	if flagArgs.AegonHomeDir != "" {
+		src = path.Join(flagArgs.AegonHomeDir, tracesRelativePath, part.Id)
+	}
 	// if getAll is set then download the entire directory, including rotated
 	// files. Otherwise just get the current file.
 	if !getAll {
