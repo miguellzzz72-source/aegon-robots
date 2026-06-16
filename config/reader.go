@@ -78,10 +78,10 @@ func getAgentInfo(logger logging.Logger) (*apppb.AgentInfo, error) {
 	}, nil
 }
 
-var aegnPackagesDir string
-
-func init() {
-	aegnPackagesDir = filepath.Join(rutils.AegonDotDir, PackagesDirName)
+// DefaultPackagesDir is the directory used to store packages locally: ~/.aegn/packages.
+// It is read fresh from [rutils.AegonDotDir] on each call so tests can redirect it.
+func DefaultPackagesDir() string {
+	return filepath.Join(rutils.AegonDotDir, PackagesDirName)
 }
 
 func getCloudCacheFilePath(id string) string {
