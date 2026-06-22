@@ -54,6 +54,7 @@ import (
 	"go.aegonrobots.com/rdk/spatialmath"
 	"go.aegonrobots.com/rdk/tunnel"
 	"go.aegonrobots.com/rdk/utils/contextutils"
+	aegnmetadata "go.aegonrobots.com/rdk/utils/contextutils/metadata"
 	nc "go.aegonrobots.com/rdk/web/networkcheck"
 )
 
@@ -326,6 +327,9 @@ func New(ctx context.Context, address string, clientLogger logging.ZapCompatible
 		rpc.WithStreamClientInterceptor(streamClientInterceptor()),
 		// sending traces across the network
 		rpc.WithDialStatsHandler(otelStatsHandler),
+		// arbitrary client-to-server metadata
+		rpc.WithUnaryClientInterceptor(aegnmetadata.AegonClientToServerMetadataUnaryClientInterceptor),
+		rpc.WithStreamClientInterceptor(aegnmetadata.AegonClientToServerMetadataStreamClientInterceptor),
 	)
 
 	// If we're a client running as part of a module, we annotate our requests with our module

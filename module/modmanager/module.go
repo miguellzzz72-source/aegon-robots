@@ -38,6 +38,7 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot/packages"
 	rutils "go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils/contextutils/metadata"
 )
 
 type module struct {
@@ -91,10 +92,12 @@ func (m *module) dial() error {
 			rdkgrpc.EnsureTimeoutUnaryClientInterceptor,
 			grpc_retry.UnaryClientInterceptor(),
 			operation.UnaryClientInterceptor,
+			metadata.AegonClientToServerMetadataUnaryClientInterceptor,
 		),
 		grpc.WithChainStreamInterceptor(
 			grpc_retry.StreamClientInterceptor(),
 			operation.StreamClientInterceptor,
+			metadata.AegonClientToServerMetadataStreamClientInterceptor,
 		),
 		grpc.WithStatsHandler(otelStatsHandler),
 	)

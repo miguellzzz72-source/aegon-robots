@@ -38,6 +38,7 @@ import (
 	// Register service APIs.
 	_ "go.aegonrobots.com/rdk/services/register_apis"
 	rutils "go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils/contextutils/metadata"
 )
 
 const (
@@ -161,9 +162,11 @@ func NewModule(ctx context.Context, address string, logger logging.Logger) (*Mod
 		rgrpc.EnsureTimeoutUnaryServerInterceptor,
 		opMgr.UnaryServerInterceptor,
 		client.AegonClientInfoUnaryServerInterceptor,
+		metadata.AegonClientToServerMetadataUnaryServerInterceptor,
 	}
 	streams := []grpc.StreamServerInterceptor{
 		opMgr.StreamServerInterceptor,
+		metadata.AegonClientToServerMetadataStreamServerInterceptor,
 	}
 
 	cancelCtx, cancel := context.WithCancel(context.Background())

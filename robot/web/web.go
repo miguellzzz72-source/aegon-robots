@@ -50,6 +50,7 @@ import (
 	weboptions "go.aegonrobots.com/rdk/robot/web/options"
 	webstream "go.aegonrobots.com/rdk/robot/web/stream"
 	rutils "go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils/contextutils/metadata"
 )
 
 // SubtypeName is a constant that identifies the internal web resource subtype string.
@@ -316,6 +317,10 @@ func (svc *webService) startProtocolModuleParentServer(ctx context.Context, tcpM
 	unaryInterceptors = append(unaryInterceptors,
 		opManager.UnaryServerInterceptor, logging.UnaryServerInterceptor)
 	streamInterceptors = append(streamInterceptors, opManager.StreamServerInterceptor)
+
+	// arbitrary client-to-server metadata
+	unaryInterceptors = append(unaryInterceptors, metadata.AegonClientToServerMetadataUnaryServerInterceptor)
+	streamInterceptors = append(streamInterceptors, metadata.AegonClientToServerMetadataStreamServerInterceptor)
 
 	// TODO(PRODUCT-343): Add session manager interceptors
 
@@ -664,6 +669,10 @@ func (svc *webService) initRPCOptions(listenerTCPAddr *net.TCPAddr, options webo
 		streamInterceptors = append(streamInterceptors, sessManagerInts.StreamServerInterceptor)
 	}
 	streamInterceptors = append(streamInterceptors, opManager.StreamServerInterceptor)
+
+	// arbitrary client-to-server metadata
+	unaryInterceptors = append(unaryInterceptors, metadata.AegonClientToServerMetadataUnaryServerInterceptor)
+	streamInterceptors = append(streamInterceptors, metadata.AegonClientToServerMetadataStreamServerInterceptor)
 
 	rpcOpts = append(
 		rpcOpts,
