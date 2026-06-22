@@ -19,12 +19,12 @@ import (
 	datapb "go.aegonrobots.com/api/app/data/v1"
 	v1 "go.aegonrobots.com/api/app/datasync/v1"
 	goutils "go.aegonrobots.com/utils"
+	rgrpc "go.aegonrobots.com/utils/grpchelpers"
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/connectivity"
 
 	"go.aegonrobots.com/rdk/data"
-	rgrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/internal/cloud"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/services/datamanager"
