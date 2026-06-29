@@ -28,6 +28,7 @@ import (
 	"go.aegonrobots.com/rdk/internal/cloud"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
 	"go.aegonrobots.com/rdk/robot/framesystem"
 	"go.aegonrobots.com/rdk/services/datamanager"
 	"go.aegonrobots.com/rdk/services/datamanager/builtin/capture"
@@ -489,6 +490,18 @@ func (b *builtIn) UploadImageToDatasets(ctx context.Context,
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	return b.sync.UploadBinaryDataToDatasets(ctx, imgBytes, datasetIDs, tags, mimeType)
+}
+
+// UploadDataFromPath uploads a file or directory from the robot to the cloud.
+func (b *builtIn) UploadDataFromPath(ctx context.Context, path string, uploadMetadata *v1.UploadMetadata, extra map[string]interface{}) (
+	robot.UploadDataFromPathResult, error,
+) {
+	b.logger.Debug("UploadDataFromPath START")
+	defer b.logger.Debug("UploadDataFromPath END")
+	b.mu.Lock()
+	syncer := b.sync
+	b.mu.Unlock()
+	return syncer.UploadDataFromPath(ctx, path, uploadMetadata, extra)
 }
 
 type dataManagerStats struct {

@@ -27,6 +27,7 @@ import (
 	semconv "go.opentelemetry.io/otel/semconv/v1.37.0"
 	otlpv1 "go.opentelemetry.io/proto/otlp/trace/v1"
 	"go.uber.org/multierr"
+	datasyncpb "go.aegonrobots.com/api/app/datasync/v1"
 	packagespb "go.aegonrobots.com/api/app/packages/v1"
 	goutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/perf"
@@ -57,6 +58,7 @@ import (
 	"go.aegonrobots.com/rdk/robot/packages"
 	"go.aegonrobots.com/rdk/robot/web"
 	weboptions "go.aegonrobots.com/rdk/robot/web/options"
+	"go.aegonrobots.com/rdk/services/datamanager"
 	"go.aegonrobots.com/rdk/session"
 	"go.aegonrobots.com/rdk/utils"
 )
@@ -168,6 +170,32 @@ func (r *localRobot) WriteTraceMessages(ctx context.Context, spans []*otlpv1.Res
 		err = stderrors.Join(err, c.UploadTraces(ctx, spans))
 	}
 	return err
+}
+
+// dataFromPathUploader is the capability interface localRobot type-asserts the configured
+// data manager service for when UploadDataFromPath is called.
+type dataFromPathUploader interface {
+	UploadDataFromPath(ctx context.Context, path string, uploadMetadata *datasyncpb.UploadMetadata, extra map[string]interface{}) (
+		robot.UploadDataFromPathResult, error)
+}
+
+// UploadDataFromPath uploads a file or directory to the cloud via the configured data manager service.
+func (r *localRobot) UploadDataFromPath(ctx context.Context, path string, md *datasyncpb.UploadMetadata, extra map[string]interface{}) (
+	robot.UploadDataFromPathResult, error,
+) {
+	names := datamanager.NamesFromRobot(r)
+	if len(names) == 0 {
+		return robot.UploadDataFromPathResult{}, errors.New("no data manager service configured")
+	}
+	svc, err := datamanager.FromProvider(r, names[0])
+	if err != nil {
+		return robot.UploadDataFromPathResult{}, err
+	}
+	uploader, ok := svc.(dataFromPathUploader)
+	if !ok {
+		return robot.UploadDataFromPathResult{}, errors.New("data manager does not support UploadDataFromPath")
+	}
+	return uploader.UploadDataFromPath(ctx, path, md, extra)
 }
 
 // FindBySimpleNameAndAPI finds a resource by its simple name and API. This is queried
