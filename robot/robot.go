@@ -18,6 +18,7 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
+	modulestatus "go.aegonrobots.com/rdk/module/status"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot/framesystem"
@@ -363,6 +364,7 @@ const (
 // MachineStatus encapsulates the current status of the robot.
 type MachineStatus struct {
 	Resources   []resource.Status
+	Modules     []modulestatus.Status
 	Config      config.Revision
 	State       MachineState
 	JobStatuses map[string]JobStatus

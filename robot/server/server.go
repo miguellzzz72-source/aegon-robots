@@ -26,6 +26,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.aegonrobots.com/rdk/logging"
+	modulestatus "go.aegonrobots.com/rdk/module/status"
 	"go.aegonrobots.com/rdk/operation"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/protoutils"
@@ -573,6 +574,13 @@ func (s *Server) GetMachineStatus(ctx context.Context, _ *pb.GetMachineStatusReq
 		}
 
 		result.Resources = append(result.Resources, pbResStatus)
+	}
+	result.Modules = make([]*pb.ModuleStatus, 0, len(mStatus.Modules))
+	for _, modStatus := range mStatus.Modules {
+		if modStatus.State == modulestatus.ModuleStateUnknown {
+			s.robot.Logger().CWarnw(ctx, "module in an unknown state", "module", modStatus.Name)
+		}
+		result.Modules = append(result.Modules, modStatus.ToProto())
 	}
 
 	switch mStatus.State {
