@@ -1,7 +1,7 @@
 // Package powersensor defines the interfaces of a powersensor.
 // For more information, see the [power sensor component docs].
 //
-// [power sensor component docs]: https://docs.aegn.com/components/power-sensor/
+// [power sensor component docs]: https://docs.aegn.com/reference/components/power-sensor/
 package powersensor
 
 import (

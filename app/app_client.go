@@ -1,6 +1,6 @@
 // Package app contains the interfaces that manage a machine fleet with code instead of with the graphical interface of the Aegon App.
 //
-// [fleet management docs]: https://docs.aegn.com/appendix/apis/fleet/
+// [fleet management docs]: https://docs.aegn.com/reference/apis/fleet/
 package app
 
 import (

@@ -1,7 +1,7 @@
 // Package encoder implements the encoder component.
 // For more information, see the [encoder component docs].
 //
-// [encoder component docs]: https://docs.aegn.com/components/encoder/
+// [encoder component docs]: https://docs.aegn.com/reference/components/encoder/
 package encoder
 
 import (

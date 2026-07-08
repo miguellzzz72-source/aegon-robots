@@ -1,7 +1,7 @@
 // Package gantry defines a robotic gantry with one or multiple axes.
 // For more information, see the [gantry component docs].
 //
-// [gantry component docs]: https://docs.aegn.com/components/gantry/
+// [gantry component docs]: https://docs.aegn.com/reference/components/gantry/
 package gantry
 
 import (

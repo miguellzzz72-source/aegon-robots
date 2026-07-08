@@ -1,7 +1,7 @@
 // Package servo supports “RC” or “hobby” servo motors.
 // For more information, see the [servo component docs].
 //
-// [servo component docs]: https://docs.aegn.com/components/servo/
+// [servo component docs]: https://docs.aegn.com/reference/components/servo/
 package servo
 
 import (
