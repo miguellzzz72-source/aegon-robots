@@ -25,6 +25,7 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/logging"
 	modulestatus "go.aegonrobots.com/rdk/module/status"
 	"go.aegonrobots.com/rdk/operation"
@@ -33,6 +34,7 @@ import (
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/packages"
 	"go.aegonrobots.com/rdk/session"
 	"go.aegonrobots.com/rdk/tunnel"
 )
@@ -593,6 +595,26 @@ func (s *Server) GetMachineStatus(ctx context.Context, _ *pb.GetMachineStatusReq
 		result.State = pb.GetMachineStatusResponse_STATE_RUNNING
 	}
 
+	if len(mStatus.Packages) > 0 {
+		result.Packages = make([]*pb.PackageStatus, 0, len(mStatus.Packages))
+		for _, pkgStatus := range mStatus.Packages {
+			pkgType, err := config.PackageTypeToProto(pkgStatus.Type)
+			if err != nil {
+				s.robot.Logger().CWarnw(ctx, "unknown package type in status", "type", pkgStatus.Type)
+			}
+			result.Packages = append(result.Packages, &pb.PackageStatus{
+				Name:            pkgStatus.Name,
+				Type:            *pkgType,
+				State:           packageStateToProto(pkgStatus.State),
+				Error:           pkgStatus.Error,
+				LastUpdated:     timestamppb.New(pkgStatus.LastUpdated),
+				Version:         pkgStatus.Version,
+				BytesDownloaded: pkgStatus.BytesDownloaded,
+				TotalBytes:      pkgStatus.TotalBytes,
+			})
+		}
+	}
+
 	if mStatus.JobStatuses != nil {
 		if len(mStatus.JobStatuses) > 0 {
 			timeToTspb := func(t time.Time, _ int) *timestamppb.Timestamp {
@@ -612,6 +634,25 @@ func (s *Server) GetMachineStatus(ctx context.Context, _ *pb.GetMachineStatusReq
 	}
 
 	return &result, nil
+}
+
+func packageStateToProto(s packages.PackageState) pb.PackageStatus_State {
+	switch s {
+	case packages.PackageStateDownloading:
+		return pb.PackageStatus_STATE_DOWNLOADING
+	case packages.PackageStateLoading:
+		return pb.PackageStatus_STATE_LOADING
+	case packages.PackageStateFirstRun:
+		return pb.PackageStatus_STATE_FIRST_RUN
+	case packages.PackageStateReady:
+		return pb.PackageStatus_STATE_READY
+	case packages.PackageStateFailed:
+		return pb.PackageStatus_STATE_FAILED
+	case packages.PackageStateUnknown:
+		return pb.PackageStatus_STATE_UNSPECIFIED
+	default:
+		return pb.PackageStatus_STATE_UNSPECIFIED
+	}
 }
 
 // GetVersion returns version information about the robot.
