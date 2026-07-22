@@ -103,7 +103,7 @@ require (
 	go.uber.org/goleak v1.3.0
 	go.uber.org/multierr v1.11.0
 	go.uber.org/zap v1.28.0
-	go.aegonrobots.com/api v0.1.572
+	go.aegonrobots.com/api v0.1.574
 	go.aegonrobots.com/test v1.2.4
 	go.aegonrobots.com/utils v0.8.0
 	goji.io v2.0.2+incompatible
