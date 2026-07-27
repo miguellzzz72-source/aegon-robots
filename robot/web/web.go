@@ -196,7 +196,7 @@ func RunWeb(ctx context.Context, r robot.LocalRobot, o weboptions.Options, logge
 		return err
 	}
 	<-ctx.Done()
-	logger.Info("aegn-server shutting down")
+	logger.Debug("aegn-server shutting down")
 	return ctx.Err()
 }
 
