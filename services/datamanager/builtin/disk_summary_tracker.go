@@ -7,8 +7,8 @@ import (
 
 	goutils "go.aegonrobots.com/utils"
 
-	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/logging"
+	rutils "go.aegonrobots.com/rdk/utils"
 	"go.aegonrobots.com/rdk/utils/diskusage"
 )
 
@@ -176,7 +176,7 @@ func (poller *diskSummaryTracker) checkAndLogStaleData(ctx context.Context, earl
 		"There are %d files (%s) waiting to sync. "+
 		"Data may be generating faster than it can be uploaded, or uploads may be failing.",
 		age.Round(time.Second), staleThreshold.Round(time.Second),
-		totalFiles, data.FormatBytesI64(totalBytes),
+		totalFiles, rutils.FormatBytesI64(totalBytes),
 	)
 }
 
