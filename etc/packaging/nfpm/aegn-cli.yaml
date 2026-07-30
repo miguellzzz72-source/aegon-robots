@@ -1,0 +1,22 @@
+# aegn-cli deb template; `make deb-cli` substitutes DEB_ARCH and DEB_VERSION
+name: aegn-cli
+arch: ${DEB_ARCH} # amd64 | arm64
+platform: linux
+version: ${DEB_VERSION} # e.g. 0.108.0, no leading v
+section: utils
+priority: optional
+maintainer: Aegon Inc. <support@aegn.com>
+vendor: Aegon Inc.
+homepage: https://www.aegn.com
+license: AGPL-3.0-only
+description: |
+  Aegon CLI for managing machines, modules, and data on the Aegon platform.
+  Installs the command as 'aegn' (with a 'aegn-cli' symlink).
+contents:
+  - src: bin/linux-${DEB_ARCH}/aegn-cli
+    dst: /usr/bin/aegn
+  - src: /usr/bin/aegn
+    dst: /usr/bin/aegn-cli
+    type: symlink
+scripts:
+  postinstall: etc/packaging/nfpm/postinstall.sh
