@@ -31,7 +31,12 @@ if [ -n "${EXPECTED_VERSION:-}" ]; then
 fi
 
 # `aegn update` must go through apt and leave dpkg-owned files untouched
+# (dpkg -V exits 0 even when it reports differences, so assert on its output)
 aegn update
-dpkg -V aegn-cli
+if [ -n "$(dpkg -V aegn-cli)" ]; then
+	echo "aegn update modified dpkg-owned files:" >&2
+	dpkg -V aegn-cli >&2
+	exit 1
+fi
 
 echo "apt e2e OK: $(aegn version)"
