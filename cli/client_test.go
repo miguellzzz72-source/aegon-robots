@@ -1535,6 +1535,51 @@ func TestShellGetFTDC(t *testing.T) {
 			testDownload(t, t.TempDir())
 		})
 	})
+
+	// The CLI cannot know where the machine keeps AEGN_HOME, so by default it asks the
+	// machine to resolve it. Leaving ftdcPath at its real default and pointing this
+	// process's AEGN_HOME at a directory outside any user's home stands in for an agent
+	// install, where the two diverge.
+	t.Run("ftdc data lives outside the home directory", func(t *testing.T) {
+		// Use a short temp dir (not t.TempDir, whose Windows path is long) because
+		// redirecting AegonDotDir also relocates the module socket dir on Windows, and the
+		// unix socket path has a 103-char OS limit (see module.CreateSocketAddress).
+		aegnHome, err := os.MkdirTemp("", "vds")
+		test.That(t, err, test.ShouldBeNil)
+		t.Cleanup(func() { goutils.UncheckedError(os.RemoveAll(aegnHome)) })
+
+		partFtdcPath := filepath.Join(aegnHome, ftdcRelativePath, partID)
+		test.That(t, os.MkdirAll(partFtdcPath, 0o750), test.ShouldBeNil)
+		test.That(t, os.WriteFile(filepath.Join(partFtdcPath, "foo"), nil, 0o640), test.ShouldBeNil)
+
+		origAegonDotDir := utils.AegonDotDir
+		utils.AegonDotDir = aegnHome
+		t.Cleanup(func() { utils.AegonDotDir = origAegonDotDir })
+
+		targetPath := t.TempDir()
+		cCtx, aegnClient, _, _ := setupWithRunningPart(
+			t, asc, nil, nil, partFlags, "token", partFqdn, targetPath)
+		test.That(t,
+			aegnClient.machinesPartGetFTDCAction(context.Background(), cCtx, parseStructFromCtx[machinesPartGetFTDCArgs](cCtx), true, logger),
+			test.ShouldBeNil)
+
+		entries, err := os.ReadDir(filepath.Join(targetPath, partID))
+		test.That(t, err, test.ShouldBeNil)
+		test.That(t, entries, test.ShouldHaveLength, 1)
+		test.That(t, entries[0].Name(), test.ShouldEqual, "foo")
+	})
+}
+
+func TestLegacyAegonHomePath(t *testing.T) {
+	// paths rooted at the prefix get a legacy candidate for machines whose
+	// aegn-server is too old to expand it
+	legacy, ok := legacyAegonHomePath("$AEGN_HOME/diagnostics.data/abc123")
+	test.That(t, ok, test.ShouldBeTrue)
+	test.That(t, legacy, test.ShouldEqual, "~/.aegn/diagnostics.data/abc123")
+
+	// an explicit --aegn-home-dir, or a path a test has redirected, has no legacy form
+	_, ok = legacyAegonHomePath("/opt/aegn/trace/abc123")
+	test.That(t, ok, test.ShouldBeFalse)
 }
 
 func TestCreateOAuthAppAction(t *testing.T) {

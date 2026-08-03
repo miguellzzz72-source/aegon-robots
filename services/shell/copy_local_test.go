@@ -17,6 +17,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	shelltestutils "go.aegonrobots.com/rdk/services/shell/testutils"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 func TestFixPeerPath(t *testing.T) {
@@ -62,6 +63,31 @@ func TestFixPeerPath(t *testing.T) {
 	fixed, err = fixPeerPath("", true, false)
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, fixed, test.ShouldEqual, realTempDir)
+
+	// $AEGN_HOME resolves against this process's AEGN_HOME, which is what makes it
+	// safe for a peer to send: only this side knows where aegn-server keeps its data.
+	origAegonDotDir := rutils.AegonDotDir
+	rutils.AegonDotDir = filepath.Join(realTempDir, "aegnhome")
+	t.Cleanup(func() { rutils.AegonDotDir = origAegonDotDir })
+
+	for _, relativeToHome := range []bool{true, false} {
+		fixed, err = fixPeerPath("$AEGN_HOME/one/two/three", false, relativeToHome)
+		test.That(t, err, test.ShouldBeNil)
+		test.That(t, fixed, test.ShouldEqual, filepath.Join(rutils.AegonDotDir, "one/two/three"))
+	}
+
+	fixed, err = fixPeerPath("$AEGN_HOME", false, true)
+	test.That(t, err, test.ShouldBeNil)
+	test.That(t, fixed, test.ShouldEqual, rutils.AegonDotDir)
+
+	// only a whole leading path element counts as the prefix
+	fixed, err = fixPeerPath("$AEGN_HOMEDIR/one", false, true)
+	test.That(t, err, test.ShouldBeNil)
+	test.That(t, fixed, test.ShouldEqual, filepath.Join(homeDir, "$AEGN_HOMEDIR/one"))
+
+	fixed, err = fixPeerPath("one/$AEGN_HOME/two", false, true)
+	test.That(t, err, test.ShouldBeNil)
+	test.That(t, fixed, test.ShouldEqual, filepath.Join(homeDir, "one/$AEGN_HOME/two"))
 }
 
 // TestLocalFileCopy contains tests are very similar to cli.TestShellFileCopy but

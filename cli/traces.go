@@ -26,7 +26,7 @@ import (
 const tracesRelativePath = "trace"
 
 var (
-	tracesRootDir     = path.Join("~", ".aegn")
+	tracesRootDir     = shell.AegonHomePrefix
 	defaultTracesPath = path.Join(tracesRootDir, tracesRelativePath)
 )
 
