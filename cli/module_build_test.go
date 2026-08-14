@@ -895,3 +895,15 @@ func TestCreateGitArchive(t *testing.T) {
 		test.That(t, files, test.ShouldResemble, []string{".gitignore", "main.go"})
 	})
 }
+
+func TestReloadingDestination(t *testing.T) {
+	manifest := &ModuleManifest{
+		ModuleID: "aegon-labs:test-module",
+		Build:    &manifestBuildInfo{Path: "module.tar.gz"},
+	}
+	// forward slashes regardless of the CLI's platform: the path is for the machine
+	test.That(t, reloadingDestination(manifest, "/opt/aegn"),
+		test.ShouldEqual, "/opt/aegn/packages-local/aegon-labs_test-module-module.tar.gz")
+	test.That(t, reloadingDestination(manifest, legacyAegonHomeDir),
+		test.ShouldEqual, "~/.aegn/packages-local/aegon-labs_test-module-module.tar.gz")
+}
