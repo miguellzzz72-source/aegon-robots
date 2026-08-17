@@ -27,7 +27,7 @@ import (
 )
 
 // ReqLimitExceededURL is the URL for the troubleshooting steps for request limit exceeded errors.
-const ReqLimitExceededURL = "https://docs.aegn.com/dev/tools/common-errors/#req-limit-exceeded"
+const ReqLimitExceededURL = "https://docs.aegn.com/monitor/common-errors/#req-limit-exceeded"
 
 // RequestLimitExceededError is an error returned when a request is rejected
 // because it would exceed the limit for concurrent requests to a given
