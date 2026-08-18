@@ -8,8 +8,8 @@ import (
 	"time"
 
 	"github.com/pkg/errors"
-	"go.aegonrobots.com/rdk/logging"
 
+	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/referenceframe"
 )
 

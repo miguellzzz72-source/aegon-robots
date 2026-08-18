@@ -20,11 +20,11 @@ import (
 	"golang.org/x/sys/windows"
 
 	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/etc/winlogproc"
 	"go.aegonrobots.com/rdk/logging"
 	rtestutils "go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/robottestutils"
 	"go.aegonrobots.com/rdk/utils"
-	"go.aegonrobots.com/rdk/etc/winlogproc"
 )
 
 const (

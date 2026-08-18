@@ -7,6 +7,7 @@ import (
 	"context"
 
 	"github.com/pkg/errors"
+
 	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/logging"
 )
