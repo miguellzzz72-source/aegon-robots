@@ -598,6 +598,20 @@ func TestMutateModuleConfig(t *testing.T) {
 	})
 }
 
+func TestConfiguredModuleName(t *testing.T) {
+	partWithConfig := func(cfg string) *apppb.RobotPart {
+		return &apppb.RobotPart{RobotConfigJson: &cfg}
+	}
+
+	legacy := `{"modules":[{"name":"aegn_mymod_from_reload","module_id":"aegn:mymod","type":"registry"}]}`
+	test.That(t, configuredModuleName(partWithConfig(legacy), "aegn:mymod"), test.ShouldEqual, "aegn_mymod_from_reload")
+
+	current := `{"modules":[{"name":"aegn_mymod","module_id":"aegn:mymod","type":"registry"}]}`
+	test.That(t, configuredModuleName(partWithConfig(current), "aegn:mymod"), test.ShouldEqual, "aegn_mymod")
+
+	test.That(t, configuredModuleName(partWithConfig(`{}`), "aegn:mymod"), test.ShouldEqual, "aegn_mymod")
+}
+
 func TestReloadWithMissingBuildSection(t *testing.T) {
 	logger := logging.NewTestLogger(t)
 
