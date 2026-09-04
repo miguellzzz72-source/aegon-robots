@@ -12,6 +12,7 @@ import (
 	"go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/motionplan/armplanning"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -419,6 +420,24 @@ func (sa *simulatedArm) Stop(ctx context.Context, extra map[string]any) error {
 	sa.operation.sampleConfigs = nil
 
 	return nil
+}
+
+// Properties returns which optional features the simulated arm supports.
+func (sa *simulatedArm) Properties(ctx context.Context, extra map[string]interface{}) (arm.Properties, error) {
+	return arm.Properties{
+		SupportManualMode:        false,
+		SupportCartesianCommands: true,
+	}, nil
+}
+
+// SetManualMode is unsupported for a simulated arm.
+func (sa *simulatedArm) SetManualMode(ctx context.Context, manualMode bool, enabledFor time.Duration, extra map[string]interface{}) error {
+	return grpc.UnimplementedError
+}
+
+// ManualMode is unsupported for a simulated arm.
+func (sa *simulatedArm) ManualMode(ctx context.Context, extra map[string]interface{}) (bool, error) {
+	return false, grpc.UnimplementedError
 }
 
 func (sa *simulatedArm) Close(ctx context.Context) error {
