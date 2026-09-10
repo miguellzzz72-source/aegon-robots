@@ -23,7 +23,7 @@ static-release: $(BIN_OUTPUT_PATH)/aegn-server-static-compressed
 static-release-win:
 	rm -f bin/static/aegn-server-windows.exe
 	CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -tags no_cgo $(LDFLAGS) -o bin/static/aegn-server-windows.exe ./web/cmd/server
-	upx --best --lzma bin/static/aegn-server-windows.exe
+	mise x -- upx --best --lzma bin/static/aegn-server-windows.exe
 	test -z "$(SIGN_CMD)" || $(SIGN_CMD) bin/static/aegn-server-windows.exe
 
 	rm -rf etc/packaging/static/deploy/
