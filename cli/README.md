@@ -10,6 +10,7 @@ Enter `aegn login` and follow instructions to authenticate.
 
 With brew (macOS & linux amd64):
 ```sh
+brew trust aegonrobotics/brews
 brew tap aegonrobotics/brews
 brew install aegn
 ```
