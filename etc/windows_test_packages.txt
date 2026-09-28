@@ -18,3 +18,4 @@ go.aegonrobots.com/rdk/cli
 go.aegonrobots.com/rdk/services/shell
 go.aegonrobots.com/rdk/services/shell/builtin
 go.aegonrobots.com/rdk/services/shell/testutils
+go.aegonrobots.com/rdk/components/camera/videosource
