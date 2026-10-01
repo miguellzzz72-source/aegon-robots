@@ -11,11 +11,14 @@ import (
 
 	"go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/services/motion/builtin/streaming/diagnostics"
 )
 
 func testStreamOptions() StreamOptions {
-	return NewStreamOptions(nil, nil, nil, &arm.MoveOptions{MaxVelRads: testVelLimitRadPerSec, MaxAccRads: testAccelLimitRadPerSec2})
+	return NewStreamOptions(motion.TempStreamOptions{
+		MoveOptions: &arm.MoveOptions{MaxVelRads: testVelLimitRadPerSec, MaxAccRads: testAccelLimitRadPerSec2},
+	})
 }
 
 // sampleHorizon is far longer than any trajectory these tests plan, so sampling with it
