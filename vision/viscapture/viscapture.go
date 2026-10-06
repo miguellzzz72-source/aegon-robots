@@ -5,6 +5,7 @@ import (
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/vision"
 	"go.aegonrobots.com/rdk/vision/classification"
+	"go.aegonrobots.com/rdk/vision/detection3d"
 	"go.aegonrobots.com/rdk/vision/objectdetection"
 )
 
@@ -14,6 +15,7 @@ type VisCapture struct {
 	Detections      []objectdetection.Detection
 	Classifications classification.Classifications
 	Objects         []*vision.Object
+	Detections3D    []*detection3d.Detection
 	Extra           map[string]interface{}
 }
 
@@ -23,4 +25,5 @@ type CaptureOptions struct {
 	ReturnDetections      bool
 	ReturnClassifications bool
 	ReturnObject          bool
+	ReturnDetections3D    bool
 }
