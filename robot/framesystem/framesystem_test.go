@@ -2,6 +2,7 @@ package framesystem_test
 
 import (
 	"context"
+	"errors"
 	"math"
 	"testing"
 
@@ -13,8 +14,10 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/robot/framesystem"
 	robotimpl "go.aegonrobots.com/rdk/robot/impl"
 	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/testutils/inject"
 	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
@@ -246,4 +249,26 @@ func TestNewFrameSystemFromBadConfig(t *testing.T) {
 		test.That(t, err, test.ShouldBeError, referenceframe.ErrEmptyStringFrameName)
 		test.That(t, fs, test.ShouldBeNil)
 	})
+}
+
+func TestNewFromServiceMustBeConnectedNonLocalService(t *testing.T) {
+	ctx := context.Background()
+	parts := []*referenceframe.FrameSystemPart{
+		{FrameConfig: referenceframe.NewLinkInFrame(referenceframe.World, spatialmath.NewZeroPose(), "frame1", nil)},
+	}
+	svc := inject.NewFrameSystemService("remote-fs")
+	svc.FrameSystemConfigFunc = func(ctx context.Context) (*framesystem.Config, error) {
+		return &framesystem.Config{Parts: parts}, nil
+	}
+
+	fs, err := framesystem.NewFromServiceMustBeConnected(ctx, svc, nil)
+	test.That(t, err, test.ShouldBeNil)
+	test.That(t, fs.Name(), test.ShouldEqual, "remote-fs")
+	test.That(t, fs.Frame("frame1"), test.ShouldNotBeNil)
+
+	svc.FrameSystemConfigFunc = func(ctx context.Context) (*framesystem.Config, error) {
+		return nil, errors.New("no config")
+	}
+	_, err = framesystem.NewFromServiceMustBeConnected(ctx, svc, nil)
+	test.That(t, err, test.ShouldBeError, errors.New("no config"))
 }
