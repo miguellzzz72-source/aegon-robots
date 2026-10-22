@@ -8,6 +8,7 @@ import (
 
 	arm "go.aegonrobots.com/rdk/components/arm"
 	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/services/motion"
 	"go.aegonrobots.com/rdk/services/motion/builtin/streaming/diagnostics"
 )
 
@@ -21,6 +22,7 @@ func Run(
 	jpCh <-chan []referenceframe.Input,
 	seed []referenceframe.Input,
 	diagnostics *diagnostics.SingleSessionDiagnostics,
+	acks chan<- motion.TempStreamResponse,
 ) error {
 	return errors.New("arm streaming requires a cgo build with trajex support (build tag aegn_rdk_cgo_have_cxx20_rt)")
 }
