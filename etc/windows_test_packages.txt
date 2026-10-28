@@ -108,6 +108,7 @@ go.aegonrobots.com/rdk/session
 go.aegonrobots.com/rdk/spatialmath
 go.aegonrobots.com/rdk/testutils/robottestutils
 go.aegonrobots.com/rdk/tunnel
+go.aegonrobots.com/rdk/utils
 go.aegonrobots.com/rdk/utils/contextutils
 go.aegonrobots.com/rdk/utils/contextutils/metadata
 go.aegonrobots.com/rdk/utils/diskusage
