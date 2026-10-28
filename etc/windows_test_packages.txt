@@ -76,6 +76,7 @@ go.aegonrobots.com/rdk/motionplan/armplanning/mpserver
 go.aegonrobots.com/rdk/operation
 go.aegonrobots.com/rdk/protoutils
 go.aegonrobots.com/rdk/referenceframe
+go.aegonrobots.com/rdk/rimage
 go.aegonrobots.com/rdk/robot
 go.aegonrobots.com/rdk/robot/framesystem
 go.aegonrobots.com/rdk/robot/server
