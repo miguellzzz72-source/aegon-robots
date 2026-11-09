@@ -247,8 +247,11 @@ func TestModManagerFunctions(t *testing.T) {
 			oldAddr := mod.addr
 			oldClient := mod.client
 
-			utils.UncheckedError(mod.startProcess(ctx, parentAddr, nil, aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages")))
+			err = mod.startProcess(ctx, parentAddr, nil, aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"))
+			test.That(t, err, test.ShouldBeNil)
 			err = mod.dial()
+			test.That(t, err, test.ShouldBeNil)
+			err = mod.checkReady(ctx, parentAddr)
 			test.That(t, err, test.ShouldBeNil)
 
 			if mode == "unix" {
