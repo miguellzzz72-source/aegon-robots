@@ -2,10 +2,12 @@ package main
 
 import (
 	"context"
-	"{{.ModuleLowercase}}"
+
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	{{.ResourceSubtypeAlias}} "go.aegonrobots.com/rdk/{{.ResourceType}}s/{{.ResourceSubtype}}"
+
+	"{{.ModuleLowercase}}"
 )
 
 func main() {
@@ -28,7 +30,11 @@ func realMain() error {
 	if err != nil {
 		return err
 	}
-	defer thing.Close(ctx)
+	defer func() {
+		if err := thing.Close(ctx); err != nil {
+			logger.Error(err)
+		}
+	}()
 
 	return nil
 }
