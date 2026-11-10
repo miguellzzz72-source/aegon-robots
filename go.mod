@@ -106,7 +106,7 @@ require (
 	go.uber.org/zap v1.28.0
 	go.aegonrobots.com/api v0.1.603
 	go.aegonrobots.com/test v1.2.4
-	go.aegonrobots.com/utils v0.16.2
+	go.aegonrobots.com/utils v0.17.0
 	goji.io v2.0.2+incompatible
 	golang.org/x/image v0.41.0
 	golang.org/x/net v0.60.0
