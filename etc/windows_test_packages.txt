@@ -105,6 +105,7 @@ go.aegonrobots.com/rdk/services/vision/colordetector
 go.aegonrobots.com/rdk/services/vision/fake
 go.aegonrobots.com/rdk/services/vision/mlvision
 go.aegonrobots.com/rdk/services/worldstatestore
+go.aegonrobots.com/rdk/services/worldstatestore/builtin
 go.aegonrobots.com/rdk/services/worldstatestore/fake
 go.aegonrobots.com/rdk/session
 go.aegonrobots.com/rdk/spatialmath
