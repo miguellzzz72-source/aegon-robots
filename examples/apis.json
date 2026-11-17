@@ -21,6 +21,7 @@
   "button": {
     "func": "Push",
     "packagePath": "go.aegonrobots.com/rdk/components",
+    "args": ["context.Background()", "map[string]interface{}{}"],
     "commented": true,
     "hasReturn": false
   },
