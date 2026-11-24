@@ -7,8 +7,6 @@ import (
 
 	"github.com/golang/geo/r3"
 	"go.aegonrobots.com/test"
-	"go.aegonrobots.com/utils/protoutils"
-	"google.golang.org/protobuf/encoding/protojson"
 
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/logging"
@@ -57,14 +55,7 @@ func BenchmarkDoCommandPlan(b *testing.B) {
 			Destination:   referenceframe.NewPoseInFrame("c", spatialmath.NewPoseFromPoint(r3.Vector{X: 0, Y: -30, Z: -50})),
 			Extra:         extra,
 		}
-		proto, err := moveReq.ToProto(svc.Name().Name)
-		test.That(b, err, test.ShouldBeNil)
-		bytes, err := protojson.Marshal(proto)
-		test.That(b, err, test.ShouldBeNil)
-		command, err := protoutils.StructToStructPb(map[string]interface{}{DoPlan: string(bytes)})
-		test.That(b, err, test.ShouldBeNil)
-
-		return command.AsMap()
+		return map[string]interface{}{motion.DoPlan: moveReq}
 	}
 
 	disabled := false
