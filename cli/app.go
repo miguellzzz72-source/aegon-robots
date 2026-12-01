@@ -3556,6 +3556,33 @@ and --` + loginFlagKey + `.`,
 							Action: createActionCommandWithT[robotsPartTunnelArgs](RobotsPartTunnelAction),
 						},
 						{
+							Name:    "visualize",
+							Aliases: []string{"viz"},
+							Usage:   "open the Aegon Visualizer desktop app connected to a machine part",
+							Description: `
+Resolves the part, writes a launch file with your CLI credentials, and starts the installed
+Aegon Visualizer. The app is found through --app-path, then AEGN_VISUALIZER_PATH, then the CLI's own
+cache in ~/.aegn/visualizer, which is filled from the latest GitHub release on first use. Ctrl+C
+closes it.
+`,
+							UsageText: createUsageText("machines part visualize", []string{generalFlagPart}, true, false),
+							Flags: append(commonPartFlags, []cli.Flag{
+								&cli.StringFlag{
+									Name:  visualizeFlagAppPath,
+									Usage: "path to the Aegon Visualizer app bundle or binary (overrides AEGN_VISUALIZER_PATH)",
+								},
+								&cli.StringFlag{
+									Name:  visualizeFlagAppVersion,
+									Usage: "Aegon Visualizer release to install and launch (e.g. 2.8.2); default is the latest",
+								},
+								&cli.BoolFlag{
+									Name:  visualizeFlagUpdate,
+									Usage: "check for a newer Aegon Visualizer release and install it before launching",
+								},
+							}...),
+							Action: createActionCommandWithT[visualizeArgs](machinesPartVisualizeAction),
+						},
+						{
 							Name: "motion",
 							Commands: []*cli.Command{
 								{
