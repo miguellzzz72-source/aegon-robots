@@ -501,6 +501,7 @@ func formatAcceptedValues(description string, values ...string) string {
 var app = &cli.Command{
 	Name:                  "aegn",
 	Usage:                 "interact with your Aegon machines",
+	Before:                refreshSkillsBefore,
 	UsageText:             "aegn [global options] <command> [command options]",
 	EnableShellCompletion: true,
 	HideHelpCommand:       true,
@@ -5023,6 +5024,37 @@ NOTES:
 				},
 			},
 			Action: createActionCommandWithT[updateArgs](UpdateCLIAction),
+		},
+		{
+			Name:            "skills",
+			Usage:           "install the Aegon skill for AI coding agents",
+			UsageText:       createUsageText("skills", nil, false, true),
+			HideHelpCommand: true,
+			Commands: []*cli.Command{
+				{
+					Name:  "install",
+					Usage: "install the Aegon skill, which teaches AI coding agents how to use Aegon and the aegn CLI",
+					Description: `Writes the skill to the skills folder of each agent found in your home directory:
+~/.claude/skills/using-aegn (Claude Code) and ~/.agents/skills/using-aegn (agents that read the shared folder:
+Codex, Gemini CLI, Copilot CLI and Cursor). ~/.agents/skills is used when ~/.agents or any of ~/.codex, ~/.gemini,
+~/.copilot or ~/.cursor exists, and is created if missing.
+An earlier copy in those folders is replaced. Later CLI versions refresh the installed copies.
+
+Examples:
+  aegn skills install
+  # install into another agent's skills folder, or a project's
+  aegn skills install --dir=./.claude/skills`,
+					UsageText: createUsageText("skills install", nil, true, false),
+					Flags: []cli.Flag{
+						&cli.StringFlag{
+							Name:      skillsFlagDir,
+							Usage:     "skills folder to install into instead of the detected agents' folders; the skill goes in <dir>/using-aegn",
+							TakesFile: true,
+						},
+					},
+					Action: createActionCommandWithT[skillsInstallArgs](SkillsInstallAction),
+				},
+			},
 		},
 		{
 			Name:  "parse-ftdc",
