@@ -3,7 +3,10 @@ package inject
 import (
 	"context"
 
+	commonpb "go.aegonrobots.com/api/common/v1"
+
 	"go.aegonrobots.com/rdk/components/gripper"
+	rdkgrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -28,6 +31,7 @@ type Gripper struct {
 	KinematicsFunc         func(ctx context.Context) (referenceframe.Model, error)
 	CurrentInputsFunc      func(ctx context.Context) ([]referenceframe.Input, error)
 	GoToInputsFunc         func(ctx context.Context, inputSteps ...[]referenceframe.Input) error
+	Get3DModelsFunc        func(ctx context.Context, extra map[string]interface{}) (map[string]*commonpb.Mesh, error)
 }
 
 // NewGripper returns a new injected gripper.
@@ -164,4 +168,16 @@ func (g *Gripper) Status(ctx context.Context) (map[string]interface{}, error) {
 		return g.Gripper.Status(ctx)
 	}
 	return map[string]interface{}{}, nil
+}
+
+// Get3DModels calls the injected Get3DModels or the real version, which answers Unimplemented when
+// the embedded gripper has no models of its own.
+func (g *Gripper) Get3DModels(ctx context.Context, extra map[string]interface{}) (map[string]*commonpb.Mesh, error) {
+	if g.Get3DModelsFunc != nil {
+		return g.Get3DModelsFunc(ctx, extra)
+	}
+	if modeled, ok := g.Gripper.(resource.Modeled3D); ok {
+		return modeled.Get3DModels(ctx, extra)
+	}
+	return nil, rdkgrpc.UnimplementedError
 }
