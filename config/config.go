@@ -21,6 +21,7 @@ import (
 	"go.aegonrobots.com/utils/pexec"
 	"go.aegonrobots.com/utils/rpc"
 
+	rdkgrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
@@ -932,10 +933,10 @@ type AuthConfig struct {
 // The set of valid User types.
 const (
 	// UserTypeAPIKeyID identifies a user by the ID of the API key they authenticate with.
-	UserTypeAPIKeyID = "api-key-id"
+	UserTypeAPIKeyID = rdkgrpc.AuthTypeAPIKeyID
 	// UserTypeAppUserID identifies a user by their Aegon app user ID (a stable, non-PII
 	// identifier carried in the "app_user_id" auth metadata claim).
-	UserTypeAppUserID = "app-user-id"
+	UserTypeAppUserID = rdkgrpc.AuthTypeAppUserID
 	// UserTypeDefault matches any authenticated user without a UserPermission of
 	// their own.
 	UserTypeDefault = "default"
