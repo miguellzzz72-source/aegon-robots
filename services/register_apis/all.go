@@ -5,6 +5,7 @@ package registerapis
 import (
 	// Register services.
 	_ "go.aegonrobots.com/rdk/services/baseremotecontrol"
+	_ "go.aegonrobots.com/rdk/services/chatmodel"
 	_ "go.aegonrobots.com/rdk/services/datamanager"
 	_ "go.aegonrobots.com/rdk/services/discovery"
 	_ "go.aegonrobots.com/rdk/services/generic"
