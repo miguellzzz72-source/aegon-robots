@@ -11,7 +11,6 @@ import (
 	"time"
 
 	"go.aegonrobots.com/utils"
-	"go.aegonrobots.com/utils/artifact"
 	"go.aegonrobots.com/utils/grpchelpers"
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/grpc/connectivity"
@@ -142,7 +141,7 @@ func jwtCacheWrite(partID, host, jwt string) error {
 	// until the next lifetime of aegn-server. This could leave us without a JWT token if
 	// app's authentication system is down at the same time. This is an edge we are willing
 	// to accept.
-	return artifact.AtomicStore(jwtPath, strings.NewReader(jwt), "*.jwt.tmp")
+	return rutils.AtomicStoreCleanup(jwtPath, strings.NewReader(jwt), "*.jwt.tmp")
 }
 
 func jwtCacheRead(partID, host string) (string, error) {

@@ -16,7 +16,6 @@ import (
 	"time"
 
 	"github.com/pkg/errors"
-	"go.aegonrobots.com/utils/artifact"
 	"go.aegonrobots.com/utils/jwks"
 	"go.aegonrobots.com/utils/pexec"
 	"go.aegonrobots.com/utils/rpc"
@@ -284,7 +283,7 @@ func (c *Config) StoreToCache() error {
 		existingInfo = info
 	}
 
-	if err := artifact.AtomicStore(path, reader, c.Cloud.ID); err != nil {
+	if err := rutils.AtomicStoreCleanup(path, reader, c.Cloud.ID); err != nil {
 		return err
 	}
 	if existingInfo != nil && existingInfo.Mode().Perm() != 0o600 {
