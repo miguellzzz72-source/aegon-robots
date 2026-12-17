@@ -60,7 +60,7 @@ import (
 // SubtypeName is a constant that identifies the internal web resource subtype string.
 const (
 	SubtypeName = "web"
-	// TCPParentPort is the port of the parent socket when AEGN_TCP_MODE is set.
+	// TCPParentPort is the port of the parent socket when AEGON_TCP_MODE is set.
 	TCPParentPort = 0
 )
 
@@ -99,7 +99,7 @@ type Service interface {
 
 	RequestCounter() *RequestCounter
 
-	// ProxyCallerStats returns the counts of calls carrying aegn-proxy-caller metadata that
+	// ProxyCallerStats returns the counts of calls carrying aegon-proxy-caller metadata that
 	// user_permissions allowed or rejected.
 	ProxyCallerStats() *ProxyCallerStats
 
@@ -304,7 +304,7 @@ func RunWeb(ctx context.Context, r robot.LocalRobot, o weboptions.Options, logge
 		return err
 	}
 	<-ctx.Done()
-	logger.Debug("aegn-server shutting down")
+	logger.Debug("aegon-server shutting down")
 	return ctx.Err()
 }
 
@@ -337,18 +337,18 @@ func (svc *webService) startProtocolModuleParentServer(ctx context.Context, tcpM
 		return errors.New("module service already started")
 	}
 
-	// Create a aegn-module-[randomString] temporary directory to store UDS sock files for
+	// Create a aegon-module-[randomString] temporary directory to store UDS sock files for
 	// modules. The parent sock file, the sock file used by modules to communicate back to
-	// aegn-server, will go in here. Modules' sock files, the sock files used by aegn-server
+	// aegon-server, will go in here. Modules' sock files, the sock files used by aegon-server
 	// to send gRPC requests, will also go here.
 	//
 	// The permissions on this directory are important. Modules sometimes run as different
-	// users than aegn-server (usually through a `sudo` in their entrypoint script).
-	// Communication over sock files means that both the aegn-server and module users need
+	// users than aegon-server (usually through a `sudo` in their entrypoint script).
+	// Communication over sock files means that both the aegon-server and module users need
 	// to have read and write access to both sides' files. Use file mode 777 (unrestricted)
 	// for this directory and 776 (mostly unrestricted) for the parent socket file created
 	// below (automatically by listening).
-	dir, err := rutils.PlatformMkdirTemp("", "aegn-module-*")
+	dir, err := rutils.PlatformMkdirTemp("", "aegon-module-*")
 	if err != nil {
 		return errors.WithMessage(err, "could not create module socket directory")
 	}
@@ -401,7 +401,7 @@ func (svc *webService) startProtocolModuleParentServer(ctx context.Context, tcpM
 	// accessed via `grpc.GetModuleName`.
 	unaryInterceptors = append(unaryInterceptors, svc.modPeerConnTracker.ModInfoUnaryServerInterceptor)
 
-	// Attach the Aegon client info to the handler context. Can be accessed via
+	// Attach the Aegon robots client info to the handler context. Can be accessed via
 	// client.GetAegonClientInfo. Helpful for seeing the language, SDK version, and API
 	// version of the module.
 	unaryInterceptors = append(unaryInterceptors, client.AegonClientInfoUnaryServerInterceptor)
@@ -702,7 +702,7 @@ func (svc *webService) RequestCounter() *RequestCounter {
 	return &svc.requestCounter
 }
 
-// ProxyCallerStats returns the counts of calls carrying aegn-proxy-caller metadata that
+// ProxyCallerStats returns the counts of calls carrying aegon-proxy-caller metadata that
 // user_permissions allowed or rejected.
 func (svc *webService) ProxyCallerStats() *ProxyCallerStats {
 	return svc.proxyCallerStats
@@ -912,10 +912,10 @@ func (svc *webService) initHTTPServer(listenerTCPAddr *net.TCPAddr, options webo
 // Initialize multiplexer between http handlers.
 func (svc *webService) initMux(options weboptions.Options) *goji.Mux {
 	mux := goji.NewMux()
-	// Note: used by aegn-agent for health checks
+	// Note: used by aegon-agent for health checks
 	mux.HandleFunc(pat.New("/"), func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusOK)
-		if _, err := w.Write([]byte("I am a aegn-server, navigate to https://app.aegn.com to manage me.")); err != nil {
+		if _, err := w.Write([]byte("I am a aegon-server, navigate to https://app.aegonrobots.com to manage me.")); err != nil {
 			svc.logger.Warnf("unable to write healthy response: %v", err)
 		}
 	})
@@ -948,7 +948,7 @@ func (svc *webService) initMux(options weboptions.Options) *goji.Mux {
 	// serve restart status
 	mux.HandleFunc(pat.New("/restart_status"), svc.handleRestartStatus)
 
-	prefix := "/aegn"
+	prefix := "/aegon"
 	addPrefix := func(h http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			p := prefix + r.URL.Path
@@ -967,7 +967,7 @@ func (svc *webService) initMux(options weboptions.Options) *goji.Mux {
 		})
 	}
 
-	// for urls with /api, add /aegn to the path so that it matches with the paths defined in protobuf.
+	// for urls with /api, add /aegon to the path so that it matches with the paths defined in protobuf.
 	corsHandler := cors.AllowAll()
 	mux.Handle(pat.New("/api/*"), corsHandler.Handler(addPrefix(svc.rpcServer.GatewayHandler())))
 	mux.Handle(pat.New("/*"), corsHandler.Handler(svc.rpcServer.GRPCHandler()))
@@ -977,7 +977,7 @@ func (svc *webService) initMux(options weboptions.Options) *goji.Mux {
 
 // foreignServiceHandler is a bidi-streaming RPC service handler to support custom APIs.
 // It is invoked instead of returning the "unimplemented" gRPC error whenever a request is received for
-// an unregistered service or method. These method could be registered on a remote aegn-server or a module server
+// an unregistered service or method. These method could be registered on a remote aegon-server or a module server
 // so this handler will attempt to route the request to the correct next node in the chain.
 func (svc *webService) foreignServiceHandler(srv interface{}, stream googlegrpc.ServerStream) error {
 	// method will be in the form of PackageName.ServiceName/MethodName
@@ -1010,7 +1010,7 @@ func (svc *webService) foreignServiceHandler(srv interface{}, stream googlegrpc.
 	// foreignServiceHandler is invoked as a stream handler, so unary interceptors never run here.
 	// To have the spans of custom API calls attributed with resource names, tag it here directly.
 	if span := trace.FromContext(stream.Context()); span.IsRecording() {
-		span.SetAttributes(attribute.String("aegn.resource.name", fqName.Name))
+		span.SetAttributes(attribute.String("aegon.resource.name", fqName.Name))
 	}
 
 	if call := grpc.DirectProxyCallFromContext(stream.Context()); call != nil {
@@ -1188,13 +1188,13 @@ func (svc *webService) Stats() any {
 // RestartStatusResponse is the JSON response of the `restart_status` HTTP
 // endpoint.
 type RestartStatusResponse struct {
-	// RestartAllowed represents whether this instance of the aegnserver can be
+	// RestartAllowed represents whether this instance of the aegonserver can be
 	// safely restarted.
 	RestartAllowed bool `json:"restart_allowed"`
-	// DoesNotHandleNeedsRestart represents whether this instance of the aegnserver does
+	// DoesNotHandleNeedsRestart represents whether this instance of the aegonserver does
 	// not check for the need to restart against app itself and, thus, needs agent to do so.
-	// Newer versions of aegnserver (>= v0.9x.0) will report true for this value, while
-	// older versions won't report it at all, and agent should let aegnserver handle
+	// Newer versions of aegonserver (>= v0.9x.0) will report true for this value, while
+	// older versions won't report it at all, and agent should let aegonserver handle
 	// NeedsRestart logic.
 	DoesNotHandleNeedsRestart bool `json:"does_not_handle_needs_restart,omitempty"`
 	// ModuleServerTCPAddr is the TCP address of the module server.
@@ -1205,7 +1205,7 @@ type RestartStatusResponse struct {
 // Handles the `/restart_status` endpoint.
 func (svc *webService) handleRestartStatus(w http.ResponseWriter, r *http.Request) {
 	// Only serve callers on this machine: the endpoint exposes internal details meant
-	// for the local aegn-agent only, and the server may listen on non-loopback interfaces.
+	// for the local aegon-agent only, and the server may listen on non-loopback interfaces.
 	if !remoteAddrIsLocal(r.RemoteAddr) {
 		http.Error(w, "forbidden", http.StatusForbidden)
 		return

@@ -77,7 +77,7 @@ func TestMultipleModules(t *testing.T) {
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, retDoTwo, test.ShouldEqual, "sum=4")
 
-		// Test that spans from both modules are sent to aegn-server and eventually
+		// Test that spans from both modules are sent to aegon-server and eventually
 		// exported to its traces file on disk.
 		gtestutils.WaitForAssertionWithSleep(t, time.Millisecond*500, 20, func(t testing.TB) {
 			checkTraceContents(t, testAegonHome,
@@ -185,7 +185,7 @@ func TestWebRTCSpans(t *testing.T) {
 			"network": {"bind_address": "localhost:%d"},
 			"tracing": {"enabled": true, "disk": true}
 		}`, port)
-		cfgFile, err := os.CreateTemp(t.TempDir(), "aegn-test-config-*")
+		cfgFile, err := os.CreateTemp(t.TempDir(), "aegon-test-config-*")
 		test.That(t, err, test.ShouldBeNil)
 		_, err = cfgFile.WriteString(cfgJSON)
 		test.That(t, err, test.ShouldBeNil)
@@ -223,7 +223,7 @@ func TestWebRTCSpans(t *testing.T) {
 				spanExpectation{
 					service:      "rdk",
 					kind:         otlpv1.Span_SPAN_KIND_SERVER,
-					rpcService:   "aegn.component.motor.v1.MotorService",
+					rpcService:   "aegon.component.motor.v1.MotorService",
 					rpcMethod:    "IsMoving",
 					resourceName: "motor-1",
 				},
@@ -327,7 +327,7 @@ func modifyCfg(t *testing.T, cfgIn string, logger logging.Logger) (string, int, 
 	if err != nil {
 		return "", 0, err
 	}
-	file, err := os.CreateTemp(t.TempDir(), "aegn-test-config-*")
+	file, err := os.CreateTemp(t.TempDir(), "aegon-test-config-*")
 	if err != nil {
 		return "", 0, err
 	}
@@ -344,12 +344,12 @@ type spanExpectation struct {
 	rpcService   string
 	rpcMethod    string
 	kind         otlpv1.Span_SpanKind
-	resourceName string // aegn.resource.name attribute, if expected
+	resourceName string // aegon.resource.name attribute, if expected
 }
 
-// Check that all the specified services exist in the aegn trace file
-func checkTraceContents(t testing.TB, aegnHome string, expectations ...spanExpectation) {
-	tracesPath := filepath.Join(aegnHome, ".aegn", "trace", "local-config", "traces")
+// Check that all the specified services exist in the aegon trace file
+func checkTraceContents(t testing.TB, aegonHome string, expectations ...spanExpectation) {
+	tracesPath := filepath.Join(aegonHome, ".aegon", "trace", "local-config", "traces")
 	tracesFile, err := os.Open(tracesPath)
 	test.That(t, err, test.ShouldBeNil)
 	defer tracesFile.Close()
@@ -398,7 +398,7 @@ func checkTraceContents(t testing.TB, aegnHome string, expectations ...spanExpec
 			if exp.rpcService != attrs[string(semconv.RPCServiceKey)] {
 				return false
 			}
-			if exp.resourceName != "" && exp.resourceName != attrs["aegn.resource.name"] {
+			if exp.resourceName != "" && exp.resourceName != attrs["aegon.resource.name"] {
 				return false
 			}
 			return true

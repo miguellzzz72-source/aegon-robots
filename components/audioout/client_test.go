@@ -9,7 +9,7 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/audioout"
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils"
@@ -50,7 +50,7 @@ func TestFailingAudioOutClient(t *testing.T) {
 	cancelCtx, cancel := context.WithCancel(context.Background())
 	cancel()
 
-	_, err := aegngrpc.Dial(cancelCtx, listener.Addr().String(), logger)
+	_, err := aegongrpc.Dial(cancelCtx, listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldNotBeNil)
 	test.That(t, err, test.ShouldBeError, context.Canceled)
 }
@@ -166,7 +166,7 @@ func TestWorkingAudioOutClient(t *testing.T) {
 
 	t.Run("New client from connection", func(t *testing.T) {
 		ctx := context.Background()
-		conn, err := aegngrpc.Dial(ctx, listener.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(ctx, listener.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := audioout.NewClientFromConn(ctx, conn, "", audioout.Named(testAudioOutName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -184,7 +184,7 @@ func TestAudioOutClientPlayError(t *testing.T) {
 	defer cleanup()
 
 	ctx := context.Background()
-	conn, err := aegngrpc.Dial(ctx, listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(ctx, listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer conn.Close()
 
@@ -216,7 +216,7 @@ func TestAudioOutClientPlayStreamError(t *testing.T) {
 	defer cleanup()
 
 	ctx := context.Background()
-	conn, err := aegngrpc.Dial(ctx, listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(ctx, listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer conn.Close()
 
@@ -252,7 +252,7 @@ func TestAudioOutClientPropertiesError(t *testing.T) {
 	defer cleanup()
 
 	ctx := context.Background()
-	conn, err := aegngrpc.Dial(ctx, listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(ctx, listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer conn.Close()
 

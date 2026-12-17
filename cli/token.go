@@ -14,21 +14,21 @@ var ErrAPIKeyLogin = errors.New("cached credentials are an API key, which has no
 
 // errTokenExpired is returned by the refresh helpers when the cached token has
 // expired and holds no refresh token to renew it with.
-var errTokenExpired = errors.New("cached token has expired and cannot be refreshed; run `aegn login`")
+var errTokenExpired = errors.New("cached token has expired and cannot be refreshed; run `aegon login`")
 
 // errLoggedOut is returned by refreshAuthIfExpired after a failed token refresh
 // has cleared the cached credentials. Further retries within the same command
-// cannot recover; the user must run `aegn login` to re-authenticate.
-var errLoggedOut = errors.New("logged out — run `aegn login` to re-authenticate")
+// cannot recover; the user must run `aegon login` to re-authenticate.
+var errLoggedOut = errors.New("logged out — run `aegon login` to re-authenticate")
 
-// TokenFromCache loads the CLI's cached credentials (written by `aegn login`)
-// and returns a bearer access token for authenticating with app.aegn.com — for
+// TokenFromCache loads the CLI's cached credentials (written by `aegon login`)
+// and returns a bearer access token for authenticating with app.aegonrobots.com — for
 // example as an "authorization: Bearer <token>" gRPC/HTTP header.
 //
 // If the cached token has expired it is refreshed against the stored token
 // endpoint and the refreshed credentials are written back to the cache, so
 // callers get the same auto-refresh behavior as ordinary CLI commands without
-// needing a *cli.Command. This lets tools reuse a developer's `aegn login`
+// needing a *cli.Command. This lets tools reuse a developer's `aegon login`
 // instead of asking for a token or an API key.
 //
 // Only user logins are supported; API-key logins return ErrAPIKeyLogin — use
@@ -56,7 +56,7 @@ func (conf *Config) Token(ctx context.Context) (string, error) {
 		if errors.Is(err, ErrAPIKeyLogin) || errors.Is(err, errTokenExpired) {
 			return "", err
 		}
-		return "", errors.Wrap(err, "refreshing expired token (run `aegn login` to re-authenticate)")
+		return "", errors.Wrap(err, "refreshing expired token (run `aegon login` to re-authenticate)")
 	}
 	return newToken.AccessToken, nil
 }

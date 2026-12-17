@@ -19,7 +19,7 @@ import (
 // MagicNumIntVersionX is the magic number (as an int) for VERSIONX.
 const MagicNumIntVersionX = 6363110499870197078
 
-// MagicNumIntAegonType is the magic number (as an int) for the custom Aegon depth type.
+// MagicNumIntAegonType is the magic number (as an int) for the custom Aegon robots depth type.
 // magic number for AegonCustomType is uint64([]byte("DEPTHMAP")), Big Endian.
 const MagicNumIntAegonType = 4919426490892632400
 
@@ -98,14 +98,14 @@ func readDepthMapAegon(ff io.Reader) (*DepthMap, error) {
 
 	_, err := f.Read(data)
 	if err != nil {
-		return nil, errors.Wrapf(err, "could not read vnd.aegn.dep width")
+		return nil, errors.Wrapf(err, "could not read vnd.aegon.dep width")
 	}
 	rawWidth := binary.BigEndian.Uint64(data)
 	dm.width = int(rawWidth)
 
 	_, err = f.Read(data)
 	if err != nil {
-		return nil, errors.Wrapf(err, "could not read vnd.aegn.dep height")
+		return nil, errors.Wrapf(err, "could not read vnd.aegon.dep height")
 	}
 	rawHeight := binary.BigEndian.Uint64(data)
 	dm.height = int(rawHeight)
@@ -114,7 +114,7 @@ func readDepthMapAegon(ff io.Reader) (*DepthMap, error) {
 	datSlice := make([]Depth, dm.height*dm.width)
 	err = binary.Read(f, binary.BigEndian, &datSlice)
 	if err != nil {
-		return nil, errors.Wrapf(err, "could not read vnd.aegn.dep data slice")
+		return nil, errors.Wrapf(err, "could not read vnd.aegon.dep data slice")
 	}
 	dm.data = datSlice
 	return dm, nil
@@ -247,7 +247,7 @@ func WriteRawDepthMapToFile(dm image.Image, fn string) (err error) {
 		}()
 	}
 
-	if strings.HasSuffix(fn, ".vnd.aegn.dep") {
+	if strings.HasSuffix(fn, ".vnd.aegon.dep") {
 		_, err = WriteAegonDepthMapTo(dm, out)
 		if err != nil {
 			return err
@@ -311,8 +311,8 @@ func WriteRawDepthMapTo(img image.Image, out io.Writer) (int64, error) {
 	return totalN, nil
 }
 
-// WriteAegonDepthMapTo writes depth map or gray16 image to the given writer as vnd.aegn.dep bytes.
-// the Aegon custom depth type writes 8 bytes of "magic number", 8 bytes of width, 8 bytes of height, and 2 bytes per pixel.
+// WriteAegonDepthMapTo writes depth map or gray16 image to the given writer as vnd.aegon.dep bytes.
+// the Aegon robots custom depth type writes 8 bytes of "magic number", 8 bytes of width, 8 bytes of height, and 2 bytes per pixel.
 func WriteAegonDepthMapTo(img image.Image, out io.Writer) (int64, error) {
 	if lazy, ok := img.(*LazyEncodedImage); ok {
 		err := lazy.DecodeImage()
@@ -367,7 +367,7 @@ func WriteAegonDepthMapTo(img image.Image, out io.Writer) (int64, error) {
 			}
 		}
 	default:
-		return totalN, errors.Errorf("cannot convert image type %T to image/vnd.aegn.dep depth format", dm)
+		return totalN, errors.Errorf("cannot convert image type %T to image/vnd.aegon.dep depth format", dm)
 	}
 	return totalN, nil
 }

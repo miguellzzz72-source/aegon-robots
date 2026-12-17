@@ -15,7 +15,7 @@ import (
 )
 
 const (
-	aegnServer   = "aegn-server"
+	aegonServer   = "aegon-server"
 	linuxAmd64   = "linux/amd64"
 	linuxArm64   = "linux/arm64"
 	linuxArm32v7 = "linux/arm32v7"
@@ -30,7 +30,7 @@ type substemManifest struct {
 }
 
 func main() {
-	subsystem := flag.String("subsystem", aegnServer, "subsystem type") // default to aegn-server
+	subsystem := flag.String("subsystem", aegonServer, "subsystem type") // default to aegon-server
 	binaryPath := flag.String("binary-path", "", "path to subsystem binary")
 	uploadPath := flag.String("upload-path", "", "path where this binary will be stored in gcs")
 	outputPath := flag.String("output-path", "", "path where this manifest json file will be written")

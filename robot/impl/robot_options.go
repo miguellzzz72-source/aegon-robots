@@ -9,8 +9,8 @@ type options struct {
 	// webOptions are used to initially configure the web service.
 	webOptions []web.Option
 
-	// aegnHomeDir is used to configure the Aegon home directory.
-	aegnHomeDir string
+	// aegonHomeDir is used to configure the Aegon robots home directory.
+	aegonHomeDir string
 
 	// revealSensitiveConfigDiffs will display config diffs - which may contain secret
 	// information - in log statements
@@ -72,10 +72,10 @@ func WithRevealSensitiveConfigDiffs() Option {
 	})
 }
 
-// WithAegonHomeDir returns a Option which sets the Aegon home directory.
+// WithAegonHomeDir returns a Option which sets the Aegon robots home directory.
 func WithAegonHomeDir(homeDir string) Option {
 	return newFuncOption(func(o *options) {
-		o.aegnHomeDir = homeDir
+		o.aegonHomeDir = homeDir
 	})
 }
 

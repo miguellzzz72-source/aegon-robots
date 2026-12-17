@@ -1,6 +1,6 @@
 #pragma once
 
-#include <aegn/generator/compilation_db.hpp>
+#include <aegon/generator/compilation_db.hpp>
 
 #include <clang/Tooling/Tooling.h>
 #include <llvm/ADT/StringRef.h>
@@ -8,7 +8,7 @@
 
 #include <memory>
 
-namespace aegn::gen {
+namespace aegon::gen {
 
 class Generator {
    public:
@@ -83,4 +83,4 @@ class Generator {
     std::unique_ptr<llvm::raw_fd_ostream> srcOut_;
 };
 
-}  // namespace aegn::gen
+}  // namespace aegon::gen

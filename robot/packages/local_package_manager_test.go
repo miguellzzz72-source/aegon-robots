@@ -33,7 +33,7 @@ func TestReplaceDirErrorRealPin(t *testing.T) {
 		t.Skip("windows-only: only Windows locks a directory that is a live process's working directory")
 	}
 
-	dir := filepath.Join(t.TempDir(), "synthetic-aegn_rustdesk-server_from_reload-0_0_0")
+	dir := filepath.Join(t.TempDir(), "synthetic-aegon_rustdesk-server_from_reload-0_0_0")
 	test.That(t, os.MkdirAll(dir, 0o755), test.ShouldBeNil)
 
 	// A child that idles for a while, holding dir as its working directory (the leaked-child shape).

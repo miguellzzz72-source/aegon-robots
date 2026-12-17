@@ -90,7 +90,7 @@ func TestRawRGBAEncodingDecoding(t *testing.T) {
 
 	conf, header, err := image.DecodeConfig(reader)
 	test.That(t, err, test.ShouldBeNil)
-	test.That(t, header, test.ShouldEqual, "vnd.aegn.rgba")
+	test.That(t, header, test.ShouldEqual, "vnd.aegon.rgba")
 	test.That(t, conf.Width, test.ShouldEqual, img.Bounds().Dx())
 	test.That(t, conf.Height, test.ShouldEqual, img.Bounds().Dy())
 
@@ -98,7 +98,7 @@ func TestRawRGBAEncodingDecoding(t *testing.T) {
 	reader = bytes.NewReader(encodedImgBytes)
 	imgDecoded, header, err := image.Decode(reader)
 	test.That(t, err, test.ShouldBeNil)
-	test.That(t, header, test.ShouldEqual, "vnd.aegn.rgba")
+	test.That(t, header, test.ShouldEqual, "vnd.aegon.rgba")
 	test.That(t, imgDecoded.Bounds(), test.ShouldResemble, img.Bounds())
 	test.That(t, imgDecoded.At(3, 6), test.ShouldResemble, img.At(3, 6))
 	test.That(t, imgDecoded.At(1, 3), test.ShouldResemble, img.At(1, 3))
@@ -128,7 +128,7 @@ func TestRawDepthEncodingDecoding(t *testing.T) {
 	// decode Header
 	conf, header, err := image.DecodeConfig(reader)
 	test.That(t, err, test.ShouldBeNil)
-	test.That(t, header, test.ShouldEqual, "vnd.aegn.dep")
+	test.That(t, header, test.ShouldEqual, "vnd.aegon.dep")
 	test.That(t, conf.Width, test.ShouldEqual, img.Bounds().Dx())
 	test.That(t, conf.Height, test.ShouldEqual, img.Bounds().Dy())
 
@@ -136,7 +136,7 @@ func TestRawDepthEncodingDecoding(t *testing.T) {
 	reader = bytes.NewReader(encodedImgBytes)
 	imgDecoded, header, err := image.Decode(reader)
 	test.That(t, err, test.ShouldBeNil)
-	test.That(t, header, test.ShouldEqual, "vnd.aegn.dep")
+	test.That(t, header, test.ShouldEqual, "vnd.aegon.dep")
 	test.That(t, imgDecoded.Bounds(), test.ShouldResemble, img.Bounds())
 	test.That(t, imgDecoded.At(2, 3), test.ShouldResemble, img.At(2, 3))
 	test.That(t, imgDecoded.At(1, 0), test.ShouldResemble, img.At(1, 0))

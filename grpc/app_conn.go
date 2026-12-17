@@ -87,7 +87,7 @@ func NewAppConn(ctx context.Context, appAddress, partID string, cloudCreds rpc.D
 	)
 
 	appConn.activeBackgroundWorkers.Add(func(ctx context.Context) {
-		// Upon failing to dial app.aegn.com, run DNS and packet loss checks asynchronously
+		// Upon failing to dial app.aegonrobots.com, run DNS and packet loss checks asynchronously
 		// to reveal more network information.
 		networkcheck.TestDNS(ctx, logger, false /* non-verbose to only log failures */)
 		networkcheck.TestPacketLoss(ctx, logger, false /* non-verbose to only log failures */)
@@ -136,9 +136,9 @@ func jwtCacheWrite(partID, host, jwt string) error {
 	}
 
 	// NOTE(benjirewis): This AtomicStore can fail on Windows if someone already has the
-	// file open (this aegn-server process will not have the cache file open for reading at
+	// file open (this aegon-server process will not have the cache file open for reading at
 	// this point in the code). If that failure happens, the JWT token will not be cached
-	// until the next lifetime of aegn-server. This could leave us without a JWT token if
+	// until the next lifetime of aegon-server. This could leave us without a JWT token if
 	// app's authentication system is down at the same time. This is an edge we are willing
 	// to accept.
 	return rutils.AtomicStoreCleanup(jwtPath, strings.NewReader(jwt), "*.jwt.tmp")

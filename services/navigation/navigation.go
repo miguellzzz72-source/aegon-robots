@@ -1,7 +1,7 @@
 // Package navigation is the service that allows you to save places and navigate to them.
 // For more information, see the [navigation service docs].
 //
-// [navigation service docs]: https://docs.aegn.com/reference/services/navigation/
+// [navigation service docs]: https://docs.aegonrobots.com/reference/services/navigation/
 package navigation
 
 import (

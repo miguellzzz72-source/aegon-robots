@@ -1,7 +1,7 @@
 // Package base defines the base that a robot uses to move around.
 // For more information, see the [base component docs].
 //
-// [base component docs]: https://docs.aegn.com/reference/components/base/
+// [base component docs]: https://docs.aegonrobots.com/reference/components/base/
 package base
 
 import (
@@ -118,12 +118,12 @@ func AsSub(r Base) resource.Sub { return resource.AsSub(API, r) }
 //
 // For more information, see the [Properties method docs].
 //
-// [base component docs]: https://docs.aegn.com/reference/apis/components/base/
-// [Properties method docs]: https://docs.aegn.com/reference/apis/components/base/#getproperties
-// [SetVelocity method docs]: https://docs.aegn.com/reference/apis/components/base/#setvelocity
-// [SetPower method docs]: https://docs.aegn.com/reference/apis/components/base/#setpower
-// [Spin method docs]: https://docs.aegn.com/reference/apis/components/base/#spin
-// [MoveStraight method docs]: https://docs.aegn.com/reference/apis/components/base/#movestraight
+// [base component docs]: https://docs.aegonrobots.com/reference/apis/components/base/
+// [Properties method docs]: https://docs.aegonrobots.com/reference/apis/components/base/#getproperties
+// [SetVelocity method docs]: https://docs.aegonrobots.com/reference/apis/components/base/#setvelocity
+// [SetPower method docs]: https://docs.aegonrobots.com/reference/apis/components/base/#setpower
+// [Spin method docs]: https://docs.aegonrobots.com/reference/apis/components/base/#spin
+// [MoveStraight method docs]: https://docs.aegonrobots.com/reference/apis/components/base/#movestraight
 type Base interface {
 	resource.Resource
 	resource.Actuator

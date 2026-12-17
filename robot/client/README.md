@@ -1,5 +1,5 @@
 # Go client
-The Go client for the Aegon RDK can function as an SDK to connect to a robot.
+The Go client for the Aegon robots RDK can function as an SDK to connect to a robot.
 
 # Install
 
@@ -36,7 +36,7 @@ To connect to a robot as a client, you should instantiate a client.
 			context.Background(),
 			"<address of robot>",
 			logger,
-			// credentials can be found in the Aegon app if the robot is Aegon managed
+			// credentials can be found in the Aegon robots app if the robot is Aegon robots managed
 			// otherwise, credential keys can also be set through the config
 			client.WithDialOptions(rpc.WithCredentials(rpc.Credentials{
 				Type:    utils.CredentialsTypeRobotLocationSecret,
@@ -49,7 +49,7 @@ To connect to a robot as a client, you should instantiate a client.
 	}
 ```
 
-If the robot is managed by Aegon, you can also navigate to the robot page on app.aegn.com,
+If the robot is managed by Aegon robots, you can also navigate to the robot page on app.aegonrobots.com,
 select the CONNECT tab, and copy the boilerplate code from the section labeled Golang SDK.
 
 You can then query resources and also grab a resource by its name.

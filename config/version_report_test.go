@@ -43,7 +43,7 @@ func TestConfigRequestReportsVersions(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	defer appConn.Close()
 
-	t.Run("aegn_server_uptime is measured from process start", func(t *testing.T) {
+	t.Run("aegon_server_uptime is measured from process start", func(t *testing.T) {
 		before := time.Since(processStartedAt)
 		_, err := readFromCloud(ctx, robotPartID, &prevCloudCfg, false, logger, appConn, nil)
 		test.That(t, err, test.ShouldBeNil)
@@ -60,8 +60,8 @@ func TestConfigRequestReportsVersions(t *testing.T) {
 
 	t.Run("robot state comes from the provider", func(t *testing.T) {
 		want := []*pb.ModuleVersionInfo{
-			{ModuleId: "aegn:raspberry-pi", RunningVersion: "1.2.0", RunningFor: durationpb.New(time.Minute)},
-			{ModuleId: "aegn:realsense"},
+			{ModuleId: "aegon:raspberry-pi", RunningVersion: "1.2.0", RunningFor: durationpb.New(time.Minute)},
+			{ModuleId: "aegon:realsense"},
 		}
 		calls := 0
 		provider := func(info *pb.AgentInfo) {
@@ -85,7 +85,7 @@ func TestConfigRequestReportsVersions(t *testing.T) {
 }
 
 func TestModuleEqualsIgnoresPackageVersion(t *testing.T) {
-	a := Module{Name: "m", ExePath: "/a", Type: ModuleTypeRegistry, ModuleID: "aegn:m", PackageVersion: "1.0.0"}
+	a := Module{Name: "m", ExePath: "/a", Type: ModuleTypeRegistry, ModuleID: "aegon:m", PackageVersion: "1.0.0"}
 	b := a
 	b.PackageVersion = "2.0.0"
 	test.That(t, a.Equals(b), test.ShouldBeTrue)

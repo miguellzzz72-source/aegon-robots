@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 
 	v1 "go.aegonrobots.com/api/app/datasync/v1"
-	aegnutils "go.aegonrobots.com/utils"
+	aegonutils "go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -24,7 +24,7 @@ type uploader struct {
 	logger         logging.Logger
 
 	toUpload chan string
-	worker   *aegnutils.StoppableWorkers
+	worker   *aegonutils.StoppableWorkers
 }
 
 func newUploader(cloudConn rpc.ClientConn, ftdcDir, partID string, logger logging.Logger) *uploader {
@@ -38,7 +38,7 @@ func newUploader(cloudConn rpc.ClientConn, ftdcDir, partID string, logger loggin
 }
 
 func (uploader *uploader) start() {
-	uploader.worker = aegnutils.NewBackgroundStoppableWorkers(uploader.uploadRunner)
+	uploader.worker = aegonutils.NewBackgroundStoppableWorkers(uploader.uploadRunner)
 }
 
 func (uploader *uploader) stopAndJoin() {
@@ -113,7 +113,7 @@ func (uploader *uploader) uploadFile(ctx context.Context, filename string) error
 	if err != nil {
 		return fmt.Errorf("failure opening filename for upload: %w", err)
 	}
-	defer aegnutils.UncheckedErrorFunc(file.Close)
+	defer aegonutils.UncheckedErrorFunc(file.Close)
 
 	uploadBuf := make([]byte, 32*1024)
 	for {

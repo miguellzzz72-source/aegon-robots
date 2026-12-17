@@ -86,7 +86,7 @@ func init() {
 			otelresource.NewWithAttributes(
 				semconv.SchemaURL,
 				semconv.ServiceName("rdk"),
-				semconv.ServiceNamespace("aegn.com"),
+				semconv.ServiceNamespace("aegonrobots.com"),
 			),
 		),
 	)
@@ -583,7 +583,7 @@ func newWithResources(
 		ftdcLogger := logger.Sublogger("ftdc")
 		ftdcWorker = ftdc.NewWithUploader(ftdcDir, conn, partID, ftdcLogger)
 		if statser, err := sys.NewSelfSysUsageStatser(); err == nil {
-			ftdcWorker.Add("proc.aegn-server", statser)
+			ftdcWorker.Add("proc.aegon-server", statser)
 		}
 		if statser, err := sys.NewNetUsageStatser(); err == nil {
 			ftdcWorker.Add("net", statser)
@@ -591,8 +591,8 @@ func newWithResources(
 	}
 
 	homeDir := utils.AegonDotDir
-	if rOpts.aegnHomeDir != "" {
-		homeDir = rOpts.aegnHomeDir
+	if rOpts.aegonHomeDir != "" {
+		homeDir = rOpts.aegonHomeDir
 	}
 	// Derive the packages dir from this robot's home dir (rather than the global
 	// config.DefaultPackagesDir) so that WithAegonHomeDir fully isolates package storage in tests.
@@ -1609,7 +1609,7 @@ func (r *localRobot) getLocalFrameSystemParts(ctx context.Context) ([]*reference
 			}
 		} else {
 			// All resources should have a `Geometries` method. Naturally, they're allowed to leave
-			// it unimplemented. This log implies programmer error within the aegn-server. For
+			// it unimplemented. This log implies programmer error within the aegon-server. For
 			// example, sensors do not seem to be `Shaped`.
 			logger.Debugw("Resource missing `Geometries` method.",
 				"ResType", resType, "ResObjectType", fmt.Sprintf("%T", rawRes))
@@ -1920,7 +1920,7 @@ func (r *localRobot) reconfigure(ctx context.Context, newConfig *config.Config, 
 
 	// For local tarball modules, we create synthetic versions for package management. The `localRobot` keeps track of these because
 	// config reader would overwrite if we just stored it in config. Here, we copy the synthetic version from the `localRobot` into the
-	// appropriate `config.Module` object inside the `cfg.Modules` slice. Thus, when a local tarball module is reloaded, the aegn-server
+	// appropriate `config.Module` object inside the `cfg.Modules` slice. Thus, when a local tarball module is reloaded, the aegon-server
 	// can unpack it into a fresh directory rather than reusing the previous one.
 	//
 	// This is done before diffing so that local modules in newConfig will not cause a diff if nothing has changed.
@@ -2647,8 +2647,8 @@ var maintenanceProbeTimeout = 10 * time.Second
 //   - Probe fails to dial/call: reconfigure blocked
 //   - Response says Allowed=true: reconfigure allowed
 //   - Response says Allowed=false: reconfigure blocked
-//   - Response has no MaintenanceStatus (older aegn-server): reconfigure allowed with an
-//     error log saying upgrade aegn-server
+//   - Response has no MaintenanceStatus (older aegon-server): reconfigure allowed with an
+//     error log saying upgrade aegon-server
 //
 // A cached client is used where possible.
 func (r *localRobot) reconfigureAllowedFollowPart(ctx context.Context, ref *config.FollowPartRef) (bool, error) {
@@ -2668,7 +2668,7 @@ func (r *localRobot) reconfigureAllowedFollowPart(ctx context.Context, ref *conf
 	}
 	if mStatus.MaintenanceStatus == nil {
 		r.logger.CErrorw(ctx,
-			"follow_part reported no MaintenanceStatus; the followed aegn-server is likely "+
+			"follow_part reported no MaintenanceStatus; the followed aegon-server is likely "+
 				"an older build that does not report maintenance status and should be upgraded. "+
 				"Treating as allowed", "address", ref.Address)
 		return true, nil
@@ -2773,7 +2773,7 @@ func (r *localRobot) RestartAllowed() bool {
 	}
 
 	// The error return is insignificant here; any reconfigureAllowed errors will be logged
-	// in the main reconfigure method. We do not want to log them every time aegn-agent hits
+	// in the main reconfigure method. We do not want to log them every time aegon-agent hits
 	// the restart_allowed endpoint.
 	//
 	//nolint:errcheck

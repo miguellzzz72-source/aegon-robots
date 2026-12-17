@@ -43,7 +43,7 @@ type DataTimeRange struct {
 }
 
 // DiskSummary summarizes the provided sync path and all sub directories.
-// The rootPath can either be the aegn capture dir which data capture collectors
+// The rootPath can either be the aegon capture dir which data capture collectors
 // write to or an additional sync path that contains arbitrary files.
 // It will return a slice of DirSummary structs.
 // Directories with no filesare ignored.

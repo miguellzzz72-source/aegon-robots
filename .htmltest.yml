@@ -7,7 +7,7 @@ Concurrency: 1
 Delay: "500ms"
 Timeout: "30s"
 IgnoreURLs:
-  - "app.aegn.com"
+  - "app.aegonrobots.com"
   - "fonts.gstatic.com"
   - "contributor-covenant.org"
   - "download.datasheets.com"

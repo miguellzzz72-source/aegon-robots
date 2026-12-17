@@ -1,5 +1,5 @@
 // Package serverutils provides test helpers that start an in-process
-// aegn-server. It is split out from the parent robottestutils package because
+// aegon-server. It is split out from the parent robottestutils package because
 // it imports go.aegonrobots.com/rdk/web/server, which itself depends on robot/impl and
 // robot/web; importing it from robottestutils directly would create an import
 // cycle for those packages' tests.
@@ -24,7 +24,7 @@ import (
 	"go.aegonrobots.com/rdk/web/server"
 )
 
-// TryStartServerAndConnect attempts to start an in-process aegn-server and
+// TryStartServerAndConnect attempts to start an in-process aegon-server and
 // connect a robot client to it, racing the connection against the server
 // exiting early (e.g. from a bind-address conflict) so failures are detected
 // promptly rather than hanging until a package-wide test timeout fires.
@@ -96,7 +96,7 @@ func tryStartServerAndConnectInner(
 	serverWg.Add(1)
 	go func() {
 		defer serverWg.Done()
-		args := append([]string{"aegn-server", "-config", tempConfigFileName}, extraAegonServerFlags...)
+		args := append([]string{"aegon-server", "-config", tempConfigFileName}, extraAegonServerFlags...)
 		serverErrC <- server.RunServer(serverCtx, args, logger)
 	}()
 
@@ -131,9 +131,9 @@ func tryStartServerAndConnectInner(
 			}
 			return outcome.rc, stop
 		}
-		logger.Infow("failed to connect to in-process aegn-server; retrying on a new port", "err", outcome.err)
+		logger.Infow("failed to connect to in-process aegon-server; retrying on a new port", "err", outcome.err)
 	case rsErr := <-serverErrC:
-		logger.Infow("in-process aegn-server exited before becoming reachable; retrying on a new port", "err", rsErr)
+		logger.Infow("in-process aegon-server exited before becoming reachable; retrying on a new port", "err", rsErr)
 		// Unblock and wait for the in-flight connection attempt so it doesn't linger.
 		connectCancel()
 		<-connectC

@@ -32,7 +32,7 @@ func TestContextWithMetadata(t *testing.T) {
 	test.That(t, md[k], test.ShouldResemble, v)
 
 	// if metadata value gets overwritten with non-metadata value, next call to
-	// ContextWithMetadata will add aegn-metadata again, but will not be able to access old
+	// ContextWithMetadata will add aegon-metadata again, but will not be able to access old
 	// metadata
 	someString := "iamastring"
 	ctx = context.WithValue(ctx, MetadataContextKey, someString)

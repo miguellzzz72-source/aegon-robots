@@ -350,7 +350,7 @@ func (o *orderedJSON5) UnmarshalJSON(raw []byte) error {
 
 // resolvePipelineIDByName looks up a data pipeline by name within the given org and returns its ID.
 // Pipeline names are unique within an org, so the first match is the only match.
-func (c *aegnClient) resolvePipelineIDByName(ctx context.Context, orgID, name string) (string, error) {
+func (c *aegonClient) resolvePipelineIDByName(ctx context.Context, orgID, name string) (string, error) {
 	resp, err := c.datapipelinesClient.ListDataPipelines(ctx, &datapipelinespb.ListDataPipelinesRequest{
 		OrganizationId: orgID,
 	})

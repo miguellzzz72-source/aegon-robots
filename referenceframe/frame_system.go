@@ -1332,7 +1332,7 @@ func ProtobufToFrameSystemPart(fsc *pb.FrameSystemConfig) (*FrameSystemPart, err
 	// json.Unmarshal (called inside UnmarshalModelJSON) handles both forms when
 	// targeting a []byte struct field: a JSON string is base64-decoded; a JSON
 	// array is decoded element-by-element as uint8 values. No custom unmarshaler
-	// is needed and old/new aegn-server versions interoperate in both directions.
+	// is needed and old/new aegon-server versions interoperate in both directions.
 	modelBytes, err := json.Marshal(fsc.Kinematics.AsMap())
 	if err != nil {
 		return nil, err

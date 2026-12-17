@@ -9,7 +9,7 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/button"
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/testutils"
@@ -66,14 +66,14 @@ func TestClient(t *testing.T) {
 	t.Run("Failing client", func(t *testing.T) {
 		cancelCtx, cancel := context.WithCancel(context.Background())
 		cancel()
-		_, err := aegngrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
+		_, err := aegongrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err, test.ShouldBeError, context.Canceled)
 	})
 
 	// working
 	t.Run("button client 1", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		button1Client, err := button.NewClientFromConn(context.Background(), conn, "", button.Named(testButtonName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -110,7 +110,7 @@ func TestClient(t *testing.T) {
 	})
 
 	t.Run("button client 2", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client2, err := resourceAPI.RPCClient(context.Background(), conn, "", button.Named(failButtonName), logger)
 		test.That(t, err, test.ShouldBeNil)

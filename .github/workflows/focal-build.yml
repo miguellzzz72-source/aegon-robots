@@ -1,6 +1,6 @@
 name: Focal Static Build
 
-# Builds, boots, and (per release_type) publishes a aegn-server-focal channel
+# Builds, boots, and (per release_type) publishes a aegon-server-focal channel
 # on the rdk-focal image. Called by pullrequest-trusted.yml for labeled PRs
 # (release_type: pr -> focal-pr-<number>); schedule and default dispatch validate only.
 # No concurrency block: github.ref is the base ref for every PR here, so a
@@ -33,7 +33,7 @@ permissions:
 
 env:
   # Empty unless both the user and key are set; Go treats an empty GOPROXY as unset and uses its default proxy.
-  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@aegn.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
+  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@aegon.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
 
 jobs:
   focal-static:
@@ -96,15 +96,15 @@ jobs:
       with:
         release-type: ${{ inputs.release_type }}
 
-    - name: Build aegn-server-${{ steps.meta.outputs.channel }}
+    - name: Build aegon-server-${{ steps.meta.outputs.channel }}
       run: |
-        make BUILD_CHANNEL=${{ steps.meta.outputs.channel }} UNAME_M=${{ matrix.uname_m }} VERSION_SUFFIX=+focal GO_BUILD_TAGS_EXTRA=aegn_rdk_cgo_have_cxx20_rt static-release
+        make BUILD_CHANNEL=${{ steps.meta.outputs.channel }} UNAME_M=${{ matrix.uname_m }} VERSION_SUFFIX=+focal GO_BUILD_TAGS_EXTRA=aegon_rdk_cgo_have_cxx20_rt static-release
 
     - name: Boot smoke test
       shell: bash
       run: |
         set -euo pipefail
-        bin=$(find etc/packaging/static/deploy -type f -name "aegn-server-*" | head -1)
+        bin=$(find etc/packaging/static/deploy -type f -name "aegon-server-*" | head -1)
         port=$((30000 + RANDOM))
         echo "{\"network\":{\"bind_address\":\"localhost:${port}\"}}" > /tmp/smoke.json
         "$bin" -config /tmp/smoke.json &

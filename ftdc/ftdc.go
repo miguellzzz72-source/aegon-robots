@@ -147,7 +147,7 @@ func NewWithUploader(ftdcDirectory string, cloudConn rpc.ClientConn, partID stri
 		ret.uploader = newUploader(cloudConn, ftdcDirectory, partID, logger.Sublogger("uploader"))
 
 		// It's imperative this operation is performed `Start` is called. Once `Start` is called, a
-		// new file can be written out with data from the current running `aegn-server`.
+		// new file can be written out with data from the current running `aegon-server`.
 		files, err := getFTDCFilesDescendingTimeOrder(ftdcDirectory, logger)
 		if len(files) > 0 && err == nil {
 			// Be conservative and only upload a file if there was no directory walking error. To
@@ -160,8 +160,8 @@ func NewWithUploader(ftdcDirectory string, cloudConn rpc.ClientConn, partID stri
 
 // DefaultDirectory returns a directory to write FTDC data files in. Each unique "part" running on a
 // single computer will get its own directory.
-func DefaultDirectory(aegnHome, partID string) string {
-	return filepath.Join(aegnHome, "diagnostics.data", partID)
+func DefaultDirectory(aegonHome, partID string) string {
+	return filepath.Join(aegonHome, "diagnostics.data", partID)
 }
 
 func newFTDC(logger logging.Logger) *FTDC {
@@ -487,7 +487,7 @@ func (ftdc *FTDC) getWriter() (io.Writer, error) {
 	if ftdc.currOutputFile != nil {
 		utils.UncheckedError(ftdc.currOutputFile.Close())
 		if ftdc.uploader != nil {
-			// Dan: For now we only upload "completed" during the runtime of a aegn-server. There's
+			// Dan: For now we only upload "completed" during the runtime of a aegon-server. There's
 			// no harm in uploading leftover files from a prior run, but the current bang for the
 			// buck was deemed not worth it.
 			ftdc.uploader.addFileToUpload(ftdc.currOutputFile.Name())
@@ -498,7 +498,7 @@ func (ftdc *FTDC) getWriter() (io.Writer, error) {
 	// It's unclear in what circumstance we'd expect creating a new file to fail. Try 5 times for no
 	// good reason before giving up entirely and shutting down FTDC.
 	for numTries := 0; numTries < 5; numTries++ {
-		// The aegn process is expected to be run as root. The FTDC directory must be readable by
+		// The aegon process is expected to be run as root. The FTDC directory must be readable by
 		// "other" users.
 		//
 		//nolint:gosec
@@ -509,13 +509,13 @@ func (ftdc *FTDC) getWriter() (io.Writer, error) {
 
 		now := time.Now().UTC()
 		// lint wants 0o600 file permissions. We don't expect the unix user someone is ssh'ed in as
-		// to be on the same unix user as is running the aegn-server process. Thus the file needs to
+		// to be on the same unix user as is running the aegon-server process. Thus the file needs to
 		// be accessible by anyone.
 		//
 		//nolint:gosec
 		ftdc.currOutputFile, err = os.OpenFile(path.Join(ftdc.ftdcDir,
-			// Filename example: aegn-server-2024-10-04T18-42-02.ftdc
-			fmt.Sprintf("aegn-server-%d-%02d-%02dT%02d-%02d-%02dZ.ftdc",
+			// Filename example: aegon-server-2024-10-04T18-42-02.ftdc
+			fmt.Sprintf("aegon-server-%d-%02d-%02dT%02d-%02d-%02dZ.ftdc",
 				now.Year(), now.Month(), now.Day(), now.Hour(), now.Minute(), now.Second())),
 			// Create a new file in read+write mode. `O_EXCL` is used to guarantee a new file is
 			// created. If the filename already exists, that flag changes the `os.OpenFile` behavior
@@ -640,8 +640,8 @@ func (ftdc *FTDC) checkAndDeleteOldFiles() error {
 // deletion testing. Filename generation uses padding such that we can rely on there before 2/4
 // digits for every numeric value.
 //
-// Example filename: `countingBytesTest1228324349/aegn-server-2024-11-18T20-37-01Z.ftdc`.
-var filenameTimeRe = regexp.MustCompile(`aegn-server-(\d{4})-(\d{2})-(\d{2})T(\d{2})-(\d{2})-(\d{2})Z.ftdc`)
+// Example filename: `countingBytesTest1228324349/aegon-server-2024-11-18T20-37-01Z.ftdc`.
+var filenameTimeRe = regexp.MustCompile(`aegon-server-(\d{4})-(\d{2})-(\d{2})T(\d{2})-(\d{2})-(\d{2})Z.ftdc`)
 
 func parseTimeFromFilename(path string) (time.Time, error) {
 	allMatches := filenameTimeRe.FindAllStringSubmatch(path, -1)

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Authenticode-signs a Windows executable with Aegon's EV code signing key in Google Cloud KMS.
+# Authenticode-signs a Windows executable with Aegon robots' EV code signing key in Google Cloud KMS.
 #
 # Usage: sign-windows-binary.sh <display name> <file>
 #

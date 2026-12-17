@@ -27,10 +27,10 @@ func init() {
 
 const (
 	// GetAegonHomeCommand is the DoCommand key clients send to ask for the machine's
-	// AEGN_HOME directory, which only the machine itself can resolve (see AegonHomePrefix).
-	GetAegonHomeCommand = "get_aegn_home"
-	// AegonHomeKey is the DoCommand response key holding the machine's AEGN_HOME directory.
-	AegonHomeKey = "aegn_home"
+	// AEGON_HOME directory, which only the machine itself can resolve (see AegonHomePrefix).
+	GetAegonHomeCommand = "get_aegon_home"
+	// AegonHomeKey is the DoCommand response key holding the machine's AEGON_HOME directory.
+	AegonHomeKey = "aegon_home"
 )
 
 // A Service handles shells for a local robot.

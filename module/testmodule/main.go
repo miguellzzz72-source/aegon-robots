@@ -40,7 +40,7 @@ func main() {
 }
 
 func mainWithArgs(ctx context.Context, args []string, logger logging.Logger) error {
-	if os.Getenv("AEGN_TESTMODULE_PANIC") != "" {
+	if os.Getenv("AEGON_TESTMODULE_PANIC") != "" {
 		panic("there is no flavor town")
 	}
 	logger.Debug("debug mode enabled")
@@ -114,7 +114,7 @@ func mainWithArgs(ctx context.Context, args []string, logger logging.Logger) err
 	}
 
 	// Wait indefinitely on a socket during the "start" phase
-	if addr := os.Getenv("AEGN_TESTMODULE_BLOCK_START"); addr != "" {
+	if addr := os.Getenv("AEGON_TESTMODULE_BLOCK_START"); addr != "" {
 		//nolint: noctx
 		conn, err := net.Dial("tcp", addr)
 		if err != nil {
@@ -138,7 +138,7 @@ func mainWithArgs(ctx context.Context, args []string, logger logging.Logger) err
 	<-ctx.Done()
 
 	// If this is set, sleep to catch module slow shutdown logs.
-	sleepTime := os.Getenv("AEGN_TESTMODULE_SLOW_CLOSE")
+	sleepTime := os.Getenv("AEGON_TESTMODULE_SLOW_CLOSE")
 
 	if sleepTime != "" {
 		sleepDuration, err := time.ParseDuration(sleepTime)
@@ -149,7 +149,7 @@ func mainWithArgs(ctx context.Context, args []string, logger logging.Logger) err
 	}
 
 	// Wait indefinitely on a socket during the "close" phase
-	if addr := os.Getenv("AEGN_TESTMODULE_BLOCK_CLOSE"); addr != "" {
+	if addr := os.Getenv("AEGON_TESTMODULE_BLOCK_CLOSE"); addr != "" {
 		//nolint: noctx
 		conn, err := net.Dial("tcp", addr)
 		if err != nil {
@@ -173,17 +173,17 @@ var attemptedConstruction bool
 func newHelper(
 	ctx context.Context, deps resource.Dependencies, conf resource.Config, logger logging.Logger,
 ) (resource.Resource, error) {
-	if os.Getenv("AEGN_TESTMODULE_CRASH_ON_BUILD") != "" {
+	if os.Getenv("AEGON_TESTMODULE_CRASH_ON_BUILD") != "" {
 		os.Exit(1)
 	}
-	// AEGN_TESTMODULE_FAIL_ON_FIRST will always fail the first attempt at construction
-	if os.Getenv("AEGN_TESTMODULE_FAIL_ON_FIRST") != "" {
+	// AEGON_TESTMODULE_FAIL_ON_FIRST will always fail the first attempt at construction
+	if os.Getenv("AEGON_TESTMODULE_FAIL_ON_FIRST") != "" {
 		if !attemptedConstruction {
 			attemptedConstruction = true
-			logger.Warn("AEGN_TESTMODULE_FAIL_ON_FIRST causing intentional failure")
+			logger.Warn("AEGON_TESTMODULE_FAIL_ON_FIRST causing intentional failure")
 			return nil, errors.New("gotta fail fast")
 		}
-		logger.Info("AEGN_TESTMODULE_FAIL_ON_FIRST not failing this time")
+		logger.Info("AEGON_TESTMODULE_FAIL_ON_FIRST not failing this time")
 	}
 	var dependsOnSensor sensor.Sensor
 	var err error
@@ -243,7 +243,7 @@ func (h *helper) DoCommand(ctx context.Context, req map[string]interface{}) (map
 		// unreachable return statement needed for compilation
 		return nil, errors.New("unreachable error")
 	case "write_data_file":
-		// For testing that the module's data directory has been created and that the AEGN_MODULE_DATA env var exists
+		// For testing that the module's data directory has been created and that the AEGON_MODULE_DATA env var exists
 		filename, ok := req["filename"].(string)
 		if !ok {
 			return nil, errors.New("missing 'filename' string")
@@ -252,7 +252,7 @@ func (h *helper) DoCommand(ctx context.Context, req map[string]interface{}) (map
 		if !ok {
 			return nil, errors.New("missing 'contents' string")
 		}
-		dataFilePath := filepath.Join(os.Getenv("AEGN_MODULE_DATA"), filename)
+		dataFilePath := filepath.Join(os.Getenv("AEGON_MODULE_DATA"), filename)
 		err := os.WriteFile(dataFilePath, []byte(contents), 0o600)
 		if err != nil {
 			return map[string]interface{}{}, err
@@ -294,11 +294,11 @@ func (h *helper) DoCommand(ctx context.Context, req map[string]interface{}) (map
 	case "get_trace_id":
 		traceID := trace.FromContext(ctx).SpanContext().TraceID().String()
 		return map[string]any{"trace_id": traceID}, nil
-	case "get_aegn_client_info":
+	case "get_aegon_client_info":
 		if clientInfo, ok := client.GetAegonClientInfo(ctx); ok {
-			return map[string]any{"aegn_client_info": clientInfo}, nil
+			return map[string]any{"aegon_client_info": clientInfo}, nil
 		}
-		return nil, fmt.Errorf("no aegn client info in ctx")
+		return nil, fmt.Errorf("no aegon client info in ctx")
 	default:
 		return nil, fmt.Errorf("unknown command string %s", cmd)
 	}

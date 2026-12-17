@@ -69,10 +69,10 @@ jobs:
           message: |
             ### Built Static Binaries for pr-${{ github.event.pull_request.number }}
 
-            - arm64: https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/aegn-server-pr-${{ github.event.pull_request.number }}-aarch64
-            - x86_64: https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/aegn-server-pr-${{ github.event.pull_request.number }}-x86_64
-            - windows x86_64: https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/aegn-server-pr-${{ github.event.pull_request.number }}-windows-x86_64
-            - macOS arm64: https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/aegn-server-pr-${{ github.event.pull_request.number }}-darwin-aarch64
+            - arm64: https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/aegon-server-pr-${{ github.event.pull_request.number }}-aarch64
+            - x86_64: https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/aegon-server-pr-${{ github.event.pull_request.number }}-x86_64
+            - windows x86_64: https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/aegon-server-pr-${{ github.event.pull_request.number }}-windows-x86_64
+            - macOS arm64: https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/aegon-server-pr-${{ github.event.pull_request.number }}-darwin-aarch64
 
   # This lets people add a "focal-build" tag to publish a focal-pr-<number> channel
   focal:

@@ -20,8 +20,8 @@ jobs:
     name: Static Deploy
     runs-on: ubuntu-latest
     env:
-      BINARIES: gs://packages.aegn.com/apps/aegn-server/testing/static/${{ inputs.date }}/${{ github.sha }}/${{ github.run_id }}
-      MANIFESTS: gs://packages.aegn.com/apps/aegn-subsystems/testing/aegn-server/${{ inputs.date }}/${{ github.sha }}/${{ github.run_id }}
+      BINARIES: gs://packages.aegonrobots.com/apps/aegon-server/testing/static/${{ inputs.date }}/${{ github.sha }}/${{ github.run_id }}
+      MANIFESTS: gs://packages.aegonrobots.com/apps/aegon-subsystems/testing/aegon-server/${{ inputs.date }}/${{ github.sha }}/${{ github.run_id }}
 
     steps:
     - name: Check out code
@@ -71,7 +71,7 @@ jobs:
         # at the release path. Only these two channels stage one.
         case "$RELEASE_TYPE" in
           stable | latest)
-            gsutil mv "$BINARIES/aegn-server-$RELEASE_TYPE-*" "gs://packages.aegn.com/apps/aegn-server/"
+            gsutil mv "$BINARIES/aegon-server-$RELEASE_TYPE-*" "gs://packages.aegonrobots.com/apps/aegon-server/"
             ;;
         esac
 
@@ -84,7 +84,7 @@ jobs:
     - name: Publish Subsystem Metadata
       id: publish_manifests
       run: |
-        gsutil mv "$MANIFESTS/*" "gs://packages.aegn.com/apps/aegn-subsystems/"
+        gsutil mv "$MANIFESTS/*" "gs://packages.aegonrobots.com/apps/aegon-subsystems/"
 
     # Gated on the publish step's outcome, so every run that publishes re-reads
     # what it published and the last writer in a race inspects what it left.
@@ -110,10 +110,10 @@ jobs:
           channel="latest"
         fi
         echo "### Built Static Binaries for ${channel}" >> $GITHUB_STEP_SUMMARY
-        echo "- arm64: https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/aegn-server-${channel}-aarch64" >> $GITHUB_STEP_SUMMARY
-        echo "- x86_64: https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/aegn-server-${channel}-x86_64" >> $GITHUB_STEP_SUMMARY
-        echo "- windows x86_64: https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/aegn-server-${channel}-windows-x86_64" >> $GITHUB_STEP_SUMMARY
-        echo "- macOS arm64: https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/aegn-server-${channel}-darwin-aarch64" >> $GITHUB_STEP_SUMMARY
+        echo "- arm64: https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/aegon-server-${channel}-aarch64" >> $GITHUB_STEP_SUMMARY
+        echo "- x86_64: https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/aegon-server-${channel}-x86_64" >> $GITHUB_STEP_SUMMARY
+        echo "- windows x86_64: https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/aegon-server-${channel}-windows-x86_64" >> $GITHUB_STEP_SUMMARY
+        echo "- macOS arm64: https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/aegon-server-${channel}-darwin-aarch64" >> $GITHUB_STEP_SUMMARY
         echo "" >> $GITHUB_STEP_SUMMARY
 
 
@@ -147,7 +147,7 @@ jobs:
                   "type": "section",
                   "text": {
                     "type": "mrkdwn",
-                    "text": "Dev RDK release *published* :white_check_mark:\n\n• Dev version: `${{ steps.dev-version.outputs.version }}`\n\n*Versioned Binaries (${{ steps.dev-version.outputs.version }}):*\n• <https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/prerelease/aegn-server-${{ steps.dev-version.outputs.version }}-aarch64|Linux ARM64>\n• <https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/prerelease/aegn-server-${{ steps.dev-version.outputs.version }}-x86_64|Linux x86_64>\n• <https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/prerelease/aegn-server-${{ steps.dev-version.outputs.version }}-windows-x86_64|Windows x86_64>\n• <https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/prerelease/aegn-server-${{ steps.dev-version.outputs.version }}-darwin-aarch64|MacOS arm64>\nYou can use this dev release by setting your agent config aegn-server version to one of the URLs above.\n\n*Build Info:*\n• <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|Workflow run>\n• Commit: <${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}|${{ github.sha }}>"
+                    "text": "Dev RDK release *published* :white_check_mark:\n\n• Dev version: `${{ steps.dev-version.outputs.version }}`\n\n*Versioned Binaries (${{ steps.dev-version.outputs.version }}):*\n• <https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/prerelease/aegon-server-${{ steps.dev-version.outputs.version }}-aarch64|Linux ARM64>\n• <https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/prerelease/aegon-server-${{ steps.dev-version.outputs.version }}-x86_64|Linux x86_64>\n• <https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/prerelease/aegon-server-${{ steps.dev-version.outputs.version }}-windows-x86_64|Windows x86_64>\n• <https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/prerelease/aegon-server-${{ steps.dev-version.outputs.version }}-darwin-aarch64|MacOS arm64>\nYou can use this dev release by setting your agent config aegon-server version to one of the URLs above.\n\n*Build Info:*\n• <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|Workflow run>\n• Commit: <${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}|${{ github.sha }}>"
                   }
                 }
               ]

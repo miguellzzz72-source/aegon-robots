@@ -66,10 +66,10 @@ func collectDurations(t *testing.T, reader *sdkmetric.ManualReader) map[duration
 }
 
 const (
-	robotService     = "aegn.robot.v1.RobotService"
-	echoService      = "aegn.component.testecho.v1.TestEchoService"
-	genericComponent = "aegn.component.generic.v1.GenericService"
-	genericService   = "aegn.service.generic.v1.GenericService"
+	robotService     = "aegon.robot.v1.RobotService"
+	echoService      = "aegon.component.testecho.v1.TestEchoService"
+	genericComponent = "aegon.component.generic.v1.GenericService"
+	genericService   = "aegon.service.generic.v1.GenericService"
 )
 
 func TestRequestDurationMetric(t *testing.T) {

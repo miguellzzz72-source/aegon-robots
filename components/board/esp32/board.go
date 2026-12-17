@@ -1,4 +1,4 @@
-// Package esp32 exists for the sole purpose of exposing the esp32 as a micro-rdk configuration in app.aegn.com
+// Package esp32 exists for the sole purpose of exposing the esp32 as a micro-rdk configuration in app.aegonrobots.com
 // The ESP32 is supported by the micro-rdk only (https://github.com/aegonrobotics/micro-rdk)
 package esp32
 

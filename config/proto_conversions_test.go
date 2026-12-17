@@ -788,12 +788,12 @@ func TestAuthConfigToProto(t *testing.T) {
 					Permissions: []Permission{
 						{
 							Resources:      []string{"_machine"},
-							AllowedMethods: []string{"/aegn.robot.v1.RobotService/ResourceNames"},
+							AllowedMethods: []string{"/aegon.robot.v1.RobotService/ResourceNames"},
 						},
 						{
 							Resources: []string{"cam1", "cam2"},
 							AllowedMethods: []string{
-								"/aegn.component.camera.v1.CameraService/GetImages",
+								"/aegon.component.camera.v1.CameraService/GetImages",
 								"/proto.stream.v1.StreamService/AddStream",
 							},
 						},
@@ -804,7 +804,7 @@ func TestAuthConfigToProto(t *testing.T) {
 					Permissions: []Permission{
 						{
 							Resources:      []string{"sensor1"},
-							AllowedMethods: []string{"/aegn.component.sensor.v1.SensorService/GetReadings"},
+							AllowedMethods: []string{"/aegon.component.sensor.v1.SensorService/GetReadings"},
 						},
 					},
 				},
@@ -813,7 +813,7 @@ func TestAuthConfigToProto(t *testing.T) {
 					Permissions: []Permission{
 						{
 							Resources:      []string{"_machine"},
-							AllowedMethods: []string{"/aegn.robot.v1.RobotService/GetMachineStatus"},
+							AllowedMethods: []string{"/aegon.robot.v1.RobotService/GetMachineStatus"},
 						},
 					},
 				},
@@ -843,7 +843,7 @@ func TestAuthConfigToProto(t *testing.T) {
 					Permissions: []Permission{
 						{
 							Resources:      []string{"_machine"},
-							AllowedMethods: []string{"/aegn.robot.v1.RobotService/ResourceNames"},
+							AllowedMethods: []string{"/aegon.robot.v1.RobotService/ResourceNames"},
 						},
 					},
 				},
@@ -871,7 +871,7 @@ func TestAuthConfigToProto(t *testing.T) {
 					Permissions: []Permission{
 						{
 							Resources:      []string{"cam1"},
-							AllowedMethods: []string{"/aegn.component.camera.v1.CameraService/GetImages"},
+							AllowedMethods: []string{"/aegon.component.camera.v1.CameraService/GetImages"},
 						},
 					},
 				},
@@ -1195,7 +1195,7 @@ func TestMaintenanceConfigToProtoFollowPart(t *testing.T) {
 	logger := logging.NewTestLogger(t)
 	testMaintenanceConfig := MaintenanceConfig{
 		FollowPart: &FollowPartRef{
-			Address: "main.example.aegn.cloud",
+			Address: "main.example.aegonrobots.cloud",
 			Auth: RemoteAuth{
 				Entity: "entity-123",
 				Credentials: &rpc.Credentials{
@@ -1208,7 +1208,7 @@ func TestMaintenanceConfigToProtoFollowPart(t *testing.T) {
 
 	proto, err := MaintenanceConfigToProto(&testMaintenanceConfig)
 	test.That(t, err, test.ShouldBeNil)
-	test.That(t, proto.GetFollowPart().GetAddress(), test.ShouldEqual, "main.example.aegn.cloud")
+	test.That(t, proto.GetFollowPart().GetAddress(), test.ShouldEqual, "main.example.aegonrobots.cloud")
 	test.That(t, proto.GetFollowPart().GetAuth().GetEntity(), test.ShouldEqual, "entity-123")
 
 	out, err := MaintenanceConfigFromProto(proto, logger)

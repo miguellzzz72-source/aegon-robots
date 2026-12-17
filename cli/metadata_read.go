@@ -18,22 +18,22 @@ type metadataReadArgs struct {
 	PartID     string
 }
 
-// MetadataReadAction is the action for the CLI command "aegn metadata read".
+// MetadataReadAction is the action for the CLI command "aegon metadata read".
 func MetadataReadAction(ctx context.Context, cmd *cli.Command, args metadataReadArgs) error {
 	if args.OrgID == "" && args.LocationID == "" && args.MachineID == "" && args.PartID == "" {
 		return errors.Errorf("You must specify at least one of --%s, --%s, --%s, --%s",
 			generalFlagOrgID, generalFlagLocationID, generalFlagMachineID, generalFlagPartID)
 	}
 
-	aegnClient, err := newAegonClient(ctx, cmd)
+	aegonClient, err := newAegonClient(ctx, cmd)
 	if err != nil {
-		printf(cmd.Root().ErrWriter, "error initializing the Aegon client: "+err.Error())
+		printf(cmd.Root().ErrWriter, "error initializing the Aegon robots client: "+err.Error())
 		return err
 	}
 
 	// Organization
 	if args.OrgID != "" {
-		err = displayOrganizationMetadata(ctx, cmd, aegnClient.client, args.OrgID)
+		err = displayOrganizationMetadata(ctx, cmd, aegonClient.client, args.OrgID)
 		if err != nil {
 			return err
 		}
@@ -41,7 +41,7 @@ func MetadataReadAction(ctx context.Context, cmd *cli.Command, args metadataRead
 
 	// Location
 	if args.LocationID != "" {
-		err = displayLocationMetadata(ctx, cmd, aegnClient.client, args.LocationID)
+		err = displayLocationMetadata(ctx, cmd, aegonClient.client, args.LocationID)
 		if err != nil {
 			return err
 		}
@@ -49,7 +49,7 @@ func MetadataReadAction(ctx context.Context, cmd *cli.Command, args metadataRead
 
 	// Machine
 	if args.MachineID != "" {
-		err = displayMachineMetadata(ctx, cmd, aegnClient.client, args.MachineID)
+		err = displayMachineMetadata(ctx, cmd, aegonClient.client, args.MachineID)
 		if err != nil {
 			return err
 		}
@@ -57,7 +57,7 @@ func MetadataReadAction(ctx context.Context, cmd *cli.Command, args metadataRead
 
 	// Machine Part
 	if args.PartID != "" {
-		err = displayMachinePartMetadata(ctx, cmd, aegnClient.client, args.PartID)
+		err = displayMachinePartMetadata(ctx, cmd, aegonClient.client, args.PartID)
 		if err != nil {
 			return err
 		}
@@ -66,8 +66,8 @@ func MetadataReadAction(ctx context.Context, cmd *cli.Command, args metadataRead
 	return nil
 }
 
-func displayOrganizationMetadata(ctx context.Context, cmd *cli.Command, aegnClient apppb.AppServiceClient, organizationID string) error {
-	resp, err := aegnClient.GetOrganizationMetadata(ctx, &apppb.GetOrganizationMetadataRequest{
+func displayOrganizationMetadata(ctx context.Context, cmd *cli.Command, aegonClient apppb.AppServiceClient, organizationID string) error {
+	resp, err := aegonClient.GetOrganizationMetadata(ctx, &apppb.GetOrganizationMetadataRequest{
 		OrganizationId: organizationID,
 	})
 	if err != nil {
@@ -77,8 +77,8 @@ func displayOrganizationMetadata(ctx context.Context, cmd *cli.Command, aegnClie
 	return displayMetadata(cmd, "organization", organizationID, resp.GetData())
 }
 
-func displayLocationMetadata(ctx context.Context, cmd *cli.Command, aegnClient apppb.AppServiceClient, locationID string) error {
-	resp, err := aegnClient.GetLocationMetadata(ctx, &apppb.GetLocationMetadataRequest{
+func displayLocationMetadata(ctx context.Context, cmd *cli.Command, aegonClient apppb.AppServiceClient, locationID string) error {
+	resp, err := aegonClient.GetLocationMetadata(ctx, &apppb.GetLocationMetadataRequest{
 		LocationId: locationID,
 	})
 	if err != nil {
@@ -88,8 +88,8 @@ func displayLocationMetadata(ctx context.Context, cmd *cli.Command, aegnClient a
 	return displayMetadata(cmd, "location", locationID, resp.GetData())
 }
 
-func displayMachineMetadata(ctx context.Context, cmd *cli.Command, aegnClient apppb.AppServiceClient, machineID string) error {
-	resp, err := aegnClient.GetRobotMetadata(ctx, &apppb.GetRobotMetadataRequest{
+func displayMachineMetadata(ctx context.Context, cmd *cli.Command, aegonClient apppb.AppServiceClient, machineID string) error {
+	resp, err := aegonClient.GetRobotMetadata(ctx, &apppb.GetRobotMetadataRequest{
 		Id: machineID,
 	})
 	if err != nil {
@@ -99,8 +99,8 @@ func displayMachineMetadata(ctx context.Context, cmd *cli.Command, aegnClient ap
 	return displayMetadata(cmd, "machine", machineID, resp.GetData())
 }
 
-func displayMachinePartMetadata(ctx context.Context, cmd *cli.Command, aegnClient apppb.AppServiceClient, partID string) error {
-	resp, err := aegnClient.GetRobotPartMetadata(ctx, &apppb.GetRobotPartMetadataRequest{
+func displayMachinePartMetadata(ctx context.Context, cmd *cli.Command, aegonClient apppb.AppServiceClient, partID string) error {
+	resp, err := aegonClient.GetRobotPartMetadata(ctx, &apppb.GetRobotPartMetadataRequest{
 		Id: partID,
 	})
 	if err != nil {

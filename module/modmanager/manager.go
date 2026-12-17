@@ -37,8 +37,8 @@ var (
 	errMessageExitStatus143     = "exit status 143"
 	logLevelArgumentTemplate    = "--log-level=%s"
 	errModularResourcesDisabled = errors.New("modular resources disabled in untrusted environment")
-	// name of the folder under the aegnHomeDir that holds all the folders for the module data
-	// ex: /home/walle/.aegn/module-data/<cloud-robot-id>/<module-name>
+	// name of the folder under the aegonHomeDir that holds all the folders for the module data
+	// ex: /home/walle/.aegon/module-data/<cloud-robot-id>/<module-name>
 	parentModuleDataFolderName = "module-data"
 )
 
@@ -56,7 +56,7 @@ func NewManager(
 		parentAddrs:             parentAddrs,
 		rMap:                    resourceModuleMap{},
 		untrustedEnv:            options.UntrustedEnv,
-		aegnHomeDir:             options.AegonHomeDir,
+		aegonHomeDir:             options.AegonHomeDir,
 		moduleDataParentDir:     getModuleDataParentDirectory(options),
 		handleOrphanedResources: options.HandleOrphanedResources,
 		restartCtx:              restartCtx,
@@ -135,14 +135,14 @@ type Manager struct {
 	parentAddrs  config.ParentSockAddrs
 	rMap         resourceModuleMap
 	untrustedEnv bool
-	// aegnHomeDir is the absolute path to the aegn home directory. Ex: /home/walle/.aegn
-	// `aegnHomeDir` may only be the empty string in testing
-	aegnHomeDir string
+	// aegonHomeDir is the absolute path to the aegon home directory. Ex: /home/walle/.aegon
+	// `aegonHomeDir` may only be the empty string in testing
+	aegonHomeDir string
 	// packagesDir is the PackagesPath from a config.Config. It's used for resolving paths for local tarball modules.
 	packagesDir string
 	// moduleDataParentDir is the absolute path to the current robots module data directory.
-	// Ex: /home/walle/.aegn/module-data/<cloud-robot-id>
-	// it is empty if the modmanageroptions.Options.aegnHomeDir was empty
+	// Ex: /home/walle/.aegon/module-data/<cloud-robot-id>
+	// it is empty if the modmanageroptions.Options.aegonHomeDir was empty
 	moduleDataParentDir     string
 	handleOrphanedResources func(ctx context.Context, rNames []resource.Name)
 	restartCtx              context.Context
@@ -206,10 +206,10 @@ func (mgr *Manager) Handles() map[string]modlib.HandlerMap {
 // An allowed list of specific namespaces that are allowed to run in an untrusted environment.
 // We want to allow running all of our official modules even in an untrusted environment.
 var allowedModulesNamespaces = map[string]bool{
-	"aegn": true,
+	"aegon": true,
 }
 
-// Checks if the modules added in an untrusted environment are Aegon modules
+// Checks if the modules added in an untrusted environment are Aegon robots modules
 // and returns `true` and a list of their configs if any exist in the passed-in slice.
 func checkIfAllowed(confs ...config.Module) (
 	allowed bool /*false*/, newConfs []config.Module,
@@ -355,7 +355,7 @@ func (mgr *Manager) startModuleProcess(mod *module, oue pexec.UnexpectedExitHand
 		mgr.restartCtx,
 		mgr.parentAddr(mod),
 		oue,
-		mgr.aegnHomeDir,
+		mgr.aegonHomeDir,
 		mgr.packagesDir,
 	)
 }
@@ -923,7 +923,7 @@ func (mgr *Manager) CleanModuleDataDirectory(confs []config.Module) error {
 		if _, expected := expectedDirs[dir]; !expected {
 			// This is already checked in module.add(), however there is no harm in double-checking before recursively deleting directories
 			if !strings.HasPrefix(filepath.Clean(dir), filepath.Clean(mgr.moduleDataParentDir)) {
-				return errors.Errorf("attempted to delete a module data dir %q which is not in the aegn module data directory %q",
+				return errors.Errorf("attempted to delete a module data dir %q which is not in the aegon module data directory %q",
 					dir, mgr.moduleDataParentDir)
 			}
 			mgr.logger.Infow("Removing module data directory", "dir", dir)
@@ -1158,7 +1158,7 @@ func (mgr *Manager) FirstRun(ctx context.Context, conf config.Module) error {
 			return err
 		}
 	}
-	env := getFullEnvironment(conf, pkgsDir, dataDir, mgr.aegnHomeDir)
+	env := getFullEnvironment(conf, pkgsDir, dataDir, mgr.aegonHomeDir)
 
 	return conf.FirstRun(ctx, pkgsDir, dataDir, env, mgr.logger)
 }
@@ -1167,25 +1167,25 @@ func getFullEnvironment(
 	cfg config.Module,
 	packagesDir string,
 	dataDir string,
-	aegnHomeDir string,
+	aegonHomeDir string,
 ) map[string]string {
 	environment := map[string]string{
-		rutils.HomeEnvVar:  aegnHomeDir,
-		"AEGN_MODULE_DATA": dataDir,
-		"AEGN_MODULE_NAME": cfg.Name,
+		rutils.HomeEnvVar:  aegonHomeDir,
+		"AEGON_MODULE_DATA": dataDir,
+		"AEGON_MODULE_NAME": cfg.Name,
 	}
 
 	if cfg.Type == config.ModuleTypeRegistry {
-		environment["AEGN_MODULE_ID"] = cfg.ModuleID
+		environment["AEGON_MODULE_ID"] = cfg.ModuleID
 	}
 
-	// For local modules, we set AEGN_MODULE_ROOT to the parent directory of the unpacked module.
-	// AEGN_MODULE_ROOT is filled out by app.aegn.com in cloud robots.
+	// For local modules, we set AEGON_MODULE_ROOT to the parent directory of the unpacked module.
+	// AEGON_MODULE_ROOT is filled out by app.aegonrobots.com in cloud robots.
 	if cfg.Type == config.ModuleTypeLocal {
 		moduleRoot, err := cfg.ExeDir(packages.LocalPackagesDir(packagesDir))
 		// err should never not be nil since we are working with local modules
 		if err == nil {
-			environment["AEGN_MODULE_ROOT"] = moduleRoot
+			environment["AEGON_MODULE_ROOT"] = moduleRoot
 		}
 	}
 

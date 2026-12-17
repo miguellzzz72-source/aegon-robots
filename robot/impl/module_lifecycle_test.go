@@ -39,11 +39,11 @@ func setupModuleTest(t *testing.T, ctx context.Context, failOnFirst bool, logger
 	helperModel := resource.NewModel("rdk", "test", "helper")
 	helper2Model := resource.NewModel("rdk", "test", "helper2")
 
-	// AEGN_TESTMODULE_FAIL_ON_FIRST will make it so that resource 'h' will always fail on the first
+	// AEGON_TESTMODULE_FAIL_ON_FIRST will make it so that resource 'h' will always fail on the first
 	// construction and succeed on the second.
 	env := make(map[string]string)
 	if failOnFirst {
-		env["AEGN_TESTMODULE_FAIL_ON_FIRST"] = "1"
+		env["AEGON_TESTMODULE_FAIL_ON_FIRST"] = "1"
 	}
 
 	// Config has two working modules and one failing module.
@@ -640,7 +640,7 @@ func TestFailedModuleTrackingIntegration(t *testing.T) {
 
 	// TEST: user adds module with valid exec path but exits immediately by injecting a panic
 	panicEnv := map[string]string{
-		"AEGN_TESTMODULE_PANIC": "1",
+		"AEGON_TESTMODULE_PANIC": "1",
 	}
 	execFailPath := rtestutils.BuildTempModule(t, "module/testmodule")
 	mod4 := config.Module{
@@ -681,7 +681,7 @@ func TestFailedModuleTrackingIntegration(t *testing.T) {
 		`May be in failing module: [mod mod2 mod3 mod4]; There may be no module in config that provides this model`).Len(),
 		test.ShouldBeGreaterThanOrEqualTo, 1)
 
-	// TEST: user fixes broken module's panic by removing AEGN_TESTMODULE_PANIC.
+	// TEST: user fixes broken module's panic by removing AEGON_TESTMODULE_PANIC.
 	cfg.Modules[1].Environment = nil
 	cfg.Modules[3].Environment = nil
 	r.Reconfigure(ctx, &cfg)
@@ -745,7 +745,7 @@ func TestImplicitDependencyUpdatesAfterModuleStartupCrash(t *testing.T) {
 			{
 				Name:        "mod",
 				ExePath:     testPath,
-				Environment: map[string]string{"AEGN_TESTMODULE_PANIC": "1"},
+				Environment: map[string]string{"AEGON_TESTMODULE_PANIC": "1"},
 			},
 		},
 		Components: []resource.Config{
@@ -818,7 +818,7 @@ func TestImplicitDependencyUpdatesAfterModuleStartupCrashAndConfigMod(t *testing
 			{
 				Name:        "mod",
 				ExePath:     testPath,
-				Environment: map[string]string{"AEGN_TESTMODULE_PANIC": "1"},
+				Environment: map[string]string{"AEGON_TESTMODULE_PANIC": "1"},
 			},
 		},
 		Components: []resource.Config{
@@ -1093,7 +1093,7 @@ func TestModuleStatus(t *testing.T) {
 	}
 
 	// A module that fails the first run script should stay in the pending state.
-	t.Setenv("AEGN_TEST_FAIL_RUN_FIRST", "1")
+	t.Setenv("AEGON_TEST_FAIL_RUN_FIRST", "1")
 	r := setupLocalRobot(t, ctx, cfg, logger)
 
 	// type alias so the test can wrap the enum values and print the names of states when there is a mismatch
@@ -1104,7 +1104,7 @@ func TestModuleStatus(t *testing.T) {
 	test.That(t, modStatus.ConsecutiveFailures, test.ShouldEqual, 0)
 
 	// Allowing the first run script to succeed should let the module reach the ready state.
-	t.Setenv("AEGN_TEST_FAIL_RUN_FIRST", "")
+	t.Setenv("AEGON_TEST_FAIL_RUN_FIRST", "")
 	reconfigureStart := time.Now()
 	r.Reconfigure(ctx, cfg)
 	reconfigureEnd := time.Now()
@@ -1127,7 +1127,7 @@ func TestModuleStatus(t *testing.T) {
 		{
 			Name:        "blocked",
 			ExePath:     testPath,
-			Environment: map[string]string{"AEGN_TESTMODULE_BLOCK_START": ln.Addr().String()},
+			Environment: map[string]string{"AEGON_TESTMODULE_BLOCK_START": ln.Addr().String()},
 		},
 	}
 
@@ -1168,7 +1168,7 @@ func TestModuleStatus(t *testing.T) {
 	// add fakemodule, a module that will never finish starting. This time, set the startup
 	// timeout to be very short so that we can observe fakemodule failing. The already running
 	// testMod is not part of this diff, so it is unaffected by the short timeout.
-	t.Setenv("AEGN_MODULE_STARTUP_TIMEOUT", slowTime)
+	t.Setenv("AEGON_MODULE_STARTUP_TIMEOUT", slowTime)
 	cfg.Modules = append(cfg.Modules, config.Module{
 		Name:    "fake",
 		ExePath: rutils.ResolveFile("module/testmodule/fakemodule.sh"),
@@ -1212,7 +1212,7 @@ func TestModuleStatus(t *testing.T) {
 	cfg.Modules = []config.Module{{
 		Name:        "mod",
 		ExePath:     testPath,
-		Environment: map[string]string{"AEGN_TESTMODULE_PANIC": "1"},
+		Environment: map[string]string{"AEGON_TESTMODULE_PANIC": "1"},
 	}}
 	r.Reconfigure(ctx, cfg)
 
@@ -1230,11 +1230,11 @@ func TestModuleStatus(t *testing.T) {
 
 	// clear the bad env so the module can start successfully. Restore the default startup
 	// timeout so this cold start is not raced by the short fakemodule timeout.
-	t.Setenv("AEGN_MODULE_STARTUP_TIMEOUT", "")
+	t.Setenv("AEGON_MODULE_STARTUP_TIMEOUT", "")
 	cfg.Modules = []config.Module{{
 		Name:        "mod",
 		ExePath:     testPath,
-		Environment: map[string]string{"AEGN_TESTMODULE_BLOCK_CLOSE": ln.Addr().String()},
+		Environment: map[string]string{"AEGON_TESTMODULE_BLOCK_CLOSE": ln.Addr().String()},
 	}}
 	r.Reconfigure(ctx, cfg)
 
@@ -1245,7 +1245,7 @@ func TestModuleStatus(t *testing.T) {
 	test.That(t, s.Error, test.ShouldBeNil)
 
 	// bring fakemodule back under the short timeout so it remains tracked while never starting
-	t.Setenv("AEGN_MODULE_STARTUP_TIMEOUT", slowTime)
+	t.Setenv("AEGON_MODULE_STARTUP_TIMEOUT", slowTime)
 	cfg.Modules = append(cfg.Modules, config.Module{
 		Name:    "fake",
 		ExePath: rutils.ResolveFile("module/testmodule/fakemodule.sh"),
@@ -1289,7 +1289,7 @@ func TestModuleStatus(t *testing.T) {
 		}
 	}
 	// reset the module startup timeout so it doesn't interfere with other tests
-	t.Setenv("AEGN_MODULE_STARTUP_TIMEOUT", "")
+	t.Setenv("AEGON_MODULE_STARTUP_TIMEOUT", "")
 }
 
 func TestModuleCrashOnBuildRestartRateLimited(t *testing.T) {
@@ -1300,7 +1300,7 @@ func TestModuleCrashOnBuildRestartRateLimited(t *testing.T) {
 		Modules: []config.Module{{
 			Name:        "mod",
 			ExePath:     rtestutils.BuildTempModule(t, "module/testmodule"),
-			Environment: map[string]string{"AEGN_TESTMODULE_CRASH_ON_BUILD": "1"},
+			Environment: map[string]string{"AEGON_TESTMODULE_CRASH_ON_BUILD": "1"},
 		}},
 		Components: []resource.Config{{
 			Name:  "h",

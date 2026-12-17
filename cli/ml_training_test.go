@@ -14,7 +14,7 @@ import (
 )
 
 func TestManagedTrainingRejectsRegistryFramework(t *testing.T) {
-	_, err := (&aegnClient{}).mlSubmitTrainingJob(
+	_, err := (&aegonClient{}).mlSubmitTrainingJob(
 		"dataset", "org", "model", "version", string(ModelTypeObjectDetection), string(ModelFrameworkRegistry), []string{"cat"},
 	)
 	test.That(t, err, test.ShouldNotBeNil)

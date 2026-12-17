@@ -69,10 +69,10 @@ func AsSub(r Switch) resource.Sub { return resource.AsSub(API, r) }
 //
 // For more information, see the [GetNumberOfPositions method docs].
 //
-// [Switch component docs]: https://docs.aegn.com/reference/apis/components/switch/
-// [SetPosition method docs]: https://docs.aegn.com/reference/apis/components/switch/#setposition
-// [GetPosition method docs]: https://docs.aegn.com/reference/apis/components/switch/#getposition
-// [GetNumberOfPositions method docs]: https://docs.aegn.com/reference/apis/components/switch/#getnumberofpositions
+// [Switch component docs]: https://docs.aegonrobots.com/reference/apis/components/switch/
+// [SetPosition method docs]: https://docs.aegonrobots.com/reference/apis/components/switch/#setposition
+// [GetPosition method docs]: https://docs.aegonrobots.com/reference/apis/components/switch/#getposition
+// [GetNumberOfPositions method docs]: https://docs.aegonrobots.com/reference/apis/components/switch/#getnumberofpositions
 type Switch interface {
 	resource.Resource
 

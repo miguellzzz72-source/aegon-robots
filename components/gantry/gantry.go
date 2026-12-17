@@ -1,7 +1,7 @@
 // Package gantry defines a robotic gantry with one or multiple axes.
 // For more information, see the [gantry component docs].
 //
-// [gantry component docs]: https://docs.aegn.com/reference/components/gantry/
+// [gantry component docs]: https://docs.aegonrobots.com/reference/components/gantry/
 package gantry
 
 import (
@@ -99,11 +99,11 @@ func AsSub(r Gantry) resource.Sub { return resource.AsSub(API, r) }
 //
 // For more information, see the [Home method docs].
 //
-// [gantry component docs]: https://docs.aegn.com/reference/apis/components/gantry/
-// [Position method docs]: https://docs.aegn.com/reference/apis/components/gantry/#getposition
-// [MoveToPosition method docs]: https://docs.aegn.com/reference/apis/components/gantry/#movetoposition
-// [Lengths method docs]: https://docs.aegn.com/reference/apis/components/gantry/#getlengths
-// [Home method docs]: https://docs.aegn.com/reference/apis/components/gantry/#home
+// [gantry component docs]: https://docs.aegonrobots.com/reference/apis/components/gantry/
+// [Position method docs]: https://docs.aegonrobots.com/reference/apis/components/gantry/#getposition
+// [MoveToPosition method docs]: https://docs.aegonrobots.com/reference/apis/components/gantry/#movetoposition
+// [Lengths method docs]: https://docs.aegonrobots.com/reference/apis/components/gantry/#getlengths
+// [Home method docs]: https://docs.aegonrobots.com/reference/apis/components/gantry/#home
 type Gantry interface {
 	resource.Resource
 	resource.Shaped

@@ -12,7 +12,7 @@ import (
 
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/data"
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -69,7 +69,7 @@ func TestDetections3DClientServerRoundTrip(t *testing.T) {
 	go rpcServer.Serve(listener)
 	defer rpcServer.Stop()
 
-	conn, err := aegngrpc.Dial(context.Background(), listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer conn.Close()
 	client, err := vision.NewClientFromConn(context.Background(), conn, "", visName1, logger)

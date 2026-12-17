@@ -1,4 +1,4 @@
-// Package packages contains utilities and manager to sync Aegon packages defined in the RDK config from the Aegon app to the local robot.
+// Package packages contains utilities and manager to sync Aegon robots packages defined in the RDK config from the Aegon robots app to the local robot.
 package packages
 
 import (

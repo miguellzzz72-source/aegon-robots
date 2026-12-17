@@ -178,7 +178,7 @@ func findDetectionTensorNames(outMap Tensors, nameMap *sync.Map) (string, string
 
 // guessDetectionTensors is a hack-y function meant to find the correct detection tensors if the tensors
 // were not given the expected names, or have no metadata. This function should succeed
-// for models built with the aegn platform.
+// for models built with the aegon platform.
 func guessDetectionTensorNames(outMap Tensors) (string, string, string, error) {
 	foundTensor := map[string]bool{}
 	mappedNames := map[string]string{}

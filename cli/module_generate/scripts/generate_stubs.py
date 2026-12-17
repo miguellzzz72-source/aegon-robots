@@ -13,13 +13,13 @@ from typing import List, Set, Union
 
 
 def sdk_requirement(extra: str = "") -> str:
-    """Pip requirement for aegn-sdk.
+    """Pip requirement for aegon-sdk.
 
-    AEGN_PYTHON_SDK_VERSION pins the install to the same version written into
+    AEGON_PYTHON_SDK_VERSION pins the install to the same version written into
     requirements.txt. Unset, the laptop CLI keeps installing the unpinned SDK.
     """
-    version = os.environ.get("AEGN_PYTHON_SDK_VERSION", "").strip()
-    name = "aegn-sdk" if extra == "" else f"aegn-sdk[{extra}]"
+    version = os.environ.get("AEGON_PYTHON_SDK_VERSION", "").strip()
+    name = "aegon-sdk" if extra == "" else f"aegon-sdk[{extra}]"
     if version:
         return f"{name}=={version}"
     return name
@@ -201,7 +201,7 @@ def resource_import_line(
     resource_type: str, resource_subtype: str, resource_name: str
 ) -> str:
     """Named import of the base class. A star import leaves ``Generic`` unbound once removed."""
-    return f"from aegn.{resource_type}s.{resource_subtype} import {resource_name}"
+    return f"from aegon.{resource_type}s.{resource_subtype} import {resource_name}"
 
 
 def with_resource_import(
@@ -242,7 +242,7 @@ def render_resource_file(
     validate_body = "        return [], []"
     class_warning = ""
     if slots:
-        # The inline editor shows this above the class. aegn module generate does not.
+        # The inline editor shows this above the class. aegon module generate does not.
         class_warning = (
             "# IMPORTANT: Do not change the class name or the MODEL triplet below.\n"
             "# The platform uses these auto-generated values to identify your module.\n"
@@ -267,15 +267,15 @@ def render_resource_file(
         methods_text = wrap_do_command_region(methods_text)
     resource_file = """from typing import ClassVar, Mapping, Sequence, Tuple
 from typing_extensions import Self
-from aegn.proto.app.robot import ComponentConfig
-from aegn.proto.common import ResourceName
-from aegn.resource.base import ResourceBase
-from aegn.resource.easy_resource import EasyResource
-from aegn.resource.types import Model, ModelFamily
+from aegon.proto.app.robot import ComponentConfig
+from aegon.proto.common import ResourceName
+from aegon.resource.base import ResourceBase
+from aegon.resource.easy_resource import EasyResource
+from aegon.resource.types import Model, ModelFamily
 {0}
 {10}
 {14}class {3}({4}, EasyResource):
-    # To enable debug-level logging, either run aegn-server with the --debug option,
+    # To enable debug-level logging, either run aegon-server with the --debug option,
     # or configure your resource/machine to display debug logs.
     MODEL: ClassVar[Model] = Model(ModelFamily("{5}", "{6}"), "{7}")
 
@@ -453,7 +453,7 @@ def same_file_stub(source: str, resource_name: str, module_name: str) -> tuple:
         "abc",
         "component_base",
         "service_base",
-        "aegn.resource.types",
+        "aegon.resource.types",
     ]
     module_types = module_level_type_names(tree, resource_name)
     referenced: Set[str] = set()
@@ -538,7 +538,7 @@ def load_sdk_module(resource_type: str, resource_subtype: str):
     """Import the SDK module that defines this resource's class."""
     last_error = None
     for name in sdk_module_candidates(resource_subtype):
-        module_name = f"aegn.{resource_type}s.{name}.{name}"
+        module_name = f"aegon.{resource_type}s.{name}.{name}"
         try:
             return import_module(module_name)
         except ModuleNotFoundError as exc:
@@ -595,7 +595,7 @@ def main(
         )
     imports = imports_without(imports, scaffold_names)
 
-    type_module = import_module(f"aegn.{resource_type}s.{resource_type}_base")
+    type_module = import_module(f"aegon.{resource_type}s.{resource_type}_base")
     with open(type_module.__file__, "r") as f:
         tree = ast.parse(f.read())
         for stmt in tree.body:
@@ -609,12 +609,12 @@ def main(
                         abstract_methods.append(indented_code)
                         if cstmt.name == "do_command":
                             imports.append("from typing import Optional")
-                            imports.append("from aegn.utils import ValueTypes")
+                            imports.append("from aegon.utils import ValueTypes")
                         elif cstmt.name == "get_geometries":
                             imports.append(
                                 "from typing import Any, Dict, List, Optional"
                             )
-                            imports.append("from aegn.proto.common import Geometry")
+                            imports.append("from aegon.proto.common import Geometry")
 
     model_name_pascal = "".join(
         [word.capitalize() for word in slugify(model_name).split("-")]
@@ -727,10 +727,10 @@ def run_bundle(version: str) -> None:
 
     stdin is a list of {resource_type, resource_subtype, namespace, module_name, model_name}.
     """
-    os.environ["AEGN_PYTHON_SDK_VERSION"] = version
+    os.environ["AEGON_PYTHON_SDK_VERSION"] = version
     items = json.load(sys.stdin)
     # Install into a temp dir. The active interpreter may be a conda env whose
-    # site-packages is not writable, and an older aegn already installed there
+    # site-packages is not writable, and an older aegon already installed there
     # must not shadow the pinned SDK.
     target = tempfile.mkdtemp(prefix="inline-python-deps-")
     atexit.register(shutil.rmtree, target, True)
@@ -828,24 +828,24 @@ class Vision:
         raise NotImplementedError()
 """
     _, _, audio_methods = same_file_stub(
-        source, "AudioIn", "aegn.components.audio_in.audio_in"
+        source, "AudioIn", "aegon.components.audio_in.audio_in"
     )
     audio = "\n".join(audio_methods)
     if "AudioIn.AudioStream" not in audio or re_bare("AudioStream", audio):
         raise SystemExit("AudioStream should be qualified as AudioIn.AudioStream")
 
     board_imports, _, board_methods = same_file_stub(
-        source, "Board", "aegn.components.board.board"
+        source, "Board", "aegon.components.board.board"
     )
-    if "from aegn.components.board.board import TickStream" not in board_imports:
+    if "from aegon.components.board.board import TickStream" not in board_imports:
         raise SystemExit(f"board imports: {board_imports}")
     if "TickStream" not in "\n".join(board_methods):
         raise SystemExit("board method dropped TickStream")
 
     input_imports, _, input_methods = same_file_stub(
-        source, "Controller", "aegn.components.input.input"
+        source, "Controller", "aegon.components.input.input"
     )
-    input_import = "from aegn.components.input.input import Control, ControlFunction, Event, EventType"
+    input_import = "from aegon.components.input.input import Control, ControlFunction, Event, EventType"
     if input_import not in input_imports:
         raise SystemExit(f"input imports: {input_imports}")
     input_text = "\n".join(input_methods)
@@ -878,9 +878,9 @@ class Vision:
     namespace["Model"]()
 
     vision_imports, _, _ = same_file_stub(
-        source, "Vision", "aegn.services.vision.vision"
+        source, "Vision", "aegon.services.vision.vision"
     )
-    vision_import = "from aegn.services.vision.vision import CaptureAllResult"
+    vision_import = "from aegon.services.vision.vision import CaptureAllResult"
     if vision_import not in vision_imports:
         raise SystemExit(f"vision imports: {vision_imports}")
 

@@ -1,6 +1,6 @@
-#include <aegn/generator/compilation_db.hpp>
+#include <aegon/generator/compilation_db.hpp>
 
-namespace aegn::gen {
+namespace aegon::gen {
 
 GeneratorCompDB::GeneratorCompDB(
     const clang::tooling::CompilationDatabase& orig,
@@ -61,4 +61,4 @@ std::vector<clang::tooling::CompileCommand> GeneratorCompDB::getCompileCommands(
     return {*it};
 }
 
-}  // namespace aegn::gen
+}  // namespace aegon::gen

@@ -962,7 +962,7 @@ func removeStreamsOnPCDisconnect(server *Server, pc *webrtc.PeerConnection, peer
 				errs = multierr.Combine(errs, ps.streamState.Decrement())
 			}
 			// We don't want to log this if the streamState was closed (as it only happens if
-			// aegn-server is terminating)
+			// aegon-server is terminating)
 			if errs != nil && !errors.Is(errs, state.ErrClosed) {
 				server.logger.Errorw("error(s) stopping the streamState", "errs", errs)
 			}

@@ -88,7 +88,7 @@ func TestDatasetDownload_DispatchesToSequenceFlow(t *testing.T) {
 	client, shutdown := startMockDatasetServer(t, fake)
 	defer shutdown()
 
-	c := &aegnClient{datasetClient: client}
+	c := &aegonClient{datasetClient: client}
 	dsType, err := c.lookupDatasetType(context.Background(), "ds-1")
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, dsType, test.ShouldEqual, datasetpb.DatasetType_DATASET_TYPE_SEQUENCE_DATA)
@@ -109,7 +109,7 @@ func TestDownloadSequenceDataset_PollsUntilCompleted(t *testing.T) {
 	client, shutdown := startMockDatasetServer(t, fake)
 	defer shutdown()
 
-	c := &aegnClient{datasetClient: client, c: noopCLICtx(t)}
+	c := &aegonClient{datasetClient: client, c: noopCLICtx(t)}
 	// Use a tiny pollInterval so the test runs fast.
 	_, err := c.pollUntilTerminal(context.Background(), "job-1", 10*time.Millisecond, time.Second)
 	test.That(t, err, test.ShouldBeNil)
@@ -128,7 +128,7 @@ func TestDownloadSequenceDataset_SurfacesFailedStatus(t *testing.T) {
 	client, shutdown := startMockDatasetServer(t, fake)
 	defer shutdown()
 
-	c := &aegnClient{datasetClient: client, c: noopCLICtx(t)}
+	c := &aegonClient{datasetClient: client, c: noopCLICtx(t)}
 	_, err := c.pollUntilTerminal(context.Background(), "job-1", 10*time.Millisecond, time.Second)
 	test.That(t, err, test.ShouldNotBeNil)
 	test.That(t, err.Error(), test.ShouldContainSubstring, "query timed out")
@@ -143,7 +143,7 @@ func TestDownloadSequenceDataset_TimesOutAfterMaxWait(t *testing.T) {
 	client, shutdown := startMockDatasetServer(t, fake)
 	defer shutdown()
 
-	c := &aegnClient{datasetClient: client, c: noopCLICtx(t)}
+	c := &aegonClient{datasetClient: client, c: noopCLICtx(t)}
 	_, err := c.pollUntilTerminal(context.Background(), "job-1", 10*time.Millisecond, 50*time.Millisecond)
 	test.That(t, err, test.ShouldNotBeNil)
 	test.That(t, err.Error(), test.ShouldContainSubstring, "timed out")
@@ -169,7 +169,7 @@ func TestDownloadSequenceDataset_WritesZipToDisk(t *testing.T) {
 	defer shutdown()
 
 	dst := t.TempDir()
-	c := &aegnClient{datasetClient: client, c: noopCLICtx(t)}
+	c := &aegonClient{datasetClient: client, c: noopCLICtx(t)}
 	err := c.downloadSequenceDataset(context.Background(), "ds-1", dst, 10*time.Millisecond, time.Second, false, 0, 0)
 	test.That(t, err, test.ShouldBeNil)
 
@@ -194,7 +194,7 @@ func TestDownloadSequenceDataset_SurfacesHTTPError(t *testing.T) {
 	client, shutdown := startMockDatasetServer(t, fake)
 	defer shutdown()
 
-	c := &aegnClient{datasetClient: client, c: noopCLICtx(t)}
+	c := &aegonClient{datasetClient: client, c: noopCLICtx(t)}
 	err := c.downloadSequenceDataset(context.Background(), "ds-1", t.TempDir(), 10*time.Millisecond, time.Second, false, 0, 0)
 	test.That(t, err, test.ShouldNotBeNil)
 	test.That(t, err.Error(), test.ShouldContainSubstring, "403")
@@ -224,7 +224,7 @@ func TestDatasetDownloadAction_EndToEndSequenceFlow(t *testing.T) {
 	defer shutdown()
 
 	dst := t.TempDir()
-	c := &aegnClient{datasetClient: client, c: noopCLICtx(t)}
+	c := &aegonClient{datasetClient: client, c: noopCLICtx(t)}
 
 	// Directly invoke the helper that DatasetDownloadAction would call; this
 	// exercises the same code path without instantiating the full urfave/cli
@@ -354,7 +354,7 @@ func TestDownloadSequenceDataset_DownloadsBinaryBlobs(t *testing.T) {
 	defer shutdownData()
 
 	dst := t.TempDir()
-	c := &aegnClient{datasetClient: datasetClient, dataClient: dataClient, c: noopCLICtx(t)}
+	c := &aegonClient{datasetClient: datasetClient, dataClient: dataClient, c: noopCLICtx(t)}
 	err := c.downloadSequenceDataset(context.Background(), "ds-1", dst,
 		10*time.Millisecond, time.Second, true, 4, 0)
 	test.That(t, err, test.ShouldBeNil)
@@ -398,7 +398,7 @@ func TestDownloadSequenceDataset_DownloadsNestedBinaryBlobs(t *testing.T) {
 	defer shutdownData()
 
 	dst := t.TempDir()
-	c := &aegnClient{datasetClient: datasetClient, dataClient: dataClient, c: noopCLICtx(t)}
+	c := &aegonClient{datasetClient: datasetClient, dataClient: dataClient, c: noopCLICtx(t)}
 	err := c.downloadSequenceDataset(context.Background(), "ds-1", dst,
 		10*time.Millisecond, time.Second, true, 4, 0)
 	test.That(t, err, test.ShouldBeNil)
@@ -431,7 +431,7 @@ func TestDownloadSequenceDataset_SkipsBinaryWhenDisabled(t *testing.T) {
 	defer shutdownData()
 
 	dst := t.TempDir()
-	c := &aegnClient{datasetClient: datasetClient, dataClient: dataClient, c: noopCLICtx(t)}
+	c := &aegonClient{datasetClient: datasetClient, dataClient: dataClient, c: noopCLICtx(t)}
 	err := c.downloadSequenceDataset(context.Background(), "ds-1", dst,
 		10*time.Millisecond, time.Second, false, 4, 0)
 	test.That(t, err, test.ShouldBeNil)
@@ -468,7 +468,7 @@ func TestDownloadSequenceDataset_SurfacesBinaryFetchErrors(t *testing.T) {
 	dataClient, shutdownData := startMockDataServer(t, dataFake)
 	defer shutdownData()
 
-	c := &aegnClient{datasetClient: datasetClient, dataClient: dataClient, c: noopCLICtx(t)}
+	c := &aegonClient{datasetClient: datasetClient, dataClient: dataClient, c: noopCLICtx(t)}
 	err := c.downloadSequenceDataset(context.Background(), "ds-1", t.TempDir(),
 		10*time.Millisecond, time.Second, true, 4, 0)
 	test.That(t, err, test.ShouldNotBeNil)
@@ -510,7 +510,7 @@ func TestDownloadSequenceDataset_SkipsAlreadyDownloaded(t *testing.T) {
 	existing := filepath.Join(dst, "binary_data", "bd-1.jpg")
 	test.That(t, os.WriteFile(existing, []byte("preserved"), 0o600), test.ShouldBeNil)
 
-	c := &aegnClient{datasetClient: datasetClient, dataClient: dataClient, c: noopCLICtx(t)}
+	c := &aegonClient{datasetClient: datasetClient, dataClient: dataClient, c: noopCLICtx(t)}
 	err := c.downloadSequenceDataset(context.Background(), "ds-1", dst,
 		10*time.Millisecond, time.Second, true, 4, 0)
 	test.That(t, err, test.ShouldBeNil)

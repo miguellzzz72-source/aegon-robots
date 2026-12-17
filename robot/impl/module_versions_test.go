@@ -33,10 +33,10 @@ func TestApplyModulePackageVersions(t *testing.T) {
 	}
 	cfg := &config.Config{
 		Modules: []config.Module{
-			{Name: "reg", Type: config.ModuleTypeRegistry, ModuleID: "aegn:reg", ExePath: exePath(0)},
+			{Name: "reg", Type: config.ModuleTypeRegistry, ModuleID: "aegon:reg", ExePath: exePath(0)},
 			{Name: "local", Type: config.ModuleTypeLocal, ExePath: exePath(1)},
-			{Name: "no-pkg", Type: config.ModuleTypeRegistry, ModuleID: "aegn:no-pkg", ExePath: exePath(2)},
-			{Name: "reloaded", Type: config.ModuleTypeLocal, ModuleID: "aegn:reloaded", ExePath: "/home/dev/cam/bin/run"},
+			{Name: "no-pkg", Type: config.ModuleTypeRegistry, ModuleID: "aegon:no-pkg", ExePath: exePath(2)},
+			{Name: "reloaded", Type: config.ModuleTypeLocal, ModuleID: "aegon:reloaded", ExePath: "/home/dev/cam/bin/run"},
 		},
 		Packages: pkgs,
 	}
@@ -74,7 +74,7 @@ func TestModuleVersionInfos(t *testing.T) {
 	readyAt := now.Add(-time.Hour)
 
 	registry := func(name, version string) config.Module {
-		return config.Module{Name: name, Type: config.ModuleTypeRegistry, ModuleID: "aegn:" + name, PackageVersion: version}
+		return config.Module{Name: name, Type: config.ModuleTypeRegistry, ModuleID: "aegon:" + name, PackageVersion: version}
 	}
 	status := func(name string, state modulestatus.State, version string) modulestatus.Status {
 		return modulestatus.Status{Name: name, State: state, LastUpdated: readyAt, Version: version}
@@ -89,7 +89,7 @@ func TestModuleVersionInfos(t *testing.T) {
 		)
 		test.That(t, infos, test.ShouldHaveLength, 1)
 		test.That(t, infos[0], test.ShouldResembleProto, &apppb.ModuleVersionInfo{
-			ModuleId:       "aegn:cam",
+			ModuleId:       "aegon:cam",
 			ModuleName:     "cam",
 			RunningVersion: "1.0.0",
 			RunningFor:     durationpb.New(time.Hour),
@@ -109,7 +109,7 @@ func TestModuleVersionInfos(t *testing.T) {
 			infos := moduleVersionInfos(nil, []config.Module{registry("cam", "1.0.0")}, []modulestatus.Status{s}, now)
 			test.That(t, infos, test.ShouldHaveLength, 1)
 			test.That(t, infos[0], test.ShouldResembleProto, &apppb.ModuleVersionInfo{
-				ModuleId:   "aegn:cam",
+				ModuleId:   "aegon:cam",
 				ModuleName: "cam",
 				State:      s.ToProto().State,
 			})
@@ -131,7 +131,7 @@ func TestModuleVersionInfos(t *testing.T) {
 			now,
 		)
 		test.That(t, infos, test.ShouldHaveLength, 1)
-		test.That(t, infos[0].ModuleId, test.ShouldEqual, "aegn:old")
+		test.That(t, infos[0].ModuleId, test.ShouldEqual, "aegon:old")
 		test.That(t, infos[0].RunningVersion, test.ShouldEqual, "1.0.0")
 	})
 
@@ -141,7 +141,7 @@ func TestModuleVersionInfos(t *testing.T) {
 		infos := moduleVersionInfos(nil, []config.Module{registry("cam", "1.0.0")}, []modulestatus.Status{s}, now)
 		test.That(t, infos, test.ShouldHaveLength, 1)
 		test.That(t, infos[0], test.ShouldResembleProto, &apppb.ModuleVersionInfo{
-			ModuleId:            "aegn:cam",
+			ModuleId:            "aegon:cam",
 			ModuleName:          "cam",
 			State:               robotpb.ModuleStatus_STATE_UNHEALTHY,
 			ConsecutiveFailures: 1,
@@ -162,7 +162,7 @@ func TestModuleVersionInfos(t *testing.T) {
 		infos := moduleVersionInfos([]config.Module{registry("cam", "1.0.0")}, nil, []modulestatus.Status{s}, now)
 		test.That(t, infos, test.ShouldHaveLength, 1)
 		test.That(t, infos[0], test.ShouldResembleProto, &apppb.ModuleVersionInfo{
-			ModuleId:            "aegn:cam",
+			ModuleId:            "aegon:cam",
 			ModuleName:          "cam",
 			State:               robotpb.ModuleStatus_STATE_UNHEALTHY,
 			ConsecutiveFailures: 3,
@@ -185,7 +185,7 @@ func TestModuleVersionInfos(t *testing.T) {
 		infos := moduleVersionInfos(
 			[]config.Module{
 				{Name: "local", Type: config.ModuleTypeLocal, ExePath: "/bin/local", PackageVersion: localVersion},
-				{Name: "reloaded", Type: config.ModuleTypeLocal, ModuleID: "aegn:reloaded", PackageVersion: localVersion},
+				{Name: "reloaded", Type: config.ModuleTypeLocal, ModuleID: "aegon:reloaded", PackageVersion: localVersion},
 				registry("cam", "1.0.0"),
 			},
 			nil,
@@ -197,14 +197,14 @@ func TestModuleVersionInfos(t *testing.T) {
 			now,
 		)
 		test.That(t, infos, test.ShouldHaveLength, 3)
-		test.That(t, infos[0].ModuleId, test.ShouldEqual, "aegn:cam")
+		test.That(t, infos[0].ModuleId, test.ShouldEqual, "aegon:cam")
 		test.That(t, infos[1], test.ShouldResembleProto, &apppb.ModuleVersionInfo{
 			ModuleName:     "local",
 			RunningVersion: localVersion,
 			RunningFor:     durationpb.New(time.Hour),
 			State:          robotpb.ModuleStatus_STATE_READY,
 		})
-		test.That(t, infos[2].ModuleId, test.ShouldEqual, "aegn:reloaded")
+		test.That(t, infos[2].ModuleId, test.ShouldEqual, "aegon:reloaded")
 		test.That(t, infos[2].RunningVersion, test.ShouldEqual, localVersion)
 	})
 
@@ -221,7 +221,7 @@ func TestModuleVersionInfos(t *testing.T) {
 			)
 			test.That(t, infos, test.ShouldHaveLength, 1)
 			test.That(t, infos[0], test.ShouldResembleProto, &apppb.ModuleVersionInfo{
-				ModuleId:       "aegn:cam",
+				ModuleId:       "aegon:cam",
 				ModuleName:     "cam",
 				RunningVersion: version,
 				RunningFor:     durationpb.New(time.Hour),

@@ -21,7 +21,7 @@ import (
 	"go.aegonrobots.com/rdk/services/shell"
 )
 
-// traces are stored at AEGN_HOME/trace/[part-id]/traces
+// traces are stored at AEGON_HOME/trace/[part-id]/traces
 const tracesRelativePath = "trace"
 
 var (
@@ -60,7 +60,7 @@ func traceImportRemoteAction(ctx context.Context, cmd *cli.Command, args traceIm
 		return err
 	}
 	logger := globalArgs.createLogger()
-	tmp, err := os.MkdirTemp("", "aegntraceimport")
+	tmp, err := os.MkdirTemp("", "aegontraceimport")
 	if err != nil {
 		return err
 	}
@@ -90,7 +90,7 @@ func traceImportRemoteAction(ctx context.Context, cmd *cli.Command, args traceIm
 	)
 }
 
-func (c *aegnClient) tracesGetRemoteAction(
+func (c *aegonClient) tracesGetRemoteAction(
 	goCtx context.Context,
 	ctx *cli.Command,
 	flagArgs traceGetRemoteArgs,
@@ -107,7 +107,7 @@ func (c *aegnClient) tracesGetRemoteAction(
 	// \ as path separators, and we don't want a cli running on Windows to send
 	// a path using \ to a *NIX machine.
 	src := path.Join(defaultTracesPath, part.Id)
-	// if target part has a non-default AEGN_HOME, the caller can specify it.
+	// if target part has a non-default AEGON_HOME, the caller can specify it.
 	if flagArgs.AegonHomeDir != "" {
 		src = path.Join(flagArgs.AegonHomeDir, tracesRelativePath, part.Id)
 	}
@@ -156,7 +156,7 @@ func tracePrintRemoteAction(ctx context.Context, cmd *cli.Command, args traceGet
 		return err
 	}
 	logger := globalArgs.createLogger()
-	tmp, err := os.MkdirTemp("", "aegntraceimport")
+	tmp, err := os.MkdirTemp("", "aegontraceimport")
 	if err != nil {
 		return err
 	}

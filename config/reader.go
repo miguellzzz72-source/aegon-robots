@@ -42,13 +42,13 @@ var (
 )
 
 const (
-	// PackagesDirName is where packages go underneath aegnDotDir.
+	// PackagesDirName is where packages go underneath aegonDotDir.
 	PackagesDirName = "packages"
 	// LocalPackagesSuffix is used by the local package manager.
 	LocalPackagesSuffix = "-local"
 )
 
-// processStartedAt: when this aegn-server process started; package vars initialize
+// processStartedAt: when this aegon-server process started; package vars initialize
 // before main runs. Uptime is measured from its monotonic reading
 var processStartedAt = time.Now()
 
@@ -99,7 +99,7 @@ func getAgentInfo(logger logging.Logger, fillAgentInfo AgentInfoFunc) (*apppb.Ag
 	return info, nil
 }
 
-// DefaultPackagesDir is the directory used to store packages locally: ~/.aegn/packages.
+// DefaultPackagesDir is the directory used to store packages locally: ~/.aegon/packages.
 // It is read fresh from [rutils.AegonDotDir] on each call so tests can redirect it.
 func DefaultPackagesDir() string {
 	return filepath.Join(rutils.AegonDotDir, PackagesDirName)
@@ -380,7 +380,7 @@ func readFromCloud(
 	return res.processed, nil
 }
 
-// tlsConfig is the TLS cert data securing the server the aegn-server spins up. It comes from a
+// tlsConfig is the TLS cert data securing the server the aegon-server spins up. It comes from a
 // different endpoint than the config itself, so every cloud read has to decide where to source it.
 // Whether a cert is needed at all is keyed off Cloud.SignalingInsecure; see the note there.
 type tlsConfig struct {

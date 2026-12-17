@@ -69,14 +69,14 @@ func (s *robotServer) recordStopReason(reason string) {
 }
 
 func logAegonEnvVariables(logger logging.Logger) {
-	aegnEnvVariables := make(map[string]string)
+	aegonEnvVariables := make(map[string]string)
 	if value, exists := os.LookupEnv("CWD"); exists {
-		aegnEnvVariables["CWD"] = value
+		aegonEnvVariables["CWD"] = value
 	}
 	if rutils.PlatformHomeDir() != "" {
-		aegnEnvVariables["HOME"] = rutils.PlatformHomeDir()
+		aegonEnvVariables["HOME"] = rutils.PlatformHomeDir()
 	}
-	rutils.LogAegonEnvVariables("Started with the following Aegon environment variables", aegnEnvVariables, logger)
+	rutils.LogAegonEnvVariables("Started with the following Aegon robots environment variables", aegonEnvVariables, logger)
 }
 
 func logVersion(logger logging.Logger) {
@@ -88,9 +88,9 @@ func logVersion(logger logging.Logger) {
 		versionFields = append(versionFields, "git_rev", config.GitRevision)
 	}
 	if len(versionFields) != 0 {
-		logger.Infow("aegn-server", versionFields...)
+		logger.Infow("aegon-server", versionFields...)
 	} else {
-		logger.Info("aegn-server built from source; version unknown")
+		logger.Info("aegon-server built from source; version unknown")
 	}
 }
 
@@ -171,7 +171,7 @@ func RunServer(ctx context.Context, args []string, _ logging.Logger) (err error)
 	var startupInfoLogged bool
 	defer func() {
 		if !startupInfoLogged {
-			rootLogger.CInfo(ctx, "error starting aegn-server, logging version and exiting")
+			rootLogger.CInfo(ctx, "error starting aegon-server, logging version and exiting")
 			logStartupInfo(rootLogger)
 		}
 	}()
@@ -195,12 +195,12 @@ func RunServer(ctx context.Context, args []string, _ logging.Logger) (err error)
 
 	var appConn, signalingConn rpc.ClientConn
 
-	// Ensure AEGN_HOME is set in the environment so that config placeholder substitution
-	// (e.g. ${environment.AEGN_HOME}) and spawned modules see the same home directory we
+	// Ensure AEGON_HOME is set in the environment so that config placeholder substitution
+	// (e.g. ${environment.AEGON_HOME}) and spawned modules see the same home directory we
 	// fall back to internally.
 	if _, ok := os.LookupEnv(rutils.HomeEnvVar); !ok {
 		if err := os.Setenv(rutils.HomeEnvVar, rutils.AegonDotDir); err != nil {
-			rootLogger.Warnw("failed to set AEGN_HOME environment variable", "error", err)
+			rootLogger.Warnw("failed to set AEGON_HOME environment variable", "error", err)
 		}
 	}
 
@@ -314,7 +314,7 @@ func RunServer(ctx context.Context, args []string, _ logging.Logger) (err error)
 	case err != nil:
 		stopReason = "error"
 	case ctx.Err() != nil:
-		// Parent context canceled externally (e.g. SIGTERM from aegn-agent or the user).
+		// Parent context canceled externally (e.g. SIGTERM from aegon-agent or the user).
 		stopReason = "signal"
 	}
 
@@ -346,7 +346,7 @@ func (s *robotServer) runServer(ctx context.Context) error {
 		s.configLogger.CInfo(ctx, "Getting up-to-date config from cloud...")
 	}
 	if err := os.MkdirAll(rutils.AegonDotDir, 0o700); err != nil {
-		s.configLogger.Errorw("error creating aegn dir, startup will likely fail", "path", rutils.AegonDotDir)
+		s.configLogger.Errorw("error creating aegon dir, startup will likely fail", "path", rutils.AegonDotDir)
 	}
 	// config.Read will add a timeout using contextutils.GetTimeoutCtx, so no need to add a separate timeout.
 	cfg, err := config.Read(ctx, s.args.ConfigFile, s.configLogger, s.conn)
@@ -517,7 +517,7 @@ func (s *robotServer) serveWeb(ctx context.Context, cfg *config.Config) (err err
 
 	hungShutdownDeadline := 60 * time.Second
 	// "rdk.stack_traces" is listed as a diagnostic logger in app; users will not see
-	// aegn-server stack traces by default on app.aegn.com.
+	// aegon-server stack traces by default on app.aegonrobots.com.
 	stackTraceLogger := s.rootLogger.Sublogger("stack_traces")
 	slowWatcher, slowWatcherCancel := utils.SlowGoroutineWatcherAfterContext(
 		ctx, hungShutdownDeadline, "server is taking a while to shutdown", stackTraceLogger,
@@ -622,7 +622,7 @@ func (s *robotServer) serveWeb(ctx context.Context, cfg *config.Config) (err err
 	// This functionality is tested in `TestLogPropagation` in `local_robot_test.go`.
 	config.UpdateLoggerRegistryFromConfig(s.registry, fullProcessedConfig, s.rootLogger)
 
-	// Only start cloud restart checker if cloud config is non-nil, and aegn-agent is not
+	// Only start cloud restart checker if cloud config is non-nil, and aegon-agent is not
 	// handling restart checking for us (relevant environment variable is unset).
 	if fullProcessedConfig.Cloud != nil && os.Getenv(rutils.AegonAgentHandlesNeedsRestartChecking) == "" {
 		s.rootLogger.CInfo(ctx, "Agent does not handle checking needs restart functionality; will handle in server")
@@ -760,7 +760,7 @@ func (s *robotServer) serveWeb(ctx context.Context, cfg *config.Config) (err err
 func (s *robotServer) logStackTraceAndCancel(cancel context.CancelFunc, reason string) {
 	s.recordStopReason(reason)
 	// "rdk.stack_traces" is listed as a diagnostic logger in app; users will not see
-	// aegn-server stack traces by default on app.aegn.com.
+	// aegon-server stack traces by default on app.aegonrobots.com.
 	logger := s.rootLogger.Sublogger("stack_traces")
 	bufSize := 1 << 20
 	traces := make([]byte, bufSize)

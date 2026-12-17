@@ -1,7 +1,7 @@
 # CustomResources
 This example demonstrates several ways RDK can be extended with custom resources. It contains several sections. Note that `make` is used throughout to help script commands. The actual commands being run should be printed as they are used. You can also look in the various "Makefile" named files throughout, to see the exact targets and what they do.
 
-For a fully fleshed-out example of a Golang module that uses Github CI to upload to the Aegon Registry, take a look at [wifi-sensor](https://github.com/aegon-labs/wifi-sensor). For a list of example modules in different Aegon SDKs, take a look [here](https://github.com/aegonrobotics/upload-module/#example-repos).
+For a fully fleshed-out example of a Golang module that uses Github CI to upload to the Aegon robots Registry, take a look at [wifi-sensor](https://github.com/aegon-labs/wifi-sensor). For a list of example modules in different Aegon robots SDKs, take a look [here](https://github.com/aegonrobotics/upload-module/#example-repos).
 
 ## APIs
 APIs represent new types of components or services, with a new interface definition. They consist of protobuf descriptions for the wire level protocol, matching Go interfaces, and concrete Go implementations of a gRPC client and server.
@@ -29,17 +29,17 @@ A specific model (acme:demo:mygizmosummer) that implements the custom Gizmo API 
 A specific model (acme:demo:mysum) that implements the custom Summation API. Simply adds or subtracts numbers.
 
 ### mybase
-Custom component (acme:demo:mybase) that implements Aegon's built-in Base API (rdk:component:base) and in turn depends on two secondary "real" motors from the parent robot (such parental dependencies only work in modules, not as remote servers.)
+Custom component (acme:demo:mybase) that implements Aegon robots' built-in Base API (rdk:component:base) and in turn depends on two secondary "real" motors from the parent robot (such parental dependencies only work in modules, not as remote servers.)
 
 ### mynavigation
-Custom service (acme:demo:mynavigation) that implements Aegon's built-in Nativation API (rdk:service:navigation) and only reports a static location from its config, and allows waypoints to be added/removed. Defaults to Point Nemo.
+Custom service (acme:demo:mynavigation) that implements Aegon robots' built-in Nativation API (rdk:service:navigation) and only reports a static location from its config, and allows waypoints to be added/removed. Defaults to Point Nemo.
 
 ## Demos
 Each demo showcases an implementation of custom resources. They fall into two categories.
 
-* One is a module, which is the newer, preferred method of implementing a custom resource. It involves building a small binary that will (after configuration) be automatically started by a parent-aegn server process, and communicate with it via gRPC over a Unix (file-like) socket on the local system. All configuration is done via the single parent robot, with relevant bits being passed to the module as necessary.
+* One is a module, which is the newer, preferred method of implementing a custom resource. It involves building a small binary that will (after configuration) be automatically started by a parent-aegon server process, and communicate with it via gRPC over a Unix (file-like) socket on the local system. All configuration is done via the single parent robot, with relevant bits being passed to the module as necessary.
 
-* The other demo is the older, deprecated method, which is creating a standalone robot server (very similar to aegn-server itself) with the new/custom component, and other non-needed parts stripped out, and then using that as a "remote" from a parent aegn-server (even though it would technically run on the same local machine.) This requires two separate configs, one for the parent, and one for the custom server.
+* The other demo is the older, deprecated method, which is creating a standalone robot server (very similar to aegon-server itself) with the new/custom component, and other non-needed parts stripped out, and then using that as a "remote" from a parent aegon-server (even though it would technically run on the same local machine.) This requires two separate configs, one for the parent, and one for the custom server.
 
 ### complexmodule
 This demo is centered around a custom module that supports all four of the custom models above, including both custom APIs. A client demo is also included in a sub folder.

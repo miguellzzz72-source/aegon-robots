@@ -19,9 +19,9 @@ on:
 
 env:
   # Empty unless both the user and key are set; Go treats an empty GOPROXY as unset and uses its default proxy.
-  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@aegn.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
+  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@aegon.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
   NDK_ZIP: android-ndk-r26-linux.zip
-  TARGET: bin/aegn-server-${{ inputs.release_type }}-android-aarch64
+  TARGET: bin/aegon-server-${{ inputs.release_type }}-android-aarch64
 
 jobs:
   droid-build:
@@ -63,7 +63,7 @@ jobs:
 
     - uses: actions/upload-artifact@v4
       with:
-        name: aegn-server-android
+        name: aegon-server-android
         path: ${{ env.TARGET }}
 
     - name: Authorize GCP Upload
@@ -76,4 +76,4 @@ jobs:
       with:
         headers: "cache-control: no-cache"
         path: ${{ env.TARGET }}
-        destination: 'packages.aegn.com/apps/aegn-server/'
+        destination: 'packages.aegonrobots.com/apps/aegon-server/'

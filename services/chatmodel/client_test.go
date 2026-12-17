@@ -10,7 +10,7 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/rpc"
 
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/chatmodel"
@@ -40,7 +40,7 @@ func newTestClient(t *testing.T) chatmodel.Service {
 	go rpcServer.Serve(listener)
 	t.Cleanup(func() { test.That(t, rpcServer.Stop(), test.ShouldBeNil) })
 
-	conn, err := aegngrpc.Dial(context.Background(), listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	t.Cleanup(func() { test.That(t, conn.Close(), test.ShouldBeNil) })
 	client, err := chatmodel.NewClientFromConn(context.Background(), conn, "", chatmodel.Named(testName), logger)

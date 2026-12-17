@@ -11,7 +11,7 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/protobuf/encoding/protojson"
 
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/referenceframe"
@@ -40,7 +40,7 @@ func TestClientDoPlan(t *testing.T) {
 	go rpcServer.Serve(listener)
 	defer func() { test.That(t, rpcServer.Stop(), test.ShouldBeNil) }()
 
-	conn, err := aegngrpc.Dial(ctx, listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(ctx, listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer func() { test.That(t, conn.Close(), test.ShouldBeNil) }()
 	client, err := motion.NewClientFromConn(ctx, conn, "", testMotionServiceName, logger)

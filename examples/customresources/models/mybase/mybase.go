@@ -75,7 +75,7 @@ func (b *myBase) reconfigure(ctx context.Context, deps resource.Dependencies, co
 		b.geometries = []spatialmath.Geometry{geometry}
 	}
 
-	// Good practice to stop motors, but also this effectively tests https://aegn.atlassian.net/browse/RSDK-2496
+	// Good practice to stop motors, but also this effectively tests https://aegon.atlassian.net/browse/RSDK-2496
 	return multierr.Combine(b.left.Stop(context.Background(), nil), b.right.Stop(context.Background(), nil))
 }
 

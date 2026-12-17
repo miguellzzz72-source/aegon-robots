@@ -34,7 +34,7 @@ func setupLocalRobot(
 	}
 
 	// Default to a temporary home directory so that it doesn't collide with the user's/other
-	// tests' aegn home directory. Listed first so a caller-supplied WithAegonHomeDir wins.
+	// tests' aegon home directory. Listed first so a caller-supplied WithAegonHomeDir wins.
 	rOpts := []Option{WithAegonHomeDir(t.TempDir())}
 	rOpts = append(rOpts, opts...)
 	r, err := New(ctx, cfg, conn, logger.Sublogger("rdk"), rOpts...)

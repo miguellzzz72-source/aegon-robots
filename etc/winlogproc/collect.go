@@ -14,7 +14,7 @@ import (
 )
 
 // CollectOpts configures Collect. Zero values fall back to defaults
-// that match aegn-server's production behavior.
+// that match aegon-server's production behavior.
 type CollectOpts struct {
 	// ETLDir is the directory containing per-session .etl files
 	// produced by the ETW logger. Collect globs *.etl inside and feeds
@@ -101,7 +101,7 @@ func Collect(opts CollectOpts) (string, error) {
 	}
 
 	// Best-effort flush. Fails harmlessly if no session is running
-	// (e.g. aegn-server already exited and stopped the session).
+	// (e.g. aegon-server already exited and stopped the session).
 	_ = exec.Command("logman", "update", opts.SessionName, "-fd", "-ets").Run()
 
 	// tracerpt accepts multiple .etl inputs; merge all retained
@@ -130,14 +130,14 @@ func Collect(opts CollectOpts) (string, error) {
 	return opts.OutDir, nil
 }
 
-// DefaultETLDir returns the directory aegn-server writes per-session
-// .etl files into under its production defaults — <AEGN_HOME>/logs,
-// with AEGN_HOME falling back to /opt/aegn.
+// DefaultETLDir returns the directory aegon-server writes per-session
+// .etl files into under its production defaults — <AEGON_HOME>/logs,
+// with AEGON_HOME falling back to /opt/aegon.
 func DefaultETLDir() string {
-	home := os.Getenv("AEGN_HOME")
+	home := os.Getenv("AEGON_HOME")
 	if home == "" {
 		if _, err := os.UserHomeDir(); err == nil {
-			home = filepath.Join("/opt", "aegn")
+			home = filepath.Join("/opt", "aegon")
 		}
 	}
 	return filepath.Join(home, "logs")

@@ -73,12 +73,12 @@ type moduleLogger struct {
 // possible and to STDOUT when not possible.
 //
 // `moduleName` will be the name of the created logger. Pass `""` if you wish to
-// use the value specified by the `AEGN_MODULE_NAME` environment variable.
+// use the value specified by the `AEGON_MODULE_NAME` environment variable.
 func NewLoggerFromArgs(moduleName string) logging.Logger {
 	// If no `moduleName` was specified, grab it from the environment (will still be empty
 	// string if not specified in environment.)
 	if moduleName == "" {
-		moduleName, _ = os.LookupEnv("AEGN_MODULE_NAME")
+		moduleName, _ = os.LookupEnv("AEGON_MODULE_NAME")
 	}
 
 	modAppender := newModuleAppender()

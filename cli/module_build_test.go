@@ -77,7 +77,7 @@ func TestValidateRefExists(t *testing.T) {
 	origGitHub := githubRefExists
 	t.Cleanup(func() { githubRefExists = origGitHub })
 
-	aegnClient := &aegnClient{}
+	aegonClient := &aegonClient{}
 	cmd := newTestContext(t, map[string]any{})
 
 	// stub: ref exists on github
@@ -108,7 +108,7 @@ func TestValidateRefExists(t *testing.T) {
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			githubRefExists = tc.stub
-			err := aegnClient.validateRefExists(context.Background(), cmd, tc.url, tc.ref, "")
+			err := aegonClient.validateRefExists(context.Background(), cmd, tc.url, tc.ref, "")
 			if tc.wantErrSubstr == "" {
 				test.That(t, err, test.ShouldBeNil)
 			} else {
@@ -123,7 +123,7 @@ func TestValidateWindowsCloudBuild(t *testing.T) {
 	origFetch := githubFetchManifest
 	t.Cleanup(func() { githubFetchManifest = origFetch })
 
-	aegnClient := &aegnClient{}
+	aegonClient := &aegonClient{}
 	cmd := newTestContext(t, map[string]any{})
 
 	// remote manifest stubs
@@ -171,7 +171,7 @@ func TestValidateWindowsCloudBuild(t *testing.T) {
 			githubFetchManifest = tc.fetch
 			manifest := &ModuleManifest{}
 			manifest.Entrypoint = tc.entrypoint
-			err := aegnClient.validateWindowsCloudBuild(context.Background(), cmd, manifest, tc.url, "main", "", "", tc.platforms)
+			err := aegonClient.validateWindowsCloudBuild(context.Background(), cmd, manifest, tc.url, "main", "", "", tc.platforms)
 			if tc.wantErrSubstr == "" {
 				test.That(t, err, test.ShouldBeNil)
 			} else {
@@ -205,7 +205,7 @@ func TestStartBuild(t *testing.T) {
 	test.That(t, out.messages[0], test.ShouldEqual, "xyz123\n")
 	test.That(t, errOut.messages, test.ShouldHaveLength, 2)
 	test.That(t, errOut.messages[0], test.ShouldEqual, "Build started, follow the logs with:\n")
-	test.That(t, errOut.messages[1], test.ShouldEqual, "\taegn module build logs --id xyz123\n")
+	test.That(t, errOut.messages[1], test.ShouldEqual, "\taegon module build logs --id xyz123\n")
 
 	// Modify manifest to set url to empty string
 	createTestManifest(t, manifest, map[string]any{"url": ""})
@@ -380,7 +380,7 @@ func TestModuleBuildStartFromSource(t *testing.T) {
 	test.That(t, out.messages, test.ShouldResemble, []string{"build-xyz\n"})
 	test.That(t, errOut.messages, test.ShouldHaveLength, 2)
 	test.That(t, errOut.messages[0], test.ShouldEqual, "Build started, follow the logs with:\n")
-	test.That(t, errOut.messages[1], test.ShouldEqual, "\taegn module build logs --id build-xyz\n")
+	test.That(t, errOut.messages[1], test.ShouldEqual, "\taegon module build logs --id build-xyz\n")
 }
 
 func TestTargetsWindowsPython(t *testing.T) {
@@ -781,7 +781,7 @@ func writeFile(t *testing.T, path, content string) {
 }
 
 func TestCreateGitArchive(t *testing.T) {
-	newClient := func() *aegnClient {
+	newClient := func() *aegonClient {
 		_, vc, _, _ := setup(&inject.AppServiceClient{}, nil, &inject.BuildServiceClient{}, map[string]any{}, "token")
 		return vc
 	}
@@ -885,10 +885,10 @@ func TestCreateGitArchive(t *testing.T) {
 		test.That(t, files, test.ShouldResemble, []string{"a.txt", "sub/b.txt"})
 	})
 
-	t.Run("aegnboat-style nested gitignore", func(t *testing.T) {
+	t.Run("aegonboat-style nested gitignore", func(t *testing.T) {
 		root := t.TempDir()
 
-		// Root .gitignore (like aegnboat: no node_modules rule)
+		// Root .gitignore (like aegonboat: no node_modules rule)
 		writeFile(t, filepath.Join(root, ".gitignore"), "bin\nmodule.tar.gz\n")
 		writeFile(t, filepath.Join(root, "main.go"), "package main")
 		writeFile(t, filepath.Join(root, "bin", "module"), "binary")
@@ -939,8 +939,8 @@ func TestReloadingDestination(t *testing.T) {
 		Build:    &manifestBuildInfo{Path: "module.tar.gz"},
 	}
 	// forward slashes regardless of the CLI's platform: the path is for the machine
-	test.That(t, reloadingDestination(manifest, "/opt/aegn"),
-		test.ShouldEqual, "/opt/aegn/packages-local/aegon-labs_test-module-module.tar.gz")
+	test.That(t, reloadingDestination(manifest, "/opt/aegon"),
+		test.ShouldEqual, "/opt/aegon/packages-local/aegon-labs_test-module-module.tar.gz")
 	test.That(t, reloadingDestination(manifest, legacyAegonHomeDir),
-		test.ShouldEqual, "~/.aegn/packages-local/aegon-labs_test-module-module.tar.gz")
+		test.ShouldEqual, "~/.aegon/packages-local/aegon-labs_test-module-module.tar.gz")
 }

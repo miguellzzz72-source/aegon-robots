@@ -18,7 +18,7 @@ type Options struct {
 	// can leak internal details about the robot.
 	Pprof bool
 
-	// StaticHost is a url to use for static assets, like app.aegn.com
+	// StaticHost is a url to use for static assets, like app.aegonrobots.com
 	StaticHost string
 
 	// SignalingAddress is where to listen to WebRTC call offers at.

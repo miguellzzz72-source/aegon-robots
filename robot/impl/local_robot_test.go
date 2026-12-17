@@ -777,7 +777,7 @@ func TestStopAll(t *testing.T) {
 	go func() {
 		<-channel
 		for _, opid := range r.OperationManager().All() {
-			if opid.Method == "/aegn.component.arm.v1.ArmService/DoCommand" {
+			if opid.Method == "/aegon.component.arm.v1.ArmService/DoCommand" {
 				foundOPID = true
 				stopAllErrCh <- r.StopAll(ctx, nil)
 			}
@@ -840,11 +840,11 @@ func TestStopAllDoesNotCancelOwnContext(t *testing.T) {
 	r := setupLocalRobot(t, context.Background(), cfg, logger)
 
 	// Simulate an in-flight move that StopAll should cancel.
-	otherOpCtx, cleanupOther := r.OperationManager().Create(context.Background(), "/aegn.component.arm.v1.ArmService/Move", nil)
+	otherOpCtx, cleanupOther := r.OperationManager().Create(context.Background(), "/aegon.component.arm.v1.ArmService/Move", nil)
 	defer cleanupOther()
 
 	// Simulate RobotService.StopAll: the interceptor attaches an op and passes that ctx.
-	stopAllOpCtx, cleanupStopAll := r.OperationManager().Create(context.Background(), "/aegn.robot.v1.RobotService/StopAll", nil)
+	stopAllOpCtx, cleanupStopAll := r.OperationManager().Create(context.Background(), "/aegon.robot.v1.RobotService/StopAll", nil)
 	defer cleanupStopAll()
 
 	err = r.StopAll(stopAllOpCtx, nil)
@@ -1400,7 +1400,7 @@ func TestConfigPackages(t *testing.T) {
 
 	// Isolate package storage to a temp home dir (via WithAegonHomeDir below) so this test
 	// doesn't touch the real home directory. Packages are stored under <homeDir>/packages.
-	aegnHomeDir := t.TempDir()
+	aegonHomeDir := t.TempDir()
 
 	robotConfig := &config.Config{
 		Packages: []config.PackageConfig{
@@ -1415,7 +1415,7 @@ func TestConfigPackages(t *testing.T) {
 		},
 	}
 
-	r := setupLocalRobot(t, ctx, robotConfig, logger, WithAegonHomeDir(aegnHomeDir))
+	r := setupLocalRobot(t, ctx, robotConfig, logger, WithAegonHomeDir(aegonHomeDir))
 
 	_, err = r.PackageManager().PackagePath("some-name-1")
 	test.That(t, err, test.ShouldEqual, packages.ErrPackageMissing)
@@ -1443,7 +1443,7 @@ func TestConfigPackages(t *testing.T) {
 	fakePackageServer.StorePackage(robotConfig2.Packages...)
 	r.Reconfigure(ctx, robotConfig2)
 
-	packagesDir := path.Join(aegnHomeDir, config.PackagesDirName)
+	packagesDir := path.Join(aegonHomeDir, config.PackagesDirName)
 	path1, err := r.PackageManager().PackagePath("some-name-1")
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, path1, test.ShouldEqual, path.Join(packagesDir, "data", "ml_model", "package-1-v1"))
@@ -1496,7 +1496,7 @@ func TestMachineStatusPackages(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	defer utils.UncheckedErrorFunc(fakePackageServer.Shutdown)
 
-	aegnHomeDir := t.TempDir()
+	aegonHomeDir := t.TempDir()
 
 	robotConfig := &config.Config{
 		Packages: []config.PackageConfig{
@@ -1532,7 +1532,7 @@ func TestMachineStatusPackages(t *testing.T) {
 	}
 	fakePackageServer.StorePackage(robotConfig.Packages...)
 
-	r := setupLocalRobot(t, ctx, robotConfig, logger, WithAegonHomeDir(aegnHomeDir))
+	r := setupLocalRobot(t, ctx, robotConfig, logger, WithAegonHomeDir(aegonHomeDir))
 
 	// The three cloud packages downloaded successfully and the local tarball module was
 	// unpacked as a synthetic package; expect a Ready status with fully-populated fields
@@ -2096,7 +2096,7 @@ func TestSlowShutdownTicker(t *testing.T) {
 	ctx := context.Background()
 	logger, logs := logging.NewObservedTestLogger(t)
 
-	t.Setenv("AEGN_TESTMODULE_SLOW_CLOSE", "5s")
+	t.Setenv("AEGON_TESTMODULE_SLOW_CLOSE", "5s")
 	slowModel := resource.NewModel("rdk", "test", "slow")
 	testPath := rtestutils.BuildTempModule(t, "module/testmodule")
 	cfg := &config.Config{
@@ -4981,10 +4981,10 @@ func TestModuleCanGetAegonClientInfo(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 
 	md := make(metadata.MD)
-	md.Append("aegn_client", t.Name())
+	md.Append("aegon_client", t.Name())
 	ctx = metadata.NewOutgoingContext(ctx, md)
-	resp, err := res.DoCommand(ctx, map[string]interface{}{"command": "get_aegn_client_info"})
-	test.That(t, resp["aegn_client_info"], test.ShouldEqual, t.Name())
+	resp, err := res.DoCommand(ctx, map[string]interface{}{"command": "get_aegon_client_info"})
+	test.That(t, resp["aegon_client_info"], test.ShouldEqual, t.Name())
 	test.That(t, err, test.ShouldBeNil)
 }
 
@@ -6101,8 +6101,8 @@ func TestRemovingOfflineRemotes(t *testing.T) {
 	wg.Wait()
 }
 
-// TestModuleNamePassing asserts that module names are passed from aegn-server -> module
-// properly. Such that incoming requests from module -> aegn-server identify themselves. And can be
+// TestModuleNamePassing asserts that module names are passed from aegon-server -> module
+// properly. Such that incoming requests from module -> aegon-server identify themselves. And can be
 // observed on contexts via `[r]grpc.GetModuleName(ctx)`.
 func TestModuleNamePassing(t *testing.T) {
 	logger := logging.NewTestLogger(t)
@@ -6399,10 +6399,10 @@ func TestReconfigureTracing(t *testing.T) {
 		trace.SetProvider(t.Context())
 
 		r := setupLocalRobot(t, context.Background(), emptyCfg, logger).(*localRobot)
-		aegnHome := r.homeDir
+		aegonHome := r.homeDir
 
 		test.That(t, r.traceClients.Load(), test.ShouldBeNil)
-		tracePath := filepath.Join(aegnHome, "trace")
+		tracePath := filepath.Join(aegonHome, "trace")
 		_, err := os.Stat(tracePath)
 		test.That(t, os.IsNotExist(err), test.ShouldBeTrue)
 
@@ -6555,7 +6555,7 @@ func TestUserPermissionsHotReconfiguration(t *testing.T) {
 					Permissions: []config.Permission{
 						{
 							Resources:      []string{"_machine"},
-							AllowedMethods: []string{"/aegn.robot.v1.RobotService/GetMachineStatus"},
+							AllowedMethods: []string{"/aegon.robot.v1.RobotService/GetMachineStatus"},
 						},
 					},
 				},

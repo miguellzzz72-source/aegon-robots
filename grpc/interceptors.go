@@ -129,7 +129,7 @@ func ResourceNameTaggingUnaryServerInterceptor(
 		parts := strings.SplitN(strings.TrimPrefix(info.FullMethod, "/"), "/", 2)
 		if len(parts) == 2 {
 			if name := resource.GetResourceNameFromRequest(parts[0], parts[1], req); name != "" {
-				span.SetAttributes(attribute.String("aegn.resource.name", name))
+				span.SetAttributes(attribute.String("aegon.resource.name", name))
 			}
 		}
 	}

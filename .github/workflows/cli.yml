@@ -1,4 +1,4 @@
-name: Aegon CLI
+name: Aegon robots CLI
 
 on:
   workflow_dispatch:
@@ -21,10 +21,10 @@ on:
 
 env:
   # Empty unless both the user and key are set; Go treats an empty GOPROXY as unset and uses its default proxy.
-  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@aegn.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
+  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@aegon.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
 
 jobs:
-  aegn-cli:
+  aegon-cli:
     runs-on: ubuntu-large
     steps:
     - name: Check out code
@@ -66,8 +66,8 @@ jobs:
       uses: actions/upload-artifact@v4
       continue-on-error: true
       with:
-        name: aegn-cli-windows-amd64
-        path: bin/windows-amd64/aegn-cli
+        name: aegon-cli-windows-amd64
+        path: bin/windows-amd64/aegon-cli
         if-no-files-found: warn
         retention-days: 1
 
@@ -96,8 +96,8 @@ jobs:
       with:
         headers: "cache-control: no-cache"
         path: 'bin/deploy-ci'
-        glob: 'aegn-cli-*'
-        destination: 'packages.aegn.com/apps/aegn-cli/'
+        glob: 'aegon-cli-*'
+        destination: 'packages.aegonrobots.com/apps/aegon-cli/'
         parent: false
 
     - name: Validate module schema
@@ -106,7 +106,7 @@ jobs:
         python-version: 3.12
         cache-dependency-path: cli/test-requirements.txt
     - run: |
-        go run -tags no_cgo ./cli/aegn/ module create --local-only --name schematest --public-namespace ns
+        go run -tags no_cgo ./cli/aegon/ module create --local-only --name schematest --public-namespace ns
         cat meta.json | jq '.models = [{"api": "x:y:z", "model": "x:y:z"}]' > meta2.json
         python -m venv .venv
         source .venv/bin/activate
@@ -114,7 +114,7 @@ jobs:
         check-jsonschema --schemafile ./cli/module.schema.json meta2.json
         rm meta.json meta2.json
 
-  aegn-cli-deb:
+  aegon-cli-deb:
     runs-on: ubuntu-latest
     permissions:
       contents: "read"
@@ -153,7 +153,7 @@ jobs:
       run: |
         for img in debian:bookworm ubuntu:24.04; do
           docker run --rm -v "$PWD/bin/deb:/deb:ro" "$img" \
-            bash -ec 'apt-get update -qq && apt-get install -yqq /deb/aegn-cli_*_amd64.deb >/dev/null && aegn version'
+            bash -ec 'apt-get update -qq && apt-get install -yqq /deb/aegon-cli_*_amd64.deb >/dev/null && aegon version'
         done
 
     - name: install test arm64 (qemu)
@@ -161,7 +161,7 @@ jobs:
       run: |
         docker run --privileged --rm tonistiigi/binfmt --install arm64
         docker run --platform linux/arm64 --rm -v "$PWD/bin/deb:/deb:ro" debian:bookworm \
-          bash -ec 'apt-get update -qq && apt-get install -yqq /deb/aegn-cli_*_arm64.deb >/dev/null && aegn version'
+          bash -ec 'apt-get update -qq && apt-get install -yqq /deb/aegon-cli_*_arm64.deb >/dev/null && aegon version'
 
     - name: Authorize GAR upload
       if: inputs.release_type == 'stable'
@@ -179,9 +179,9 @@ jobs:
       run: make deb-cli-upload
 
   # installs from the published repo exactly as the docs describe
-  aegn-cli-apt-e2e:
+  aegon-cli-apt-e2e:
     if: inputs.release_type == 'stable'
-    needs: aegn-cli-deb
+    needs: aegon-cli-deb
     runs-on: ubuntu-latest
     permissions:
       contents: "read"

@@ -76,11 +76,11 @@ func TestTraceGetRemote(t *testing.T) {
 			defaultTracesPath = originalTracesPath
 		})
 
-		cCtx, aegnClient, _, _ := setupWithRunningPart(
+		cCtx, aegonClient, _, _ := setupWithRunningPart(
 			t, asc, nil, nil, testPartFlags, "token", partFqdn,
 		)
 		test.That(t,
-			aegnClient.tracesGetRemoteAction(context.Background(), cCtx, parseStructFromCtx[traceGetRemoteArgs](cCtx), output, true, true, logger),
+			aegonClient.tracesGetRemoteAction(context.Background(), cCtx, parseStructFromCtx[traceGetRemoteArgs](cCtx), output, true, true, logger),
 			test.ShouldNotBeNil)
 
 		entries, err := os.ReadDir(tempDir)
@@ -111,11 +111,11 @@ func TestTraceGetRemote(t *testing.T) {
 			testFlags := maps.Collect(maps.All(basePartFlags))
 			output := t.TempDir()
 
-			cCtx, aegnClient, _, _ := setupWithRunningPart(
+			cCtx, aegonClient, _, _ := setupWithRunningPart(
 				t, asc, nil, nil, testFlags, "token", partFqdn,
 			)
 			test.That(t,
-				aegnClient.tracesGetRemoteAction(context.Background(), cCtx, parseStructFromCtx[traceGetRemoteArgs](cCtx), output, false, true, logger),
+				aegonClient.tracesGetRemoteAction(context.Background(), cCtx, parseStructFromCtx[traceGetRemoteArgs](cCtx), output, false, true, logger),
 				test.ShouldBeNil)
 
 			contents, err := os.ReadFile(filepath.Join(output, "traces"))
@@ -126,11 +126,11 @@ func TestTraceGetRemote(t *testing.T) {
 			testFlags := maps.Collect(maps.All(basePartFlags))
 			output := t.TempDir()
 
-			cCtx, aegnClient, _, _ := setupWithRunningPart(
+			cCtx, aegonClient, _, _ := setupWithRunningPart(
 				t, asc, nil, nil, testFlags, "token", partFqdn,
 			)
 			test.That(t,
-				aegnClient.tracesGetRemoteAction(context.Background(), cCtx, parseStructFromCtx[traceGetRemoteArgs](cCtx), output, true, true, logger),
+				aegonClient.tracesGetRemoteAction(context.Background(), cCtx, parseStructFromCtx[traceGetRemoteArgs](cCtx), output, true, true, logger),
 				test.ShouldBeNil)
 
 			contents, err := os.ReadDir(output)
@@ -143,25 +143,25 @@ func TestTraceGetRemote(t *testing.T) {
 			test.That(t, fileContents, test.ShouldResemble, testData)
 		})
 
-		t.Run("trace data exists; AEGN_HOME changed", func(t *testing.T) {
+		t.Run("trace data exists; AEGON_HOME changed", func(t *testing.T) {
 			testFlags := maps.Collect(maps.All(basePartFlags))
 			output := t.TempDir()
 
 			defaultTracesPath = originalTracePath
-			cCtx, aegnClient, _, _ := setupWithRunningPart(
+			cCtx, aegonClient, _, _ := setupWithRunningPart(
 				t, asc, nil, nil, testFlags, "token", partFqdn,
 			)
 			flagArgs := parseStructFromCtx[traceGetRemoteArgs](cCtx)
 
 			// checking default traces path -> not found
 			test.That(t,
-				aegnClient.tracesGetRemoteAction(context.Background(), cCtx, flagArgs, output, false, true, logger),
+				aegonClient.tracesGetRemoteAction(context.Background(), cCtx, flagArgs, output, false, true, logger),
 				test.ShouldNotBeNil)
 
-			// specify location of AEGN_HOME
+			// specify location of AEGON_HOME
 			flagArgs.AegonHomeDir = tfs.Root
 			test.That(t,
-				aegnClient.tracesGetRemoteAction(context.Background(), cCtx, flagArgs, output, false, true, logger),
+				aegonClient.tracesGetRemoteAction(context.Background(), cCtx, flagArgs, output, false, true, logger),
 				test.ShouldBeNil)
 
 			contents, err := os.ReadFile(filepath.Join(output, "traces"))

@@ -1,7 +1,7 @@
 // Package arm defines the arm that a robot uses to manipulate objects.
 // For more information, see the [arm component docs].
 //
-// [arm component docs]: https://docs.aegn.com/reference/components/arm/
+// [arm component docs]: https://docs.aegonrobots.com/reference/components/arm/
 package arm
 
 import (
@@ -122,12 +122,12 @@ func AsSub(r Arm) resource.Sub { return resource.AsSub(API, r) }
 //
 // For more information, see the [JointPositions method docs].
 //
-// [arm component docs]: https://docs.aegn.com/reference/apis/components/arm/
-// [EndPosition method docs]: https://docs.aegn.com/reference/apis/components/arm/#getendposition
-// [MoveToPosition method docs]: https://docs.aegn.com/reference/apis/components/arm/#movetoposition
-// [MoveToJointPositions method docs]: https://docs.aegn.com/reference/apis/components/arm/#movetojointpositions
-// [MoveThroughJointPositions method docs]: https://docs.aegn.com/reference/apis/components/arm/#movethroughjointpositions
-// [JointPositions method docs]: https://docs.aegn.com/reference/apis/components/arm/#getjointpositions
+// [arm component docs]: https://docs.aegonrobots.com/reference/apis/components/arm/
+// [EndPosition method docs]: https://docs.aegonrobots.com/reference/apis/components/arm/#getendposition
+// [MoveToPosition method docs]: https://docs.aegonrobots.com/reference/apis/components/arm/#movetoposition
+// [MoveToJointPositions method docs]: https://docs.aegonrobots.com/reference/apis/components/arm/#movetojointpositions
+// [MoveThroughJointPositions method docs]: https://docs.aegonrobots.com/reference/apis/components/arm/#movethroughjointpositions
+// [JointPositions method docs]: https://docs.aegonrobots.com/reference/apis/components/arm/#getjointpositions
 type Arm interface {
 	resource.Resource
 	resource.Shaped

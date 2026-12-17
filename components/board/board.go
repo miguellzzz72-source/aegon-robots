@@ -4,7 +4,7 @@
 // Besides the board itself, some other interfaces it defines are analog pins and digital interrupts.
 // For more information, see the [board component docs].
 //
-// [board component docs]: https://docs.aegn.com/reference/components/board/
+// [board component docs]: https://docs.aegonrobots.com/reference/components/board/
 package board
 
 import (
@@ -118,12 +118,12 @@ func AsSub(r Board) resource.Sub { return resource.AsSub(API, r) }
 //
 // For more information, see the [StreamTicks method docs].
 //
-// [board component docs]: https://docs.aegn.com/reference/apis/components/board/
-// [AnalogByName method docs]: https://docs.aegn.com/reference/apis/components/board/#analogbyname
-// [DigitalInterruptByName method docs]: https://docs.aegn.com/reference/apis/components/board/#digitalinterruptbyname
-// [GPIOPinByName method docs]: https://docs.aegn.com/reference/apis/components/board/#gpiopinbyname
-// [SetPowerMode method docs]: https://docs.aegn.com/reference/apis/components/board/#setpowermode
-// [StreamTicks method docs]: https://docs.aegn.com/reference/apis/components/board/#streamticks
+// [board component docs]: https://docs.aegonrobots.com/reference/apis/components/board/
+// [AnalogByName method docs]: https://docs.aegonrobots.com/reference/apis/components/board/#analogbyname
+// [DigitalInterruptByName method docs]: https://docs.aegonrobots.com/reference/apis/components/board/#digitalinterruptbyname
+// [GPIOPinByName method docs]: https://docs.aegonrobots.com/reference/apis/components/board/#gpiopinbyname
+// [SetPowerMode method docs]: https://docs.aegonrobots.com/reference/apis/components/board/#setpowermode
+// [StreamTicks method docs]: https://docs.aegonrobots.com/reference/apis/components/board/#streamticks
 type Board interface {
 	resource.Resource
 
@@ -174,8 +174,8 @@ type Board interface {
 //
 // For more information, see the [Write method docs].
 //
-// [Read method docs]: https://docs.aegn.com/reference/apis/components/board/#readanalogreader
-// [Write method docs]: https://docs.aegn.com/reference/apis/components/board/#writeanalog
+// [Read method docs]: https://docs.aegonrobots.com/reference/apis/components/board/#readanalogreader
+// [Write method docs]: https://docs.aegonrobots.com/reference/apis/components/board/#writeanalog
 type Analog interface {
 	// Read reads off the current value.
 	Read(ctx context.Context, extra map[string]interface{}) (AnalogValue, error)

@@ -4330,7 +4330,7 @@
       "hash": "53edaff91ae8023a7c187d6381d8fd22",
       "size": 567
     },
-    "fakeDM.vnd.aegn.dep": {
+    "fakeDM.vnd.aegon.dep": {
       "hash": "80f3125fe6b7244ea0ca8ab7a27fa866",
       "size": 424
     },
@@ -4338,7 +4338,7 @@
       "hash": "ae17174de7ec900b670aa2230ce83db9",
       "size": 158099
     },
-    "grayboard_bytes.vnd.aegn.dep": {
+    "grayboard_bytes.vnd.aegon.dep": {
       "hash": "80f3125fe6b7244ea0ca8ab7a27fa866",
       "size": 424
     },
@@ -51085,7 +51085,7 @@
       "size": 145250924
     },
     "example_cartographer_outputs": {
-      "aegn-office-02-22-1": {
+      "aegon-office-02-22-1": {
         "image_map": {
           "image_map_1.jpeg": {
             "hash": "d08227e9d66245097fb38599e82fc4a5",
@@ -51357,7 +51357,7 @@
           }
         }
       },
-      "aegn-office-02-22-2": {
+      "aegon-office-02-22-2": {
         "internal_state": {
           "internal_state_0.pbstream": {
             "hash": "abb4a1c3a1c25a8f2a8545b23198d96c",
@@ -51617,7 +51617,7 @@
           }
         }
       },
-      "aegn-office-02-22-3": {
+      "aegon-office-02-22-3": {
         "internal_state": {
           "internal_state_0.pbstream": {
             "hash": "1fd02357a0a0a9551ce1116bfd69d4d5",

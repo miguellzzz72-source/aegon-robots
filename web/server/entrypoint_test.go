@@ -34,7 +34,7 @@ import (
 	"go.aegonrobots.com/rdk/web/server"
 )
 
-// cgoBuiltinsExcluded reports whether the built aegn-server drops cgo-only
+// cgoBuiltinsExcluded reports whether the built aegon-server drops cgo-only
 // builtins. cgo is only enabled on amd64/arm64. Windows builds never get the
 // full set.
 func cgoBuiltinsExcluded() bool {
@@ -185,7 +185,7 @@ func TestMachineState(t *testing.T) {
 
 	// Create a fake package directory and set it up to be identical to the expected file tree of
 	// the local package manager: a single file `foo` in a `fake-module` directory. The local
-	// package manager stores packages under <aegn home>/packages-local, and the server (started
+	// package manager stores packages under <aegon home>/packages-local, and the server (started
 	// via RunServer below) uses the global utils.AegonDotDir as its home dir, so redirect that to
 	// this temp dir to point it here.
 	//
@@ -259,7 +259,7 @@ func TestMachineState(t *testing.T) {
 		tempConfigFileName, err := robottestutils.MakeTempConfig(t, cfg, logger)
 		test.That(t, err, test.ShouldBeNil)
 
-		args := []string{"aegn-server", "-config", tempConfigFileName}
+		args := []string{"aegon-server", "-config", tempConfigFileName}
 		test.That(t, server.RunServer(ctx, args, logger), test.ShouldBeNil)
 	}()
 
@@ -321,7 +321,7 @@ func TestMachineStateNoResources(t *testing.T) {
 		tempConfigFileName, err := robottestutils.MakeTempConfig(t, cfg, logger)
 		test.That(t, err, test.ShouldBeNil)
 
-		args := []string{"aegn-server", "-config", tempConfigFileName}
+		args := []string{"aegon-server", "-config", tempConfigFileName}
 		test.That(t, server.RunServer(ctx, args, logger), test.ShouldBeNil)
 	}()
 
@@ -488,7 +488,7 @@ func TestTunnelE2E(t *testing.T) {
 }
 
 // This is a regression test for RSDK-13456, which fixes a bug
-// where aegn-server would not enable debug logging on startup if
+// where aegon-server would not enable debug logging on startup if
 // debug: true was present in the config, but the config was file-based
 func TestDebugLogAppliesAtStartup(t *testing.T) {
 	logger := logging.NewTestLogger(t)
@@ -532,7 +532,7 @@ func TestDebugLogAppliesAtStartup(t *testing.T) {
 	go func() {
 		defer wg.Done()
 
-		args := []string{"aegn-server", "-config", cfgFileName}
+		args := []string{"aegon-server", "-config", cfgFileName}
 		test.That(t, server.RunServer(ctx, args, logger), test.ShouldBeNil)
 	}()
 

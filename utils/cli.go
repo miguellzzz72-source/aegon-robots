@@ -107,7 +107,7 @@ func ConfigFromPath(configPath string) (*CLIConfig, error) {
 	data, err := os.ReadFile(configPath)
 	if err != nil {
 		if os.IsNotExist(err) {
-			return nil, fmt.Errorf("no cached CLI credentials found at %q, run 'aegn login' first", configPath)
+			return nil, fmt.Errorf("no cached CLI credentials found at %q, run 'aegon login' first", configPath)
 		}
 		return nil, fmt.Errorf("failed to read CLI config: %w", err)
 	}

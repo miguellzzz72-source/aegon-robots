@@ -31,11 +31,11 @@ func (r *ResourceDataConsumer) setDataClient(ctx context.Context) error {
 		return nil
 	}
 
-	aegnClient, err := app.CreateAegonClientFromEnvVars(ctx, nil, nil)
+	aegonClient, err := app.CreateAegonClientFromEnvVars(ctx, nil, nil)
 	if err != nil {
 		return err
 	}
-	r.dataClient = aegnClient.DataClient()
+	r.dataClient = aegonClient.DataClient()
 	return nil
 }
 

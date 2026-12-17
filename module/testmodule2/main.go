@@ -140,7 +140,7 @@ func (h *helper) DoCommand(ctx context.Context, req map[string]interface{}) (map
 		// unreachable return statement needed for compilation
 		return nil, errors.New("unreachable error")
 	case "write_data_file":
-		// For testing that the module's data directory has been created and that the AEGN_MODULE_DATA env var exists
+		// For testing that the module's data directory has been created and that the AEGON_MODULE_DATA env var exists
 		filename, ok := req["filename"].(string)
 		if !ok {
 			return nil, errors.New("missing 'filename' string")
@@ -149,7 +149,7 @@ func (h *helper) DoCommand(ctx context.Context, req map[string]interface{}) (map
 		if !ok {
 			return nil, errors.New("missing 'contents' string")
 		}
-		dataFilePath := filepath.Join(os.Getenv("AEGN_MODULE_DATA"), filename)
+		dataFilePath := filepath.Join(os.Getenv("AEGON_MODULE_DATA"), filename)
 		err := os.WriteFile(dataFilePath, []byte(contents), 0o600)
 		if err != nil {
 			return map[string]interface{}{}, err

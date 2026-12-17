@@ -21,20 +21,20 @@ func TestPythonSDKModuleFallsBackWhenUnderscoresAreDropped(t *testing.T) {
 		test.That(t, os.WriteFile(path, []byte(body), 0o644), test.ShouldBeNil)
 	}
 	for _, pkg := range []string{
-		"aegn",
-		"aegn/services",
-		"aegn/services/worldstatestore",
-		"aegn/components",
-		"aegn/components/movement_sensor",
-		"aegn/components/movementsensor",
-		"aegn/services/broken_service",
+		"aegon",
+		"aegon/services",
+		"aegon/services/worldstatestore",
+		"aegon/components",
+		"aegon/components/movement_sensor",
+		"aegon/components/movementsensor",
+		"aegon/services/broken_service",
 	} {
 		writePy(pkg+"/__init__.py", "")
 	}
-	writePy("aegn/services/worldstatestore/worldstatestore.py", "MARKER = 'stripped'\n")
-	writePy("aegn/components/movement_sensor/movement_sensor.py", "MARKER = 'underscored'\n")
-	writePy("aegn/components/movementsensor/movementsensor.py", "MARKER = 'stripped-component'\n")
-	writePy("aegn/services/broken_service/broken_service.py", "import does_not_exist_dep\nMARKER = 'broken'\n")
+	writePy("aegon/services/worldstatestore/worldstatestore.py", "MARKER = 'stripped'\n")
+	writePy("aegon/components/movement_sensor/movement_sensor.py", "MARKER = 'underscored'\n")
+	writePy("aegon/components/movementsensor/movementsensor.py", "MARKER = 'stripped-component'\n")
+	writePy("aegon/services/broken_service/broken_service.py", "import does_not_exist_dep\nMARKER = 'broken'\n")
 
 	script := filepath.Join("module_generate", "scripts", "generate_stubs.py")
 	cmd := exec.CommandContext(t.Context(), "python3", "-c", `
@@ -46,7 +46,7 @@ sys.path.insert(0, sys.argv[2])
 
 world = mod.load_sdk_module("service", "world_state_store")
 assert world.MARKER == "stripped", world.__name__
-assert world.__name__ == "aegn.services.worldstatestore.worldstatestore"
+assert world.__name__ == "aegon.services.worldstatestore.worldstatestore"
 
 sensor = mod.load_sdk_module("component", "movement_sensor")
 assert sensor.MARKER == "underscored", sensor.__name__

@@ -149,14 +149,14 @@ type createModuleActionArgs struct {
 
 // CreateModuleAction is the corresponding Action for 'module create'. It runs
 // the command to create a module. This includes both a gRPC call to register
-// the module on app.aegn.com and creating the manifest file.
+// the module on app.aegonrobots.com and creating the manifest file.
 func CreateModuleAction(ctx context.Context, cmd *cli.Command, args createModuleActionArgs) error {
 	moduleNameArg := args.Name
 	publicNamespaceArg := args.PublicNamespace
 	orgIDArg := args.OrgID
 	localOnly := args.LocalOnly
 
-	var client *aegnClient
+	var client *aegonClient
 	var err error
 	var org *apppb.Organization
 	if localOnly {
@@ -204,7 +204,7 @@ func CreateModuleAction(ctx context.Context, cmd *cli.Command, args createModule
 	} else {
 		response, err := client.createModule(ctx, moduleNameArg, org.GetId())
 		if err != nil {
-			return errors.Wrap(err, "failed to register the module on app.aegn.com")
+			return errors.Wrap(err, "failed to register the module on app.aegonrobots.com")
 		}
 		returnedModuleID, err = parseModuleID(response.GetModuleId())
 		if err != nil {
@@ -218,7 +218,7 @@ func CreateModuleAction(ctx context.Context, cmd *cli.Command, args createModule
 
 	if shouldWriteNewEmptyManifest {
 		emptyManifest := ModuleManifest{
-			Schema:     "https://dl.aegn.dev/module.schema.json",
+			Schema:     "https://dl.aegonrobots.dev/module.schema.json",
 			ModuleID:   returnedModuleID.String(),
 			Visibility: moduleVisibilityPrivate,
 		}
@@ -271,13 +271,13 @@ func UpdateModuleAction(ctx context.Context, cmd *cli.Command, args updateModule
 	if isValidOrgID(moduleID.prefix) {
 		org, err := client.getOrg(ctx, moduleID.prefix)
 		if err != nil {
-			return errors.Wrap(err, "failed to update meta.json with new information from Aegon")
+			return errors.Wrap(err, "failed to update meta.json with new information from Aegon robots")
 		}
 		if org.PublicNamespace != "" {
 			moduleID.prefix = org.PublicNamespace
 			manifest.ModuleID = moduleID.String()
 			if err := writeManifest(manifestPath, manifest); err != nil {
-				return errors.Wrap(err, "failed to update meta.json with new information from Aegon")
+				return errors.Wrap(err, "failed to update meta.json with new information from Aegon robots")
 			}
 		}
 	}
@@ -380,7 +380,7 @@ func UploadModuleAction(ctx context.Context, cmd *cli.Command, args uploadModule
 	if !forceUploadArg {
 		if err := validateModuleFile(ctx, client, cmd, moduleID, tarballPath, versionArg, platformArg, moduleUploadPath); err != nil {
 			return fmt.Errorf(
-				"error validating module: %w. For more details, please visit: https://docs.aegn.com/cli/reference/#module ",
+				"error validating module: %w. For more details, please visit: https://docs.aegonrobots.com/cli/reference/#module ",
 				err,
 			)
 		}
@@ -414,14 +414,14 @@ func validateModels(errWriter io.Writer, manifest *ModuleManifest) {
 	}
 }
 
-// Longest values, in bytes, that app.aegn.com accepts for these manifest fields.
+// Longest values, in bytes, that app.aegonrobots.com accepts for these manifest fields.
 const (
 	maxModelDescriptionLength        = 100
 	maxMachinePickerHeadingLength    = 60
 	maxMachinePickerSubheadingLength = 256
 )
 
-// validateManifestLimits mirrors the length limits app.aegn.com enforces on a manifest, so they fail
+// validateManifestLimits mirrors the length limits app.aegonrobots.com enforces on a manifest, so they fail
 // locally (and in CI via 'module lint-manifest') instead of only when a release publishes the module.
 func validateManifestLimits(manifest *ModuleManifest) error {
 	var errs error
@@ -556,7 +556,7 @@ func UpdateModelsAction(ctx context.Context, cmd *cli.Command, args updateModels
 	return writeManifest(args.Module, manifest)
 }
 
-func (c *aegnClient) createModule(ctx context.Context, moduleName, organizationID string) (*apppb.CreateModuleResponse, error) {
+func (c *aegonClient) createModule(ctx context.Context, moduleName, organizationID string) (*apppb.CreateModuleResponse, error) {
 	req := apppb.CreateModuleRequest{
 		Name:           moduleName,
 		OrganizationId: organizationID,
@@ -564,14 +564,14 @@ func (c *aegnClient) createModule(ctx context.Context, moduleName, organizationI
 	return c.client.CreateModule(ctx, &req)
 }
 
-func (c *aegnClient) getModule(ctx context.Context, moduleID moduleID) (*apppb.GetModuleResponse, error) {
+func (c *aegonClient) getModule(ctx context.Context, moduleID moduleID) (*apppb.GetModuleResponse, error) {
 	req := apppb.GetModuleRequest{
 		ModuleId: moduleID.String(),
 	}
 	return c.client.GetModule(ctx, &req)
 }
 
-func (c *aegnClient) updateModule(ctx context.Context, moduleID moduleID, manifest ModuleManifest) (*apppb.UpdateModuleResponse, error) {
+func (c *aegonClient) updateModule(ctx context.Context, moduleID moduleID, manifest ModuleManifest) (*apppb.UpdateModuleResponse, error) {
 	var models []*apppb.Model
 	for _, moduleComponent := range manifest.Models {
 		models = append(models, moduleComponentToProto(moduleComponent))
@@ -615,7 +615,7 @@ func (c *aegnClient) updateModule(ctx context.Context, moduleID moduleID, manife
 	return c.client.UpdateModule(ctx, &req)
 }
 
-func (c *aegnClient) uploadModuleFile(
+func (c *aegonClient) uploadModuleFile(
 	ctx context.Context,
 	moduleID moduleID,
 	version,
@@ -659,7 +659,7 @@ func (c *aegnClient) uploadModuleFile(
 }
 
 func validateModuleFile(
-	ctx context.Context, client *aegnClient, cmd *cli.Command, moduleID moduleID, tarballPath, version, platform, uploadPath string,
+	ctx context.Context, client *aegonClient, cmd *cli.Command, moduleID moduleID, tarballPath, version, platform, uploadPath string,
 ) error {
 	getModuleResp, err := client.getModule(ctx, moduleID)
 	if err != nil {
@@ -877,7 +877,7 @@ func (m *moduleID) String() string {
 // validateModuleID tries to parse the manifestModuleID and checks that it matches the publicNamespaceArg and orgIDArg if they are provided.
 func validateModuleID(
 	ctx context.Context,
-	client *aegnClient,
+	client *aegonClient,
 	manifestModuleID,
 	publicNamespaceArg,
 	orgIDArg string,
@@ -910,7 +910,7 @@ func validateModuleID(
 
 // resolveOrg accepts either an orgID or a publicNamespace (one must be an empty string).
 // If orgID is an empty string, it will use the publicNamespace to resolve it.
-func resolveOrg(ctx context.Context, client *aegnClient, publicNamespace, orgID string) (*apppb.Organization, error) {
+func resolveOrg(ctx context.Context, client *aegonClient, publicNamespace, orgID string) (*apppb.Organization, error) {
 	if orgID != "" {
 		if publicNamespace != "" {
 			return nil, errors.New("cannot specify both org-id and public-namespace")
@@ -935,7 +935,7 @@ func resolveOrg(ctx context.Context, client *aegnClient, publicNamespace, orgID 
 	return org, nil
 }
 
-func getOrgByModuleIDPrefix(ctx context.Context, client *aegnClient, moduleIDPrefix string) (*apppb.Organization, error) {
+func getOrgByModuleIDPrefix(ctx context.Context, client *aegonClient, moduleIDPrefix string) (*apppb.Organization, error) {
 	if isValidOrgID(moduleIDPrefix) {
 		return client.getOrg(ctx, moduleIDPrefix)
 	}
@@ -1055,7 +1055,7 @@ func createTarballForUpload(moduleUploadPath string, stdout io.Writer) (string, 
 }
 
 func readModels(path string, logger logging.Logger) ([]ModuleComponent, error) {
-	tmpdir, err := os.MkdirTemp("", "aegn-cli-test-*")
+	tmpdir, err := os.MkdirTemp("", "aegon-cli-test-*")
 	if err != nil {
 		return nil, err
 	}
@@ -1270,7 +1270,7 @@ type downloadModuleFlags struct {
 }
 
 // resolveModule resolves a module ID (falling back to meta.json when id is empty) and fetches the module.
-func (c *aegnClient) resolveModule(ctx context.Context, id string) (string, *apppb.GetModuleResponse, error) {
+func (c *aegonClient) resolveModule(ctx context.Context, id string) (string, *apppb.GetModuleResponse, error) {
 	moduleID := id
 	if moduleID == "" {
 		manifest, err := loadManifest(defaultManifestFilename)
@@ -1286,7 +1286,7 @@ func (c *aegnClient) resolveModule(ctx context.Context, id string) (string, *app
 	return moduleID, res, nil
 }
 
-func (c *aegnClient) downloadModuleAction(ctx context.Context, cmd *cli.Command, flags downloadModuleFlags) (string, error) {
+func (c *aegonClient) downloadModuleAction(ctx context.Context, cmd *cli.Command, flags downloadModuleFlags) (string, error) {
 	moduleID, res, err := c.resolveModule(ctx, flags.ID)
 	if err != nil {
 		return "", err
@@ -1378,7 +1378,7 @@ func ModuleVersionsAction(ctx context.Context, cmd *cli.Command, flags moduleVer
 	return client.moduleVersionsAction(ctx, cmd, flags)
 }
 
-func (c *aegnClient) moduleVersionsAction(ctx context.Context, cmd *cli.Command, flags moduleVersionsFlags) error {
+func (c *aegonClient) moduleVersionsAction(ctx context.Context, cmd *cli.Command, flags moduleVersionsFlags) error {
 	moduleID, res, err := c.resolveModule(ctx, flags.ID)
 	if err != nil {
 		return err

@@ -45,7 +45,7 @@ func TestNewHandlerMapFromProto(t *testing.T) {
 	motorHandler := &pb.HandlerDefinition{
 		Subtype: &robotpb.ResourceRPCSubtype{
 			Subtype:      protoutils.ResourceNameToProto(resource.Name{API: motor.API}),
-			ProtoService: "aegn.component.motor.v1.MotorService",
+			ProtoService: "aegon.component.motor.v1.MotorService",
 		},
 		Models: []string{motorModel.String()},
 	}

@@ -76,7 +76,7 @@ func NewDeferredPackageManager(
 }
 
 // Sync syncs packages and removes any not in the list from the local file system.
-// If there are packages missing on the local fs, this will wait while attempting to establish a connection to app.aegn.
+// If there are packages missing on the local fs, this will wait while attempting to establish a connection to app.aegon.
 //
 // Sync is the core state-setting operation of the package manager so if we sync with one manager,
 // all subsequent operations should use the same manager until the next sync.
@@ -164,7 +164,7 @@ func (m *deferredPackageManager) getManagerForSync(ctx context.Context, packages
 func (m *deferredPackageManager) createCloudManager(ctx context.Context) (ManagerSyncer, error) {
 	client, err := m.establishConnection(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("failed to a establish connection to app.aegn: %w", err)
+		return nil, fmt.Errorf("failed to a establish connection to app.aegon: %w", err)
 	}
 	return NewCloudManager(
 		m.cloudManagerArgs.cloudConfig,

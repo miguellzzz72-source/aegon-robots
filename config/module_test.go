@@ -185,7 +185,7 @@ func TestRegistryModuleFirstRun(t *testing.T) {
 		module.ExePath = exePath
 		exeMetaJSONFilepath := filepath.Join(exeDir, "meta.json")
 
-		env := map[string]string{"AEGN_MODULE_ROOT": tmp}
+		env := map[string]string{"AEGON_MODULE_ROOT": tmp}
 
 		logger, observedLogs := logging.NewObservedTestLogger(t)
 
@@ -210,7 +210,7 @@ func TestRegistryModuleFirstRun(t *testing.T) {
 		module.ExePath = exePath
 		exeMetaJSONFilepath := filepath.Join(topLevelDir, "meta.json")
 
-		env := map[string]string{"AEGN_MODULE_ROOT": tmp}
+		env := map[string]string{"AEGON_MODULE_ROOT": tmp}
 
 		logger, observedLogs := logging.NewObservedTestLogger(t)
 
@@ -253,9 +253,9 @@ func TestGetJSONManifest(t *testing.T) {
 
 		// meta.json not found; top level module directory and unpacked module directories searched
 
-		// setting the "AEGN_MODULE_ROOT" environment variable allows getJSONManifest() to search in a registry module's top level directory
+		// setting the "AEGON_MODULE_ROOT" environment variable allows getJSONManifest() to search in a registry module's top level directory
 		// for the meta.json file. The variable is accessed through the 'env' function parameter
-		env["AEGN_MODULE_ROOT"] = topLevelDir
+		env["AEGON_MODULE_ROOT"] = topLevelDir
 
 		meta, moduleWorkingDirectory, err = modRegistry.getJSONManifest(unpackedModDir, env)
 		test.That(t, meta, test.ShouldBeNil)
@@ -449,9 +449,9 @@ func testSetUpRegistryModule(t *testing.T) (module Module, metaJSONFilepath stri
 	module.ExePath = exePath
 	metaJSONFilepath = filepath.Join(tmp, "meta.json")
 
-	// getJSONManifest() uses the "AEGN_MODUE_ROOT" environment variable to find the top level directory of a registry module
+	// getJSONManifest() uses the "AEGON_MODUE_ROOT" environment variable to find the top level directory of a registry module
 	env = make(map[string]string, 1)
-	env["AEGN_MODULE_ROOT"] = tmp
+	env["AEGON_MODULE_ROOT"] = tmp
 
 	logger, observedLogs = logging.NewObservedTestLogger(t)
 	return module, metaJSONFilepath, env, logger, observedLogs

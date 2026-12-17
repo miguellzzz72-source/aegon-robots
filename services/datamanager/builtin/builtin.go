@@ -43,8 +43,8 @@ import (
 )
 
 var (
-	// ErrCaptureDirectoryConfigurationDisabled happens when the aegn-server is run with
-	// `-untrusted-env` and the capture directory is not `~/.aegn/capture`.
+	// ErrCaptureDirectoryConfigurationDisabled happens when the aegon-server is run with
+	// `-untrusted-env` and the capture directory is not `~/.aegon/capture`.
 	ErrCaptureDirectoryConfigurationDisabled = errors.New("changing the capture directory is prohibited in this environment")
 	// This clock only exists for tests.
 	// At time of writing only a single test depends on it.
@@ -234,7 +234,7 @@ func (b *builtIn) BuiltInReconfigure(ctx context.Context, deps resource.Dependen
 		frameSystem = svc
 	}
 
-	// Rename orphaned .prog files left behind by a previous aegn-server process
+	// Rename orphaned .prog files left behind by a previous aegon-server process
 	// (crash, power loss, kill) to .capture so sync uploads them. Runs async so
 	// a large capture directory does not stall Reconfigure; the mtime guard
 	// makes this safe — any .prog file written after process start belongs to a

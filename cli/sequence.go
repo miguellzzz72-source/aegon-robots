@@ -68,7 +68,7 @@ func formatSequenceTimestamp(ts *timestamppb.Timestamp) string {
 	return ts.AsTime().Format(time.RFC3339Nano)
 }
 
-func (c *aegnClient) printSequence(seq *datapb.Sequence) {
+func (c *aegonClient) printSequence(seq *datapb.Sequence) {
 	w := c.c.Root().Writer
 	printf(w, "ID: %s", seq.GetId())
 	printf(w, "\tPart ID: %s", seq.GetPartId())
@@ -98,7 +98,7 @@ func DataSequenceCreateAction(ctx context.Context, cmd *cli.Command, args dataSe
 	return client.createSequence(ctx, args)
 }
 
-func (c *aegnClient) createSequence(ctx context.Context, args dataSequenceCreateArgs) error {
+func (c *aegonClient) createSequence(ctx context.Context, args dataSequenceCreateArgs) error {
 	resources, err := parseSequenceResources(args.Resources)
 	if err != nil {
 		return err
@@ -145,7 +145,7 @@ func DataSequenceGetAction(ctx context.Context, cmd *cli.Command, args dataSeque
 	return client.getSequence(ctx, args.SequenceID)
 }
 
-func (c *aegnClient) getSequence(ctx context.Context, sequenceID string) error {
+func (c *aegonClient) getSequence(ctx context.Context, sequenceID string) error {
 	resp, err := c.dataClient.GetSequence(ctx, &datapb.GetSequenceRequest{Id: sequenceID})
 	if err != nil {
 		return errors.Wrap(err, serverErrorMessage)
@@ -173,7 +173,7 @@ func DataSequenceUpdateAction(ctx context.Context, cmd *cli.Command, args dataSe
 
 // updateSequence only sends fields whose flags were explicitly passed, so unset flags leave
 // the stored values untouched rather than clearing them.
-func (c *aegnClient) updateSequence(ctx context.Context, args dataSequenceUpdateArgs) error {
+func (c *aegonClient) updateSequence(ctx context.Context, args dataSequenceUpdateArgs) error {
 	req := &datapb.UpdateSequenceRequest{Id: args.SequenceID}
 	var paths []string
 
@@ -239,7 +239,7 @@ func DataSequenceDeleteAction(ctx context.Context, cmd *cli.Command, args dataSe
 
 // deleteSequences attempts every ID even after a failure so one bad ID doesn't leave the rest
 // undeleted; failures are returned together.
-func (c *aegnClient) deleteSequences(ctx context.Context, sequenceIDs []string) error {
+func (c *aegonClient) deleteSequences(ctx context.Context, sequenceIDs []string) error {
 	var errs error
 	var failed []string
 	for _, id := range sequenceIDs {
@@ -271,7 +271,7 @@ func DatasetSequenceAddAction(ctx context.Context, cmd *cli.Command, args datase
 	return client.addSequencesToDataset(ctx, args.DatasetID, args.SequenceIDs)
 }
 
-func (c *aegnClient) addSequencesToDataset(ctx context.Context, datasetID string, sequenceIDs []string) error {
+func (c *aegonClient) addSequencesToDataset(ctx context.Context, datasetID string, sequenceIDs []string) error {
 	if _, err := c.dataClient.AddSequencesToDataset(ctx, &datapb.AddSequencesToDatasetRequest{
 		DatasetId:   datasetID,
 		SequenceIds: sequenceIDs,
@@ -291,7 +291,7 @@ func DatasetSequenceRemoveAction(ctx context.Context, cmd *cli.Command, args dat
 	return client.removeSequencesFromDataset(ctx, args.DatasetID, args.SequenceIDs)
 }
 
-func (c *aegnClient) removeSequencesFromDataset(ctx context.Context, datasetID string, sequenceIDs []string) error {
+func (c *aegonClient) removeSequencesFromDataset(ctx context.Context, datasetID string, sequenceIDs []string) error {
 	if _, err := c.dataClient.RemoveSequencesFromDataset(ctx, &datapb.RemoveSequencesFromDatasetRequest{
 		DatasetId:   datasetID,
 		SequenceIds: sequenceIDs,

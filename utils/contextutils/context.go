@@ -21,15 +21,15 @@ type contextKey string
 
 const (
 	// MetadataContextKey is the key used to access metadata from a context with metadata.
-	MetadataContextKey = contextKey("aegn-metadata")
+	MetadataContextKey = contextKey("aegon-metadata")
 
 	// TimeRequestedMetadataKey is optional metadata in the gRPC response header that correlates
 	// to the time right before the point cloud was captured.
-	TimeRequestedMetadataKey = "aegn-time-requested"
+	TimeRequestedMetadataKey = "aegon-time-requested"
 
 	// TimeReceivedMetadataKey is optional metadata in the gRPC response header that correlates
 	// to the time right after the point cloud was captured.
-	TimeReceivedMetadataKey = "aegn-time-received"
+	TimeReceivedMetadataKey = "aegon-time-received"
 
 	// Timeout values to use when reading a config either from App behind a proxy, or from App with a local (cached) file.
 	// The timeout is far shorter when a cached config exists because the machine can always fall back to the cached config.

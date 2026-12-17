@@ -2,7 +2,7 @@
 // input tensors/arrays, pass them through an inference engine, and then return a map output tensors/arrays.
 // For more information, see the [ML model service docs].
 //
-// [ML model service docs]: https://docs.aegn.com/vision/deploy-and-maintain/deploy-from-registry/
+// [ML model service docs]: https://docs.aegonrobots.com/vision/deploy-and-maintain/deploy-from-registry/
 package mlmodel
 
 import (
@@ -61,9 +61,9 @@ func init() {
 //
 // For more information, see the [Metadata method docs].
 //
-// [ML model service docs]: https://docs.aegn.com/reference/apis/services/ml/
-// [Infer method docs]: https://docs.aegn.com/reference/apis/services/ml/#infer
-// [Metadata method docs]: https://docs.aegn.com/reference/apis/services/ml/#metadata
+// [ML model service docs]: https://docs.aegonrobots.com/reference/apis/services/ml/
+// [Infer method docs]: https://docs.aegonrobots.com/reference/apis/services/ml/#infer
+// [Metadata method docs]: https://docs.aegonrobots.com/reference/apis/services/ml/#metadata
 type Service interface {
 	resource.Resource
 	// Infer returns an output tensor map after running an input tensor map through an interface model.

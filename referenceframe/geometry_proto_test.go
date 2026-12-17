@@ -234,8 +234,8 @@ func TestNewGeometryFromProtoErrors(t *testing.T) {
 
 	for _, testCase := range testCases {
 		t.Run(testCase.name, func(t *testing.T) {
-			aegnGeom, err := NewGeometryFromProto(testCase.geometry)
-			test.That(t, aegnGeom, test.ShouldBeNil)
+			aegonGeom, err := NewGeometryFromProto(testCase.geometry)
+			test.That(t, aegonGeom, test.ShouldBeNil)
 			test.That(t, err.Error(), test.ShouldContainSubstring, testCase.expectedErr)
 		})
 	}

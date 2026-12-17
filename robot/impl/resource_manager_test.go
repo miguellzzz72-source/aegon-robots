@@ -2249,7 +2249,7 @@ func TestReconfigureParity(t *testing.T) {
 	}
 }
 
-// Consider a case where a main part aegn-server is configured with a remote part aegn-server. We
+// Consider a case where a main part aegon-server is configured with a remote part aegon-server. We
 // want to ensure that once calling `ResourceNames` on the main part returns some remote resource --
 // that remote resource will always be returned until it is configured away. When either the remote
 // robot removes it from its config. Or when the main part removes the remote.

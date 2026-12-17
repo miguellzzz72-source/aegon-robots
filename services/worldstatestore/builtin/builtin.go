@@ -2,7 +2,7 @@
 //
 // Transforms are added, updated and removed with the `DoAdd`, `DoUpdate` and `DoRemove`
 // DoCommands. Nothing is persisted: the store starts with the transforms listed in its config, if
-// any, and everything added since is lost when aegn-server restarts or the resource is rebuilt.
+// any, and everything added since is lost when aegon-server restarts or the resource is rebuilt.
 //
 // The model has to be added to a machine's config; it is not a default service. Machine-wide name
 // uniqueness leaves room for only one default service, because every default service is named

@@ -132,7 +132,7 @@ func writeLanguageBundle(dir string, bundle languageBundle) error {
 }
 
 func findSDKRoot(start string) (string, error) {
-	if env := strings.TrimSpace(os.Getenv("AEGN_INLINE_SDK_ROOT")); env != "" {
+	if env := strings.TrimSpace(os.Getenv("AEGON_INLINE_SDK_ROOT")); env != "" {
 		return env, nil
 	}
 	dir, err := filepath.Abs(start)
@@ -264,14 +264,14 @@ func resolveGoVersion(ctx context.Context) (string, error) {
 }
 
 func resolvePythonVersion(ctx context.Context) (string, error) {
-	if version := strings.TrimSpace(os.Getenv("AEGN_INLINE_PYTHON_VERSION")); version != "" {
+	if version := strings.TrimSpace(os.Getenv("AEGON_INLINE_PYTHON_VERSION")); version != "" {
 		return strings.TrimPrefix(version, "v"), nil
 	}
 	return latestPythonSDKVersion(ctx)
 }
 
 func latestPythonSDKVersion(ctx context.Context) (string, error) {
-	url := "https://api.github.com/repos/aegonrobotics/aegn-python-sdk/releases"
+	url := "https://api.github.com/repos/aegonrobotics/aegon-python-sdk/releases"
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
 		return "", err
@@ -935,7 +935,7 @@ func renderPythonSlots(ctx context.Context, pythonCmd, version string, modules [
 	}
 	cmd := exec.CommandContext(ctx, pythonCmd, scriptPath, "--bundle", version) //nolint:gosec
 	cmd.Stdin = bytes.NewReader(payload)
-	cmd.Env = append(os.Environ(), "AEGN_PYTHON_SDK_VERSION="+version)
+	cmd.Env = append(os.Environ(), "AEGON_PYTHON_SDK_VERSION="+version)
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
 	out, err := cmd.Output()

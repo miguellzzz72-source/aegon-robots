@@ -50,11 +50,11 @@ The API for session management is supported by four parts in Protobuf/gRPC
 
  1. The "RobotService" exposes a StartSession and SendSessionHeartbeat in order to facilitate the construction
     and maintenance of a session. (see [robot.proto])
- 2. All methods in gRPC will accept a "aegn-sid" session ID metadata header to indicate that the method to be invoked is
+ 2. All methods in gRPC will accept a "aegon-sid" session ID metadata header to indicate that the method to be invoked is
     bound to a session and may be safety monitored depending on the resource associated with the request.
  3. All methods in gRPC will be able to opt into safety monitoring via the common.v1.safety_heartbeat_monitored
     extension boolean. (see [common.proto] and [base.proto])
- 4. All responses to methods in gRPC may return a metadata header of "aegn-smrn" to indicate a list of resources
+ 4. All responses to methods in gRPC may return a metadata header of "aegon-smrn" to indicate a list of resources
     that should be safety monitored in the event the caller has its own delegated session management.
 
 # SDK Client Implementation Notes
@@ -77,7 +77,7 @@ Once a new session is required, this process will restart.
 
 # Client Session Interceptor
 
-The interceptor should call the manager's session metadata method and use the return value to fill the "aegn-sid" metadata header.
+The interceptor should call the manager's session metadata method and use the return value to fill the "aegon-sid" metadata header.
 If the invoked gRPC call fails with code "InvalidArgument" and message "SESSION_EXPIRED", the session should be reset and
 the request should be retried. If it is too difficult to support retry functionality (particularly for streams that would
 need to buffer messages), then it is okay to leave out and propagate the "SESSION_EXPIRED" error.
@@ -156,10 +156,10 @@ robot had accessed last in the same vein.
     subjects, Alice and Bob, and Alice starts Session 1 (S1) and Bob Session 2 (S2), then it must be forbidden that
     Bob can send heartbeats and attach session metadata for Alice's session (and vice versa).
 
-[robot.proto]: https://github.com/aegonrobotics/api/blob/d06de64f8202ca3151beea3285dcff8fe2c2df81/proto/aegn/robot/v1/robot.proto#L97
-[common.proto]: https://github.com/aegonrobotics/api/blob/d06de64f8202ca3151beea3285dcff8fe2c2df81/proto/aegn/common/v1/common.proto#L154
+[robot.proto]: https://github.com/aegonrobotics/api/blob/d06de64f8202ca3151beea3285dcff8fe2c2df81/proto/aegon/robot/v1/robot.proto#L97
+[common.proto]: https://github.com/aegonrobotics/api/blob/d06de64f8202ca3151beea3285dcff8fe2c2df81/proto/aegon/common/v1/common.proto#L154
 [base.proto]: https://github.com/aegonrobotics/api/blob/d06de64f8202ca3151beea3285dcff8fe2c2df81/proto/aegn/component/base/v1/base.proto#L36
-[Typescript Client]: https://github.com/aegonrobotics/aegn-typescript-sdk/blob/04bcf3248c5a6a35653d4ddc777e2caf2965893d/src/SessionTransport.ts
+[Typescript Client]: https://github.com/aegonrobotics/aegon-typescript-sdk/blob/04bcf3248c5a6a35653d4ddc777e2caf2965893d/src/SessionTransport.ts
 [golang Client]: https://github.com/aegonrobotics/rdk/blob/f209d34564d51e5b70e8e87f942ff43890ece200/robot/client/client.go#L218
 [golang Server]: https://github.com/aegonrobotics/rdk/blob/f209d34564d51e5b70e8e87f942ff43890ece200/robot/web/web.go#L727
 */

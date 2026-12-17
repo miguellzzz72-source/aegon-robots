@@ -1,4 +1,4 @@
-//go:build !windows && !no_cgo && aegn_rdk_cgo_have_cxx20_rt
+//go:build !windows && !no_cgo && aegon_rdk_cgo_have_cxx20_rt
 
 package sim
 

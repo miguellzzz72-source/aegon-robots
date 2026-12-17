@@ -85,7 +85,7 @@ type Resource interface {
 	Close(ctx context.Context) error
 }
 
-// BuiltInResource represents a non-modular resource built into aegn-server.
+// BuiltInResource represents a non-modular resource built into aegon-server.
 type BuiltInResource interface {
 	// BuiltInReconfigure is used to allow existing resources temporarily continue using the now-deprecated Resource.Reconfigure.
 	BuiltInReconfigure(ctx context.Context, deps Dependencies, conf Config) error
@@ -196,8 +196,8 @@ func ContainsReservedCharacter(val string) error {
 //
 // For more information, see the [Readings method docs].
 //
-// [sensor component docs]: https://docs.aegn.com/reference/apis/components/sensor/
-// [Readings method docs]: https://docs.aegn.com/reference/apis/components/sensor/#getreadings
+// [sensor component docs]: https://docs.aegonrobots.com/reference/apis/components/sensor/
+// [Readings method docs]: https://docs.aegonrobots.com/reference/apis/components/sensor/#getreadings
 type Sensor interface {
 	// Readings return data specific to the type of sensor and can be of any type.
 	Readings(ctx context.Context, extra map[string]interface{}) (map[string]interface{}, error)

@@ -58,12 +58,12 @@ func TestConfigTokenExpiredNoRefresh(t *testing.T) {
 
 	_, err := conf.Token(context.Background())
 	test.That(t, err, test.ShouldNotBeNil)
-	test.That(t, err.Error(), test.ShouldContainSubstring, "aegn login")
+	test.That(t, err.Error(), test.ShouldContainSubstring, "aegon login")
 }
 
 func TestConfigTokenRefreshAndPersist(t *testing.T) {
 	// Redirect the CLI cache to a temp dir so the refreshed token is persisted
-	// there instead of the developer's real ~/.aegn.
+	// there instead of the developer's real ~/.aegon.
 	origAegonDotDir := utils.AegonDotDir
 	utils.AegonDotDir = t.TempDir()
 	t.Cleanup(func() { utils.AegonDotDir = origAegonDotDir })
@@ -87,7 +87,7 @@ func TestConfigTokenRefreshAndPersist(t *testing.T) {
 	defer srv.Close()
 
 	conf := &Config{
-		BaseURL: "https://app.aegn.com:443",
+		BaseURL: "https://app.aegonrobots.com:443",
 		Auth: &token{
 			AccessToken:  "stale-access-token",
 			RefreshToken: "old-refresh-token",
@@ -121,7 +121,7 @@ func TestTokenFromCache(t *testing.T) {
 	t.Cleanup(func() { utils.AegonDotDir = origAegonDotDir })
 
 	conf := &Config{
-		BaseURL: "https://app.aegn.com:443",
+		BaseURL: "https://app.aegonrobots.com:443",
 		Auth: &token{
 			AccessToken: "cached-access-token",
 			TokenType:   tokenTypeUserOAuthToken,

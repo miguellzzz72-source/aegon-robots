@@ -7,9 +7,9 @@ import (
 )
 
 const (
-	visualizerAssetPrefix = "aegn-visualizer"
+	visualizerAssetPrefix = "aegon-visualizer"
 	// visualizerBundleName is the macOS app bundle inside the .app.tar.gz asset.
-	visualizerBundleName = "Aegon Visualizer.app"
+	visualizerBundleName = "Aegon robots Visualizer.app"
 	osDarwin             = "darwin"
 	archAmd64            = "amd64"
 	archArm64            = "arm64"
@@ -27,7 +27,7 @@ var visualizerArch = map[string]string{
 func releaseAssetName(version, goos, goarch string) (string, error) {
 	arch, ok := visualizerArch[goarch]
 	if !ok {
-		return "", errors.Errorf("no Aegon Visualizer build for %s/%s", goos, goarch)
+		return "", errors.Errorf("no Aegon robots Visualizer build for %s/%s", goos, goarch)
 	}
 	var suffix string
 	switch goos {
@@ -35,16 +35,16 @@ func releaseAssetName(version, goos, goarch string) (string, error) {
 		suffix = ".app.tar.gz"
 	case osLinux:
 		if goarch != archAmd64 {
-			return "", errors.Errorf("no Aegon Visualizer build for %s/%s", goos, goarch)
+			return "", errors.Errorf("no Aegon robots Visualizer build for %s/%s", goos, goarch)
 		}
 		suffix = ".AppImage"
 	case osWindows:
 		if goarch != archAmd64 {
-			return "", errors.Errorf("no Aegon Visualizer build for %s/%s", goos, goarch)
+			return "", errors.Errorf("no Aegon robots Visualizer build for %s/%s", goos, goarch)
 		}
 		suffix = ".exe"
 	default:
-		return "", errors.Errorf("no Aegon Visualizer build for %s/%s", goos, goarch)
+		return "", errors.Errorf("no Aegon robots Visualizer build for %s/%s", goos, goarch)
 	}
 	return visualizerAssetPrefix + "-" + version + "-" + goos + "-" + arch + suffix, nil
 }

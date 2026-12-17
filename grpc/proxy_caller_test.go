@@ -20,7 +20,7 @@ func TestProxyCallerLabel(t *testing.T) {
 		test.ShouldEqual, "app-user-id/app-user")
 }
 
-// outgoingProxyCallers runs both interceptors for remote on ctx and returns the aegn-proxy-caller
+// outgoingProxyCallers runs both interceptors for remote on ctx and returns the aegon-proxy-caller
 // values each would send.
 func outgoingProxyCallers(t *testing.T, ctx context.Context, remote string) (unary, stream []string) {
 	t.Helper()

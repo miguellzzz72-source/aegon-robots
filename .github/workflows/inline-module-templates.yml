@@ -3,7 +3,7 @@ name: Inline module templates
 # On each RDK version tag, generate Go from that checkout and Python from the
 # current Python SDK, then upsert both languages into the staging and production
 # buckets the app reads. A laptop can publish the same pins by setting
-# GITHUB_REF_NAME and AEGN_INLINE_PYTHON_VERSION. Go stubs then come from that
+# GITHUB_REF_NAME and AEGON_INLINE_PYTHON_VERSION. Go stubs then come from that
 # tag's module, not from the branch, so go mod tidy still requires the tag.
 # This job overwrites both buckets so a tag leaves them on the same catalogs.
 #
@@ -20,7 +20,7 @@ on:
 
 env:
   # Empty unless both the user and key are set; Go treats an empty GOPROXY as unset and uses its default proxy.
-  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@aegn.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
+  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@aegon.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
 
 jobs:
   publish:
@@ -37,7 +37,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Generate shells and stub sections
-        run: go run ./cli/aegn module inline-bundle --out inline-bundle-out
+        run: go run ./cli/aegon module inline-bundle --out inline-bundle-out
       - name: Authenticate to GCP
         uses: google-github-actions/auth@v2
         with:

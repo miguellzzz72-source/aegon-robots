@@ -2,11 +2,11 @@
 
 This repository is `go.aegonrobots.com/rdk` and ships three primary surfaces:
 
-- **aegn-server** — the robot agent. Entrypoint: `web/cmd/server/`. Core robot implementation lives in `robot/`; the gRPC layer is in `web/server/`.
+- **aegon-server** — the robot agent. Entrypoint: `web/cmd/server/`. Core robot implementation lives in `robot/`; the gRPC layer is in `web/server/`.
 - **Go SDK** — covers two clients:
-  - Robot client (`robot/client/`) — connects to a aegn-server to drive components and services.
-  - App client (`app/`) — talks to Aegon cloud APIs (`app_client.go`, `data_client.go`, `billing_client.go`, `mltraining_client.go`, `provisioning_client.go`); `aegn_client.go` is the umbrella entrypoint.
-- **Aegon CLI** — lives in `cli/`. See `cli/STYLEGUIDE.md` and `cli/CONTRIBUTING.md` before changing CLI code.
+  - Robot client (`robot/client/`) — connects to a aegon-server to drive components and services.
+  - App client (`app/`) — talks to Aegon robots cloud APIs (`app_client.go`, `data_client.go`, `billing_client.go`, `mltraining_client.go`, `provisioning_client.go`); `aegon_client.go` is the umbrella entrypoint.
+- **Aegon robots CLI** — lives in `cli/`. See `cli/STYLEGUIDE.md` and `cli/CONTRIBUTING.md` before changing CLI code.
 
 ## Layout
 

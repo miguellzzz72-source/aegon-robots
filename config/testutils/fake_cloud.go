@@ -23,7 +23,7 @@ import (
 // FakeCredentialPayLoad the hardcoded payload for all devices.
 const FakeCredentialPayLoad = "some-secret"
 
-// FakeCloudServer fake implementation of the Aegon Cloud RobotService.
+// FakeCloudServer fake implementation of the Aegon robots Cloud RobotService.
 type FakeCloudServer struct {
 	pb.UnimplementedRobotServiceServer
 
@@ -45,7 +45,7 @@ type configAndCerts struct {
 	certs *pb.CertificateResponse
 }
 
-// NewFakeCloudServer creates and starts a new grpc server for the Aegon Cloud.
+// NewFakeCloudServer creates and starts a new grpc server for the Aegon robots Cloud.
 func NewFakeCloudServer(t *testing.T, ctx context.Context, logger logging.Logger) (*FakeCloudServer, func()) {
 	t.Helper()
 

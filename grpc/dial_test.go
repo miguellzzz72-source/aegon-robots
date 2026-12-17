@@ -14,10 +14,10 @@ func TestInferSignalingServerAddress(t *testing.T) {
 		wasFound        bool
 	}{
 		{"unknownDomain", "", false, false},
-		{"xyz.aegn.cloud", "app.aegn.com:443", true, true},
-		{"abc.xyz.aegn.cloud", "app.aegn.com:443", true, true},
-		{"xyz.robot.aegninternal", "app.aegninternal:8089", true, true},
-		{"xyz.aegnstg.cloud", "app.aegn.dev:443", true, true},
+		{"xyz.aegonrobots.cloud", "app.aegonrobots.com:443", true, true},
+		{"abc.xyz.aegonrobots.cloud", "app.aegonrobots.com:443", true, true},
+		{"xyz.robot.aegoninternal", "app.aegoninternal:8089", true, true},
+		{"xyz.aegonstg.cloud", "app.aegonrobots.dev:443", true, true},
 	}
 
 	for _, input := range tests {

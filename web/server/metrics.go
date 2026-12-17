@@ -47,9 +47,9 @@ func setupMetricsExport(
 		return noop, err
 	}
 
-	attrs := []attribute.KeyValue{attribute.String("service.name", "aegn-server")}
+	attrs := []attribute.KeyValue{attribute.String("service.name", "aegon-server")}
 	if cfg.Cloud != nil && cfg.Cloud.ID != "" {
-		attrs = append(attrs, attribute.String("aegn.part.id", cfg.Cloud.ID))
+		attrs = append(attrs, attribute.String("aegon.part.id", cfg.Cloud.ID))
 	}
 	// WithFromEnv comes last so the environment overrides the defaults.
 	res, err := resource.New(ctx,
@@ -72,7 +72,7 @@ func setupMetricsExport(
 }
 
 // metricViews drops otelgrpc's rpc.server.duration, which duplicates
-// web.RequestDurationMetric for Aegon APIs. Only Aegon API requests have server latency recorded.
+// web.RequestDurationMetric for Aegon robots APIs. Only Aegon robots API requests have server latency recorded.
 func metricViews() []sdkmetric.View {
 	return []sdkmetric.View{
 		sdkmetric.NewView(

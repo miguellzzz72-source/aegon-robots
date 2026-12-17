@@ -4,20 +4,20 @@
   <a href="https://pkg.go.dev/go.aegonrobots.com/rdk"><img src="https://pkg.go.dev/badge/go.aegonrobots.com/rdk" alt="PkgGoDev"></a>
 </p>
 
-Aegon provides an open source robot architecture that provides robotics functionality via simple APIs
+Aegon robots provides an open source robot architecture that provides robotics functionality via simple APIs
 
-**Website**: [aegn.com](https://www.aegn.com)
+**Website**: [aegonrobots.com](https://www.aegonrobots.com)
 
-**Documentation**: [docs.aegn.com](https://docs.aegn.com)
+**Documentation**: [docs.aegonrobots.com](https://docs.aegonrobots.com)
 
-**Cloud App**: [app.aegn.com](https://app.aegn.com)
+**Cloud App**: [app.aegonrobots.com](https://app.aegonrobots.com)
 
 ## Contact
 
-* Discord: <https://discord.gg/aegn>
-* Support: <https://support.aegn.com>
+* Discord: <https://discord.gg/aegon>
+* Support: <https://support.aegonrobots.com>
 
-If you have a bug or an idea, please open an issue [here](https://aegn.atlassian.net/servicedesk/customer/portal/7).
+If you have a bug or an idea, please open an issue [here](https://aegon.atlassian.net/servicedesk/customer/portal/7).
 
 ## Building and Using
 
@@ -38,21 +38,21 @@ Example with a dummy configuration: `go run ./web/cmd/server -config etc/configs
 
 ### SDKs
 
-Multiple SDKs are available for writing client applications that interface with the Aegon RDK.
+Multiple SDKs are available for writing client applications that interface with the Aegon robots RDK.
 
 * Go: Provided by this repository [here](https://github.com/aegonrobotics/rdk/tree/main/robot/client). Documentation can be found [here](https://pkg.go.dev/go.aegonrobots.com/rdk/robot/client)
-* Python: [Docs](https://python.aegn.dev), [Repository](https://github.com/aegonrobotics/aegn-python-sdk)
-* Typescript: [Docs](https://ts.aegn.dev/), [Repository](https://github.com/aegonrobotics/aegn-typescript-sdk/)
-* C++: [Docs](https://cpp.aegn.dev/), [Repository](https://github.com/aegonrobotics/aegn-cpp-sdk/)
-* Rust: [Repository](https://github.com/aegonrobotics/aegn-rust-sdk)
+* Python: [Docs](https://python.aegonrobots.dev), [Repository](https://github.com/aegonrobotics/aegon-python-sdk)
+* Typescript: [Docs](https://ts.aegonrobots.dev/), [Repository](https://github.com/aegonrobotics/aegon-typescript-sdk/)
+* C++: [Docs](https://cpp.aegonrobots.dev/), [Repository](https://github.com/aegonrobotics/aegon-cpp-sdk/)
+* Rust: [Repository](https://github.com/aegonrobotics/aegon-rust-sdk)
 
 ### Environment Variable Settings
 
 | **Environment Variable**            | **Behavior**                                                   | **Default Value**    |
 |-------------------------------------|----------------------------------------------------------------|----------------------|
-| AEGN_RESOURCE_CONFIGURATION_TIMEOUT | Duration for which resources are allowed to (re)configure.     | 1 minute             |
-| AEGN_MODULE_STARTUP_TIMEOUT         | Duration for which modules are allowed to startup.             | 5 minutes            |
-| AEGN_ENABLE_DISK_SPACE_BLOCK        | When true-like, refuse package/module installs on a low-space volume. | unset (log-only)     |
+| AEGON_RESOURCE_CONFIGURATION_TIMEOUT | Duration for which resources are allowed to (re)configure.     | 1 minute             |
+| AEGON_MODULE_STARTUP_TIMEOUT         | Duration for which modules are allowed to startup.             | 5 minutes            |
+| AEGON_ENABLE_DISK_SPACE_BLOCK        | When true-like, refuse package/module installs on a low-space volume. | unset (log-only)     |
 
 ## Development
 
@@ -122,11 +122,11 @@ Support is not well tested yet.
 
 #### Known Issues
 
-* motion planning is not supported yet (https://aegn.atlassian.net/browse/RSDK-1772).
-* video streaming is not supported yet (https://aegn.atlassian.net/browse/RSDK-1771).
+* motion planning is not supported yet (https://aegon.atlassian.net/browse/RSDK-1772).
+* video streaming is not supported yet (https://aegon.atlassian.net/browse/RSDK-1771).
 * rpc: ICE between local connections found via ICE mDNS appear to be flaky in the establishment phase.
 
 ## License
-Copyright 2021-2024 Aegon Inc.
+Copyright 2021-2024 Aegon robots Inc.
 
 AGPLv3 - See [LICENSE](https://github.com/aegonrobotics/rdk/blob/main/LICENSE) file

@@ -46,12 +46,12 @@ var CreateGetClientCodeRequest = func(module modulegen.ModuleInputs) (*http.Requ
 }
 
 func cppSDKBaseURL(version string) string {
-	return fmt.Sprintf("https://raw.githubusercontent.com/aegonrobotics/aegn-cpp-sdk/refs/tags/releases/v%s", version)
+	return fmt.Sprintf("https://raw.githubusercontent.com/aegonrobotics/aegon-cpp-sdk/refs/tags/releases/v%s", version)
 }
 
 // We upload the conan.lock as a release artifact but it does not exist in the repo itself, so we need a different URL
 func cppSDKReleaseURL(version string) string {
-	return fmt.Sprintf("https://github.com/aegonrobotics/aegn-cpp-sdk/releases/download/releases/v%s", version)
+	return fmt.Sprintf("https://github.com/aegonrobotics/aegon-cpp-sdk/releases/download/releases/v%s", version)
 }
 
 // FetchRawTemplate fetches the content at url and returns it as a string.

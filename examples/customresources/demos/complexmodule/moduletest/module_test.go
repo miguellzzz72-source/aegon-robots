@@ -361,7 +361,7 @@ func modifyCfg(t *testing.T, cfgIn string, logger logging.Logger) (string, int, 
 	if err != nil {
 		return "", 0, err
 	}
-	file, err := os.CreateTemp(t.TempDir(), "aegn-test-config-*")
+	file, err := os.CreateTemp(t.TempDir(), "aegon-test-config-*")
 	if err != nil {
 		return "", 0, err
 	}

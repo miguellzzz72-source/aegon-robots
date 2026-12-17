@@ -47,10 +47,10 @@ const RawDepthHeaderLength = 24
 func init() {
 	// Here we register the custom format above so that we can simply use image.Decode
 	// so long as the raw RGBA data has the appropriate header
-	// Make sure that format registration names e.g. "vnd.aegn.rgba" are trailing substrings of
-	// its corresponding MIME type e.g. "image/vnd.aegn.rgba" in mime.go. This is crucial to make sure
+	// Make sure that format registration names e.g. "vnd.aegon.rgba" are trailing substrings of
+	// its corresponding MIME type e.g. "image/vnd.aegon.rgba" in mime.go. This is crucial to make sure
 	// that our mime type handling is 1:1 with the registered formats.
-	image.RegisterFormat("vnd.aegn.rgba", string(RGBABitmapMagicNumber),
+	image.RegisterFormat("vnd.aegon.rgba", string(RGBABitmapMagicNumber),
 		func(r io.Reader) (image.Image, error) {
 			rawBytes, err := io.ReadAll(r)
 			if err != nil {
@@ -86,7 +86,7 @@ func init() {
 
 	// Here we register our format for depth images so that we can use
 	// image.Decode as long as we have the appropriate header
-	image.RegisterFormat("vnd.aegn.dep", string(DepthMapMagicNumber),
+	image.RegisterFormat("vnd.aegon.dep", string(DepthMapMagicNumber),
 		func(r io.Reader) (image.Image, error) {
 			dm, err := ReadDepthMap(r)
 			if err != nil {

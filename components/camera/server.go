@@ -101,7 +101,7 @@ func (s *serviceServer) GetPointCloud(
 	// If the camera resource is a client, make the call directly so that we're not doing extra working
 	// encoding/decoding the response.
 	if camClient, ok := camera.(*client); ok {
-		// If the camera has a prefix on this aegn-server but not the remote, we need to take it out before
+		// If the camera has a prefix on this aegon-server but not the remote, we need to take it out before
 		// forwarding the request.
 		req.Name = camera.Name().Name
 		return camClient.client.GetPointCloud(ctx, req)

@@ -11,7 +11,7 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/posetracker"
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
@@ -92,12 +92,12 @@ func TestClient(t *testing.T) {
 	t.Run("Failing client", func(t *testing.T) {
 		cancelCtx, cancel := context.WithCancel(context.Background())
 		cancel()
-		_, err := aegngrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
+		_, err := aegongrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err, test.ShouldBeError, context.Canceled)
 	})
 
-	conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	workingPTClient, err := posetracker.NewClientFromConn(context.Background(), conn, "", posetracker.Named(workingPTName), logger)
 	test.That(t, err, test.ShouldBeNil)
@@ -136,7 +136,7 @@ func TestClient(t *testing.T) {
 	})
 
 	t.Run("dialed client tests for working pose tracker", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := resourceAPI.RPCClient(context.Background(), conn, "", posetracker.Named(workingPTName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -151,7 +151,7 @@ func TestClient(t *testing.T) {
 	})
 
 	t.Run("dialed client tests for failing pose tracker", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		failingPTDialedClient, err := posetracker.NewClientFromConn(context.Background(), conn, "", posetracker.Named(failingPTName), logger)
 		test.That(t, err, test.ShouldBeNil)

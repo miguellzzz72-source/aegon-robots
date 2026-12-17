@@ -1,6 +1,6 @@
 // package main prints a disk summary of the builtin data manager's capture directory
 // or additional sync paths
-// It exists purely as a convenience utilty for aegn developers & solutions engineers.
+// It exists purely as a convenience utilty for aegon developers & solutions engineers.
 // Delete it if it becomes onerous to maintain.
 package main
 

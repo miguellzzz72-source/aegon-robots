@@ -1,4 +1,4 @@
-// Package data contains the code involved with Aegon's Data Management Platform for automatically collecting component
+// Package data contains the code involved with Aegon robots' Data Management Platform for automatically collecting component
 // readings from robots.
 package data
 

@@ -53,7 +53,7 @@ func TestSetJointLimitsReachesTheBytes(t *testing.T) {
 	test.That(t, patched.OriginalFile, test.ShouldNotBeNil)
 	test.That(t, patched.OriginalFile.Extension, test.ShouldEqual, "json")
 
-	// re-parse the emitted document, the way aegn-server does after GetKinematics
+	// re-parse the emitted document, the way aegon-server does after GetKinematics
 	reparsed, err := UnmarshalModelJSON(patched.OriginalFile.Bytes, "")
 	test.That(t, err, test.ShouldBeNil)
 

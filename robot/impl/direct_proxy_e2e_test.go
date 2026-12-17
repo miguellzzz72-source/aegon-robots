@@ -23,7 +23,7 @@ import (
 	rutils "go.aegonrobots.com/rdk/utils"
 )
 
-// proxyCallerRecorder records the aegn-proxy-caller values of the last unary and streaming calls
+// proxyCallerRecorder records the aegon-proxy-caller values of the last unary and streaming calls
 // a remote's resource received.
 type proxyCallerRecorder struct {
 	mu     sync.Mutex
@@ -48,7 +48,7 @@ func (r *proxyCallerRecorder) last() (unary, stream []string) {
 	return r.unary, r.stream
 }
 
-// recordingAudioIn records the aegn-proxy-caller values of the DoCommand and GetAudio calls it
+// recordingAudioIn records the aegon-proxy-caller values of the DoCommand and GetAudio calls it
 // receives.
 func recordingAudioIn(name string, rec *proxyCallerRecorder) audioin.AudioIn {
 	a := inject.NewAudioIn(name)

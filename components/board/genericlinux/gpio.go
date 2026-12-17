@@ -88,7 +88,7 @@ func (pin *gpioPin) openGpioFd(isInput bool) error {
 	// value in Set(), below, if this is an output pin.
 	// NOTE: we could pass in extra flags to configure the pin to be open-source or open-drain, but
 	// we haven't done that yet, and we instead go with whatever the default on the board is.
-	line, err := chip.OpenLine(pin.offset, 0, direction, "aegn-gpio")
+	line, err := chip.OpenLine(pin.offset, 0, direction, "aegon-gpio")
 	if err != nil {
 		return pin.wrapError(err)
 	}

@@ -460,21 +460,21 @@ func (reader *localFileReadCopier) Close(ctx context.Context) error {
 
 var errUnexpectedEmptyPath = errors.New("unexpected empty path")
 
-// AegonHomePrefix leads a path that expands to the AEGN_HOME directory of whichever
+// AegonHomePrefix leads a path that expands to the AEGON_HOME directory of whichever
 // machine ends up interpreting it, the same way ~ expands to that machine's home
 // directory.
 //
-// A peer cannot compute the other side's AEGN_HOME for it: aegn-agent may point
-// aegn-server at a directory that has nothing to do with any user's home (/opt/aegn),
-// and the answer depends on the remote OS and the environment aegn-server was started
-// with. Callers wanting a file that aegn-server wrote under its own home directory —
+// A peer cannot compute the other side's AEGON_HOME for it: aegon-agent may point
+// aegon-server at a directory that has nothing to do with any user's home (/opt/aegon),
+// and the answer depends on the remote OS and the environment aegon-server was started
+// with. Callers wanting a file that aegon-server wrote under its own home directory —
 // FTDC and traces, for example — should send this prefix and let the remote expand it.
-const AegonHomePrefix = "$AEGN_HOME"
+const AegonHomePrefix = "$AEGON_HOME"
 
-// fixPeerPath works with the usage of ~, $AEGN_HOME or empty paths and turns
+// fixPeerPath works with the usage of ~, $AEGON_HOME or empty paths and turns
 // them into the proper HOME pathings.
 // Security Note: this is the only time we end up interpreting a user's path
-// string before it's passed to a file related syscall. Both ~ and $AEGN_HOME are
+// string before it's passed to a file related syscall. Both ~ and $AEGON_HOME are
 // fixed tokens that expand to values this process already controls; no general
 // environment variable expansion happens here.
 func fixPeerPath(path string, allowEmpty, relativeToHome bool) (string, error) {

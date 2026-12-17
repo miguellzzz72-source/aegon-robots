@@ -81,7 +81,7 @@ func DatasetCreateAction(ctx context.Context, cmd *cli.Command, args datasetCrea
 }
 
 // createDataset creates a dataset with the a dataset ID.
-func (c *aegnClient) createDataset(orgID, datasetName string, datasetType datasetpb.DatasetType) error {
+func (c *aegonClient) createDataset(orgID, datasetName string, datasetType datasetpb.DatasetType) error {
 	resp, err := c.datasetClient.CreateDataset(context.Background(),
 		&datasetpb.CreateDatasetRequest{OrganizationId: orgID, Name: datasetName, Type: &datasetType})
 	if err != nil {
@@ -109,7 +109,7 @@ func DatasetRenameAction(ctx context.Context, cmd *cli.Command, args datasetRena
 }
 
 // renameDataset renames an existing datasetID with the newDatasetName.
-func (c *aegnClient) renameDataset(datasetID, newDatasetName string) error {
+func (c *aegonClient) renameDataset(datasetID, newDatasetName string) error {
 	_, err := c.datasetClient.RenameDataset(context.Background(),
 		&datasetpb.RenameDatasetRequest{Id: datasetID, Name: newDatasetName})
 	if err != nil {
@@ -138,7 +138,7 @@ func DatasetMergeAction(ctx context.Context, cmd *cli.Command, args datasetMerge
 }
 
 // mergeDatasets merges multiple datasets into a new dataset with the specified name.
-func (c *aegnClient) mergeDatasets(orgID, newDatasetName string, datasetIDs []string) error {
+func (c *aegonClient) mergeDatasets(orgID, newDatasetName string, datasetIDs []string) error {
 	// Use the dataset service client to call MergeDatasets
 	// Note: This will fail until the MergeDatasetsRequest/Response types are implemented in the backend
 	resp, err := c.datasetClient.MergeDatasets(context.Background(), &datasetpb.MergeDatasetsRequest{
@@ -182,7 +182,7 @@ func DatasetListAction(ctx context.Context, cmd *cli.Command, args datasetListAr
 }
 
 // listDatasetByIDs list all datasets by ID.
-func (c *aegnClient) listDatasetByIDs(datasetIDs []string) error {
+func (c *aegonClient) listDatasetByIDs(datasetIDs []string) error {
 	resp, err := c.datasetClient.ListDatasetsByIDs(context.Background(),
 		&datasetpb.ListDatasetsByIDsRequest{Ids: datasetIDs})
 	if err != nil {
@@ -195,7 +195,7 @@ func (c *aegnClient) listDatasetByIDs(datasetIDs []string) error {
 }
 
 // listDatasetByOrg list all datasets for the specified org ID.
-func (c *aegnClient) listDatasetByOrg(orgID string) error {
+func (c *aegonClient) listDatasetByOrg(orgID string) error {
 	resp, err := c.datasetClient.ListDatasetsByOrganizationID(context.Background(),
 		&datasetpb.ListDatasetsByOrganizationIDRequest{OrganizationId: orgID})
 	if err != nil {
@@ -207,7 +207,7 @@ func (c *aegnClient) listDatasetByOrg(orgID string) error {
 	return nil
 }
 
-func (c *aegnClient) printDataset(dataset *datasetpb.Dataset) {
+func (c *aegonClient) printDataset(dataset *datasetpb.Dataset) {
 	printf(c.c.Root().Writer, "\t%s (ID: %s, Organization ID: %s, Type: %s)",
 		dataset.GetName(), dataset.GetId(), dataset.GetOrganizationId(), formatDatasetType(dataset.GetType()))
 }
@@ -229,7 +229,7 @@ func DatasetDeleteAction(ctx context.Context, cmd *cli.Command, args datasetDele
 }
 
 // deleteDataset deletes a dataset with the specified ID.
-func (c *aegnClient) deleteDataset(datasetID string) error {
+func (c *aegonClient) deleteDataset(datasetID string) error {
 	_, err := c.datasetClient.DeleteDataset(context.Background(),
 		&datasetpb.DeleteDatasetRequest{Id: datasetID})
 	if err != nil {
@@ -281,7 +281,7 @@ func DatasetDownloadAction(ctx context.Context, cmd *cli.Command, args datasetDo
 
 // lookupDatasetType resolves a dataset ID to its proto DatasetType, returning
 // an error if the dataset does not exist.
-func (c *aegnClient) lookupDatasetType(ctx context.Context, datasetID string) (datasetpb.DatasetType, error) {
+func (c *aegonClient) lookupDatasetType(ctx context.Context, datasetID string) (datasetpb.DatasetType, error) {
 	resp, err := c.datasetClient.ListDatasetsByIDs(ctx, &datasetpb.ListDatasetsByIDsRequest{Ids: []string{datasetID}})
 	if err != nil {
 		return 0, errors.Wrapf(err, "error looking up dataset %s", datasetID)
@@ -293,7 +293,7 @@ func (c *aegnClient) lookupDatasetType(ctx context.Context, datasetID string) (d
 }
 
 // downloadDataset downloads a dataset with the specified ID.
-func (c *aegnClient) downloadDataset(
+func (c *aegonClient) downloadDataset(
 	ctx context.Context, dst, datasetID string, onlyJSONLines, forceLinuxPath bool, parallelDownloads, timeout uint,
 ) error {
 	var datasetFile *os.File

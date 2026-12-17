@@ -42,10 +42,10 @@ var ErrFileClosed = fmt.Errorf("capture file already closed: %w", os.ErrClosed)
 // TODO Data-343: Reorganize this into a more standard interface/package, and add tests.
 
 const (
-	// InProgressCaptureFileExt defines the file extension for Aegon data capture files
+	// InProgressCaptureFileExt defines the file extension for Aegon robots data capture files
 	// which are currently being written to.
 	InProgressCaptureFileExt = ".prog"
-	// CompletedCaptureFileExt defines the file extension for Aegon data capture files
+	// CompletedCaptureFileExt defines the file extension for Aegon robots data capture files
 	// which are no longer being written to.
 	CompletedCaptureFileExt = ".capture"
 	readImage               = "ReadImage"
@@ -327,7 +327,7 @@ func SensorDataFromCaptureFile(f *CaptureFile) ([]*v1.SensorData, error) {
 		next, err := f.ReadNext()
 		if err != nil {
 			// TODO: This swallows errors if the capture file has invalid proto in it
-			// https://aegn.atlassian.net/browse/DATA-3068
+			// https://aegon.atlassian.net/browse/DATA-3068
 			if errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) {
 				break
 			}

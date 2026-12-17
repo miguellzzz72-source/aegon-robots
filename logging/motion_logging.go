@@ -27,7 +27,7 @@ func applyMotionRegistryOptions(registry *Registry) {
 		recentMessageEntries: make(map[string]LogEntry),
 	}
 
-	// Default aegn-server logging. `*.mp` is at its default value (presumably INFO), but loggers
+	// Default aegon-server logging. `*.mp` is at its default value (presumably INFO), but loggers
 	// underneath `mp` are chatty. Set them to only emit WARN+ logs.
 	if !testing.Testing() {
 		registry.Update([]LoggerPatternConfig{

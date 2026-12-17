@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the Focal toolchain for building RDK's semi-static aegn-server.
+# Installs the Focal toolchain for building RDK's semi-static aegon-server.
 # Used by etc/Dockerfile.focal.
 set -euxo pipefail
 

@@ -35,14 +35,14 @@ func TestFormatStringToMimeType(t *testing.T) {
 			createImage: func() image.Image {
 				return image.NewRGBA(testRect)
 			},
-			expectedFormat: "vnd.aegn.rgba",
+			expectedFormat: "vnd.aegon.rgba",
 		},
 		{
 			mimeType: utils.MimeTypeRawDepth,
 			createImage: func() image.Image {
 				return image.NewGray16(testRect)
 			},
-			expectedFormat: "vnd.aegn.dep",
+			expectedFormat: "vnd.aegon.dep",
 		},
 		{
 			mimeType: utils.MimeTypeJPEG,
@@ -309,7 +309,7 @@ func TestVideoSourceFromCameraFalsyVideoProps(t *testing.T) {
 
 	// VideoSourceFromCamera should not fail even with a malformed camera,
 	// since we no longer call GetImage during the conversion.
-	// See: https://aegn.atlassian.net/browse/RSDK-12744
+	// See: https://aegon.atlassian.net/browse/RSDK-12744
 	//
 	// Instead, it should return a VideoSource with empty video props.
 	vs, err := camerautils.VideoSourceFromCamera(context.Background(), cam)

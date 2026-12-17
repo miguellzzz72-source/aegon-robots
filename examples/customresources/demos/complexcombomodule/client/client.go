@@ -19,7 +19,7 @@ func main() {
 	logger := logging.NewLogger("combo-client")
 
 	ctx := context.Background()
-	// Connect to the default localhost port for aegn-server, as configured by module.json.
+	// Connect to the default localhost port for aegon-server, as configured by module.json.
 	machine, err := client.New(ctx, "localhost:8080", logger)
 	if err != nil {
 		logger.Fatal(err)

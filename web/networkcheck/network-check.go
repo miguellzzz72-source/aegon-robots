@@ -281,7 +281,7 @@ func probePacketLoss(ctx context.Context, target string, count int) *PacketLossR
 		msg := icmp.Message{
 			Type: ipv4.ICMPTypeEcho,
 			Code: 0,
-			Body: &icmp.Echo{ID: id, Seq: seq, Data: []byte("aegn-rdk")},
+			Body: &icmp.Echo{ID: id, Seq: seq, Data: []byte("aegon-rdk")},
 		}
 		wb, err := msg.Marshal(nil)
 		if err != nil {
@@ -396,15 +396,15 @@ var (
 		"cloudflare.com",
 		"google.com",
 		"github.com",
-		"aegn.com",
+		"aegonrobots.com",
 	}
 
 	// TODO(RSDK-10657): Attempt raw IPs of STUN server URLs in the event that DNS
 	// resolution does not work.
 	stunServerURLsToTestUDP = []string{
 		"global.stun.twilio.com:3478",
-		"turn.aegn.com:443",
-		"turn.aegn.com:3478",
+		"turn.aegonrobots.com:443",
+		"turn.aegonrobots.com:3478",
 		"stun.l.google.com:3478",
 		"stun.l.google.com:19302",
 		"stun.sipgate.net:3478",
@@ -412,9 +412,9 @@ var (
 	}
 
 	stunServerURLsToTestTCP = []string{
-		// Aegon's coturn is the only STUN server that accepts TCP STUN traffic.
-		"turn.aegn.com:443",
-		"turn.aegn.com:3478",
+		// Aegon robots' coturn is the only STUN server that accepts TCP STUN traffic.
+		"turn.aegonrobots.com:443",
+		"turn.aegonrobots.com:3478",
 	}
 )
 
@@ -576,7 +576,7 @@ func getSystemdResolveConfContents() string {
 
 // TestDNS tests connectivity to DNS servers and attempts to resolve hostnames with the
 // system DNS resolver. Should be run at startup, every 5 minutes afterward, and whenever
-// dialing app.aegn.com fails. If verbose is true, logs successful and unsuccessful
+// dialing app.aegonrobots.com fails. If verbose is true, logs successful and unsuccessful
 // results. Logs only unsuccessful results otherwise.
 func TestDNS(ctx context.Context, logger logging.Logger, verbose bool) DNSSummary {
 	var dnsResults []*DNSResult

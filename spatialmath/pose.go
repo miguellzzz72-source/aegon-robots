@@ -186,7 +186,7 @@ func PoseAlmostEqualEps(a, b Pose, epsilon float64) bool {
 }
 
 // PoseAlmostCoincident will return a bool describing whether 2 poses approximately are at the same 3D coordinate location.
-// This uses the same epsilon as the default value for the Aegon IK solver.
+// This uses the same epsilon as the default value for the Aegon robots IK solver.
 func PoseAlmostCoincident(a, b Pose) bool {
 	return PoseAlmostCoincidentEps(a, b, defaultDistanceEpsilon)
 }

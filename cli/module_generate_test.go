@@ -34,7 +34,7 @@ func TestAddModel(t *testing.T) {
 	// t.Chdir, which mutates the process-wide CWD. Marking a subtest
 	// non-parallel only serializes it against its siblings; if this parent ran
 	// in parallel with TestAddApp (which also chdirs), their CWD mutations would
-	// race, breaking relative-path lookups (meta.json, .aegn-gen-info) and, on
+	// race, breaking relative-path lookups (meta.json, .aegon-gen-info) and, on
 	// Windows, breaking t.TempDir() cleanup ("the process cannot access the file
 	// because it is being used by another process"). Keeping the parent
 	// sequential serializes all CWD-mutating tests against each other; t.Chdir
@@ -76,7 +76,7 @@ func TestAddModel(t *testing.T) {
 		dir := t.TempDir()
 		data, err := json.Marshal(baseModule)
 		test.That(t, err, test.ShouldBeNil)
-		test.That(t, os.WriteFile(filepath.Join(dir, ".aegn-gen-info"), data, 0o600), test.ShouldBeNil)
+		test.That(t, os.WriteFile(filepath.Join(dir, ".aegon-gen-info"), data, 0o600), test.ShouldBeNil)
 
 		info, err := readAegonGenInfo(dir)
 		test.That(t, err, test.ShouldBeNil)
@@ -89,7 +89,7 @@ func TestAddModel(t *testing.T) {
 		t.Parallel()
 		_, err := readAegonGenInfo(t.TempDir())
 		test.That(t, err, test.ShouldNotBeNil)
-		test.That(t, err.Error(), test.ShouldContainSubstring, ".aegn-gen-info not found")
+		test.That(t, err.Error(), test.ShouldContainSubstring, ".aegon-gen-info not found")
 	})
 
 	t.Run("addPythonModelImport inserts before if __name__", func(t *testing.T) {
@@ -97,7 +97,7 @@ func TestAddModel(t *testing.T) {
 		dir := t.TempDir()
 		mainPy := filepath.Join(dir, "main.py")
 		original := "import asyncio\n" +
-			"from aegn.module.module import Module\n" +
+			"from aegon.module.module import Module\n" +
 			"from models.first import First as FirstModel\n\n\n" +
 			"if __name__ == '__main__':\n" +
 			"    asyncio.run(Module.run_from_registry())\n"
@@ -137,7 +137,7 @@ func TestAddModel(t *testing.T) {
 		manifestPath := filepath.Join(dir, defaultManifestFilename)
 
 		initial := ModuleManifest{
-			Schema:     "https://dl.aegn.dev/module.schema.json",
+			Schema:     "https://dl.aegonrobots.dev/module.schema.json",
 			ModuleID:   "my-org:my-module",
 			Visibility: moduleVisibilityPrivate,
 		}
@@ -161,7 +161,7 @@ func TestAddModel(t *testing.T) {
 
 		markdownLink := "existing.md"
 		initial := ModuleManifest{
-			Schema:   "https://dl.aegn.dev/module.schema.json",
+			Schema:   "https://dl.aegonrobots.dev/module.schema.json",
 			ModuleID: "my-org:my-module",
 			Models: []ModuleComponent{
 				{API: "rdk:component:camera", Model: "my-org:my-module:existing-model", MarkdownLink: &markdownLink},
@@ -331,22 +331,22 @@ func main() {
 		// - C++ namespace qualifiers use .ModuleSnake (not .ModuleName)
 		mainCppContent := `#include "my_model.hpp"
 
-#include <aegn/sdk/registry/registry.hpp>
+#include <aegon/sdk/registry/registry.hpp>
 
 int main(int argc, char** argv) try {
-    aegn::sdk::Instance inst;
-    aegn::sdk::Model model("my-org", "my-module", "my-model");
+    aegon::sdk::Instance inst;
+    aegon::sdk::Model model("my-org", "my-module", "my-model");
 
-    auto mr = std::make_shared<aegn::sdk::ModelRegistration>(
-        aegn::sdk::API::get<aegn::sdk::Arm>(),
+    auto mr = std::make_shared<aegon::sdk::ModelRegistration>(
+        aegon::sdk::API::get<aegon::sdk::Arm>(),
         model,
-        [](aegn::sdk::Dependencies deps, aegn::sdk::ResourceConfig cfg) {
+        [](aegon::sdk::Dependencies deps, aegon::sdk::ResourceConfig cfg) {
             return std::make_unique<my_module::MyModel>(deps, cfg);
         },
         &my_module::MyModel::validate);
 
-    std::vector<std::shared_ptr<aegn::sdk::ModelRegistration>> mrs = {mr};
-    auto my_mod = std::make_shared<aegn::sdk::ModuleService>(argc, argv, mrs);
+    std::vector<std::shared_ptr<aegon::sdk::ModelRegistration>> mrs = {mr};
+    auto my_mod = std::make_shared<aegon::sdk::ModuleService>(argc, argv, mrs);
     my_mod->serve();
     return EXIT_SUCCESS;
 } catch (...) {}
@@ -387,7 +387,7 @@ int main(int argc, char** argv) try {
 
 		cmakeContent := `cmake_minimum_required(VERSION 3.25 FATAL_ERROR)
 project(my-module LANGUAGES CXX)
-find_package(aegn-cpp-sdk CONFIG REQUIRED COMPONENTS aegnsdk)
+find_package(aegon-cpp-sdk CONFIG REQUIRED COMPONENTS aegonsdk)
 
 add_executable(my-module
     main.cpp
@@ -395,7 +395,7 @@ add_executable(my-module
 )
 
 target_include_directories(my-module PUBLIC src)
-target_link_libraries(my-module aegn-cpp-sdk::aegnsdk)
+target_link_libraries(my-module aegon-cpp-sdk::aegonsdk)
 
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/meta.json" _META_JSON)
 `
@@ -426,14 +426,14 @@ file(READ "${CMAKE_CURRENT_SOURCE_DIR}/meta.json" _META_JSON)
 		dir := t.TempDir()
 		t.Chdir(dir)
 
-		// Write .aegn-gen-info so the action can read module context
+		// Write .aegon-gen-info so the action can read module context
 		data, err := json.Marshal(baseModule)
 		test.That(t, err, test.ShouldBeNil)
-		test.That(t, os.WriteFile(".aegn-gen-info", data, 0o600), test.ShouldBeNil)
+		test.That(t, os.WriteFile(".aegon-gen-info", data, 0o600), test.ShouldBeNil)
 
 		// Write a stub meta.json
 		manifest := ModuleManifest{
-			Schema:   "https://dl.aegn.dev/module.schema.json",
+			Schema:   "https://dl.aegonrobots.dev/module.schema.json",
 			ModuleID: "my-org:my-module",
 		}
 		test.That(t, writeManifest(defaultManifestFilename, manifest), test.ShouldBeNil)
@@ -544,13 +544,13 @@ func TestGenerateModuleAction(t *testing.T) {
 
 		err := renderCommonFiles(cCtx, testModule, globalArgs)
 		test.That(t, err, test.ShouldBeNil)
-		_, err = os.Stat(filepath.Join(modulePath, ".aegn-gen-info"))
+		_, err = os.Stat(filepath.Join(modulePath, ".aegon-gen-info"))
 		test.That(t, err, test.ShouldBeNil)
 
-		aegnGenInfo, err := os.Open(filepath.Join(modulePath, ".aegn-gen-info"))
+		aegonGenInfo, err := os.Open(filepath.Join(modulePath, ".aegon-gen-info"))
 		test.That(t, err, test.ShouldBeNil)
-		defer aegnGenInfo.Close()
-		bytes, err := io.ReadAll(aegnGenInfo)
+		defer aegonGenInfo.Close()
+		bytes, err := io.ReadAll(aegonGenInfo)
 		test.That(t, err, test.ShouldBeNil)
 		var module modulegen.ModuleInputs
 		err = json.Unmarshal(bytes, &module)
@@ -878,7 +878,7 @@ func TestCreatePythonVenv(t *testing.T) {
 		// A non-existent interpreter fails deterministically; the retries are exhausted
 		// and a non-nil error is returned.
 		venvDir := filepath.Join(t.TempDir(), ".venv")
-		err := createPythonVenv("aegn-nonexistent-python-interpreter", venvDir)
+		err := createPythonVenv("aegon-nonexistent-python-interpreter", venvDir)
 		test.That(t, err, test.ShouldNotBeNil)
 		_, statErr := os.Stat(venvDir)
 		test.That(t, os.IsNotExist(statErr), test.ShouldBeTrue)
@@ -994,7 +994,7 @@ func main() {
 		dir := t.TempDir()
 		manifestPath := filepath.Join(dir, "meta.json")
 		manifest := ModuleManifest{
-			Schema:   "https://dl.aegn.dev/module.schema.json",
+			Schema:   "https://dl.aegonrobots.dev/module.schema.json",
 			ModuleID: "my-org:my-module",
 			Models: []ModuleComponent{
 				{API: "rdk:component:arm", Model: "my-org:my-module:my-model"},
@@ -1029,7 +1029,7 @@ func main() {
 		dir := t.TempDir()
 		manifestPath := filepath.Join(dir, "meta.json")
 		manifest := ModuleManifest{
-			Schema:   "https://dl.aegn.dev/module.schema.json",
+			Schema:   "https://dl.aegonrobots.dev/module.schema.json",
 			ModuleID: "my-org:my-module",
 			Models: []ModuleComponent{
 				{API: "rdk:component:generic", Model: "my-org:my-module:webapp"},
@@ -1099,10 +1099,10 @@ func main() {
 
 		data, err := json.Marshal(baseGenInfo)
 		test.That(t, err, test.ShouldBeNil)
-		test.That(t, os.WriteFile(".aegn-gen-info", data, 0o600), test.ShouldBeNil)
+		test.That(t, os.WriteFile(".aegon-gen-info", data, 0o600), test.ShouldBeNil)
 
 		manifest := ModuleManifest{
-			Schema:   "https://dl.aegn.dev/module.schema.json",
+			Schema:   "https://dl.aegonrobots.dev/module.schema.json",
 			ModuleID: "my-org:my-module",
 		}
 		test.That(t, writeManifest(defaultManifestFilename, manifest), test.ShouldBeNil)
@@ -1127,7 +1127,7 @@ func main() {
 		}
 		data, err := json.Marshal(pythonInfo)
 		test.That(t, err, test.ShouldBeNil)
-		test.That(t, os.WriteFile(filepath.Join(dir, ".aegn-gen-info"), data, 0o600), test.ShouldBeNil)
+		test.That(t, os.WriteFile(filepath.Join(dir, ".aegon-gen-info"), data, 0o600), test.ShouldBeNil)
 
 		// Temporarily point CWD so readAegonGenInfo(".")  resolves correctly.
 		// We can't use t.Chdir here (parallel), so call readAegonGenInfo directly.
@@ -1150,10 +1150,10 @@ func main() {
 
 		data, err := json.Marshal(baseGenInfo)
 		test.That(t, err, test.ShouldBeNil)
-		test.That(t, os.WriteFile(".aegn-gen-info", data, 0o600), test.ShouldBeNil)
+		test.That(t, os.WriteFile(".aegon-gen-info", data, 0o600), test.ShouldBeNil)
 
 		manifest := ModuleManifest{
-			Schema:   "https://dl.aegn.dev/module.schema.json",
+			Schema:   "https://dl.aegonrobots.dev/module.schema.json",
 			ModuleID: "my-org:my-module",
 			Apps:     []AppComponent{{Name: "my-app", Type: "single_machine", Entrypoint: "dist/index.html"}},
 		}

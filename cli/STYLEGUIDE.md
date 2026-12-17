@@ -1,6 +1,6 @@
 # Code Style
 
-Thank you for contributing to the Aegon CLI! Please keep in mind the following best practices
+Thank you for contributing to the Aegon robots CLI! Please keep in mind the following best practices
 when structuring your code.
 
 ## Make Arguments Typeful
@@ -95,7 +95,7 @@ const mySpecialFlag = "some-cool-flag"
 </details>
 
 ## Hide Help From Commands With Subcommands
-When a parent level command with child commands exists (e.g., `aegn organizations` has `list`,
+When a parent level command with child commands exists (e.g., `aegon organizations` has `list`,
 `logo`, `api-key`, and others as child commands), it makes little sense to show a `help` command
 since the parent level command doesn't do anything on its own. 
 
@@ -124,7 +124,7 @@ cli.Command{
 
 ## Create Usage Text With Helper Func, Only Specify Required Args
 When creating usage text for a CLI command, use the `createUsageText` convenience method
-to generate text. Be sure to provide the fully qualified command (less `aegn`) as your first
+to generate text. Be sure to provide the fully qualified command (less `aegon`) as your first
 argument, and only include actually required flags in the `requiredFlags` argument.
 
 Additionally, be sure to use the `formatAcceptedValues` convenience method for defining usage

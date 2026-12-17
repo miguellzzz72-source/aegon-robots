@@ -222,7 +222,7 @@ func realMain() error {
 	// export MOTION_ROADMAP_CACHE_DIR="" to disable.
 	if _, ok := os.LookupEnv("MOTION_ROADMAP_CACHE_DIR"); !ok {
 		if cacheDir, err := os.UserCacheDir(); err == nil {
-			utils.UncheckedError(os.Setenv("MOTION_ROADMAP_CACHE_DIR", filepath.Join(cacheDir, "aegn-motion-roadmap")))
+			utils.UncheckedError(os.Setenv("MOTION_ROADMAP_CACHE_DIR", filepath.Join(cacheDir, "aegon-motion-roadmap")))
 		}
 	}
 
@@ -1096,11 +1096,9 @@ func sortedFrameNames(inputs referenceframe.FrameSystemInputs) []string {
 func visualize(
 	ctx context.Context, req *armplanning.PlanRequest, plan motionplan.Plan, logger logging.Logger, showPoses bool,
 ) error {
-	return viz.Visualize(ctx, req, plan, viz.Options{
-		ClearScene:    true,
-		ShowShadows:   showPoses,
-		ColorByMotion: true,
-	}, logger)
+	opts := viz.NewDefaultOptions()
+	opts.ShowShadows = showPoses
+	return viz.Visualize(ctx, req, plan, opts, logger)
 }
 
 func getFullTrajectoryByComponent(plan motionplan.Plan) map[string][][]referenceframe.Input {

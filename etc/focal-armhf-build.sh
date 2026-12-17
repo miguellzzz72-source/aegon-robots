@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds and boot-tests armhf aegn-server inside the rdk-focal container.
+# Builds and boot-tests armhf aegon-server inside the rdk-focal container.
 # Invoked via docker run from focal-build.yml; BUILD_CHANNEL and GOPROXY come from the env.
 set -euxo pipefail
 
@@ -27,7 +27,7 @@ sudo --preserve-env=GOPROXY -Hu testbot bash -lc "make BUILD_CHANNEL=${BUILD_CHA
 
 sudo -Hu testbot bash -lc '
   set -euo pipefail
-  bin=$(find etc/packaging/static/deploy -type f -name "aegn-server-*" | head -1)
+  bin=$(find etc/packaging/static/deploy -type f -name "aegon-server-*" | head -1)
   port=$((30000 + RANDOM))
   echo "{\"network\":{\"bind_address\":\"localhost:${port}\"}}" > /tmp/smoke.json
   "$bin" -config /tmp/smoke.json &

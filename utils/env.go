@@ -21,7 +21,7 @@ const (
 	// ResourceConfigurationTimeoutEnvVar is the environment variable that can
 	// be set to override DefaultResourceConfigurationTimeout as the duration
 	// that resources are allowed to (re)configure.
-	ResourceConfigurationTimeoutEnvVar = "AEGN_RESOURCE_CONFIGURATION_TIMEOUT"
+	ResourceConfigurationTimeoutEnvVar = "AEGON_RESOURCE_CONFIGURATION_TIMEOUT"
 
 	// DefaultModuleStartupTimeout is the default module startup timeout.
 	DefaultModuleStartupTimeout = 5 * time.Minute
@@ -29,7 +29,7 @@ const (
 	// ModuleStartupTimeoutEnvVar is the environment variable that can
 	// be set to override DefaultModuleStartupTimeout as the duration
 	// that modules are allowed to startup.
-	ModuleStartupTimeoutEnvVar = "AEGN_MODULE_STARTUP_TIMEOUT"
+	ModuleStartupTimeoutEnvVar = "AEGON_MODULE_STARTUP_TIMEOUT"
 
 	// DefaultConfigReadTimeout is the default config read timeout. If there
 	// is a cached config on the machine, a shorter default timeout will be used.
@@ -38,81 +38,81 @@ const (
 	// ConfigReadTimeoutEnvVar is the environment variable that can
 	// be set to override DefaultConfigReadTimeout as the duration
 	// for config read.
-	ConfigReadTimeoutEnvVar = "AEGN_CONFIG_READ_TIMEOUT"
+	ConfigReadTimeoutEnvVar = "AEGON_CONFIG_READ_TIMEOUT"
 
 	// AndroidFilesDir is hardcoded because golang inits before our android code can override HOME var.
-	AndroidFilesDir = "/data/user/0/com.aegn.rdk.fgservice/cache"
+	AndroidFilesDir = "/data/user/0/com.aegonrobots.rdk.fgservice/cache"
 
-	// AegonEnvVarPrefix is the prefix for all Aegon-related environment variables.
-	AegonEnvVarPrefix = "AEGN_"
+	// AegonEnvVarPrefix is the prefix for all Aegon robots-related environment variables.
+	AegonEnvVarPrefix = "AEGON_"
 
 	// APIKeyEnvVar is the environment variable which contains an API key that can be used for
-	// communications to app.aegn.com.
+	// communications to app.aegonrobots.com.
 	//nolint:gosec
-	APIKeyEnvVar = "AEGN_API_KEY"
+	APIKeyEnvVar = "AEGON_API_KEY"
 
 	// APIKeyIDEnvVar is the environment variable which contains an API key ID that can be used for
-	// communications to app.aegn.com.
+	// communications to app.aegonrobots.com.
 	//nolint:gosec
-	APIKeyIDEnvVar = "AEGN_API_KEY_ID"
+	APIKeyIDEnvVar = "AEGON_API_KEY_ID"
 
 	// MachineFQDNEnvVar is the environment variable that contains the fqdn of the machine.
-	MachineFQDNEnvVar = "AEGN_MACHINE_FQDN"
+	MachineFQDNEnvVar = "AEGON_MACHINE_FQDN"
 
 	// MachineIDEnvVar is the environment variable that contains the machine ID of the machine.
-	MachineIDEnvVar = "AEGN_MACHINE_ID"
+	MachineIDEnvVar = "AEGON_MACHINE_ID"
 
 	// MachinePartIDEnvVar is the environment variable that contains the machine part ID of the machine.
-	MachinePartIDEnvVar = "AEGN_MACHINE_PART_ID"
+	MachinePartIDEnvVar = "AEGON_MACHINE_PART_ID"
 
 	// LocationIDEnvVar is the environment variable that contains the location ID of the machine.
-	LocationIDEnvVar = "AEGN_LOCATION_ID"
+	LocationIDEnvVar = "AEGON_LOCATION_ID"
 
 	// PrimaryOrgIDEnvVar is the environment variable that contains the primary org ID of the machine.
-	PrimaryOrgIDEnvVar = "AEGN_PRIMARY_ORG_ID"
+	PrimaryOrgIDEnvVar = "AEGON_PRIMARY_ORG_ID"
 
-	// HomeEnvVar is the environment variable that contains the AEGN_HOME directory of the machine.
-	HomeEnvVar = "AEGN_HOME"
+	// HomeEnvVar is the environment variable that contains the AEGON_HOME directory of the machine.
+	HomeEnvVar = "AEGON_HOME"
 
 	// AegonResourceRequestsLimitEnvVar is the environment that controls the
 	// per-resource gRPC request limit. If it is unset or invalid the limit
 	// defaults to 100.
-	AegonResourceRequestsLimitEnvVar = "AEGN_RESOURCE_REQUESTS_LIMIT"
+	AegonResourceRequestsLimitEnvVar = "AEGON_RESOURCE_REQUESTS_LIMIT"
 
 	// AegonModuleTracingEnvVar is the environment variable that configures
-	// modules to record trace spans and send them to their parent aegn-server
+	// modules to record trace spans and send them to their parent aegon-server
 	// process. Any non-empty string other than "0" or "false" enables module
 	// tracing.
-	AegonModuleTracingEnvVar = "AEGN_MODULE_TRACING"
+	AegonModuleTracingEnvVar = "AEGON_MODULE_TRACING"
 
-	// AegonAgentHandlesNeedsRestartChecking is the environment variable that aegn-agent will
-	// set before starting aegn-server to indicate that agent is a new enough version to
-	// have its own background loop that runs NeedsRestart against app.aegn.com to determine
+	// AegonAgentHandlesNeedsRestartChecking is the environment variable that aegon-agent will
+	// set before starting aegon-server to indicate that agent is a new enough version to
+	// have its own background loop that runs NeedsRestart against app.aegonrobots.com to determine
 	// if the system needs a restart. MUST be kept in line with the equivalent value in the
 	// agent repo.
 	//
 	// TODO(RSDK-12057): Remove sensitivity to this environment variable once we fully
-	// remove all NeedsRestart checking logic from aegn-server.
-	AegonAgentHandlesNeedsRestartChecking = "AEGN_AGENT_HANDLES_NEEDS_RESTART_CHECKING"
+	// remove all NeedsRestart checking logic from aegon-server.
+	AegonAgentHandlesNeedsRestartChecking = "AEGON_AGENT_HANDLES_NEEDS_RESTART_CHECKING"
 
 	// AegonTCPSocketsEnvVar if set to a true-like value, indicates that TCP sockets should be used
 	// in lieu of Unix sockets.
-	AegonTCPSocketsEnvVar = "AEGN_TCP_SOCKETS"
+	AegonTCPSocketsEnvVar = "AEGON_TCP_SOCKETS"
 
 	// AegonModuleAddress is used to pass the address a module should listen on to
 	// the module process.
-	AegonModuleAddress = "AEGN_MODULE_ADDRESS"
+	AegonModuleAddress = "AEGON_MODULE_ADDRESS"
 
 	// AegonNoWindowsEventLoggerEnvVar if set will not write logs to the Windows Event Logger or Event Tracing for Windows (ETW).
-	AegonNoWindowsEventLoggerEnvVar = "AEGN_NO_WINDOWS_EVENT_LOGGER"
+	AegonNoWindowsEventLoggerEnvVar = "AEGON_NO_WINDOWS_EVENT_LOGGER"
 
 	// AegonLogFileEnvVar if set will write logs to the specified file in addition to stdout (use -log-file cli arg to disable stdout).
-	AegonLogFileEnvVar = "AEGN_LOGFILE"
+	AegonLogFileEnvVar = "AEGON_LOGFILE"
 
-	// AegonEnableDiskSpaceBlockEnvVar if set to a true-like value, makes aegn-server refuse
+	// AegonEnableDiskSpaceBlockEnvVar if set to a true-like value, makes aegon-server refuse
 	// to download packages/modules when the target volume is low on free space. When unset
 	// (the default), low-space conditions are logged but the download proceeds (log-only).
-	AegonEnableDiskSpaceBlockEnvVar = "AEGN_ENABLE_DISK_SPACE_BLOCK"
+	AegonEnableDiskSpaceBlockEnvVar = "AEGON_ENABLE_DISK_SPACE_BLOCK"
 )
 
 // EnvTrueValues contains strings that we interpret as boolean true in env vars.
@@ -121,8 +121,8 @@ var EnvTrueValues = []string{"true", "yes", "1", "TRUE", "YES"}
 // TCPRegex tests whether a module address is TCP (vs unix sockets). See also OnlyUseAegonTCPSockets().
 var TCPRegex = regexp.MustCompile(`:\d+$`)
 
-// AegonDotDir is the directory for Aegon's cached files.
-var AegonDotDir = aegnDotDir()
+// AegonDotDir is the directory for Aegon robots' cached files.
+var AegonDotDir = aegonDotDir()
 
 var windowsPathRegex = regexp.MustCompile(`^(\w:)?(.+)$`)
 
@@ -160,12 +160,12 @@ func timeoutHelper(defaultTimeout time.Duration, timeoutEnvVar string, logger lo
 	return defaultTimeout, true
 }
 
-// construct the .aegn path from user's home directory, or $AEGN_HOME if available.
-func aegnDotDir() string {
-	if aegnHome := os.Getenv(HomeEnvVar); aegnHome != "" {
-		return aegnHome
+// construct the .aegon path from user's home directory, or $AEGON_HOME if available.
+func aegonDotDir() string {
+	if aegonHome := os.Getenv(HomeEnvVar); aegonHome != "" {
+		return aegonHome
 	}
-	return filepath.Join(PlatformHomeDir(), ".aegn")
+	return filepath.Join(PlatformHomeDir(), ".aegon")
 }
 
 // PlatformHomeDir wraps Getenv("HOME"), except on android, where it returns the app cache directory.
@@ -204,7 +204,7 @@ func PlatformMkdirTemp(dir, pattern string) (string, error) {
 	return os.MkdirTemp(dir, pattern)
 }
 
-// LogAegonEnvVariables logs the list of aegn environment variables in [os.Environ] along with the env passed in.
+// LogAegonEnvVariables logs the list of aegon environment variables in [os.Environ] along with the env passed in.
 // The value of [APIKeyEnvVar] is masked whether it comes from [os.Environ] or envVars.
 func LogAegonEnvVariables(msg string, envVars map[string]string, logger logging.Logger) {
 	var env []string
@@ -224,7 +224,7 @@ func LogAegonEnvVariables(msg string, envVars map[string]string, logger logging.
 }
 
 func maskedEnvEntry(key, val string) string {
-	// Windows env var names are case-insensitive, so os.Getenv(APIKeyEnvVar) also reads AEGN_Api_Key.
+	// Windows env var names are case-insensitive, so os.Getenv(APIKeyEnvVar) also reads AEGON_Api_Key.
 	if strings.EqualFold(key, APIKeyEnvVar) {
 		val = "XXXXXXXXXX"
 	}

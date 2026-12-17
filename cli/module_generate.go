@@ -101,7 +101,7 @@ func GenerateModuleAction(ctx context.Context, cmd *cli.Command, args generateMo
 	c, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		if !isInteractive() {
-			return errors.New("authentication required; run `aegn login` before using module generate non-interactively")
+			return errors.New("authentication required; run `aegon login` before using module generate non-interactively")
 		}
 		shouldContinueGeneration := promptUnauthenticated()
 		if !shouldContinueGeneration {
@@ -118,9 +118,9 @@ func promptUnauthenticated() bool {
 				Title("Unable to authenticate"),
 			huh.NewConfirm().
 				Title("Continue without authenticating?").
-				Description("In order to register a module with Aegon, you must be authenticated.\n"+
+				Description("In order to register a module with Aegon robots, you must be authenticated.\n"+
 					"You can continue to generate a module, but you will be unable to\n"+
-					"register the module with Aegon.\n\n"+
+					"register the module with Aegon robots.\n\n"+
 					"Would you like to continue without authenticating?").
 				Value(&unauthenticatedMode).
 				Affirmative("Continue without authentication").
@@ -149,7 +149,7 @@ func promptGenerateType() (string, error) {
 					case "module":
 						return "A modular resource to add custom components or services to your machine."
 					case "app":
-						return "A web application that connects to your machine via the Aegon SDK."
+						return "A web application that connects to your machine via the Aegon robots SDK."
 					case "module+app":
 						return "A Go modular resource and a web application together in the same module."
 					default:
@@ -170,7 +170,7 @@ func promptGenerateType() (string, error) {
 	return generateType, nil
 }
 
-func (c *aegnClient) generateModuleAction(ctx context.Context, cmd *cli.Command, args generateModuleArgs) error {
+func (c *aegonClient) generateModuleAction(ctx context.Context, cmd *cli.Command, args generateModuleArgs) error {
 	generateType := args.GenerateType
 	if generateType == "" {
 		var err error
@@ -223,7 +223,7 @@ type appTemplateData struct {
 	ConfigName string
 }
 
-func (c *aegnClient) generateApp(ctx context.Context, cmd *cli.Command, args generateModuleArgs, shared *sharedInputs) error {
+func (c *aegonClient) generateApp(ctx context.Context, cmd *cli.Command, args generateModuleArgs, shared *sharedInputs) error {
 	app := &appInputs{
 		AppName: args.AppName,
 		AppType: args.AppType,
@@ -244,7 +244,7 @@ func (c *aegnClient) generateApp(ctx context.Context, cmd *cli.Command, args gen
 	// Use app name as the module name (the app module wraps the webapp)
 	moduleName := app.AppName
 
-	// Resolve org and optionally register with Aegon
+	// Resolve org and optionally register with Aegon robots
 	moduleInputs := &modulegen.ModuleInputs{
 		ModuleName:    moduleName,
 		Namespace:     shared.Namespace,
@@ -258,7 +258,7 @@ func (c *aegnClient) generateApp(ctx context.Context, cmd *cli.Command, args gen
 
 	var registryURL string
 	if shared.RegisterOnApp {
-		debugf(cmd.Root().Writer, globalArgs.Debug, "Registering app with Aegon")
+		debugf(cmd.Root().Writer, globalArgs.Debug, "Registering app with Aegon robots")
 		moduleResponse, err := c.createModule(ctx, moduleName, moduleInputs.OrgID)
 		if err != nil {
 			return errors.Wrap(err, "failed to register app")
@@ -342,14 +342,14 @@ func (c *aegnClient) generateApp(ctx context.Context, cmd *cli.Command, args gen
 func printAppBuildNextSteps(w io.Writer, readmePath string) {
 	printf(w, "\n--- Build your frontend ---")
 	printf(w, "Replace dist/index.html with your own frontend built with any framework (e.g. Svelte, Vue, React).")
-	printf(w, "\n1. Install the Aegon SDK:")
+	printf(w, "\n1. Install the Aegon robots SDK:")
 	printf(w, "     npm install @aegonrobotics/sdk typescript-cookie")
 	printf(w, "\n2. Build your frontend into the dist/ directory.")
 	printf(w, "\n3. Build the module:")
 	printf(w, "     make setup")
 	printf(w, "     make")
 	if readmePath != "" {
-		printf(w, "\nSee %s for full details, including how to test during development and upload to aegnapplications.com.", readmePath)
+		printf(w, "\nSee %s for full details, including how to test during development and upload to aegonapplications.com.", readmePath)
 	}
 }
 
@@ -403,9 +403,9 @@ func promptAppUser(app *appInputs) error {
 	form := huh.NewForm(
 		huh.NewGroup(
 			huh.NewNote().
-				Title("Generate a new Aegon app").
-				Description("This will generate a web app module that connects to your machine via the Aegon SDK.\n"+
-					"For more details, view the documentation at \nhttps://docs.aegn.com/build-apps/hosting/overview/"),
+				Title("Generate a new Aegon robots app").
+				Description("This will generate a web app module that connects to your machine via the Aegon robots SDK.\n"+
+					"For more details, view the documentation at \nhttps://docs.aegonrobots.com/build-apps/hosting/overview/"),
 			huh.NewInput().
 				Title("Set an app name:").
 				Description("The app name can contain only alphanumeric characters, dashes, and underscores.").
@@ -450,7 +450,7 @@ func promptAddAppInputs(app *appInputs) error {
 			huh.NewNote().
 				Title("Add an app to this module").
 				Description("This will add a web application to your existing module.\n"+
-					"For more details, view the documentation at \nhttps://docs.aegn.com/build-apps/hosting/overview/"),
+					"For more details, view the documentation at \nhttps://docs.aegonrobots.com/build-apps/hosting/overview/"),
 			huh.NewInput().
 				Title("Set an app name:").
 				Description("The app name can contain only alphanumeric characters, dashes, and underscores.").
@@ -484,7 +484,7 @@ func promptAddAppInputs(app *appInputs) error {
 	return nil
 }
 
-func (c *aegnClient) generateModule(ctx context.Context, cmd *cli.Command, args generateModuleArgs, shared *sharedInputs) error {
+func (c *aegonClient) generateModule(ctx context.Context, cmd *cli.Command, args generateModuleArgs, shared *sharedInputs) error {
 	var newModule *modulegen.ModuleInputs
 	var err error
 
@@ -624,7 +624,7 @@ func (c *aegnClient) generateModule(ctx context.Context, cmd *cli.Command, args 
 	}
 	if runtime.GOOS == osWindows && newModule.Language == "python" {
 		printf(cmd.Root().Writer, "Python modules generated for Windows do not have cloud build support yet\n"+
-			"You can test locally and then use `aegn module upload` to manually upload,\n"+
+			"You can test locally and then use `aegon module upload` to manually upload,\n"+
 			"but the uploaded module will only work on Windows.\n"+
 			"To access your module in app, make sure to add \"tcp_mode\": true to the module config json\n"+
 			"and set your local module's executable path to run.bat")
@@ -634,7 +634,7 @@ func (c *aegnClient) generateModule(ctx context.Context, cmd *cli.Command, args 
 
 // generateModuleAndApp generates a Go module and then immediately adds a web app to it.
 // All inputs (module and app) are collected upfront so generation runs without interruption.
-func (c *aegnClient) generateModuleAndApp(ctx context.Context, cmd *cli.Command, args generateModuleArgs, shared *sharedInputs) error {
+func (c *aegonClient) generateModuleAndApp(ctx context.Context, cmd *cli.Command, args generateModuleArgs, shared *sharedInputs) error {
 	// Collect module inputs. Language is always Go for module+app; the prompt skips the
 	// language field when it is pre-set so the user is never asked to choose.
 	newModule := &modulegen.ModuleInputs{
@@ -772,16 +772,16 @@ func promptSharedInputs(shared *sharedInputs) error {
 	var registerWidget huh.Field
 	if unauthenticatedMode {
 		registerWidget = huh.NewSelect[bool]().
-			Title("Register with Aegon").
-			Description("You are unauthenticated and cannot register with Aegon.\n\nThis will be local-only.").
+			Title("Register with Aegon robots").
+			Description("You are unauthenticated and cannot register with Aegon robots.\n\nThis will be local-only.").
 			Options(
 				huh.NewOption("Continue", false),
 			).
 			Value(&shared.RegisterOnApp)
 	} else {
 		registerWidget = huh.NewConfirm().
-			Title("Register with Aegon").
-			Description("Register with Aegon.\nIf selected, " +
+			Title("Register with Aegon robots").
+			Description("Register with Aegon robots.\nIf selected, " +
 				"this will associate with your organization.\n" +
 				"Otherwise, this will be local-only.",
 			).
@@ -819,7 +819,7 @@ func promptSharedInputs(shared *sharedInputs) error {
 }
 
 // cppResourceSubtypePascal maps subtypes whose C++ SDK class is not the PascalCase of the
-// snake name. Keep in sync with pascalOverrides in cpp-gen/src/aegn/generator/generator.cpp.
+// snake name. Keep in sync with pascalOverrides in cpp-gen/src/aegon/generator/generator.cpp.
 var cppResourceSubtypePascal = map[string]string{
 	"framesystem": "FrameSystem",
 	"mlmodel":     "MLModelService",
@@ -912,7 +912,7 @@ func promptModuleInputs(module *modulegen.ModuleInputs) error {
 		huh.NewNote().
 			Title("Generate a new modular resource").
 			Description("For more details about modular resources, view the documentation at \n" +
-				"https://docs.aegn.com/build-modules/use-registry-modules/"),
+				"https://docs.aegonrobots.com/build-modules/use-registry-modules/"),
 		huh.NewInput().
 			Title("Set a module name:").
 			Description("This can be the name of the piece of hardware, the challenge you are trying to solve,\n" +
@@ -968,7 +968,7 @@ func promptAddModelInputs(module *modulegen.ModuleInputs) error {
 	return nil
 }
 
-func wrapResolveOrg(ctx context.Context, cmd *cli.Command, c *aegnClient, newModule *modulegen.ModuleInputs) error {
+func wrapResolveOrg(ctx context.Context, cmd *cli.Command, c *aegonClient, newModule *modulegen.ModuleInputs) error {
 	// If we're not registering on app, we don't need to resolve the org
 	if !newModule.RegisterOnApp {
 		nonAlphanumericRegex := regexp.MustCompile(`[^a-zA-Z0-9_-]+`)
@@ -1003,12 +1003,12 @@ func wrapResolveOrg(ctx context.Context, cmd *cli.Command, c *aegnClient, newMod
 }
 
 // TODO(RSDK-9758) - this logic will never be relevant currently because we're now checking if
-// we're logged in at the first opportunity in `aegn module generate`, and returning an error if
+// we're logged in at the first opportunity in `aegon module generate`, and returning an error if
 // not. However, I (ethan) am leaving this logic here because we will likely want to revisit if
-// and how to use it more broadly (not just for `aegn module generate` but for _all_ CLI commands),
+// and how to use it more broadly (not just for `aegon module generate` but for _all_ CLI commands),
 // and because disentangling it immediately may be complicated and delay the current attempt to
 // solve the problems this causes (see RSDK-9452).
-func catchResolveOrgErr(ctx context.Context, cmd *cli.Command, c *aegnClient, newModule *modulegen.ModuleInputs, caughtErr error) error {
+func catchResolveOrgErr(ctx context.Context, cmd *cli.Command, c *aegonClient, newModule *modulegen.ModuleInputs, caughtErr error) error {
 	if strings.Contains(caughtErr.Error(), "not logged in") || strings.Contains(caughtErr.Error(), "error while refreshing token") {
 		originalWriter := cmd.Root().Writer
 		cmd.Root().Writer = io.Discard
@@ -1089,13 +1089,13 @@ func renderCommonFiles(cmd *cli.Command, module modulegen.ModuleInputs, globalAr
 	debugf(cmd.Root().Writer, globalArgs.Debug, module.ResourceSubtypePascal)
 	debugf(cmd.Root().Writer, globalArgs.Debug, "Rendering common files")
 
-	// Render .aegn-gen-info
+	// Render .aegon-gen-info
 	infoBytes, err := json.MarshalIndent(module, "", "  ")
 	if err != nil {
 		return err
 	}
 
-	infoFilePath := filepath.Join(module.ModuleName, ".aegn-gen-info")
+	infoFilePath := filepath.Join(module.ModuleName, ".aegon-gen-info")
 	//nolint:gosec
 	infoFile, err := os.Create(infoFilePath)
 	if err != nil {
@@ -1614,7 +1614,7 @@ func errorWithCommandStderr(err error) error {
 // python -c puts the script on the command line, and Windows CreateProcess rejects a command
 // line longer than 32767 characters ("The filename or extension is too long.").
 func pythonGeneratorCommand(pythonPath string, script []byte, args ...string) (*exec.Cmd, func() error, error) {
-	f, err := os.CreateTemp("", "aegn-generate-stubs-*.py")
+	f, err := os.CreateTemp("", "aegon-generate-stubs-*.py")
 	if err != nil {
 		return nil, nil, err
 	}
@@ -1686,11 +1686,11 @@ func getLatestSDKTag(ctx context.Context, cmd *cli.Command, language string, glo
 	var repo string
 	switch language {
 	case python:
-		repo = "aegn-python-sdk"
+		repo = "aegon-python-sdk"
 	case golang:
 		repo = "rdk"
 	case cpp:
-		repo = "aegn-cpp-sdk"
+		repo = "aegon-cpp-sdk"
 	default:
 		return "", errors.New("cannot produce template -- unexpected language was selected")
 	}
@@ -1726,12 +1726,12 @@ func getLatestSDKTag(ctx context.Context, cmd *cli.Command, language string, glo
 }
 
 func createModuleAndManifest(
-	ctx context.Context, cmd *cli.Command, c *aegnClient, module modulegen.ModuleInputs, globalArgs globalArgs,
+	ctx context.Context, cmd *cli.Command, c *aegonClient, module modulegen.ModuleInputs, globalArgs globalArgs,
 ) (string, error) {
 	var moduleID moduleID
 	var registryURL string
 	if module.RegisterOnApp {
-		debugf(cmd.Root().Writer, globalArgs.Debug, "Registering module with Aegon")
+		debugf(cmd.Root().Writer, globalArgs.Debug, "Registering module with Aegon robots")
 		moduleResponse, err := c.createModule(ctx, module.ModuleName, module.OrgID)
 		if err != nil {
 			return "", errors.Wrap(err, "failed to register module")
@@ -1832,7 +1832,7 @@ func renderManifest(
 	}
 
 	manifest := ModuleManifest{
-		Schema:       "https://dl.aegn.dev/module.schema.json",
+		Schema:       "https://dl.aegonrobots.dev/module.schema.json",
 		ModuleID:     moduleID,
 		Visibility:   visibility,
 		Description:  fmt.Sprintf("Modular %s %s: %s", module.ResourceSubtype, module.ResourceType, module.ModelName),
@@ -1914,20 +1914,20 @@ func renderManifest(
 	return nil
 }
 
-// readAegonGenInfo reads and parses the .aegn-gen-info file from the given directory.
+// readAegonGenInfo reads and parses the .aegon-gen-info file from the given directory.
 func readAegonGenInfo(dir string) (*modulegen.ModuleInputs, error) {
-	infoPath := filepath.Join(dir, ".aegn-gen-info")
+	infoPath := filepath.Join(dir, ".aegon-gen-info")
 	//nolint:gosec
 	data, err := os.ReadFile(infoPath)
 	if err != nil {
 		if errors.Is(err, os.ErrNotExist) {
-			return nil, errors.New(".aegn-gen-info not found; run this command from within a module directory created with `aegn module generate`")
+			return nil, errors.New(".aegon-gen-info not found; run this command from within a module directory created with `aegon module generate`")
 		}
-		return nil, errors.Wrap(err, "cannot read .aegn-gen-info")
+		return nil, errors.Wrap(err, "cannot read .aegon-gen-info")
 	}
 	var info modulegen.ModuleInputs
 	if err := json.Unmarshal(data, &info); err != nil {
-		return nil, errors.Wrap(err, "cannot parse .aegn-gen-info")
+		return nil, errors.Wrap(err, "cannot parse .aegon-gen-info")
 	}
 	return &info, nil
 }
@@ -2156,7 +2156,7 @@ func addCppModelFiles(module modulegen.ModuleInputs) error {
 // model into the existing main.cpp. It mirrors the structure emitted by main.cpp.in:
 //
 //	#include "<model>.hpp"                              ← after last local header include
-//	aegn::sdk::Model <model>_model(ns, module, model); ← before the mrs vector
+//	aegon::sdk::Model <model>_model(ns, module, model); ← before the mrs vector
 //	auto <model>_mr = make_shared<ModelRegistration>(…);
 //	mrs.push_back(<model>_mr);                         ← after mrs = {…};
 func addCppModelToMainCpp(mainCppPath string, module modulegen.ModuleInputs) error {
@@ -2181,7 +2181,7 @@ func addCppModelToMainCpp(mainCppPath string, module modulegen.ModuleInputs) err
 
 	// 2. Insert model declaration + registration block just before the mrs vector.
 	//    Variable names are prefixed with <model_snake> to avoid collisions across models.
-	const mrsAnchor = "\n    std::vector<std::shared_ptr<aegn::sdk::ModelRegistration>> mrs = {"
+	const mrsAnchor = "\n    std::vector<std::shared_ptr<aegon::sdk::ModelRegistration>> mrs = {"
 	mrsIdx := strings.Index(content, mrsAnchor)
 	if mrsIdx == -1 {
 		return errors.New("cannot find model registrations vector in main.cpp")
@@ -2194,11 +2194,11 @@ func addCppModelToMainCpp(mainCppPath string, module modulegen.ModuleInputs) err
 	// %[6]s = ModuleSnake (underscores, for C++ namespace)
 	// %[7]s = ModelName   (original name with dashes, for model triple string)
 	registrationBlock := fmt.Sprintf(
-		"\n    aegn::sdk::Model %[1]s_model(\"%[2]s\", \"%[3]s\", \"%[7]s\");"+
-			"\n\n    auto %[1]s_mr = std::make_shared<aegn::sdk::ModelRegistration>("+
-			"\n        aegn::sdk::API::get<aegn::sdk::%[4]s>(),"+
+		"\n    aegon::sdk::Model %[1]s_model(\"%[2]s\", \"%[3]s\", \"%[7]s\");"+
+			"\n\n    auto %[1]s_mr = std::make_shared<aegon::sdk::ModelRegistration>("+
+			"\n        aegon::sdk::API::get<aegon::sdk::%[4]s>(),"+
 			"\n        %[1]s_model,"+
-			"\n        [](aegn::sdk::Dependencies deps, aegn::sdk::ResourceConfig cfg) {"+
+			"\n        [](aegon::sdk::Dependencies deps, aegon::sdk::ResourceConfig cfg) {"+
 			"\n            return std::make_unique<%[6]s::%[5]s>(deps, cfg);"+
 			"\n        },"+
 			"\n        &%[6]s::%[5]s::validate);",
@@ -2294,10 +2294,10 @@ func addModelToManifest(manifestPath string, newModel modulegen.ModuleInputs) er
 	return writeManifest(manifestPath, manifest)
 }
 
-// AddModelAction adds a new model to an existing module created by `aegn module generate`.
+// AddModelAction adds a new model to an existing module created by `aegon module generate`.
 // Run this command from within the module directory.
 func AddModelAction(ctx context.Context, cmd *cli.Command, args addModelArgs) error {
-	// Read module-level info (language, namespace, name) from .aegn-gen-info.
+	// Read module-level info (language, namespace, name) from .aegon-gen-info.
 	genInfo, err := readAegonGenInfo(".")
 	if err != nil {
 		return err
@@ -2634,10 +2634,10 @@ func addAppToManifest(manifestPath string, app *appInputs, data appTemplateData)
 	return writeManifest(manifestPath, manifest)
 }
 
-// AddAppAction adds a web application to an existing Go module created by `aegn module generate`.
+// AddAppAction adds a web application to an existing Go module created by `aegon module generate`.
 // Run this command from within the module directory.
 func AddAppAction(_ context.Context, cmd *cli.Command, args addAppArgs) error {
-	// Read module-level info (language, namespace, name) from .aegn-gen-info.
+	// Read module-level info (language, namespace, name) from .aegon-gen-info.
 	genInfo, err := readAegonGenInfo(".")
 	if err != nil {
 		return err

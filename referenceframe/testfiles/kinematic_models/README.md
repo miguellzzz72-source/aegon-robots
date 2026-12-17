@@ -11,7 +11,7 @@ Every case is a directory holding `model.json`, the kinematic model file under t
 meshes it names beside it by relative path. A case ends in exactly one of two ways.
 
 - `expected.json` is the message the loader has to produce, as proto JSON of
-  `aegn.common.v1.KinematicModel`, with every mesh's bytes inline and its content type in the
+  `aegon.common.v1.KinematicModel`, with every mesh's bytes inline and its content type in the
   extension spelling. Parse it with the protobuf JSON parser of the SDK and compare messages,
   do not compare text.
 - `error.json` says the loader has to refuse the file, with the reason as a `kind` from the table
@@ -73,7 +73,7 @@ beside the file including a shared path, a `..` in a path and the `model/gltf-bi
 `prismatic_with_properties` for a prismatic joint with its own geometry, velocity and
 acceleration limits and component properties.
 
-Written by `aegn kinematics convert`: `dh_converted` from `testfiles/ur5eDH.json`,
+Written by `aegon kinematics convert`: `dh_converted` from `testfiles/ur5eDH.json`,
 `mimic_gripper_converted` from `testfiles/test_mimic_gripper.json`, `urdf_converted` from a URDF
 with a collision mesh and a visual referenced through `package://`, and
 `continuous_joint_converted` from a URDF with a continuous joint.

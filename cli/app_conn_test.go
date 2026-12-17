@@ -18,10 +18,10 @@ import (
 	"go.aegonrobots.com/rdk/robot/client"
 )
 
-// newAppConnTestClient returns a aegnClient connected to a bare gRPC server standing in for app.
+// newAppConnTestClient returns a aegonClient connected to a bare gRPC server standing in for app.
 // Nothing is registered on that server, so an app call over a working connection answers
 // Unimplemented.
-func newAppConnTestClient(t *testing.T) *aegnClient {
+func newAppConnTestClient(t *testing.T) *aegonClient {
 	t.Helper()
 
 	//nolint: noctx
@@ -45,7 +45,7 @@ func newAppConnTestClient(t *testing.T) *aegnClient {
 	return vc
 }
 
-func listOrgs(vc *aegnClient) error {
+func listOrgs(vc *aegonClient) error {
 	_, err := vc.client.ListOrganizations(context.Background(), &apppb.ListOrganizationsRequest{})
 	return err
 }
@@ -73,7 +73,7 @@ func TestRedialApp(t *testing.T) {
 	test.That(t, vc.conn == conn, test.ShouldBeTrue)
 }
 
-// TestRedialAppLeavesInjectedClientsAlone asserts redialApp is inert for a aegnClient that never
+// TestRedialAppLeavesInjectedClientsAlone asserts redialApp is inert for a aegonClient that never
 // had a connection of its own, which is how the tests for app-facing commands are built.
 func TestRedialAppLeavesInjectedClientsAlone(t *testing.T) {
 	//nolint:dogsled

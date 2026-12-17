@@ -354,7 +354,7 @@ func TestCountingBytes(t *testing.T) {
 }
 
 func TestParseTimeFromFile(t *testing.T) {
-	timeVal, err := parseTimeFromFilename("countingBytesTest1228324349/aegn-server-2024-11-18T20-37-01Z.ftdc")
+	timeVal, err := parseTimeFromFilename("countingBytesTest1228324349/aegon-server-2024-11-18T20-37-01Z.ftdc")
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, timeVal.Year(), test.ShouldEqual, 2024)
 	test.That(t, timeVal.Month(), test.ShouldEqual, time.Month(11))

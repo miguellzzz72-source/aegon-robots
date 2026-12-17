@@ -13,7 +13,7 @@ var (
 	AegonCaptureDotDir = filepath.Join(utils.AegonDotDir, "capture")
 	// OldAegonCaptureDotDir is the old default directory for capturing and syncing data.
 	// We will continue syncing data from this directory for backwards compatibility.
-	OldAegonCaptureDotDir = filepath.Join(os.Getenv("HOME"), ".aegn", "capture")
+	OldAegonCaptureDotDir = filepath.Join(os.Getenv("HOME"), ".aegon", "capture")
 	// DefaultCaptureDirChanged is true if the default capture directory has changed since fixing the capture directory location.
 	DefaultCaptureDirChanged = AegonCaptureDotDir != OldAegonCaptureDotDir
 )

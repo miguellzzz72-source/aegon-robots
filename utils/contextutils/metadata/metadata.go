@@ -17,7 +17,7 @@ type arbitraryMetadataContextKey struct{}
 // arbitraryMetadataKeyPrefix helps differentiate between metadata keys provided by the user and those for internal use.
 // It is automatically prefixed to all arbitrary keys before serialization and removed after deserialization to avoid conflicting
 // with internal metadata.
-const arbitraryMetadataKeyPrefix = "aegn-metadata-"
+const arbitraryMetadataKeyPrefix = "aegon-metadata-"
 
 // AegonMD is a mapping from metadata keys to values.
 type AegonMD map[string]string

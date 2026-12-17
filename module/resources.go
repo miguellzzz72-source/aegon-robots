@@ -29,7 +29,7 @@ type resConfigureArgs struct {
 	depStrings []string
 }
 
-// AddResource receives the component/service configuration from the aegn-server.
+// AddResource receives the component/service configuration from the aegon-server.
 func (m *Module) AddResource(ctx context.Context, req *pb.AddResourceRequest) (*pb.AddResourceResponse, error) {
 	select {
 	case <-m.pcReady:
@@ -73,7 +73,7 @@ func (m *Module) AddResource(ctx context.Context, req *pb.AddResourceRequest) (*
 	return &pb.AddResourceResponse{}, nil
 }
 
-// ReconfigureResource receives the component/service configuration from the aegn-server.
+// ReconfigureResource receives the component/service configuration from the aegon-server.
 func (m *Module) ReconfigureResource(ctx context.Context, req *pb.ReconfigureResourceRequest) (*pb.ReconfigureResourceResponse, error) {
 	// it is assumed the caller robot has handled model differences
 	conf, err := config.ComponentConfigFromProto(req.Config, m.logger)
@@ -112,7 +112,7 @@ func (m *Module) ReconfigureResource(ctx context.Context, req *pb.ReconfigureRes
 
 	if errors.Is(ctx.Err(), context.Canceled) {
 		m.logger.Error(
-			"Context was canceled before returning. Aegon-server will not know the state of this resource. Module must be restarted.",
+			"Context was canceled before returning. Aegon robots-server will not know the state of this resource. Module must be restarted.",
 			"res", conf.Name,
 		)
 	}
@@ -120,7 +120,7 @@ func (m *Module) ReconfigureResource(ctx context.Context, req *pb.ReconfigureRes
 	return &pb.ReconfigureResourceResponse{}, nil
 }
 
-// ValidateConfig receives the validation request for a resource from the aegn-server.
+// ValidateConfig receives the validation request for a resource from the aegon-server.
 func (m *Module) ValidateConfig(ctx context.Context,
 	req *pb.ValidateConfigRequest,
 ) (*pb.ValidateConfigResponse, error) {
@@ -168,7 +168,7 @@ func (m *Module) RemoveResource(ctx context.Context, req *pb.RemoveResourceReque
 	return &pb.RemoveResourceResponse{}, nil
 }
 
-// GetParentResource returns a resource from the aegn-server by name.
+// GetParentResource returns a resource from the aegon-server by name.
 func (m *Module) GetParentResource(ctx context.Context, name resource.Name) (resource.Resource, error) {
 	// Refresh parent to ensure it has the most up-to-date resources before calling
 	// ResourceByName.
@@ -294,14 +294,14 @@ func (m *Module) getDependenciesForConstruction(ctx context.Context, depStrings 
 		}
 
 		// If the dependency is local to this module, add the resource object directly, rather than
-		// a client object that talks with the aegn-server.
+		// a client object that talks with the aegon-server.
 		localRes, err := m.getLocalResource(ctx, depName)
 		if err == nil {
 			deps[depName] = localRes
 			continue
 		}
 
-		// Get a aegn-server client object that can access the dependency.
+		// Get a aegon-server client object that can access the dependency.
 		clientRes, err := m.GetParentResource(ctx, depName)
 		if err != nil {
 			return nil, err
@@ -417,7 +417,7 @@ func (m *Module) addResource(
 	// Only cascade if (a) this resource has module-internal dependents and (b) it
 	// has optional dependencies. (b) is the exact set updateWeakAndOptionalDependents rebuilds
 	// for modular resources (modules can't have weak dependencies) — the only rebuild path
-	// that bypasses aegn-server's dependency propagation. Checking (a) first short-circuits the
+	// that bypasses aegon-server's dependency propagation. Checking (a) first short-circuits the
 	// Validate call in the no-dependents case.
 	if _, hasDependents := m.internalDeps[conf.ResourceName()]; hasDependents && hasOptionalDependencies(conf) {
 		m.cascadeRebuildDependentsOf(ctx, conf.ResourceName(), nil)

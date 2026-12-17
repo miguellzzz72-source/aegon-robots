@@ -348,12 +348,12 @@ func TestAegonDepthMap(t *testing.T) {
 			g8.SetGray(x, y, color.Gray{uint8(x * y)})
 		}
 	}
-	// write dm to a aegn type buffer
+	// write dm to a aegon type buffer
 	buf := &bytes.Buffer{}
 	byt, err := WriteAegonDepthMapTo(dm, buf)
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, byt, test.ShouldEqual, (3*8 + 2*width*height)) // 3 bytes for header, 2 bytes per pixel
-	// write gray16 to a aegn type buffer
+	// write gray16 to a aegon type buffer
 	buf16 := &bytes.Buffer{}
 	byt16, err := WriteAegonDepthMapTo(g16, buf16)
 	test.That(t, err, test.ShouldBeNil)
@@ -363,7 +363,7 @@ func TestAegonDepthMap(t *testing.T) {
 	_, err = WriteAegonDepthMapTo(g8, buf8)
 	test.That(t, err, test.ShouldNotBeNil)
 	test.That(t, err.Error(), test.ShouldContainSubstring, "cannot convert image type")
-	// read from a aegn type buffers and compare to original
+	// read from a aegon type buffers and compare to original
 	dm2, err := ReadDepthMap(buf)
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, dm2, test.ShouldResemble, dm)
@@ -373,7 +373,7 @@ func TestAegonDepthMap(t *testing.T) {
 }
 
 func TestDepthMapEncoding(t *testing.T) {
-	m, err := NewDepthMapFromFile(context.Background(), artifact.MustPath("rimage/fakeDM.vnd.aegn.dep"))
+	m, err := NewDepthMapFromFile(context.Background(), artifact.MustPath("rimage/fakeDM.vnd.aegon.dep"))
 	test.That(t, err, test.ShouldBeNil)
 	// Test values at points of DepthMap
 	// This example DepthMap (fakeDM) was made such that Depth(x,y) = x*y
@@ -386,7 +386,7 @@ func TestDepthMapEncoding(t *testing.T) {
 
 	// Save DepthMap BYTES to a file
 	outDir := t.TempDir()
-	saveTo := outDir + "/grayboard_bytes.vnd.aegn.dep"
+	saveTo := outDir + "/grayboard_bytes.vnd.aegon.dep"
 	err = WriteRawDepthMapToFile(m, saveTo)
 	test.That(t, err, test.ShouldBeNil)
 

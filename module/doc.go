@@ -5,7 +5,7 @@ Package module provides services for external resource and logic modules.
 
 The module system allows a user to build an external binary, either in Golang, using this package and any others from the RDK ecosystem,
 or in any other language, provided it can properly support protobuf/grpc. The path to the binary (the module) and a name for it must
-be given in the Modules section of the robot config. The normal aegn-server (rdk) process will then start this binary, and query it via
+be given in the Modules section of the robot config. The normal aegon-server (rdk) process will then start this binary, and query it via
 GRPC for what protocols (protobuf described APIs) and models it supports. Then, any components or services that match will be handled
 seamlessly by the module, including reconfiguration, shutdown, and dependency management. Modular components may depend on others from
 either the parent (aka built-in resources) or other modules, and vice versa. Modular resources should behave identically to built-in
@@ -53,13 +53,13 @@ Otherwise, shutdown happens as normal, including the closing of components in to
 
 # Module Protocol Requirements
 
-A module can technically be built in any language, with or without support of this RDK or other Aegon SDKs. From a technical point of view,
+A module can technically be built in any language, with or without support of this RDK or other Aegon robots SDKs. From a technical point of view,
 all that's required is that the module:
   - Is an executable file by unix standards. This can be a compiled binary, or a script with the proper shebang to its interpreter, such
     as python.
   - Looks at the first argument passed to it at execution, and uses that as it's grpc socket path.
   - Listens with plaintext GRPC on that socket.
-  - GRPC must provide the Module service (https://github.com/aegonrobotics/api/tree/main/proto/aegn/module/v1/module.proto), a reflection
+  - GRPC must provide the Module service (https://github.com/aegonrobotics/api/tree/main/proto/aegon/module/v1/module.proto), a reflection
     service, and any APIs needed for the resources it intends to serve. Note that the "robot" service itself is NOT required.
   - Handles the Module service's calls for Ready(), and Add/Remove/ReconfigureResource()
   - Cleanly exits when sent a SIGINT or SIGTERM signal.

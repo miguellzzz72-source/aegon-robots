@@ -11,14 +11,14 @@ import (
 )
 
 func main() {
-	// aegn-server does not reserve a TCP-mode module's port between choosing it and the module
+	// aegon-server does not reserve a TCP-mode module's port between choosing it and the module
 	// binding it. Hold the port so that no unrelated gRPC server can answer the ready request
 	// in the module's place. In unix socket mode nothing is bound: the socket file must stay
-	// absent for aegn-server to treat the module as not yet started.
+	// absent for aegon-server to treat the module as not yet started.
 	var lis net.Listener
 	if slices.Contains(os.Args[1:], "--tcp-mode") {
 		// Matches rutils.AegonModuleAddress.
-		addr := os.Getenv("AEGN_MODULE_ADDRESS")
+		addr := os.Getenv("AEGON_MODULE_ADDRESS")
 
 		var err error
 		//nolint: noctx

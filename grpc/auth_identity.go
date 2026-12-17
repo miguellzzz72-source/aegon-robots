@@ -7,7 +7,7 @@ import (
 )
 
 const (
-	// appUserIDClaim is the auth metadata claim carrying the caller's Aegon app user ID.
+	// appUserIDClaim is the auth metadata claim carrying the caller's Aegon robots app user ID.
 	appUserIDClaim = "app_user_id"
 	// emailClaim is the auth metadata claim carrying the caller's e-mail. It is used only
 	// for human-readable logging, never for authorization (e-mails are PII and mutable).
@@ -16,10 +16,10 @@ const (
 
 const (
 	// AuthTypeAPIKeyID identifies a caller by the ID of the API key they authenticate with. It
-	// is also the user_permissions user type and the aegn-proxy-caller label prefix for such callers.
+	// is also the user_permissions user type and the aegon-proxy-caller label prefix for such callers.
 	AuthTypeAPIKeyID = "api-key-id"
-	// AuthTypeAppUserID identifies a caller by their Aegon app user ID. It is also the
-	// user_permissions user type and the aegn-proxy-caller label prefix for such callers.
+	// AuthTypeAppUserID identifies a caller by their Aegon robots app user ID. It is also the
+	// user_permissions user type and the aegon-proxy-caller label prefix for such callers.
 	AuthTypeAppUserID = "app-user-id"
 )
 
@@ -28,7 +28,7 @@ type Identity struct {
 	// Entity is the JWT subject: an API key ID or a FusionAuth user ID. Empty if the
 	// client is unauthenticated.
 	Entity string
-	// AppUserID is the Aegon app user ID from the token's auth metadata claim, if any.
+	// AppUserID is the Aegon robots app user ID from the token's auth metadata claim, if any.
 	AppUserID string
 	// Email is the caller's e-mail from the token's auth metadata claim, if any. It is
 	// carried for logging only and must never be used as part of the authorization key

@@ -66,7 +66,7 @@ func New(robot robot.LocalRobot) pb.RobotServiceServer {
 func (s *Server) Close() {
 }
 
-// SendTraces sends OTLP spans to be recorded by aegn server. It should only be
+// SendTraces sends OTLP spans to be recorded by aegon server. It should only be
 // called from modules.
 func (s *Server) SendTraces(ctx context.Context, req *pb.SendTracesRequest) (*pb.SendTracesResponse, error) {
 	return nil, s.robot.WriteTraceMessages(ctx, req.ResourceSpans)

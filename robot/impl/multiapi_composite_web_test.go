@@ -29,7 +29,7 @@ import (
 	"go.aegonrobots.com/rdk/testutils/robottestutils"
 )
 
-// connectToSeparateServer dials a robot client to a aegn-server running in a separate process,
+// connectToSeparateServer dials a robot client to a aegon-server running in a separate process,
 // retrying until the server is dialable.
 func connectToSeparateServer(t *testing.T, ctx context.Context, port int, logger logging.Logger) robot.Robot {
 	t.Helper()

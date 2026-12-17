@@ -119,16 +119,16 @@ func TestCrashShortCircuit(t *testing.T) {
 
 			if mode == "tcp" {
 				//nolint: usetesting
-				os.Setenv("AEGN_TCP_SOCKETS", "yes")
-				t.Cleanup(func() { os.Unsetenv("AEGN_TCP_SOCKETS") })
+				os.Setenv("AEGON_TCP_SOCKETS", "yes")
+				t.Cleanup(func() { os.Unsetenv("AEGON_TCP_SOCKETS") })
 			}
 
 			parentAddr := setupSocketWithRobot(t)
 
-			aegnHomeTemp := t.TempDir()
+			aegonHomeTemp := t.TempDir()
 			mgr := setupModManager(t, ctx, parentAddr, logger, modmanageroptions.Options{
 				UntrustedEnv:            false,
-				AegonHomeDir:             aegnHomeTemp,
+				AegonHomeDir:             aegonHomeTemp,
 				HandleOrphanedResources: func(_ context.Context, _ []resource.Name) {},
 			})
 
@@ -146,8 +146,8 @@ func TestCrashShortCircuit(t *testing.T) {
 				// exits with err from checkReady (short circuit after detecting module crashed)
 				//
 				// If this flakes with "exited too quickly" or with an Unimplemented "unknown service
-				// aegn.module.v1.ModuleService" error, the likely cause is another process taking the
-				// module's port. aegn-server picks a free port and releases it before the module
+				// aegon.module.v1.ModuleService" error, the likely cause is another process taking the
+				// module's port. aegon-server picks a free port and releases it before the module
 				// binds it, so a gRPC server started in that gap (e.g. by a test in another package)
 				// can end up on it. The module then fails to bind (it logs "testmodule_crash: failed
 				// to listen") or the ready request is answered by that other server.
@@ -170,8 +170,8 @@ func TestModManagerFunctions(t *testing.T) {
 
 			if mode == "tcp" {
 				//nolint: usetesting
-				os.Setenv("AEGN_TCP_SOCKETS", "yes")
-				t.Cleanup(func() { os.Unsetenv("AEGN_TCP_SOCKETS") })
+				os.Setenv("AEGON_TCP_SOCKETS", "yes")
+				t.Cleanup(func() { os.Unsetenv("AEGON_TCP_SOCKETS") })
 			}
 
 			myCounterModel := resource.NewModel("acme", "demo", "mycounter")
@@ -187,8 +187,8 @@ func TestModManagerFunctions(t *testing.T) {
 			parentAddr := setupSocketWithRobot(t)
 
 			t.Log("test Helpers")
-			aegnHomeTemp := t.TempDir()
-			mgr := setupModManager(t, ctx, parentAddr, logger, modmanageroptions.Options{UntrustedEnv: false, AegonHomeDir: aegnHomeTemp})
+			aegonHomeTemp := t.TempDir()
+			mgr := setupModManager(t, ctx, parentAddr, logger, modmanageroptions.Options{UntrustedEnv: false, AegonHomeDir: aegonHomeTemp})
 
 			mod := &module{
 				cfg: config.Module{
@@ -202,7 +202,7 @@ func TestModManagerFunctions(t *testing.T) {
 				logger:  logger,
 			}
 
-			err = mod.startProcess(ctx, parentAddr, nil, aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"))
+			err = mod.startProcess(ctx, parentAddr, nil, aegonHomeTemp, filepath.Join(aegonHomeTemp, "packages"))
 			test.That(t, err, test.ShouldBeNil)
 
 			err = mod.dial()
@@ -223,30 +223,30 @@ func TestModManagerFunctions(t *testing.T) {
 
 			test.That(t, mod.process.Stop(), test.ShouldBeNil)
 
-			modEnv := mod.getFullEnvironment(aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"))
-			test.That(t, modEnv[rutils.HomeEnvVar], test.ShouldEqual, aegnHomeTemp)
-			test.That(t, modEnv["AEGN_MODULE_DATA"], test.ShouldEqual, "module-data-dir")
-			test.That(t, modEnv["AEGN_MODULE_ID"], test.ShouldEqual, "new:york")
+			modEnv := mod.getFullEnvironment(aegonHomeTemp, filepath.Join(aegonHomeTemp, "packages"))
+			test.That(t, modEnv[rutils.HomeEnvVar], test.ShouldEqual, aegonHomeTemp)
+			test.That(t, modEnv["AEGON_MODULE_DATA"], test.ShouldEqual, "module-data-dir")
+			test.That(t, modEnv["AEGON_MODULE_ID"], test.ShouldEqual, "new:york")
 			test.That(t, modEnv["SMART"], test.ShouldEqual, "MACHINES")
 
-			// Test that AEGN_MODULE_ID is unset and AEGN_MODULE_ROOT is set correctly for local modules
+			// Test that AEGON_MODULE_ID is unset and AEGON_MODULE_ROOT is set correctly for local modules
 			mod.cfg.Type = config.ModuleTypeLocal
-			modEnv = mod.getFullEnvironment(aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"))
-			_, ok = modEnv["AEGN_MODULE_ID"]
+			modEnv = mod.getFullEnvironment(aegonHomeTemp, filepath.Join(aegonHomeTemp, "packages"))
+			_, ok = modEnv["AEGON_MODULE_ID"]
 			test.That(t, ok, test.ShouldBeFalse)
-			test.That(t, modEnv["AEGN_MODULE_ROOT"], test.ShouldNotBeEmpty)
+			test.That(t, modEnv["AEGON_MODULE_ROOT"], test.ShouldNotBeEmpty)
 
 			originalPath := mod.cfg.ExePath
 			mod.cfg.ExePath = filepath.Join(originalPath, "fake.tar.gz")
-			modEnv = mod.getFullEnvironment(aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"))
-			test.That(t, strings.Contains(modEnv["AEGN_MODULE_ROOT"], filepath.Join(aegnHomeTemp, "packages-local")), test.ShouldBeTrue)
+			modEnv = mod.getFullEnvironment(aegonHomeTemp, filepath.Join(aegonHomeTemp, "packages"))
+			test.That(t, strings.Contains(modEnv["AEGON_MODULE_ROOT"], filepath.Join(aegonHomeTemp, "packages-local")), test.ShouldBeTrue)
 			mod.cfg.ExePath = originalPath
 
 			// Make a copy of addr and client to test that connections are properly remade
 			oldAddr := mod.addr
 			oldClient := mod.client
 
-			err = mod.startProcess(ctx, parentAddr, nil, aegnHomeTemp, filepath.Join(aegnHomeTemp, "packages"))
+			err = mod.startProcess(ctx, parentAddr, nil, aegonHomeTemp, filepath.Join(aegonHomeTemp, "packages"))
 			test.That(t, err, test.ShouldBeNil)
 			err = mod.dial()
 			test.That(t, err, test.ShouldBeNil)
@@ -429,15 +429,15 @@ func TestModManagerFunctions(t *testing.T) {
 			test.That(t, fmt.Sprint(err), test.ShouldContainSubstring, "cannot clean a root level module data directory")
 
 			t.Log("test CleanModuleDataDirectory")
-			aegnHomeTemp = t.TempDir()
+			aegonHomeTemp = t.TempDir()
 			robotCloudID := "a-b-c-d"
-			expectedDataDir := filepath.Join(aegnHomeTemp, parentModuleDataFolderName, robotCloudID)
+			expectedDataDir := filepath.Join(aegonHomeTemp, parentModuleDataFolderName, robotCloudID)
 			mgr = setupModManager(
 				t,
 				ctx,
 				parentAddr,
 				logger,
-				modmanageroptions.Options{UntrustedEnv: false, AegonHomeDir: aegnHomeTemp, RobotCloudID: robotCloudID},
+				modmanageroptions.Options{UntrustedEnv: false, AegonHomeDir: aegonHomeTemp, RobotCloudID: robotCloudID},
 			)
 			// check that premature clean is okay
 			err = mgr.CleanModuleDataDirectory(nil)
@@ -521,7 +521,7 @@ func TestModManagerKill(t *testing.T) {
 // A restart that fails after spawning must stop the new process, not the one already running.
 func TestFailedRestartStopsNewProcess(t *testing.T) {
 	// TCP mode so the failed process's address is still dialable if it leaks.
-	t.Setenv("AEGN_TCP_SOCKETS", "yes")
+	t.Setenv("AEGON_TCP_SOCKETS", "yes")
 	ctx := context.Background()
 	logger := logging.NewTestLogger(t)
 	parentAddr := setupSocketWithRobot(t)
@@ -1165,16 +1165,16 @@ func TestModuleMisc(t *testing.T) {
 	})
 	t.Run("data directory survives failed reconfigure", func(t *testing.T) {
 		logger := logging.NewTestLogger(t)
-		aegnHomeDir := t.TempDir()
+		aegonHomeDir := t.TempDir()
 		mgr := setupModManager(t, ctx, parentAddr, logger, modmanageroptions.Options{
 			UntrustedEnv: false,
-			AegonHomeDir:  aegnHomeDir,
+			AegonHomeDir:  aegonHomeDir,
 			RobotCloudID: "a-b-c-d",
 		})
 		modCfg := modCfg
 		test.That(t, mgr.Add(ctx, modCfg), test.ShouldBeNil)
 
-		robotDataDir := filepath.Join(aegnHomeDir, parentModuleDataFolderName, "a-b-c-d")
+		robotDataDir := filepath.Join(aegonHomeDir, parentModuleDataFolderName, "a-b-c-d")
 		dataFile := filepath.Join(robotDataDir, modCfg.Name, "state.json")
 		test.That(t, os.WriteFile(dataFile, []byte("state"), 0o600), test.ShouldBeNil)
 		litterDir := filepath.Join(robotDataDir, "litter")
@@ -1201,11 +1201,11 @@ func TestModuleMisc(t *testing.T) {
 			AegonHomeDir:  testAegonHomeDir,
 		})
 
-		// Add the module with a user-specified AEGN_MODULE_ROOT
+		// Add the module with a user-specified AEGON_MODULE_ROOT
 		modCfg := config.Module{
 			Name:        "test-module",
 			ExePath:     modPath,
-			Environment: map[string]string{"AEGN_MODULE_ROOT": "/"},
+			Environment: map[string]string{"AEGON_MODULE_ROOT": "/"},
 			Type:        config.ModuleTypeLocal,
 		}
 		err := mgr.Add(ctx, modCfg)
@@ -1260,7 +1260,7 @@ func TestModuleMisc(t *testing.T) {
 		test.That(t, modWorkingDirectory, test.ShouldEndWith, filepath.Dir(modPath))
 	})
 
-	t.Run("only aegn namespace is allowed in untrusted environment", func(t *testing.T) {
+	t.Run("only aegon namespace is allowed in untrusted environment", func(t *testing.T) {
 		logger := logging.NewTestLogger(t)
 		mgr := setupModManager(t, ctx, parentAddr, logger, modmanageroptions.Options{
 			UntrustedEnv: true,
@@ -1274,14 +1274,14 @@ func TestModuleMisc(t *testing.T) {
 			Name:     "test-module",
 			ExePath:  modPath,
 			Type:     config.ModuleTypeLocal,
-			ModuleID: "aegn:raspberry-pi",
+			ModuleID: "aegon:raspberry-pi",
 		}
 
 		allowedCfg2 := config.Module{
 			Name:     "test-module-2",
 			ExePath:  modPath,
 			Type:     config.ModuleTypeLocal,
-			ModuleID: "aegn:tflite_cpu",
+			ModuleID: "aegon:tflite_cpu",
 		}
 
 		// this currently logs and does not return an error
@@ -1291,7 +1291,7 @@ func TestModuleMisc(t *testing.T) {
 		// confirm only the raspberry-pi and tflite_cpu modules were added
 		test.That(t, len(mgr.Configs()), test.ShouldEqual, 2)
 		for _, conf := range mgr.Configs() {
-			test.That(t, conf.ModuleID, test.ShouldContainSubstring, "aegn")
+			test.That(t, conf.ModuleID, test.ShouldContainSubstring, "aegon")
 			test.That(t, conf.ModuleID, test.ShouldNotContainSubstring, "testmodule")
 		}
 	})
@@ -1691,7 +1691,7 @@ func TestAddStreamMaxTrackErr(t *testing.T) {
 }
 
 func TestBadModuleFailsFast(t *testing.T) {
-	t.Setenv("AEGN_TESTMODULE_PANIC", "1")
+	t.Setenv("AEGON_TESTMODULE_PANIC", "1")
 	logger := logging.NewTestLogger(t)
 
 	modCfgs := []config.Module{
@@ -1826,7 +1826,7 @@ func TestFirstRun(t *testing.T) {
 		}
 		mgr := setupModManager(t, ctx, parentAddr, logger, opts)
 
-		t.Setenv("AEGN_TEST_FAIL_RUN_FIRST", "1")
+		t.Setenv("AEGON_TEST_FAIL_RUN_FIRST", "1")
 
 		err := mgr.FirstRun(ctx, modCfg)
 		test.That(t, err, test.ShouldNotBeNil)

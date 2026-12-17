@@ -48,7 +48,7 @@ func enforceFlagOptionalRun(pass *analysis.Pass, isFlagTypeFunc func(string) boo
 
 	for _, pkg := range pass.Pkg.Imports() {
 		// we want to differentiate the upstream `cli` package and our own `cli` package
-		if pkg.Name() == "cli" && !strings.Contains(pkg.Path(), "aegn") {
+		if pkg.Name() == "cli" && !strings.Contains(pkg.Path(), "aegon") {
 			flagsType = pkg.Scope().Lookup("StringFlag").Type()
 		}
 	}
@@ -153,7 +153,7 @@ func enforceCreateActionCommandWithTRun(pass *analysis.Pass) (any, error) {
 
 	for _, pkg := range pass.Pkg.Imports() {
 		// we want to differentiate the upstream `cli` package and our own `cli` package
-		if pkg.Name() == "cli" && !strings.Contains(pkg.Path(), "aegn") {
+		if pkg.Name() == "cli" && !strings.Contains(pkg.Path(), "aegon") {
 			commandType = pkg.Scope().Lookup("Command").Type()
 			commandType = types.NewPointer(commandType) // actual `Commands` in the app are pointers
 		}

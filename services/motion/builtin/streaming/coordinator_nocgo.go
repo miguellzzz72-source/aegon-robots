@@ -1,4 +1,4 @@
-//go:build windows || no_cgo || !aegn_rdk_cgo_have_cxx20_rt
+//go:build windows || no_cgo || !aegon_rdk_cgo_have_cxx20_rt
 
 package streaming
 
@@ -14,7 +14,7 @@ import (
 )
 
 // Run is the fallback for builds without trajex (windows, no_cgo, or missing the
-// aegn_rdk_cgo_have_cxx20_rt opt-in): arm streaming is unavailable, so a session
+// aegon_rdk_cgo_have_cxx20_rt opt-in): arm streaming is unavailable, so a session
 // fails immediately with a clear error instead of at link time.
 func Run(
 	ctx context.Context,
@@ -26,5 +26,5 @@ func Run(
 	diagnostics *diagnostics.SingleSessionDiagnostics,
 	acks chan<- motion.TempStreamResponse,
 ) error {
-	return errors.New("arm streaming requires a cgo build with trajex support (build tag aegn_rdk_cgo_have_cxx20_rt)")
+	return errors.New("arm streaming requires a cgo build with trajex support (build tag aegon_rdk_cgo_have_cxx20_rt)")
 }

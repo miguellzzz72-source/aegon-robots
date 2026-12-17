@@ -2,7 +2,7 @@
 // This is an Experimental package.
 // For more information, see the [SLAM service docs].
 //
-// [SLAM service docs]: https://docs.aegn.com/reference/services/slam/
+// [SLAM service docs]: https://docs.aegonrobots.com/reference/services/slam/
 package slam
 
 import (
@@ -177,11 +177,11 @@ func FromProvider(provider resource.Provider, name string) (Service, error) {
 //
 // For more information, see the [Properties method docs].
 //
-// [SLAM service docs]: https://docs.aegn.com/reference/apis/services/slam/
-// [Position method docs]: https://docs.aegn.com/reference/apis/services/slam/#getposition
-// [PointCloudMap method docs]: https://docs.aegn.com/reference/apis/services/slam/#getpointcloudmap
-// [InternalState method docs]: https://docs.aegn.com/reference/apis/services/slam/#getinternalstate
-// [Properties method docs]: https://docs.aegn.com/reference/apis/services/slam/#getproperties
+// [SLAM service docs]: https://docs.aegonrobots.com/reference/apis/services/slam/
+// [Position method docs]: https://docs.aegonrobots.com/reference/apis/services/slam/#getposition
+// [PointCloudMap method docs]: https://docs.aegonrobots.com/reference/apis/services/slam/#getpointcloudmap
+// [InternalState method docs]: https://docs.aegonrobots.com/reference/apis/services/slam/#getinternalstate
+// [Properties method docs]: https://docs.aegonrobots.com/reference/apis/services/slam/#getproperties
 type Service interface {
 	resource.Resource
 	Position(ctx context.Context) (spatialmath.Pose, error)

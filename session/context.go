@@ -22,11 +22,11 @@ var (
 
 const (
 	// IDMetadataKey is the gRPC metadata key to use when transmitting session information.
-	IDMetadataKey = "aegn-sid"
+	IDMetadataKey = "aegon-sid"
 
 	// SafetyMonitoredResourceMetadataKey is the gRPC metadata key to use when transmitting
 	// safety monitored resource names in a response.
-	SafetyMonitoredResourceMetadataKey = "aegn-smrn"
+	SafetyMonitoredResourceMetadataKey = "aegon-smrn"
 )
 
 type ctxKey int

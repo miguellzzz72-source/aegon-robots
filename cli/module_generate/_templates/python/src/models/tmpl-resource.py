@@ -1,11 +1,11 @@
 from typing import ClassVar, Mapping, Self, Sequence, Tuple
 
-from aegn.proto.app.robot import ComponentConfig
-from aegn.proto.common import ResourceName
-from aegn.resource.base import ResourceBase
-from aegn.resource.easy_resource import EasyResource
-from aegn.resource.types import Model
-from aegn.{{ .ResourceType }}s.{{ .ResourceSubtype }} import {{ .ResourceSubtypePascal }}
+from aegon.proto.app.robot import ComponentConfig
+from aegon.proto.common import ResourceName
+from aegon.resource.base import ResourceBase
+from aegon.resource.easy_resource import EasyResource
+from aegon.resource.types import Model
+from aegon.{{ .ResourceType }}s.{{ .ResourceSubtype }} import {{ .ResourceSubtypePascal }}
 
 
 class {{ .ModelPascal  }}({{ .ResourceSubtypePascal }}, EasyResource):

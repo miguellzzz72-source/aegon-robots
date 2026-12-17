@@ -1,2 +1,2 @@
 #!/bin/sh
-echo "aegn-cli installed the 'aegn' command. Run 'aegn' to get started."
+echo "aegon-cli installed the 'aegon' command. Run 'aegon' to get started."

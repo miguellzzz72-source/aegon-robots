@@ -19,7 +19,7 @@ const opidKey = opidKeyType("opid")
 
 var methodPrefixesToFilter = [...]string{
 	"/proto.rpc.webrtc.v1.SignalingService",
-	"/aegn.robot.v1.RobotService/StreamStatus",
+	"/aegon.robot.v1.RobotService/StreamStatus",
 	"/grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo",
 }
 

@@ -95,7 +95,7 @@ func FromZapCompatible(logger ZapCompatibleLogger) Logger {
 	case Logger:
 		return l
 	default:
-		logger.Warnf("Unknown logger type, creating a new Aegon Logger. Unknown type: %T", logger)
+		logger.Warnf("Unknown logger type, creating a new Aegon robots Logger. Unknown type: %T", logger)
 		return NewLogger("")
 	}
 }

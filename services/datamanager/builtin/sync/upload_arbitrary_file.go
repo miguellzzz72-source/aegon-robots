@@ -67,7 +67,7 @@ func uploadArbitraryFile(
 	// We need to seek to the start of the file as if we have tried to upload this file
 	// previously, the read offset of the file might not be at the beginning, which would
 	// result in partial data loss when uploading to the cloud.
-	// Fixes https://aegn.atlassian.net/browse/DATA-3114
+	// Fixes https://aegon.atlassian.net/browse/DATA-3114
 	pos, err := f.Seek(0, io.SeekStart)
 	if err != nil {
 		return 0, "", errors.Wrap(err, "error trying to Seek to beginning of file")

@@ -14,7 +14,7 @@ import (
 )
 
 // localVersion is reported for local modules, which have no package version. This includes
-// registry modules that app sends as local because `aegn module reload` set a local path for them.
+// registry modules that app sends as local because `aegon module reload` set a local path for them.
 // Changes show up as config changes (such as a new reload_time) followed by a restart.
 const localVersion = "local"
 

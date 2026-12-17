@@ -51,7 +51,7 @@ type Module struct {
 	// They overwrite existing environment variables.
 	Environment map[string]string `json:"env,omitempty"`
 	// TCPMode indicates that the module should be started with a TCP connection. Regardless of the value
-	// set here, a TCP connection will be used if the `AEGN_TCP_SOCKETS` env var is set to true.
+	// set here, a TCP connection will be used if the `AEGON_TCP_SOCKETS` env var is set to true.
 	TCPMode bool `json:"tcp_mode,omitempty"`
 
 	// FirstRunTimeout is the timeout duration for the first run script.
@@ -287,10 +287,10 @@ func (m *Module) FirstRun(
 	// check if FirstRun already ran successfully for this module version by checking if a success
 	// marker file exists on disk. An example module directory structure:
 	//
-	// .aegn/packages/data/module/e76d1b3b-0468-4efd-bb7f-fb1d2b352fcb-aegnrtsp-0_1_0-linux-amd64/
-	// .aegn/packages/data/module/e76d1b3b-0468-4efd-bb7f-fb1d2b352fcb-aegnrtsp-0_1_0-linux-amd64/bin/
-	// .aegn/packages/data/module/e76d1b3b-0468-4efd-bb7f-fb1d2b352fcb-aegnrtsp-0_1_0-linux-amd64/bin.first_run_succeeded
-	// .aegn/packages/data/module/e76d1b3b-0468-4efd-bb7f-fb1d2b352fcb-aegnrtsp-0_1_0-linux-amd64/bin/aegnrtsp
+	// .aegon/packages/data/module/e76d1b3b-0468-4efd-bb7f-fb1d2b352fcb-aegonrtsp-0_1_0-linux-amd64/
+	// .aegon/packages/data/module/e76d1b3b-0468-4efd-bb7f-fb1d2b352fcb-aegonrtsp-0_1_0-linux-amd64/bin/
+	// .aegon/packages/data/module/e76d1b3b-0468-4efd-bb7f-fb1d2b352fcb-aegonrtsp-0_1_0-linux-amd64/bin.first_run_succeeded
+	// .aegon/packages/data/module/e76d1b3b-0468-4efd-bb7f-fb1d2b352fcb-aegonrtsp-0_1_0-linux-amd64/bin/aegonrtsp
 	firstRunSuccessPath := unpackedModDir + FirstRunSuccessSuffix
 	if _, err := os.Stat(firstRunSuccessPath); !errors.Is(err, os.ErrNotExist) {
 		logger.Info("first run already ran")
@@ -310,7 +310,7 @@ func (m *Module) FirstRun(
 			"firstRunSuccessPath", firstRunSuccessPath,
 			"localPackagesDir", localPackagesDir,
 			"cwd", cwd,
-			"envAegonModuleRoot", os.Getenv("AEGN_MODULE_ROOT"))
+			"envAegonModuleRoot", os.Getenv("AEGON_MODULE_ROOT"))
 		return nil
 	case err != nil:
 		//nolint: errcheck
@@ -320,7 +320,7 @@ func (m *Module) FirstRun(
 			"firstRunSuccessPath", firstRunSuccessPath,
 			"localPackagesDir", localPackagesDir,
 			"cwd", cwd,
-			"envAegonModuleRoot", os.Getenv("AEGN_MODULE_ROOT"))
+			"envAegonModuleRoot", os.Getenv("AEGON_MODULE_ROOT"))
 		return nil
 	}
 
@@ -356,7 +356,7 @@ func (m *Module) FirstRun(
 	for key, val := range env {
 		cmd.Env = append(cmd.Env, key+"="+val)
 	}
-	utils.LogAegonEnvVariables("Running first run script with following Aegon environment variables", env, logger)
+	utils.LogAegonEnvVariables("Running first run script with following Aegon robots environment variables", env, logger)
 
 	stdOut, err := cmd.StdoutPipe()
 	if err != nil {
@@ -443,7 +443,7 @@ func (m Module) getJSONManifest(unpackedModDir string, env map[string]string) (*
 
 	// case 1: registry
 	if online {
-		moduleWorkingDirectory, ok = env["AEGN_MODULE_ROOT"]
+		moduleWorkingDirectory, ok = env["AEGON_MODULE_ROOT"]
 		if ok {
 			var meta *JSONManifest
 			meta, registryErr = findMetaJSONFile(moduleWorkingDirectory)
@@ -485,7 +485,7 @@ func (m Module) getJSONManifest(unpackedModDir string, env map[string]string) (*
 
 	if online {
 		if !ok {
-			return nil, "", fmt.Errorf("registry module: failed to find meta.json. AEGN_MODULE_ROOT not set: %w", registryTarballErr)
+			return nil, "", fmt.Errorf("registry module: failed to find meta.json. AEGON_MODULE_ROOT not set: %w", registryTarballErr)
 		}
 
 		return nil, "", fmt.Errorf("registry module: failed to find meta.json: %w", errors.Join(registryErr, registryTarballErr))

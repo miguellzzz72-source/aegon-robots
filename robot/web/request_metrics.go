@@ -16,15 +16,15 @@ import (
 )
 
 const (
-	// RequestDurationMetric is a histogram of Aegon API request durations in milliseconds, labeled by
+	// RequestDurationMetric is a histogram of Aegon robots API request durations in milliseconds, labeled by
 	// resource, service, method, and gRPC status code. For streams, it is the stream's lifetime.
 	// otelgrpc's rpc.server.duration covers the same requests but cannot be labeled by resource,
 	// because otelgrpc fixes its attributes before the request message is decoded.
-	RequestDurationMetric = "aegn.resource.request.duration"
+	RequestDurationMetric = "aegon.resource.request.duration"
 
 	// ResourceNameAttribute is the short name of the resource a request targets. It is omitted for
 	// requests that do not target a resource.
-	ResourceNameAttribute = attribute.Key("aegn.resource.name")
+	ResourceNameAttribute = attribute.Key("aegon.resource.name")
 )
 
 // errHandlerPanicked records a panicking handler with the status goutils' recovery interceptor
@@ -49,7 +49,7 @@ type requestDuration struct {
 func (rc *RequestCounter) initMetrics() {
 	histogram, err := otel.Meter("go.aegonrobots.com/rdk/robot/web").Float64Histogram(RequestDurationMetric,
 		metric.WithUnit("ms"),
-		metric.WithDescription("Duration of Aegon API requests."))
+		metric.WithDescription("Duration of Aegon robots API requests."))
 	if err != nil {
 		rc.logger.Warnw("Failed to create request metric", "metric", RequestDurationMetric, "err", err)
 		return

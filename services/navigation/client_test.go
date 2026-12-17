@@ -11,7 +11,7 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 	"google.golang.org/grpc"
 
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/navigation"
@@ -61,7 +61,7 @@ func TestClientAddAndGetLocation(t *testing.T) {
 	go workingServer.Serve(listener)
 	defer workingServer.Stop()
 
-	conn, err := aegngrpc.Dial(context.Background(), listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer conn.Close()
 	client, err := navigation.NewClientFromConn(context.Background(), conn, "", navName, logger)
@@ -106,7 +106,7 @@ func TestClientOrientationVector(t *testing.T) {
 	go workingServer.Serve(listener)
 	defer workingServer.Stop()
 
-	conn, err := aegngrpc.Dial(context.Background(), listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer conn.Close()
 	client, err := navigation.NewClientFromConn(context.Background(), conn, "", navName, logger)
@@ -284,7 +284,7 @@ func TestClientRPCs(t *testing.T) {
 	go workingServer.Serve(listener)
 	defer workingServer.Stop()
 
-	conn, err := aegngrpc.Dial(context.Background(), listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer conn.Close()
 	client, err := navigation.NewClientFromConn(context.Background(), conn, "", navName, logger)
@@ -411,7 +411,7 @@ func TestClientDialFail(t *testing.T) {
 	go failingServer.Serve(listener)
 	defer failingServer.Stop()
 
-	conn, err := aegngrpc.Dial(context.Background(), listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer conn.Close()
 	client, err := navigation.NewClientFromConn(context.Background(), conn, "", navigation.Named("nav"), logger)

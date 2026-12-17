@@ -15,7 +15,7 @@ import (
 	"go.aegonrobots.com/rdk/utils"
 )
 
-// AegonClient is a gRPC client for method calls to Aegon app.
+// AegonClient is a gRPC client for method calls to Aegon robots app.
 type AegonClient struct {
 	conn               rpc.ClientConn
 	appClient          *AppClient
@@ -38,7 +38,7 @@ var dialDirectGRPC = rpc.DialDirectGRPC
 // CreateAegonClientWithOptions creates a AegonClient with an Options struct.
 func CreateAegonClientWithOptions(ctx context.Context, options Options, logger logging.Logger) (*AegonClient, error) {
 	if options.BaseURL == "" {
-		options.BaseURL = "https://app.aegn.com"
+		options.BaseURL = "https://app.aegonrobots.com"
 	} else if !strings.HasPrefix(options.BaseURL, "http://") && !strings.HasPrefix(options.BaseURL, "https://") {
 		return nil, errors.New("use valid URL")
 	}
@@ -89,7 +89,7 @@ func CreateAegonClientWithAPIKey(
 }
 
 // CreateAegonClientFromEnvVars creates a AegonClient using credentials set in the environment
-// as `AEGN_API_KEY` and `AEGN_API_KEY_ID`. These will typically be set by the module manager
+// as `AEGON_API_KEY` and `AEGON_API_KEY_ID`. These will typically be set by the module manager
 // and this API is primarily intended for use within modular resources, though can be used
 // in another context so long as the user manually sets the appropriate env vars.
 func CreateAegonClientFromEnvVars(ctx context.Context, options *Options, logger logging.Logger) (*AegonClient, error) {

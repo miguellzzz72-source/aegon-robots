@@ -1424,7 +1424,7 @@ func TestPerRequestFTDC(t *testing.T) {
 	test.That(t, stats, test.ShouldContainKey, "arm1.ArmService/GetEndPosition.dataSentBytes")
 	test.That(t, stats["arm1.ArmService/GetEndPosition.dataSentBytes"], test.ShouldBeGreaterThan, 0)
 	test.That(t, stats, test.ShouldContainKey, "arm1.ArmService/GetEndPosition.errorCnt")
-	test.That(t, stats, test.ShouldContainKey, "arm1.aegn.component.arm.v1.ArmService.inFlightRequests")
+	test.That(t, stats, test.ShouldContainKey, "arm1.aegon.component.arm.v1.ArmService.inFlightRequests")
 
 	// Get a handle on the inject arm resource.
 	injectArmRes, err := injectRobot.ResourceByName(arm.Named(arm1String))
@@ -1532,7 +1532,7 @@ func testResourceLimitsAndFTDC(
 		test.That(t, err.Error(), test.ShouldEndWith,
 			fmt.Sprintf(
 				"exceeded the shared concurrent-request limit of 1 on resource %v. This limit is shared "+
-					"across all clients/modules (your client has 1 in-flight requests). Check the aegn-server "+
+					"across all clients/modules (your client has 1 in-flight requests). Check the aegon-server "+
 					`logs for 'Request limit exceeded' to find the offending client. See %v for troubleshooting steps`,
 				keyPrefix,
 				ReqLimitExceededURL,
@@ -1608,8 +1608,8 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 	t.Run("arm resource", func(t *testing.T) {
 		testResourceLimitsAndFTDC(
 			t,
-			"arm1.aegn.component.arm.v1.ArmService",
-			"/aegn.component.arm.v1.ArmService/GetEndPosition",
+			"arm1.aegon.component.arm.v1.ArmService",
+			"/aegon.component.arm.v1.ArmService/GetEndPosition",
 			func(onEnter, wait func()) setupRobotOption {
 				return withArmEndPosition(func(ctx context.Context, extra map[string]interface{}) (spatialmath.Pose, error) {
 					onEnter()
@@ -1638,8 +1638,8 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 	t.Run("robot service", func(t *testing.T) {
 		testResourceLimitsAndFTDC(
 			t,
-			"aegn.robot.v1.RobotService",
-			"/aegn.robot.v1.RobotService/GetMachineStatus",
+			"aegon.robot.v1.RobotService",
+			"/aegon.robot.v1.RobotService/GetMachineStatus",
 			func(onEnter, wait func()) setupRobotOption {
 				return withMachineStatus(func(ctx context.Context) (robot.MachineStatus, error) {
 					onEnter()
@@ -1664,11 +1664,11 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 		)
 	})
 	t.Run("robot service method excluded from RC isn't counted or blocking", func(t *testing.T) {
-		inFlightLimitCheckExcluded["/aegn.robot.v1.RobotService/GetMachineStatus"] = struct{}{}
+		inFlightLimitCheckExcluded["/aegon.robot.v1.RobotService/GetMachineStatus"] = struct{}{}
 		testResourceLimitsAndFTDC(
 			t,
-			"aegn.robot.v1.RobotService",
-			"/aegn.robot.v1.RobotService/GetMachineStatus",
+			"aegon.robot.v1.RobotService",
+			"/aegon.robot.v1.RobotService/GetMachineStatus",
 			func(onEnter, wait func()) setupRobotOption {
 				return withMachineStatus(func(ctx context.Context) (robot.MachineStatus, error) {
 					onEnter()
@@ -1691,7 +1691,7 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 				}
 			}, 0,
 		)
-		delete(inFlightLimitCheckExcluded, "/aegn.robot.v1.RobotService/GetMachineStatus")
+		delete(inFlightLimitCheckExcluded, "/aegon.robot.v1.RobotService/GetMachineStatus")
 	})
 	t.Run("request counter map pruning", func(t *testing.T) {
 		// Primarily a regression test for RSDK-12896. Ensures that a client that has
@@ -1782,9 +1782,9 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 		test.That(t, status.Convert(err).Code(), test.ShouldEqual, codes.ResourceExhausted)
 		test.That(t, err.Error(), test.ShouldEndWith,
 			fmt.Sprintf(
-				"exceeded the shared concurrent-request limit of 1 on resource arm1.aegn.component.arm.v1.ArmService. "+
+				"exceeded the shared concurrent-request limit of 1 on resource arm1.aegon.component.arm.v1.ArmService. "+
 					"This limit is shared across all clients/modules (your client has 1 in-flight requests). Check "+
-					`the aegn-server logs for 'Request limit exceeded' to find the offending client. See %v for troubleshooting steps`,
+					`the aegon-server logs for 'Request limit exceeded' to find the offending client. See %v for troubleshooting steps`,
 				ReqLimitExceededURL,
 			),
 		)
@@ -1906,8 +1906,8 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 		test.That(t, err, test.ShouldBeNil)
 
 		// The method and resource should be present in the log.
-		test.That(t, fields["method"], test.ShouldEqual, "/aegn.component.arm.v1.ArmService/GetEndPosition")
-		test.That(t, fields["resource"], test.ShouldEqual, "arm1.aegn.component.arm.v1.ArmService")
+		test.That(t, fields["method"], test.ShouldEqual, "/aegon.component.arm.v1.ArmService/GetEndPosition")
+		test.That(t, fields["resource"], test.ShouldEqual, "arm1.aegon.component.arm.v1.ArmService")
 		// The offending client should be referred to as "already_disconnected".
 		offendingClientInformation := fields["offending_client_information"]
 		offendingClientInformationString, ok := offendingClientInformation.(string)
@@ -1928,7 +1928,7 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 			inFlightRequests := otherClientInformationM["inflight_requests"]
 			inFlightRequestsM, ok := inFlightRequests.(map[string]any)
 			test.That(t, ok, test.ShouldBeTrue)
-			test.That(t, inFlightRequestsM["arm1.aegn.component.arm.v1.ArmService"], test.ShouldEqual, 1)
+			test.That(t, inFlightRequestsM["arm1.aegon.component.arm.v1.ArmService"], test.ShouldEqual, 1)
 			rejectedRequests := otherClientInformationM["rejected_requests"]
 			rejectedRequestsM, ok := rejectedRequests.(map[string]any)
 			test.That(t, ok, test.ShouldBeTrue)

@@ -1,4 +1,4 @@
-// Package logging package contains functionality for aegn-server logging.
+// Package logging package contains functionality for aegon-server logging.
 package logging
 
 import (

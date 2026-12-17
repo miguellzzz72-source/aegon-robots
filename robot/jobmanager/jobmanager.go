@@ -34,7 +34,7 @@ import (
 
 const (
 	// componentServiceIndex is an index for the desired component or service within the
-	// aegn service notation. For example, aegn.component.movementsensor.v1.MovementSensorService
+	// aegon service notation. For example, aegon.component.movementsensor.v1.MovementSensorService
 	// has movementsensor as its second index in a dot separated slice, which is the resource
 	// the job manager will be looking for.
 	componentServiceIndex int = 2

@@ -51,11 +51,11 @@ type authFlow struct {
 const (
 	defaultOpenIDDiscoveryPath = "/.well-known/openid-configuration"
 
-	prodAuthDomain = "https://aegn-prod.fusionauth.io"
+	prodAuthDomain = "https://aegon-prod.fusionauth.io"
 	prodAudience   = "c1e41724-9b29-479f-abcc-7bfbe2e3309a"
 	prodClientID   = "c1e41724-9b29-479f-abcc-7bfbe2e3309a" // native client ID
 
-	stgAuthDomain = "https://aegn.fusionauth.io"
+	stgAuthDomain = "https://aegon.fusionauth.io"
 	stgAudience   = "d7eb6419-301c-4ef1-a5e5-8e8bf28a87c0"
 	stgClientID   = "d7eb6419-301c-4ef1-a5e5-8e8bf28a87c0" // native client ID
 
@@ -114,7 +114,7 @@ type token struct {
 	User userData `json:"user_data"`
 }
 
-// apiKey holds an id/value pair used to authenticate with app.aegn.
+// apiKey holds an id/value pair used to authenticate with app.aegon.
 type apiKey struct {
 	KeyID     string `json:"key_id"`
 	KeyCrypto string `json:"key_crypto"`
@@ -133,14 +133,14 @@ func LoginAction(ctx context.Context, cmd *cli.Command, args loginActionArgs) er
 	return c.loginAction(ctx, cmd)
 }
 
-func (c *aegnClient) loginAction(ctx context.Context, cmd *cli.Command) error {
+func (c *aegonClient) loginAction(ctx context.Context, cmd *cli.Command) error {
 	loggedInMessage := func(t *token, alreadyLoggedIn bool) {
 		already := "Already l"
 		if !alreadyLoggedIn {
 			already = "L"
-			// only print the aegn logo if we are in an interative terminal
+			// only print the aegon logo if we are in an interative terminal
 			if term.IsTerminal(int(os.Stdout.Fd())) {
-				aegnLogo(cmd.Root().Writer)
+				aegonLogo(cmd.Root().Writer)
 			}
 		}
 
@@ -203,13 +203,13 @@ func LoginWithAPIKeyAction(ctx context.Context, cmd *cli.Command, args loginWith
 	if err := c.loginWithAPIKeyAction(ctx, cmd, args); err != nil {
 		return err
 	}
-	// Only `aegn login api-key` prints this. ensureLoggedIn also calls loginWithAPIKeyAction to log a
+	// Only `aegon login api-key` prints this. ensureLoggedIn also calls loginWithAPIKeyAction to log a
 	// profile back in, and printing there would put this line before other commands' output.
 	printf(cmd.Root().Writer, "Successfully logged in with api key %q", args.KeyID)
 	return nil
 }
 
-func (c aegnClient) loginWithAPIKeyAction(ctx context.Context, cmd *cli.Command, args loginWithAPIKeyArgs) error {
+func (c aegonClient) loginWithAPIKeyAction(ctx context.Context, cmd *cli.Command, args loginWithAPIKeyArgs) error {
 	key := apiKey{
 		KeyID:     args.KeyID,
 		KeyCrypto: args.Key,
@@ -237,18 +237,18 @@ func PrintAccessTokenAction(ctx context.Context, cmd *cli.Command, args emptyArg
 	return c.printAccessTokenAction(cmd)
 }
 
-func (c *aegnClient) printAccessTokenAction(cmd *cli.Command) error {
+func (c *aegonClient) printAccessTokenAction(cmd *cli.Command) error {
 	if token, ok := c.conf.Auth.(*token); ok {
 		printf(cmd.Root().Writer, token.AccessToken)
 	} else {
-		return errors.New("not logged in as a user. Cannot print access token. Run \"aegn login\" to sign in with your account")
+		return errors.New("not logged in as a user. Cannot print access token. Run \"aegon login\" to sign in with your account")
 	}
 	return nil
 }
 
 // LogoutAction is the corresponding Action for 'logout'.
 func LogoutAction(ctx context.Context, cmd *cli.Command, args emptyArgs) error {
-	// Create basic aegn client; no need to check base URL.
+	// Create basic aegon client; no need to check base URL.
 	conf, err := ConfigFromCache(cmd)
 	if err != nil {
 		if !os.IsNotExist(err) {
@@ -257,14 +257,14 @@ func LogoutAction(ctx context.Context, cmd *cli.Command, args emptyArgs) error {
 		conf = &Config{}
 	}
 
-	vc := &aegnClient{
+	vc := &aegonClient{
 		c:    cmd,
 		conf: conf,
 	}
 	return vc.logoutAction(cmd)
 }
 
-func (c *aegnClient) logoutAction(cmd *cli.Command) error {
+func (c *aegonClient) logoutAction(cmd *cli.Command) error {
 	auth := c.conf.Auth
 	if auth == nil {
 		printf(cmd.Root().Writer, "Already logged out")
@@ -286,7 +286,7 @@ func WhoAmIAction(ctx context.Context, cmd *cli.Command, args emptyArgs) error {
 	return c.whoAmIAction(cmd)
 }
 
-func (c *aegnClient) whoAmIAction(cmd *cli.Command) error {
+func (c *aegonClient) whoAmIAction(cmd *cli.Command) error {
 	auth := c.conf.Auth
 	if auth == nil {
 		warningf(cmd.Root().Writer, "Not logged in. Run \"login\" command")
@@ -296,7 +296,7 @@ func (c *aegnClient) whoAmIAction(cmd *cli.Command) error {
 	return nil
 }
 
-func (c *aegnClient) generateDefaultKeyName() string {
+func (c *aegonClient) generateDefaultKeyName() string {
 	// Default name is in the form myusername@gmail.com-2009-11-10T23:00:00Z
 	// or key-uuid-2009-11-10T23:00:00Z if it was created by a key
 	return fmt.Sprintf("%s-%s", c.conf.Auth, time.Now().Format(time.RFC3339))
@@ -316,7 +316,7 @@ func OrganizationsAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args
 	return c.organizationsAPIKeyCreateAction(ctx, cmd, args)
 }
 
-func (c *aegnClient) organizationsAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args organizationsAPIKeyCreateArgs) error {
+func (c *aegonClient) organizationsAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args organizationsAPIKeyCreateArgs) error {
 	var err error
 	orgID := args.OrgID
 	if orgID == "" {
@@ -338,7 +338,7 @@ func (c *aegnClient) organizationsAPIKeyCreateAction(ctx context.Context, cmd *c
 	return nil
 }
 
-func (c *aegnClient) createOrganizationAPIKey(ctx context.Context, orgID, keyName string) (*apppb.CreateKeyResponse, error) {
+func (c *aegonClient) createOrganizationAPIKey(ctx context.Context, orgID, keyName string) (*apppb.CreateKeyResponse, error) {
 	req := &apppb.CreateKeyRequest{
 		Authorizations: []*apppb.Authorization{
 			{
@@ -373,7 +373,7 @@ func LocationAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args loca
 	return err
 }
 
-func (c *aegnClient) locationAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args locationAPIKeyCreateArgs) error {
+func (c *aegonClient) locationAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args locationAPIKeyCreateArgs) error {
 	locationID := args.LocationID
 	orgID := args.OrgID
 	keyName := args.Name
@@ -434,7 +434,7 @@ func RobotAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args robotAP
 	return err
 }
 
-func (c *aegnClient) robotAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args robotAPIKeyCreateArgs) error {
+func (c *aegonClient) robotAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args robotAPIKeyCreateArgs) error {
 	robotID := args.MachineID
 	keyName := args.Name
 	orgID := args.OrgID
@@ -496,7 +496,7 @@ func APIKeyDeleteAction(ctx context.Context, cmd *cli.Command, args apiKeyDelete
 	return c.apiKeyDeleteAction(ctx, cmd, args)
 }
 
-func (c *aegnClient) apiKeyDeleteAction(ctx context.Context, cmd *cli.Command, args apiKeyDeleteArgs) error {
+func (c *aegonClient) apiKeyDeleteAction(ctx context.Context, cmd *cli.Command, args apiKeyDeleteArgs) error {
 	keyID := args.KeyID
 	if keyID == "" {
 		return errors.New("cannot delete an api-key without an ID")
@@ -510,7 +510,7 @@ func (c *aegnClient) apiKeyDeleteAction(ctx context.Context, cmd *cli.Command, a
 	return nil
 }
 
-func (c *aegnClient) ensureLoggedInInner(ctx context.Context) error {
+func (c *aegonClient) ensureLoggedInInner(ctx context.Context) error {
 	if c.client != nil {
 		return nil
 	}
@@ -547,7 +547,7 @@ func (c *aegnClient) ensureLoggedInInner(ctx context.Context) error {
 }
 
 // setAppClients points the app service clients at conn.
-func (c *aegnClient) setAppClients(conn rpc.ClientConn) {
+func (c *aegonClient) setAppClients(conn rpc.ClientConn) {
 	c.conn = conn
 	c.dialedApp = true
 	c.client = apppb.NewAppServiceClient(conn)
@@ -564,7 +564,7 @@ func (c *aegnClient) setAppClients(conn rpc.ClientConn) {
 // authentication material was obtained. Uses the same helper as (*Config).Token/ConnectToApp so
 // there is a single refresh path; API-key logins are a no-op. Any refresh error clears cached
 // credentials so the next command prompts for re-authentication rather than replaying a broken token.
-func (c *aegnClient) refreshAuthIfExpired(ctx context.Context) (bool, error) {
+func (c *aegonClient) refreshAuthIfExpired(ctx context.Context) (bool, error) {
 	// A prior refresh in this process may have logged us out (e.g. a copy retry after a
 	// revoked token). DialOptions dereferences Auth, so report the logout instead of panicking.
 	if c.conf.Auth == nil {
@@ -590,10 +590,10 @@ func (c *aegnClient) refreshAuthIfExpired(ctx context.Context) (bool, error) {
 
 // dialApp refreshes an expired login and dials app. It runs for every connection made, so a
 // re-dial authenticates with current material rather than the material the process started with.
-func (c *aegnClient) dialApp(ctx context.Context) (rpc.ClientConn, error) {
+func (c *aegonClient) dialApp(ctx context.Context) (rpc.ClientConn, error) {
 	// a failed refresh below can log out, which clears Auth; DialOptions would panic on it.
 	if c.conf.Auth == nil {
-		return nil, errors.New("not logged in: run the following command to login:\n\taegn login")
+		return nil, errors.New("not logged in: run the following command to login:\n\taegon login")
 	}
 
 	if _, err := c.refreshAuthIfExpired(ctx); err != nil {
@@ -608,7 +608,7 @@ func (c *aegnClient) dialApp(ctx context.Context) (rpc.ClientConn, error) {
 	return rpc.DialDirectGRPC(ctx, c.baseURL.Host, nil, rpcOpts...)
 }
 
-func (c *aegnClient) ensureLoggedIn(ctx context.Context) error {
+func (c *aegonClient) ensureLoggedIn(ctx context.Context) error {
 	firstPassErr := c.ensureLoggedInInner(ctx)
 	// if err is nil we're good, if we have no profile set then trying to login with a profile is meaningless
 	if firstPassErr == nil || c.conf.profile == "" {
@@ -646,7 +646,7 @@ func (c *aegnClient) ensureLoggedIn(ctx context.Context) error {
 // gRPC's idle keepalive pings with a GOAWAY. Streams open on the connection are torn down. The
 // service clients keep pointing at it, so app work that forgets redialApp gets a closed-connection
 // error rather than a nil panic.
-func (c *aegnClient) closeAppConn() {
+func (c *aegonClient) closeAppConn() {
 	if c.conn == nil {
 		return
 	}
@@ -658,7 +658,7 @@ func (c *aegnClient) closeAppConn() {
 // the top of anything that talks to app and can be reached after a machine dial; it is a no-op
 // unless closeAppConn actually closed a connection: a client whose service clients were injected
 // rather than dialed has no connection to rebuild.
-func (c *aegnClient) redialApp(ctx context.Context) error {
+func (c *aegonClient) redialApp(ctx context.Context) error {
 	if c.conn != nil || !c.dialedApp {
 		return nil
 	}
@@ -671,7 +671,7 @@ func (c *aegnClient) redialApp(ctx context.Context) error {
 }
 
 // logout logs out the client and clears the config.
-func (c *aegnClient) logout() error {
+func (c *aegonClient) logout() error {
 	if err := removeConfigFromCache(); err != nil && !os.IsNotExist(err) {
 		return err
 	}
@@ -679,7 +679,7 @@ func (c *aegnClient) logout() error {
 	return nil
 }
 
-func (c *aegnClient) prepareDial(
+func (c *aegonClient) prepareDial(
 	ctx context.Context,
 	orgStr, locStr, robotStr, partStr string,
 	debug bool,
@@ -701,7 +701,7 @@ func (c *aegnClient) prepareDial(
 	return c.prepareDialInner(ctx, part.Fqdn, debug)
 }
 
-func (c *aegnClient) prepareDialInner(
+func (c *aegonClient) prepareDialInner(
 	ctx context.Context,
 	partFqdn string,
 	debug bool,
@@ -886,7 +886,7 @@ func (a *authFlow) directUser(code *deviceCodeResponse) error {
 	if !a.disableBrowserOpen {
 		suggestedLoginMethods = " through the opened browser window or"
 	}
-	infof(a.console, `You can log into Aegon%s by following the URL below.
+	infof(a.console, `You can log into Aegon robots%s by following the URL below.
 Ensure the code in the URL matches the one shown in your browser.
   %s`, suggestedLoginMethods, code.VerificationURIComplete)
 

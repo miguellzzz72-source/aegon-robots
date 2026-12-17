@@ -46,7 +46,7 @@ func MLInferenceInferAction(ctx context.Context, cmd *cli.Command, args mlInfere
 }
 
 // mlRunInference runs inference on an image with the specified parameters.
-func (c *aegnClient) mlRunInference(ctx context.Context, orgID, binaryDataID, modelOrgID,
+func (c *aegonClient) mlRunInference(ctx context.Context, orgID, binaryDataID, modelOrgID,
 	modelName, modelVersion string,
 ) (*mlinferencepb.GetInferenceResponse, error) {
 	if err := c.ensureLoggedIn(ctx); err != nil {
@@ -69,7 +69,7 @@ func (c *aegnClient) mlRunInference(ctx context.Context, orgID, binaryDataID, mo
 }
 
 // printInferenceResponse prints a neat representation of the GetInferenceResponse.
-func (c *aegnClient) printInferenceResponse(resp *mlinferencepb.GetInferenceResponse) {
+func (c *aegonClient) printInferenceResponse(resp *mlinferencepb.GetInferenceResponse) {
 	printf(c.c.Root().Writer, "Inference Response:")
 	printf(c.c.Root().Writer, "Output Tensors:")
 	if resp.OutputTensors != nil {

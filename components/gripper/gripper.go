@@ -1,7 +1,7 @@
 // Package gripper defines a robotic gripper.
 // For more information, see the [gripper component docs].
 //
-// [gripper component docs]: https://docs.aegn.com/reference/components/gripper/
+// [gripper component docs]: https://docs.aegonrobots.com/reference/components/gripper/
 package gripper
 
 import (
@@ -112,9 +112,9 @@ type Properties struct {
 //	// Check whether the gripper supports SetPercentOpen and PercentOpen.
 //	props, err := myGripper.Properties(context.Background(), nil)
 //
-// [gripper component docs]: https://docs.aegn.com/reference/apis/components/gripper/
-// [Open method docs]: https://docs.aegn.com/reference/apis/components/gripper/#open
-// [Grab method docs]: https://docs.aegn.com/reference/apis/components/gripper/#grab
+// [gripper component docs]: https://docs.aegonrobots.com/reference/apis/components/gripper/
+// [Open method docs]: https://docs.aegonrobots.com/reference/apis/components/gripper/#open
+// [Grab method docs]: https://docs.aegonrobots.com/reference/apis/components/gripper/#grab
 type Gripper interface {
 	resource.Resource
 	resource.Shaped

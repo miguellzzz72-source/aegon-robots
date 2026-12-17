@@ -27,7 +27,7 @@ import (
 	"go.aegonrobots.com/rdk/data"
 	"go.aegonrobots.com/rdk/gostream"
 	"go.aegonrobots.com/rdk/gostream/codec/x264"
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/pointcloud"
 	"go.aegonrobots.com/rdk/resource"
@@ -192,13 +192,13 @@ func TestClient(t *testing.T) {
 	t.Run("Failing client", func(t *testing.T) {
 		cancelCtx, cancel := context.WithCancel(context.Background())
 		cancel()
-		_, err := aegngrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
+		_, err := aegongrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err, test.ShouldBeError, context.Canceled)
 	})
 
 	t.Run("camera client 1", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		camera1Client, err := camera.NewClientFromConn(context.Background(), conn, "", camera.Named(testCameraName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -275,7 +275,7 @@ func TestClient(t *testing.T) {
 		test.That(t, conn.Close(), test.ShouldBeNil)
 	})
 	t.Run("camera client Get3DModels", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := camera.NewClientFromConn(context.Background(), conn, "", camera.Named(testCameraName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -306,14 +306,14 @@ func TestClient(t *testing.T) {
 		// an Unimplemented answer, as from a module built against an older RDK, reaches the caller as such
 		injectCamera.Get3DModelsFunc = nil
 		_, err = modeled.Get3DModels(context.Background(), nil)
-		test.That(t, aegngrpc.IsUnimplementedError(err), test.ShouldBeTrue)
+		test.That(t, aegongrpc.IsUnimplementedError(err), test.ShouldBeTrue)
 
 		test.That(t, client.Close(context.Background()), test.ShouldBeNil)
 		test.That(t, conn.Close(), test.ShouldBeNil)
 	})
 
 	t.Run("camera client depth", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := resourceAPI.RPCClient(context.Background(), conn, "", camera.Named(depthCameraName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -330,7 +330,7 @@ func TestClient(t *testing.T) {
 	})
 
 	t.Run("camera client 2", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client2, err := resourceAPI.RPCClient(context.Background(), conn, "", camera.Named(failCameraName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -351,7 +351,7 @@ func TestClient(t *testing.T) {
 	})
 
 	t.Run("camera client images extra", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 
 		camClient, err := camera.NewClientFromConn(context.Background(), conn, "", camera.Named(testCameraName), logger)
@@ -410,7 +410,7 @@ func TestClient(t *testing.T) {
 
 	t.Run("camera client images filter source names", func(t *testing.T) {
 		ctx := context.Background()
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		defer func() {
 			test.That(t, conn.Close(), test.ShouldBeNil)
@@ -656,7 +656,7 @@ func TestClientProperties(t *testing.T) {
 			injectCamera.PropertiesFunc = func(ctx context.Context) (camera.Properties, error) {
 				return testCase.props, nil
 			}
-			conn, err := aegngrpc.Dial(context.Background(), listener.Addr().String(), logger)
+			conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 			test.That(t, err, test.ShouldBeNil)
 			client, err := camera.NewClientFromConn(context.Background(), conn, "", camera.Named(testCameraName), logger)
 			test.That(t, err, test.ShouldBeNil)
@@ -708,7 +708,7 @@ func TestClientWithInterceptor(t *testing.T) {
 	defer rpcServer.Stop()
 
 	// Set up gRPC client with context with metadata interceptor.
-	conn, err := aegngrpc.Dial(
+	conn, err := aegongrpc.Dial(
 		context.Background(),
 		listener1.Addr().String(),
 		logger,
@@ -759,13 +759,13 @@ func TestRTPPassthroughWithoutWebRTC(t *testing.T) {
 	t.Run("Failing client", func(t *testing.T) {
 		cancelCtx, cancel := context.WithCancel(context.Background())
 		cancel()
-		_, err := aegngrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
+		_, err := aegongrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err, test.ShouldBeError, context.Canceled)
 	})
 
 	t.Run("rtp_passthrough client fails without webrtc connection", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		camera1Client, err := camera.NewClientFromConn(context.Background(), conn, "", camera.Named(camName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -1055,7 +1055,7 @@ func TestWhyMustTimeoutOnReadRTP(t *testing.T) {
 	logger.Info("got packets")
 
 	logger.Info("calling close")
-	// Web service before robot: matches real aegn-server shutdown; prevents remote-1 misreading an empty resource list as removal.
+	// Web service before robot: matches real aegon-server shutdown; prevents remote-1 misreading an empty resource list as removal.
 	test.That(t, remoteWebSvc2.Close(context.Background()), test.ShouldBeNil)
 	test.That(t, remoteRobot2.Close(context.Background()), test.ShouldBeNil)
 	logger.Info("close called")

@@ -636,7 +636,7 @@ func TestParseMetaJSONWithBrandingFields(t *testing.T) {
 			tempDir := t.TempDir()
 			metaPath := filepath.Join(tempDir, "meta.json")
 			meta := ModuleManifest{
-				Schema:      "https://dl.aegn.dev/module.schema.json",
+				Schema:      "https://dl.aegonrobots.dev/module.schema.json",
 				ModuleID:    "test-namespace:test-module",
 				Visibility:  moduleVisibilityPublic,
 				URL:         "https://github.com/test-org/test-repo",

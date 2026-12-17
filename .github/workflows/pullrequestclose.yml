@@ -25,4 +25,4 @@ jobs:
 
     - name: Delete Files
       run: |
-        gsutil rm "gs://packages.aegn.com/apps/aegn-server/aegn-server-pr-${{ github.event.pull_request.number }}-*" || true
+        gsutil rm "gs://packages.aegonrobots.com/apps/aegon-server/aegon-server-pr-${{ github.event.pull_request.number }}-*" || true

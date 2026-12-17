@@ -27,7 +27,7 @@ type OnTrackCB func(tr *webrtc.TrackRemote, r *webrtc.RTPReceiver)
 
 // SharedConn wraps both a GRPC connection & (optionally) a peer connection & controls access to both.
 //
-// The following describes the SharedConn lifetime for aegn-server's modmanager communicating with
+// The following describes the SharedConn lifetime for aegon-server's modmanager communicating with
 // modules it has spawned.
 //
 // For modules, the grpc connection is over a Unix socket. The WebRTC `PeerConnection` is made
@@ -85,8 +85,8 @@ type SharedConn struct {
 	onTrackCBByTrackNameMu sync.Mutex
 	onTrackCBByTrackName   map[string]OnTrackCB
 
-	// isConnectedToAegonServer identifies whether this SharedConn is running inside a aegn-server
-	// talking to a module, or a module talking to a aegn-server. We use this to determine whether
+	// isConnectedToAegonServer identifies whether this SharedConn is running inside a aegon-server
+	// talking to a module, or a module talking to a aegon-server. We use this to determine whether
 	// to use long names or short names for PeerConnection video (or audio) track names.
 	isConnectedToAegonServer bool
 
@@ -94,7 +94,7 @@ type SharedConn struct {
 }
 
 // NewSharedConnForModule acts as a constructor for `SharedConn` for modules that are communicating
-// back to their parent aegn-server.
+// back to their parent aegon-server.
 func NewSharedConnForModule(grpcConn rpc.ClientConn, peerConn *webrtc.PeerConnection, logger logging.Logger) *SharedConn {
 	// We must be passed a ready connection.
 	pcReady := make(chan struct{})
@@ -133,7 +133,7 @@ func (sc *SharedConn) IsConnectedToModule() bool {
 }
 
 // IsConnectedToAegonServer returns whether this shared conn is being used to communicate with a
-// aegn-server. Note this implies the client is running within a module process. Typical
+// aegon-server. Note this implies the client is running within a module process. Typical
 // clients/remote connections are a pure webrtc connection. As opposed to a frankenstein tcp/unix
 // socket + webrtc connection.
 func (sc *SharedConn) IsConnectedToAegonServer() bool {
@@ -199,7 +199,7 @@ func (sc *SharedConn) PeerConn() *webrtc.PeerConnection {
 	return ret
 }
 
-// ResetConn acts as a constructor for `SharedConn` inside the aegn-server (not modules). ResetConn
+// ResetConn acts as a constructor for `SharedConn` inside the aegon-server (not modules). ResetConn
 // replaces the underlying connection objects in addition to some other initialization.
 //
 // The first call to `ResetConn` is guaranteed to happen before any access to connection objects

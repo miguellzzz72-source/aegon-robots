@@ -156,7 +156,7 @@ func (manager *resourceManager) startModuleManager(
 	parentAddrs config.ParentSockAddrs,
 	handleOrphanedResources func(context.Context, []resource.Name),
 	untrustedEnv bool,
-	aegnHomeDir string,
+	aegonHomeDir string,
 	robotCloudID string,
 	logger logging.Logger,
 	packagesDir string,
@@ -165,7 +165,7 @@ func (manager *resourceManager) startModuleManager(
 	mmOpts := modmanageroptions.Options{
 		UntrustedEnv:            untrustedEnv,
 		HandleOrphanedResources: handleOrphanedResources,
-		AegonHomeDir:             aegnHomeDir,
+		AegonHomeDir:             aegonHomeDir,
 		RobotCloudID:            robotCloudID,
 		PackagesDir:             packagesDir,
 		FTDC:                    manager.opts.ftdc,
@@ -615,7 +615,7 @@ func (manager *resourceManager) AllNonCollidingResourceNames() []resource.Name {
 
 // ResourceNames returns the names of all resources in the manager, excluding the following types of resources:
 // - Resources that represent entire remote machines.
-// - Resources that are considered internal to aegn-server that cannot be removed via configuration.
+// - Resources that are considered internal to aegon-server that cannot be removed via configuration.
 // - Resources that are remote and have the same full name as another resource (name collision).
 // Remotes resources' Name field will be automatically prefixed.
 func (manager *resourceManager) ResourceNames() []resource.Name {
@@ -632,7 +632,7 @@ func (manager *resourceManager) ResourceNames() []resource.Name {
 
 // reachableResourceNames returns the names of all resources in the manager, excluding the following types of resources:
 // - Resources that represent entire remote machines.
-// - Resources that are considered internal to aegn-server that cannot be removed via configuration.
+// - Resources that are considered internal to aegon-server that cannot be removed via configuration.
 // - Remote resources that are currently unreachable.
 // - Remote resources that have the same full name as another resource (name collision).
 // Remotes resources' Name field will be automatically prefixed.
@@ -1749,7 +1749,7 @@ func (manager *resourceManager) updateResources(
 	}
 
 	if len(conf.Added.Processes) > 0 || len(conf.Modified.Processes) > 0 {
-		manager.logger.CErrorw(ctx, "Processes have been deprecated and are no longer supported in aegn-server versions v0.74.0+. "+
+		manager.logger.CErrorw(ctx, "Processes have been deprecated and are no longer supported in aegon-server versions v0.74.0+. "+
 			"The processes config of this machine part has been ignored.")
 	}
 

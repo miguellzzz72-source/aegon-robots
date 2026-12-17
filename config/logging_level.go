@@ -17,7 +17,7 @@ var globalLogger struct {
 	actualGlobalLogger, levelChangeLogger logging.Logger
 	cmdLineDebugFlag                      bool
 
-	// These variables can be changed while the `aegn-server` is running. Additionally, every time one
+	// These variables can be changed while the `aegon-server` is running. Additionally, every time one
 	// of these is changed, we re-evaluate the log level. This mutex synchronizes the reads and writes
 	// that can concurrently happen.
 	mu                   sync.Mutex
@@ -45,7 +45,7 @@ func InitLoggingSettings(actualGlobalLogger, levelChangeLogger logging.Logger, c
 	globalLogger.levelChangeLogger.Info("Log level initialized:", logging.GlobalLogLevel.Level())
 }
 
-// UpdateFileConfigDebug is used to update the debug flag whenever a file-based aegn config is
+// UpdateFileConfigDebug is used to update the debug flag whenever a file-based aegon config is
 // refreshed.
 func UpdateFileConfigDebug(fileDebug bool) {
 	globalLogger.mu.Lock()
@@ -55,7 +55,7 @@ func UpdateFileConfigDebug(fileDebug bool) {
 	refreshLogLevelInLock()
 }
 
-// UpdateCloudConfigDebug is used to update the debug flag whenever a cloud-based aegn config
+// UpdateCloudConfigDebug is used to update the debug flag whenever a cloud-based aegon config
 // is refreshed.
 func UpdateCloudConfigDebug(cloudDebug bool) {
 	globalLogger.mu.Lock()

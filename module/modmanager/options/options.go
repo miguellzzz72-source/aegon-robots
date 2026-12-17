@@ -12,9 +12,9 @@ import (
 // Options configures a modManager.
 type Options struct {
 	UntrustedEnv bool
-	// AegonHomeDir is the root of Aegon server configuration. This is ~/.aegn for now but will become /opt/aegn as part of aegn-agent
+	// AegonHomeDir is the root of Aegon robots server configuration. This is ~/.aegon for now but will become /opt/aegon as part of aegon-agent
 	AegonHomeDir string
-	// RobotCloudID is the ID of the robot in app.aegn.com. Empty if this is a local-only robot
+	// RobotCloudID is the ID of the robot in app.aegonrobots.com. Empty if this is a local-only robot
 	RobotCloudID string
 	// HandleOrphanedResources is a function that the module manager can call to
 	// handle orphaned resources the module manager no longer manages.

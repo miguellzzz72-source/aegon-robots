@@ -19,17 +19,17 @@ import (
 	rutils "go.aegonrobots.com/rdk/utils"
 )
 
-// The skill is a copy of app's skills/catalog/using-aegn, which the Aegon MCP server serves.
+// The skill is a copy of app's skills/catalog/using-aegon, which the Aegon robots MCP server serves.
 //
-//go:embed skills/using-aegn
+//go:embed skills/using-aegon
 var embeddedSkills embed.FS
 
 const (
-	aegnSkillName        = "using-aegn"
-	embeddedSkillRoot    = "skills/" + aegnSkillName
+	aegonSkillName        = "using-aegon"
+	embeddedSkillRoot    = "skills/" + aegonSkillName
 	skillsFlagDir        = "dir"
 	skillsStateFileName  = "cli_skills.json"
-	skillsStagingPattern = ".using-aegn-*"
+	skillsStagingPattern = ".using-aegon-*"
 )
 
 const (
@@ -147,10 +147,10 @@ func detectSkillsDirs() ([]string, error) {
 	return dirs, nil
 }
 
-// installSkill writes the skill to <skillsDir>/using-aegn, replacing any earlier copy whole so files
+// installSkill writes the skill to <skillsDir>/using-aegon, replacing any earlier copy whole so files
 // dropped from the skill do not linger. It returns the skill's folder.
 func installSkill(skillsDir string) (string, error) {
-	dest := filepath.Join(skillsDir, aegnSkillName)
+	dest := filepath.Join(skillsDir, aegonSkillName)
 	if err := os.MkdirAll(skillsDir, 0o750); err != nil {
 		return "", err
 	}
@@ -192,7 +192,7 @@ func installSkill(skillsDir string) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		oldDest := filepath.Join(old, aegnSkillName)
+		oldDest := filepath.Join(old, aegonSkillName)
 		removeOld := true
 		defer func() {
 			if removeOld {
@@ -206,7 +206,7 @@ func installSkill(skillsDir string) (string, error) {
 		if err := skillsRename(staging, dest); err != nil {
 			if restoreErr := skillsRename(oldDest, dest); restoreErr != nil {
 				removeOld = false
-				return "", errors.Wrapf(err, "failed to replace the Aegon skill; the earlier copy is kept at %s", oldDest)
+				return "", errors.Wrapf(err, "failed to replace the Aegon robots skill; the earlier copy is kept at %s", oldDest)
 			}
 			return "", err
 		}
@@ -232,10 +232,10 @@ func installSkillTo(cmd *cli.Command, skillsDirs []string) error {
 	for _, dir := range skillsDirs {
 		dest, err := installSkill(dir)
 		if err != nil {
-			return errors.Wrapf(err, "failed to install the Aegon skill to %s", dir)
+			return errors.Wrapf(err, "failed to install the Aegon robots skill to %s", dir)
 		}
 		state.recordInstall(dest, digest)
-		printf(cmd.Root().Writer, "Installed the Aegon skill to %s", dest)
+		printf(cmd.Root().Writer, "Installed the Aegon robots skill to %s", dest)
 	}
 	state.Prompted = true
 	return state.write()
@@ -260,7 +260,7 @@ func SkillsInstallAction(ctx context.Context, cmd *cli.Command, args skillsInsta
 	}
 	if len(dirs) == 0 {
 		return errors.Errorf("found no agent folder (%s) in your home directory; pass --%s=<skills folder> to install "+
-			"the Aegon skill somewhere else", "~/"+strings.Join(detectedAgentDirs, ", ~/"), skillsFlagDir)
+			"the Aegon robots skill somewhere else", "~/"+strings.Join(detectedAgentDirs, ", ~/"), skillsFlagDir)
 	}
 	return installSkillTo(cmd, dirs)
 }
@@ -281,8 +281,8 @@ func offerSkillInstall(cmd *cli.Command) {
 		return
 	}
 
-	printf(cmd.Root().Writer, "\nInstall the Aegon skill for AI coding agents to %s? It teaches agents how to use Aegon "+
-		"and the aegn CLI. [y/N]:", strings.Join(dirs, " and "))
+	printf(cmd.Root().Writer, "\nInstall the Aegon robots skill for AI coding agents to %s? It teaches agents how to use Aegon robots "+
+		"and the aegon CLI. [y/N]:", strings.Join(dirs, " and "))
 	answer, err := bufio.NewReader(cmd.Root().Reader).ReadString('\n')
 	if err != nil {
 		return
@@ -292,7 +292,7 @@ func offerSkillInstall(cmd *cli.Command) {
 		if err := state.write(); err != nil {
 			warningf(cmd.Root().ErrWriter, "failed to save your answer: %v", err)
 		}
-		printf(cmd.Root().Writer, "Skipped. Run 'aegn skills install' to install it later.")
+		printf(cmd.Root().Writer, "Skipped. Run 'aegon skills install' to install it later.")
 		return
 	}
 	if err := installSkillTo(cmd, dirs); err != nil {
@@ -326,7 +326,7 @@ func refreshInstalledSkills(cmd *cli.Command) {
 		}
 		if inst.Digest != digest {
 			if _, err := installSkill(filepath.Dir(inst.Dir)); err != nil {
-				debugf(cmd.Root().ErrWriter, isDebug(cmd), "failed to refresh the Aegon skill in %s: %v", inst.Dir, err)
+				debugf(cmd.Root().ErrWriter, isDebug(cmd), "failed to refresh the Aegon robots skill in %s: %v", inst.Dir, err)
 				kept = append(kept, inst)
 				continue
 			}
@@ -340,7 +340,7 @@ func refreshInstalledSkills(cmd *cli.Command) {
 	}
 	state.Installed = kept
 	if err := state.write(); err != nil {
-		debugf(cmd.Root().ErrWriter, isDebug(cmd), "failed to save the Aegon skill state: %v", err)
+		debugf(cmd.Root().ErrWriter, isDebug(cmd), "failed to save the Aegon robots skill state: %v", err)
 	}
 }
 

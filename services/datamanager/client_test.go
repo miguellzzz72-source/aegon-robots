@@ -9,7 +9,7 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/rpc"
 
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/datamanager"
@@ -49,14 +49,14 @@ func TestClient(t *testing.T) {
 	t.Run("Failing client", func(t *testing.T) {
 		cancelCtx, cancel := context.WithCancel(context.Background())
 		cancel()
-		_, err := aegngrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
+		_, err := aegongrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err.Error(), test.ShouldContainSubstring, "canceled")
 	})
 
 	// working
 	t.Run("datamanager client 1", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := datamanager.NewClientFromConn(context.Background(), conn, "", svcName, logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -98,7 +98,7 @@ func TestClient(t *testing.T) {
 
 	// broken
 	t.Run("datamanager client 2", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client2, err := resourceAPI.RPCClient(context.Background(), conn, "", svcName, logger)
 		test.That(t, err, test.ShouldBeNil)

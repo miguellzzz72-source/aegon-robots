@@ -13,7 +13,7 @@ import (
 	"sync/atomic"
 
 	ffmpeg "github.com/u2takey/ffmpeg-go"
-	aegnutils "go.aegonrobots.com/utils"
+	aegonutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/camera"
 	"go.aegonrobots.com/rdk/gostream"
@@ -128,7 +128,7 @@ func NewFFMPEGCamera(ctx context.Context, conf *Config, logger logging.Logger) (
 	// - The robot reconfigure goroutine. All reconfigures are processed as a `Close` followed by
 	//   `NewFFMPEGCamera`.
 	ffCam.activeBackgroundWorkers.Add(1)
-	aegnutils.ManagedGo(func() {
+	aegonutils.ManagedGo(func() {
 		for {
 			select {
 			case <-cancelableCtx.Done():
@@ -171,7 +171,7 @@ func NewFFMPEGCamera(ctx context.Context, conf *Config, logger logging.Logger) (
 	gotFirstFrame := make(chan struct{})
 
 	ffCam.activeBackgroundWorkers.Add(1)
-	aegnutils.ManagedGo(func() {
+	aegonutils.ManagedGo(func() {
 		for {
 			if cancelableCtx.Err() != nil {
 				return
@@ -215,8 +215,8 @@ func NewFFMPEGCamera(ctx context.Context, conf *Config, logger logging.Logger) (
 
 func (fc *ffmpegCamera) Close(ctx context.Context) error {
 	fc.cancelFunc()
-	aegnutils.UncheckedError(fc.inClose())
-	aegnutils.UncheckedError(fc.outClose())
+	aegonutils.UncheckedError(fc.inClose())
+	aegonutils.UncheckedError(fc.outClose())
 	fc.activeBackgroundWorkers.Wait()
 	return nil
 }

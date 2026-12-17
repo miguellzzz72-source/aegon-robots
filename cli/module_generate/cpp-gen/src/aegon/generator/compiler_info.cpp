@@ -1,10 +1,10 @@
-#include <aegn/generator/compiler_info.hpp>
+#include <aegon/generator/compiler_info.hpp>
 
 #include <llvm/Support/Program.h>
 
 #include <sstream>
 
-namespace aegn::gen {
+namespace aegon::gen {
 
 std::optional<std::string> getCompilerVerboseOutput(llvm::StringRef compilerPath) {
     if (!llvm::sys::fs::exists(compilerPath)) {
@@ -87,4 +87,4 @@ std::unordered_map<std::string, std::vector<std::string>> getCompilersDefaultInc
     return res;
 }
 
-}  // namespace aegn::gen
+}  // namespace aegon::gen

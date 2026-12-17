@@ -464,7 +464,7 @@ func TestStoreToCache(t *testing.T) {
 		LocalFQDN:        "localFqdn",
 		TLSCertificate:   "cert",
 		TLSPrivateKey:    "key",
-		AppAddress:       "https://app.aegn.dev:443",
+		AppAddress:       "https://app.aegonrobots.dev:443",
 		LocationID:       "the-location",
 		PrimaryOrgID:     "the-primary-org",
 		MachineID:        "the-machine",

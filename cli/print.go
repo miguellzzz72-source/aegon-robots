@@ -80,8 +80,8 @@ func errorf(w io.Writer, format string, a ...interface{}) {
 	fmt.Fprintf(w, "%s", string(upperR)+toPrint[i:]) //nolint:errcheck
 }
 
-// aegnLogo prints an ASCII Aegon logo.
-func aegnLogo(w io.Writer) {
+// aegonLogo prints an ASCII Aegon robots logo.
+func aegonLogo(w io.Writer) {
 	if _, err := color.New(color.Bold, color.FgWhite).Fprint(w, asciiAegon); err != nil {
 		log.Fatal(err)
 	}

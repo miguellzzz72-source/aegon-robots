@@ -12,7 +12,7 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/base"
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/spatialmath"
@@ -125,11 +125,11 @@ func TestClient(t *testing.T) {
 	t.Run("Failing client", func(t *testing.T) {
 		cancelCtx, cancel := context.WithCancel(context.Background())
 		cancel()
-		_, err = aegngrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
+		_, err = aegongrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err, test.ShouldBeError, context.Canceled)
 	})
-	conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	workingBaseClient, err := base.NewClientFromConn(context.Background(), conn, "", base.Named(testBaseName), logger)
 	test.That(t, err, test.ShouldBeNil)
@@ -214,7 +214,7 @@ func TestClient(t *testing.T) {
 	})
 
 	t.Run("base client Get3DModels", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := base.NewClientFromConn(context.Background(), conn, "", base.Named(testBaseName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -245,14 +245,14 @@ func TestClient(t *testing.T) {
 		// an Unimplemented answer, as from a module built against an older RDK, reaches the caller as such
 		workingBase.Get3DModelsFunc = nil
 		_, err = modeled.Get3DModels(context.Background(), nil)
-		test.That(t, aegngrpc.IsUnimplementedError(err), test.ShouldBeTrue)
+		test.That(t, aegongrpc.IsUnimplementedError(err), test.ShouldBeTrue)
 
 		test.That(t, client.Close(context.Background()), test.ShouldBeNil)
 		test.That(t, conn.Close(), test.ShouldBeNil)
 	})
 
 	t.Run("working base client by dialing", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := resourceAPI.RPCClient(context.Background(), conn, "", base.Named(testBaseName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -269,7 +269,7 @@ func TestClient(t *testing.T) {
 	})
 
 	t.Run("failing base client", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		failingBaseClient, err := base.NewClientFromConn(context.Background(), conn, "", base.Named(failBaseName), logger)
 		test.That(t, err, test.ShouldBeNil)

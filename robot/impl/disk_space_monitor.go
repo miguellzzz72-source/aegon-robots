@@ -12,7 +12,7 @@ import (
 	"go.aegonrobots.com/rdk/utils/diskusage"
 )
 
-// diskSpaceCheckInterval is how often aegn-server checks free disk space.
+// diskSpaceCheckInterval is how often aegon-server checks free disk space.
 const diskSpaceCheckInterval = 5 * time.Minute
 
 // diskSpaceMonitor periodically logs a warning when the volume holding the packages directory

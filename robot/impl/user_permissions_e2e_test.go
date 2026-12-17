@@ -34,7 +34,7 @@ import (
 const (
 	authzTestFQDN      = "authz-e2e-test"
 	authzTestAppUserID = "a1b2c3d4-0000-4000-8000-000000000001"
-	authzGetImages     = "/aegn.component.camera.v1.CameraService/GetImages"
+	authzGetImages     = "/aegon.component.camera.v1.CameraService/GetImages"
 	authzAddStream     = "/proto.stream.v1.StreamService/AddStream"
 	authzRemoveStream  = "/proto.stream.v1.StreamService/RemoveStream"
 	authzExternalKeyID = "external-auth-key-id"

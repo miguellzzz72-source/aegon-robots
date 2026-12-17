@@ -44,12 +44,12 @@ func Dial(ctx context.Context, address string, logger logging.Logger, opts ...rp
 // prefer SRV lookup instead.
 func InferSignalingServerAddress(address string) (string, bool, bool) {
 	switch {
-	case strings.HasSuffix(address, ".aegn.cloud"):
-		return "app.aegn.com:443", true, true
-	case strings.HasSuffix(address, ".robot.aegninternal"):
-		return "app.aegninternal:8089", true, true
-	case strings.HasSuffix(address, ".aegnstg.cloud"):
-		return "app.aegn.dev:443", true, true
+	case strings.HasSuffix(address, ".aegonrobots.cloud"):
+		return "app.aegonrobots.com:443", true, true
+	case strings.HasSuffix(address, ".robot.aegoninternal"):
+		return "app.aegoninternal:8089", true, true
+	case strings.HasSuffix(address, ".aegonstg.cloud"):
+		return "app.aegonrobots.dev:443", true, true
 	}
 	return "", false, false
 }

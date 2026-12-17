@@ -50,7 +50,7 @@ func TestConfigureModule(t *testing.T) {
 	test.That(t, out.messages[0], test.ShouldEqual, "xyz123\n")
 	test.That(t, errOut.messages, test.ShouldHaveLength, 2)
 	test.That(t, errOut.messages[0], test.ShouldEqual, "Build started, follow the logs with:\n")
-	test.That(t, errOut.messages[1], test.ShouldEqual, "\taegn module build logs --id xyz123\n")
+	test.That(t, errOut.messages[1], test.ShouldEqual, "\taegon module build logs --id xyz123\n")
 }
 
 // Helper function to create a mock AppServiceClient with robot part.
@@ -131,7 +131,7 @@ func mockFullAppServiceClientWithLastKnownUpdate(
 func stubModuleReloadWait(t *testing.T) {
 	t.Helper()
 	waitForModuleReloadHook = func(
-		_ *aegnClient,
+		_ *aegonClient,
 		_ context.Context,
 		_ *cli.Command,
 		_ *apppb.RobotPart,
@@ -330,10 +330,10 @@ func TestReloadWithCloudConfig(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 
 	// Create a temporary cloud config file
-	cloudConfigPath := filepath.Join(t.TempDir(), "aegn.json")
+	cloudConfigPath := filepath.Join(t.TempDir(), "aegon.json")
 	cloudConfigFile, err := os.Create(cloudConfigPath)
 	test.That(t, err, test.ShouldBeNil)
-	_, err = cloudConfigFile.WriteString(`{"cloud":{"app_address":"https://app.aegn.com:443","id":"cloud-config-part-id","secret":"SECRET"}}`)
+	_, err = cloudConfigFile.WriteString(`{"cloud":{"app_address":"https://app.aegonrobots.com:443","id":"cloud-config-part-id","secret":"SECRET"}}`)
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, cloudConfigFile.Close(), test.ShouldBeNil)
 
@@ -405,10 +405,10 @@ func TestResolvePartId(t *testing.T) {
 	test.That(t, err, test.ShouldNotBeNil)
 
 	// empty flag, valid path
-	path := filepath.Join(t.TempDir(), "aegn.json")
+	path := filepath.Join(t.TempDir(), "aegon.json")
 	fi, err := os.Create(path)
 	test.That(t, err, test.ShouldBeNil)
-	_, err = fi.WriteString(`{"cloud":{"app_address":"https://app.aegn.com:443","id":"JSON-PART","secret":"SECRET"}}`)
+	_, err = fi.WriteString(`{"cloud":{"app_address":"https://app.aegonrobots.com:443","id":"JSON-PART","secret":"SECRET"}}`)
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, fi.Close(), test.ShouldBeNil)
 	partID, err = resolvePartID(c.String(generalFlagPartID), path)
@@ -441,8 +441,8 @@ func TestMutateModuleConfig(t *testing.T) {
 	expectedVersion := "latest-with-prerelease"
 	expectedEntrypoint, err := filepath.Abs(manifest.Entrypoint)
 	test.That(t, err, test.ShouldBeNil)
-	remoteReloadPath := "/opt/aegn/packages-local/aegon-labs_test-module-module.tar.gz"
-	testUser := "test@aegn.com"
+	remoteReloadPath := "/opt/aegon/packages-local/aegon-labs_test-module-module.tar.gz"
+	testUser := "test@aegonrobots.com"
 	testReloadUnixTS := time.Date(2024, 3, 18, 12, 0, 0, 0, time.UTC).Unix()
 
 	// mod is a shorthand to read modules.<i> from a returned config JSON string.
@@ -546,7 +546,7 @@ func TestMutateModuleConfig(t *testing.T) {
 
 	c = newTestContext(t, map[string]any{})
 	t.Run("remote_insert", func(t *testing.T) {
-		// remote reload: the destination was resolved against the machine's AEGN_HOME
+		// remote reload: the destination was resolved against the machine's AEGON_HOME
 		// by the caller and must be stored verbatim.
 		cfg := cfgWithModules(t, []map[string]any{})
 		cfg, _, err := mutateModuleConfig(c, cfg, manifest, false, false, testUser, "", testReloadUnixTS, remoteReloadPath)
@@ -555,18 +555,18 @@ func TestMutateModuleConfig(t *testing.T) {
 	})
 
 	t.Run("remote_no_dest_assumes_legacy_home", func(t *testing.T) {
-		// remote reload with no resolved destination falls back to the legacy ~/.aegn path.
+		// remote reload with no resolved destination falls back to the legacy ~/.aegon path.
 		cfg := cfgWithModules(t, []map[string]any{{
 			"type":           string(rdkConfig.ModuleTypeRegistry),
 			"module_id":      manifest.ModuleID,
-			"reload_path":    "~/.aegn/packages-local/aegon-labs_test-module-module.tar.gz",
+			"reload_path":    "~/.aegon/packages-local/aegon-labs_test-module-module.tar.gz",
 			"reload_enabled": true,
 		}})
 		cfg, needsRestart, err := mutateModuleConfig(c, cfg, manifest, false, false, testUser, "", testReloadUnixTS, "")
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, needsRestart, test.ShouldBeTrue)
 		test.That(t, mod(cfg, 0).Get("reload_path").String(), test.ShouldEqual,
-			"~/.aegn/packages-local/aegon-labs_test-module-module.tar.gz")
+			"~/.aegon/packages-local/aegon-labs_test-module-module.tar.gz")
 	})
 
 	for _, enabled := range []bool{true, false} {
@@ -576,7 +576,7 @@ func TestMutateModuleConfig(t *testing.T) {
 			cfg := cfgWithModules(t, []map[string]any{{
 				"type":           string(rdkConfig.ModuleTypeRegistry),
 				"module_id":      manifest.ModuleID,
-				"reload_path":    "~/.aegn/packages-local/aegon-labs_test-module-module.tar.gz",
+				"reload_path":    "~/.aegon/packages-local/aegon-labs_test-module-module.tar.gz",
 				"reload_enabled": enabled,
 			}})
 			cfg, needsRestart, err := mutateModuleConfig(c, cfg, manifest, false, true, testUser, "", testReloadUnixTS, "")
@@ -624,13 +624,13 @@ func TestConfiguredModuleName(t *testing.T) {
 		return &apppb.RobotPart{RobotConfigJson: &cfg}
 	}
 
-	legacy := `{"modules":[{"name":"aegn_mymod_from_reload","module_id":"aegn:mymod","type":"registry"}]}`
-	test.That(t, configuredModuleName(partWithConfig(legacy), "aegn:mymod"), test.ShouldEqual, "aegn_mymod_from_reload")
+	legacy := `{"modules":[{"name":"aegon_mymod_from_reload","module_id":"aegon:mymod","type":"registry"}]}`
+	test.That(t, configuredModuleName(partWithConfig(legacy), "aegon:mymod"), test.ShouldEqual, "aegon_mymod_from_reload")
 
-	current := `{"modules":[{"name":"aegn_mymod","module_id":"aegn:mymod","type":"registry"}]}`
-	test.That(t, configuredModuleName(partWithConfig(current), "aegn:mymod"), test.ShouldEqual, "aegn_mymod")
+	current := `{"modules":[{"name":"aegon_mymod","module_id":"aegon:mymod","type":"registry"}]}`
+	test.That(t, configuredModuleName(partWithConfig(current), "aegon:mymod"), test.ShouldEqual, "aegon_mymod")
 
-	test.That(t, configuredModuleName(partWithConfig(`{}`), "aegn:mymod"), test.ShouldEqual, "aegn_mymod")
+	test.That(t, configuredModuleName(partWithConfig(`{}`), "aegon:mymod"), test.ShouldEqual, "aegon_mymod")
 }
 
 func TestReloadRestartRequestUsesManifestID(t *testing.T) {
@@ -1078,7 +1078,7 @@ func TestConfigureModuleNeedsRestart(t *testing.T) {
 		JSONManifest: rdkConfig.JSONManifest{Entrypoint: "/bin/mod"},
 		Build:        &manifestBuildInfo{Path: "module.tar.gz"},
 	}
-	testUser := "test@aegn.com"
+	testUser := "test@aegonrobots.com"
 	testReloadUnixTS := time.Date(2024, 3, 18, 12, 0, 0, 0, time.UTC).Unix()
 	localizedName := localizeModuleID(manifest.ModuleID)
 
@@ -1209,7 +1209,7 @@ func TestRepeatedReloadNeedsRestart(t *testing.T) {
 		JSONManifest: rdkConfig.JSONManifest{Entrypoint: "/bin/mod"},
 		Build:        &manifestBuildInfo{Path: "module.tar.gz"},
 	}
-	testUser := "test@aegn.com"
+	testUser := "test@aegonrobots.com"
 	testReloadUnixTS := time.Date(2024, 3, 18, 12, 0, 0, 0, time.UTC).Unix()
 
 	// Track the latest config written by UpdateRobotPart so subsequent GetRobotPart

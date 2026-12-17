@@ -17,7 +17,7 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 )
 
-var model = resource.NewModel("aegn-test", "demo", "singleton-sensor")
+var model = resource.NewModel("aegon-test", "demo", "singleton-sensor")
 
 type config struct {
 	LockPath string `json:"lock_path"`

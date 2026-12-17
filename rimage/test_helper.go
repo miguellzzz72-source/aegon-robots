@@ -163,7 +163,7 @@ type MultipleImageTestDebuggerProcessor interface {
 	) error
 }
 
-const debugTestEnvVar = "AEGN_DEBUG"
+const debugTestEnvVar = "AEGON_DEBUG"
 
 func checkSkipDebugTest(t *testing.T) {
 	t.Helper()

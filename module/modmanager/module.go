@@ -207,9 +207,9 @@ func (m *module) checkReady(ctx context.Context, parentAddr string) error {
 			m.logger.CWarnw(ctx, "Unable to create PeerConnection with module. Ignoring.", "err", err)
 		}
 
-		// The `ReadyRespones` also includes the Aegon `API`s and `Model`s the module provides. This
+		// The `ReadyRespones` also includes the Aegon robots `API`s and `Model`s the module provides. This
 		// will be used to construct "generic Client" objects that can execute gRPC commands for
-		// methods that are not part of the aegn-server's API proto.
+		// methods that are not part of the aegon-server's API proto.
 		m.handles, err = modlib.NewHandlerMapFromProto(ctx, resp.Handlermap, m.sharedConn.GrpcConn())
 		return err
 	}
@@ -232,7 +232,7 @@ func (m *module) startProcess(
 	ctx context.Context,
 	parentAddr string,
 	oue pexec.UnexpectedExitHandler,
-	aegnHomeDir string,
+	aegonHomeDir string,
 	packagesDir string,
 ) error {
 	var err error
@@ -254,18 +254,18 @@ func (m *module) startProcess(
 		}
 	}
 
-	// We evaluate the Module's ExePath absolutely in the aegn-server process so that
+	// We evaluate the Module's ExePath absolutely in the aegon-server process so that
 	// setting the CWD does not cause issues with relative process names
 	absoluteExePath, err := m.cfg.EvaluateExePath(packages.LocalPackagesDir(packagesDir))
 	if err != nil {
 		return err
 	}
-	moduleEnvironment := m.getFullEnvironment(aegnHomeDir, packagesDir)
-	// Prefer AEGN_MODULE_ROOT as the current working directory if present but fallback to the directory of the exepath
-	moduleWorkingDirectory, ok := moduleEnvironment["AEGN_MODULE_ROOT"]
+	moduleEnvironment := m.getFullEnvironment(aegonHomeDir, packagesDir)
+	// Prefer AEGON_MODULE_ROOT as the current working directory if present but fallback to the directory of the exepath
+	moduleWorkingDirectory, ok := moduleEnvironment["AEGON_MODULE_ROOT"]
 	if !ok {
 		moduleWorkingDirectory = filepath.Dir(absoluteExePath)
-		m.logger.CDebugw(ctx, "AEGN_MODULE_ROOT was not passed to module. Defaulting to module's working directory",
+		m.logger.CDebugw(ctx, "AEGON_MODULE_ROOT was not passed to module. Defaulting to module's working directory",
 			"module", m.cfg.Name, "dir", moduleWorkingDirectory)
 	} else {
 		m.logger.CInfow(ctx, "Starting module in working directory", "module", m.cfg.Name, "dir", moduleWorkingDirectory)
@@ -331,7 +331,7 @@ func (m *module) startProcess(
 	defer checkTicker.Stop()
 
 	m.logger.CInfow(ctx, "Starting up module", "module", m.cfg.Name, "tcp_mode", tcpMode)
-	rutils.LogAegonEnvVariables("Starting module with following Aegon environment variables", moduleEnvironment, m.logger)
+	rutils.LogAegonEnvVariables("Starting module with following Aegon robots environment variables", moduleEnvironment, m.logger)
 
 	ctxTimeout, cancel := context.WithTimeout(ctx, rutils.GetModuleStartupTimeout(m.logger))
 	defer cancel()
@@ -506,8 +506,8 @@ func (m *module) cleanupAfterCrash(mgr *Manager) {
 	}
 }
 
-func (m *module) getFullEnvironment(aegnHomeDir, packagesDir string) map[string]string {
-	return getFullEnvironment(m.cfg, packagesDir, m.dataDir, aegnHomeDir)
+func (m *module) getFullEnvironment(aegonHomeDir, packagesDir string) map[string]string {
+	return getFullEnvironment(m.cfg, packagesDir, m.dataDir, aegonHomeDir)
 }
 
 func (m *module) getFTDCName() string {

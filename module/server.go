@@ -23,7 +23,7 @@ import (
 	"google.golang.org/grpc/reflection"
 	reflectpb "google.golang.org/grpc/reflection/grpc_reflection_v1alpha"
 
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/protoutils"
 	"go.aegonrobots.com/rdk/resource"
 )
@@ -31,7 +31,7 @@ import (
 // NewServer returns a new (module specific) rpc.Server.
 func NewServer(opts ...grpc.ServerOption) rpc.Server {
 	// Some modules depend on being able to propagate trace context even if
-	// aegn-server isn't recording anything. Set up propagation here to avoid
+	// aegon-server isn't recording anything. Set up propagation here to avoid
 	// breaking that use case.
 	traceProvider := trace.GetProvider()
 	otelHandler := otelgrpc.NewServerHandler(
@@ -40,7 +40,7 @@ func NewServer(opts ...grpc.ServerOption) rpc.Server {
 	)
 	grpcHandler := grpc.StatsHandler(otelHandler)
 	opts = append(opts, grpcHandler)
-	opts = append(opts, grpc.ChainUnaryInterceptor(aegngrpc.ResourceNameTaggingUnaryServerInterceptor))
+	opts = append(opts, grpc.ChainUnaryInterceptor(aegongrpc.ResourceNameTaggingUnaryServerInterceptor))
 
 	s := &Server{server: grpc.NewServer(opts...)}
 	reflection.Register(s.server)

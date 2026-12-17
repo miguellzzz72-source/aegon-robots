@@ -11,7 +11,7 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/gantry"
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
@@ -110,14 +110,14 @@ func TestClient(t *testing.T) {
 	t.Run("Failing client", func(t *testing.T) {
 		cancelCtx, cancel := context.WithCancel(context.Background())
 		cancel()
-		_, err := aegngrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
+		_, err := aegongrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err, test.ShouldBeError, context.Canceled)
 	})
 
 	// working
 	t.Run("gantry client 1", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		gantry1Client, err := gantry.NewClientFromConn(context.Background(), conn, "", gantry.Named(testGantryName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -174,7 +174,7 @@ func TestClient(t *testing.T) {
 	})
 
 	t.Run("gantry client Get3DModels", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := gantry.NewClientFromConn(context.Background(), conn, "", gantry.Named(testGantryName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -205,14 +205,14 @@ func TestClient(t *testing.T) {
 		// an Unimplemented answer, as from a module built against an older RDK, reaches the caller as such
 		injectGantry.Get3DModelsFunc = nil
 		_, err = modeled.Get3DModels(context.Background(), nil)
-		test.That(t, aegngrpc.IsUnimplementedError(err), test.ShouldBeTrue)
+		test.That(t, aegongrpc.IsUnimplementedError(err), test.ShouldBeTrue)
 
 		test.That(t, client.Close(context.Background()), test.ShouldBeNil)
 		test.That(t, conn.Close(), test.ShouldBeNil)
 	})
 
 	t.Run("gantry client 2", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client2, err := resourceAPI.RPCClient(context.Background(), conn, "", gantry.Named(testGantryName2), logger)
 		test.That(t, err, test.ShouldBeNil)

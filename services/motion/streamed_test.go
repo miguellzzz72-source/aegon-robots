@@ -18,7 +18,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	"go.aegonrobots.com/rdk/components/arm"
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
@@ -49,7 +49,7 @@ func setupStreamedServer(t *testing.T, logger logging.Logger, injectMS *injectmo
 
 	go rpcServer.Serve(listener)
 
-	conn, err := aegngrpc.Dial(context.Background(), listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 
 	t.Cleanup(func() {

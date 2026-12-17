@@ -27,14 +27,14 @@ func TestFormatStringToMimeType(t *testing.T) {
 			createImage: func() image.Image {
 				return image.NewRGBA(testRect)
 			},
-			expectedFormat: "vnd.aegn.rgba",
+			expectedFormat: "vnd.aegon.rgba",
 		},
 		{
 			mimeType: utils.MimeTypeRawDepth,
 			createImage: func() image.Image {
 				return image.NewGray16(testRect)
 			},
-			expectedFormat: "vnd.aegn.dep",
+			expectedFormat: "vnd.aegon.dep",
 		},
 		{
 			mimeType: utils.MimeTypeJPEG,

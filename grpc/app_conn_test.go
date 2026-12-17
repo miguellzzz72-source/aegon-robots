@@ -31,7 +31,7 @@ func TestJWTCache(t *testing.T) {
 
 	const (
 		partID = "part-abc"
-		host   = "app.aegn.com:443"
+		host   = "app.aegonrobots.com:443"
 		token  = "the-jwt-token"
 	)
 

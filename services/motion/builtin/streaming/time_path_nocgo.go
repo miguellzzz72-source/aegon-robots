@@ -1,4 +1,4 @@
-//go:build windows || no_cgo || !aegn_rdk_cgo_have_cxx20_rt
+//go:build windows || no_cgo || !aegon_rdk_cgo_have_cxx20_rt
 
 package streaming
 
@@ -14,5 +14,5 @@ import (
 func TimePath(
 	ctx context.Context, waypoints [][]referenceframe.Input, limits arm.MoveOptions,
 ) ([]arm.TrajectoryPoint, error) {
-	return nil, errors.New("timing a path requires a cgo build with trajex support (build tag aegn_rdk_cgo_have_cxx20_rt)")
+	return nil, errors.New("timing a path requires a cgo build with trajex support (build tag aegon_rdk_cgo_have_cxx20_rt)")
 }

@@ -33,13 +33,13 @@ func TestFilenameForDownload(t *testing.T) {
 	inFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "dir/whatever.txt"})
 	test.That(t, inFolder, test.ShouldEqual, "dir/whatever.txt")
 
-	inAegonCaptureFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "/.aegn/capture/2024-01-30Twhatever.jpg"})
+	inAegonCaptureFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "/.aegon/capture/2024-01-30Twhatever.jpg"})
 	test.That(t, inAegonCaptureFolder, test.ShouldEqual, "2024-01-30Twhatever.jpg")
 
-	nestedAegonCaptureFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "Users/hi/.aegn/capture/2024-01-30Twhatever.jpg"})
+	nestedAegonCaptureFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "Users/hi/.aegon/capture/2024-01-30Twhatever.jpg"})
 	test.That(t, nestedAegonCaptureFolder, test.ShouldEqual, "2024-01-30Twhatever.jpg")
 
-	nestedDirAegonCaptureFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "Users/hi/.aegn/capture/dir/2024-01-30Twhatever.jpg"})
+	nestedDirAegonCaptureFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "Users/hi/.aegon/capture/dir/2024-01-30Twhatever.jpg"})
 	test.That(t, nestedDirAegonCaptureFolder, test.ShouldEqual, "dir/2024-01-30Twhatever.jpg")
 
 	gzAtRoot := filenameForDownload(&datapb.BinaryMetadata{FileName: "whatever.gz"})

@@ -1,7 +1,7 @@
 // Package powersensor defines the interfaces of a powersensor.
 // For more information, see the [power sensor component docs].
 //
-// [power sensor component docs]: https://docs.aegn.com/reference/components/power-sensor/
+// [power sensor component docs]: https://docs.aegonrobots.com/reference/components/power-sensor/
 package powersensor
 
 import (
@@ -95,10 +95,10 @@ func AsSub(r PowerSensor) resource.Sub { return resource.AsSub(API, r) }
 //	// Check whether the power sensor supports BatteryPercent.
 //	properties, err := myPowerSensor.Properties(context.Background(), nil)
 //
-// [power sensor component docs]: https://docs.aegn.com/reference/apis/components/power-sensor/
-// [Voltage method docs]: https://docs.aegn.com/reference/apis/components/power-sensor/#getvoltage
-// [Current method docs]: https://docs.aegn.com/reference/apis/components/power-sensor/#getcurrent
-// [Power method docs]: https://docs.aegn.com/reference/apis/components/power-sensor/#getpower
+// [power sensor component docs]: https://docs.aegonrobots.com/reference/apis/components/power-sensor/
+// [Voltage method docs]: https://docs.aegonrobots.com/reference/apis/components/power-sensor/#getvoltage
+// [Current method docs]: https://docs.aegonrobots.com/reference/apis/components/power-sensor/#getcurrent
+// [Power method docs]: https://docs.aegonrobots.com/reference/apis/components/power-sensor/#getpower
 type PowerSensor interface {
 	resource.Sensor
 	resource.Resource

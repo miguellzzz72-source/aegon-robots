@@ -18,7 +18,7 @@ import (
 
 var model = resource.DefaultModelFamily.WithModel("fake")
 
-const datasetDirectory = "slam/example_cartographer_outputs/aegn-office-02-22-3"
+const datasetDirectory = "slam/example_cartographer_outputs/aegon-office-02-22-3"
 
 func init() {
 	resource.RegisterService(

@@ -175,7 +175,7 @@ func (conf *Config) DialOptions() ([]rpc.DialOption, error) {
 // localAPIKeyDialOptions builds dial options that authenticate directly to a machine using the
 // given api-key. mDNS discovery is left enabled so the connection can go entirely over the local
 // network. The base URL is only parsed for transport (TLS) options and is never dialed, so its
-// reachability is not verified — this keeps the fully-offline path from touching app.aegn.com.
+// reachability is not verified — this keeps the fully-offline path from touching app.aegonrobots.com.
 func localAPIKeyDialOptions(baseURL, keyID, key string, debug bool) ([]rpc.DialOption, error) {
 	if baseURL == "" {
 		baseURL = defaultBaseURL
@@ -192,7 +192,7 @@ func localAPIKeyDialOptions(baseURL, keyID, key string, debug bool) ([]rpc.DialO
 	return opts, nil
 }
 
-// ConnectToMachine connects to a Aegon machine using the cached CLI token.
+// ConnectToMachine connects to a Aegon robots machine using the cached CLI token.
 func ConnectToMachine(ctx context.Context, hostname string, logger logging.Logger) (robot.Robot, error) {
 	if hostname == "" {
 		return nil, errors.New("hostname is required")
@@ -203,7 +203,7 @@ func ConnectToMachine(ctx context.Context, hostname string, logger logging.Logge
 		return nil, err
 	}
 
-	// Renew an expired `aegn login` before dialing so callers get the same
+	// Renew an expired `aegon login` before dialing so callers get the same
 	// auto-refresh behavior as ordinary CLI commands; API keys are left as-is.
 	if err := c.ensureFreshToken(ctx, newCLIAuthFlow(io.Discard, true)); err != nil {
 		return nil, err
@@ -222,14 +222,14 @@ func ConnectToMachine(ctx context.Context, hostname string, logger logging.Logge
 	)
 }
 
-// ConnectToApp connects to the Aegon app using the cached CLI token.
+// ConnectToApp connects to the Aegon robots app using the cached CLI token.
 func ConnectToApp(ctx context.Context, logger logging.Logger) (*appClient.AegonClient, error) {
 	c, err := ConfigFromCache(nil)
 	if err != nil {
 		return nil, err
 	}
 
-	// Renew an expired `aegn login` before dialing so callers get the same
+	// Renew an expired `aegon login` before dialing so callers get the same
 	// auto-refresh behavior as ordinary CLI commands; API keys are left as-is.
 	if err := c.ensureFreshToken(ctx, newCLIAuthFlow(io.Discard, true)); err != nil {
 		return nil, err

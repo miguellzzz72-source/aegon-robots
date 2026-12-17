@@ -21,10 +21,10 @@ import (
 
 func TestReleaseAssetName(t *testing.T) {
 	for _, tc := range []struct{ goos, goarch, want string }{
-		{"darwin", "arm64", "aegn-visualizer-1.2.3-darwin-aarch64.app.tar.gz"},
-		{"darwin", "amd64", "aegn-visualizer-1.2.3-darwin-x86_64.app.tar.gz"},
-		{"linux", "amd64", "aegn-visualizer-1.2.3-linux-x86_64.AppImage"},
-		{"windows", "amd64", "aegn-visualizer-1.2.3-windows-x86_64.exe"},
+		{"darwin", "arm64", "aegon-visualizer-1.2.3-darwin-aarch64.app.tar.gz"},
+		{"darwin", "amd64", "aegon-visualizer-1.2.3-darwin-x86_64.app.tar.gz"},
+		{"linux", "amd64", "aegon-visualizer-1.2.3-linux-x86_64.AppImage"},
+		{"windows", "amd64", "aegon-visualizer-1.2.3-windows-x86_64.exe"},
 	} {
 		got, err := releaseAssetName("1.2.3", tc.goos, tc.goarch)
 		test.That(t, err, test.ShouldBeNil)
@@ -39,11 +39,11 @@ func TestReleaseAssetName(t *testing.T) {
 func TestInstalledVisualizerBinary(t *testing.T) {
 	root := filepath.Join("r", "x")
 	test.That(t, installedVisualizerBinary(root, "1.0.0", "darwin"), test.ShouldEqual,
-		filepath.Join(root, "1.0.0", "Aegon Visualizer.app", "Contents", "MacOS", "Aegon Visualizer"))
+		filepath.Join(root, "1.0.0", "Aegon robots Visualizer.app", "Contents", "MacOS", "Aegon robots Visualizer"))
 	test.That(t, installedVisualizerBinary(root, "1.0.0", "linux"), test.ShouldEqual,
-		filepath.Join(root, "1.0.0", "aegn-visualizer.AppImage"))
+		filepath.Join(root, "1.0.0", "aegon-visualizer.AppImage"))
 	test.That(t, installedVisualizerBinary(root, "1.0.0", "windows"), test.ShouldEqual,
-		filepath.Join(root, "1.0.0", "aegn-visualizer.exe"))
+		filepath.Join(root, "1.0.0", "aegon-visualizer.exe"))
 }
 
 func TestExpectedChecksum(t *testing.T) {
@@ -140,7 +140,7 @@ func buildAppTarball(t *testing.T, content string) []byte {
 	gz := gzip.NewWriter(&buf)
 	tw := tar.NewWriter(gz)
 	test.That(t, tw.WriteHeader(&tar.Header{
-		Name: "Aegon Visualizer.app/Contents/MacOS/Aegon Visualizer", Mode: 0o755, Size: int64(len(content)), Typeflag: tar.TypeReg,
+		Name: "Aegon robots Visualizer.app/Contents/MacOS/Aegon robots Visualizer", Mode: 0o755, Size: int64(len(content)), Typeflag: tar.TypeReg,
 	}), test.ShouldBeNil)
 	_, err := tw.Write([]byte(content))
 	test.That(t, err, test.ShouldBeNil)
@@ -161,8 +161,8 @@ func TestEnsureVisualizer(t *testing.T) {
 		test.That(t, bin, test.ShouldEqual, installedVisualizerBinary(root, "1.0.0", "linux"))
 		assertExecutable(t, bin)
 		test.That(t, out.String(), test.ShouldContainSubstring,
-			"Downloading Aegon Visualizer 1.0.0 (aegn-visualizer-1.0.0-linux-x86_64.AppImage)...")
-		test.That(t, out.String(), test.ShouldContainSubstring, "Installed Aegon Visualizer 1.0.0")
+			"Downloading Aegon robots Visualizer 1.0.0 (aegon-visualizer-1.0.0-linux-x86_64.AppImage)...")
+		test.That(t, out.String(), test.ShouldContainSubstring, "Installed Aegon robots Visualizer 1.0.0")
 		entries, err := os.ReadDir(root)
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, len(entries), test.ShouldEqual, 1)
@@ -184,7 +184,7 @@ func TestEnsureVisualizer(t *testing.T) {
 		root := t.TempDir()
 		_, err := ensureVisualizer(ctx, f.opts(root, "linux", "amd64", &bytes.Buffer{}))
 		test.That(t, err, test.ShouldNotBeNil)
-		test.That(t, err.Error(), test.ShouldContainSubstring, "aegn-visualizer-1.0.0-linux-x86_64.AppImage")
+		test.That(t, err.Error(), test.ShouldContainSubstring, "aegon-visualizer-1.0.0-linux-x86_64.AppImage")
 		entries, err := os.ReadDir(root)
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, len(entries), test.ShouldEqual, 0)
@@ -233,7 +233,7 @@ func TestEnsureVisualizer(t *testing.T) {
 		got, err := ensureVisualizer(ctx, f.opts(root, "linux", "amd64", &out))
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, got, test.ShouldEqual, bin)
-		test.That(t, out.String(), test.ShouldContainSubstring, "A newer Aegon Visualizer (2.0.0) is available")
+		test.That(t, out.String(), test.ShouldContainSubstring, "A newer Aegon robots Visualizer (2.0.0) is available")
 	})
 
 	t.Run("pinned version already installed", func(t *testing.T) {

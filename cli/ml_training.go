@@ -213,7 +213,7 @@ type registerContainersArgs struct {
 // RegisterContainer is the corresponding action for 'train containers register'.
 func RegisterContainer(ctx context.Context, cmd *cli.Command, args registerContainersArgs) error {
 	if args.OrgID == "" {
-		return errors.New("must provide an organization ID via --org-id or set one with 'aegn defaults set-org'")
+		return errors.New("must provide an organization ID via --org-id or set one with 'aegon defaults set-org'")
 	}
 	if args.Description == "" {
 		return errors.New("must provide a description")
@@ -282,7 +282,7 @@ func MLSubmitTrainingJob(ctx context.Context, cmd *cli.Command, args mlSubmitTra
 }
 
 // mlSubmitTrainingJob trains on data with the specified filter.
-func (c *aegnClient) mlSubmitTrainingJob(datasetID, orgID, modelName, modelVersion, modelType, modelFramework string,
+func (c *aegonClient) mlSubmitTrainingJob(datasetID, orgID, modelName, modelVersion, modelType, modelFramework string,
 	labels []string,
 ) (string, error) {
 	if modelVersion == "" {
@@ -290,18 +290,18 @@ func (c *aegnClient) mlSubmitTrainingJob(datasetID, orgID, modelName, modelVersi
 	}
 	modelTypeEnum, ok := mltrainingpb.ModelType_value["MODEL_TYPE_"+strings.ToUpper(modelType)]
 	if !ok || modelTypeEnum == int32(mltrainingpb.ModelType_MODEL_TYPE_UNSPECIFIED) {
-		return "", errors.Errorf("%s must be a valid ModelType, got %s. See `aegn train submit --help` for supported options",
+		return "", errors.Errorf("%s must be a valid ModelType, got %s. See `aegon train submit --help` for supported options",
 			trainFlagModelType, modelType)
 	}
 	modelFrameworkEnum, ok := mltrainingpb.ModelFramework_value["MODEL_FRAMEWORK_"+strings.ToUpper(modelFramework)]
 	if !ok || modelFrameworkEnum == int32(mltrainingpb.ModelFramework_MODEL_FRAMEWORK_UNSPECIFIED) {
-		return "", errors.Errorf("%s must be a valid ModelFramework, got %s. See `aegn train submit --help` for supported options",
+		return "", errors.Errorf("%s must be a valid ModelFramework, got %s. See `aegon train submit --help` for supported options",
 			trainFlagModelFramework, modelFramework)
 	}
 	// Registry selects modular resources to deploy with a model. Managed training stays on tflite and tensorflow.
 	if mltrainingpb.ModelFramework(modelFrameworkEnum) == mltrainingpb.ModelFramework_MODEL_FRAMEWORK_REGISTRY {
 		return "", errors.Errorf(
-			"managed training does not support %s %q. See `aegn train submit --help` for supported options",
+			"managed training does not support %s %q. See `aegon train submit --help` for supported options",
 			trainFlagModelFramework, modelFramework,
 		)
 	}
@@ -320,7 +320,7 @@ func (c *aegnClient) mlSubmitTrainingJob(datasetID, orgID, modelName, modelVersi
 }
 
 // mlSubmitCustomTrainingJob trains on data with the specified dataset and registry item.
-func (c *aegnClient) mlSubmitCustomTrainingJob(datasetID, registryItemID, registryItemVersion, orgID, modelName,
+func (c *aegonClient) mlSubmitCustomTrainingJob(datasetID, registryItemID, registryItemVersion, orgID, modelName,
 	modelVersion, containerID string, args []string,
 ) (string, error) {
 	splitName := strings.Split(registryItemID, ":")
@@ -381,7 +381,7 @@ func DataGetTrainingJob(ctx context.Context, cmd *cli.Command, args dataGetTrain
 }
 
 // dataGetTrainingJob gets a training job with the given ID.
-func (c *aegnClient) dataGetTrainingJob(trainingJobID string) (*mltrainingpb.TrainingJobMetadata, error) {
+func (c *aegonClient) dataGetTrainingJob(trainingJobID string) (*mltrainingpb.TrainingJobMetadata, error) {
 	resp, err := c.mlTrainingClient.GetTrainingJob(context.Background(), &mltrainingpb.GetTrainingJobRequest{Id: trainingJobID})
 	if err != nil {
 		return nil, err
@@ -414,7 +414,7 @@ func MLGetTrainingJobLogs(ctx context.Context, cmd *cli.Command, args mlGetTrain
 }
 
 // mlGetTrainingJobLogs gets the training job logs with the given ID.
-func (c *aegnClient) mlGetTrainingJobLogs(trainingJobID string) ([]*mltrainingpb.TrainingJobLogEntry, error) {
+func (c *aegonClient) mlGetTrainingJobLogs(trainingJobID string) ([]*mltrainingpb.TrainingJobLogEntry, error) {
 	var allLogs []*mltrainingpb.TrainingJobLogEntry
 	var page string
 
@@ -454,7 +454,7 @@ func DataCancelTrainingJob(ctx context.Context, cmd *cli.Command, args dataCance
 }
 
 // dataCancelTrainingJob cancels a training job with the given ID.
-func (c *aegnClient) dataCancelTrainingJob(trainingJobID string) error {
+func (c *aegonClient) dataCancelTrainingJob(trainingJobID string) error {
 	if _, err := c.mlTrainingClient.CancelTrainingJob(
 		context.Background(), &mltrainingpb.CancelTrainingJobRequest{Id: trainingJobID},
 	); err != nil {
@@ -488,13 +488,13 @@ func DataListTrainingJobs(ctx context.Context, cmd *cli.Command, args dataListTr
 }
 
 // dataListTrainingJobs lists training jobs for the given org.
-func (c *aegnClient) dataListTrainingJobs(orgID, status string) ([]*mltrainingpb.TrainingJobMetadata, error) {
+func (c *aegonClient) dataListTrainingJobs(orgID, status string) ([]*mltrainingpb.TrainingJobMetadata, error) {
 	if status == "" {
 		status = "unspecified"
 	}
 	statusEnum, ok := mltrainingpb.TrainingStatus_value[trainingStatusPrefix+strings.ToUpper(status)]
 	if !ok {
-		return nil, errors.Errorf("%s must be a valid TrainingStatus, got %s. See `aegn train list --help` for supported options",
+		return nil, errors.Errorf("%s must be a valid TrainingStatus, got %s. See `aegon train list --help` for supported options",
 			trainFlagJobStatus, status)
 	}
 
@@ -566,7 +566,7 @@ func MLTrainingUploadAction(ctx context.Context, cmd *cli.Command, args mlTraini
 	return nil
 }
 
-func (c *aegnClient) uploadTrainingScript(
+func (c *aegonClient) uploadTrainingScript(
 	ctx context.Context, draft bool, modelType, framework, url, orgID, name, version, path, visibility string,
 	moduleResources []string,
 ) (
@@ -630,7 +630,7 @@ func MLTrainingUpdateAction(ctx context.Context, cmd *cli.Command, args mlTraini
 	return nil
 }
 
-func (c *aegnClient) updateTrainingScript(
+func (c *aegonClient) updateTrainingScript(
 	ctx context.Context, orgID, name, visibility, description, url, framework string, moduleResources []string,
 ) error {
 	// Get registry item
@@ -970,7 +970,7 @@ func createTrainingScript(customArgs []string, datasetFileRelative string) (stri
 		return "", err
 	}
 
-	tmpScript, err := os.CreateTemp("", "aegn-training-*.sh")
+	tmpScript, err := os.CreateTemp("", "aegon-training-*.sh")
 	if err != nil {
 		return "", errors.Wrap(err, "failed to create temporary script file")
 	}
@@ -1153,7 +1153,7 @@ func isValidArgumentKey(key string) bool {
 }
 
 // getContainerImageURI resolves a container ID to its image URI.
-func getContainerImageURI(ctx context.Context, c *aegnClient, containerID string) (string, error) {
+func getContainerImageURI(ctx context.Context, c *aegonClient, containerID string) (string, error) {
 	res, err := c.mlTrainingClient.GetContainer(ctx, &mltrainingpb.GetContainerRequest{Id: containerID})
 	if err != nil {
 		return "", errors.Wrapf(err, "failed to get container %s", containerID)

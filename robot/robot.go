@@ -279,7 +279,7 @@ func TypeAndMethodDescFromMethod(r Robot, method string) (*resource.RPCAPI, *des
 	if len(methodParts) != 3 {
 		return nil, nil, grpc.UnimplementedError
 	}
-	protoSvc := methodParts[1]    // e.g. aegn.component.arm.v1.ArmService
+	protoSvc := methodParts[1]    // e.g. aegon.component.arm.v1.ArmService
 	protoMethod := methodParts[2] // e.g. DoCommand
 
 	var foundType *resource.RPCAPI

@@ -49,7 +49,7 @@ type builtIn struct {
 }
 
 // DoCommand answers environment queries a client cannot resolve on its own,
-// e.g. the CLI asking where this machine's AEGN_HOME is before placing files.
+// e.g. the CLI asking where this machine's AEGON_HOME is before placing files.
 func (svc *builtIn) DoCommand(ctx context.Context, cmd map[string]interface{}) (map[string]interface{}, error) {
 	if _, ok := cmd[shell.GetAegonHomeCommand]; ok {
 		return map[string]interface{}{shell.AegonHomeKey: rutils.AegonDotDir}, nil

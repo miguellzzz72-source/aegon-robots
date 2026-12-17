@@ -58,7 +58,7 @@ func (dis *Discovery) DoCommand(ctx context.Context, cmd map[string]interface{})
 //nolint:unparam
 func createFakeConfig(name string, api resource.API, attributes utils.AttributeMap) resource.Config {
 	// // using the camera's Config struct in case a breaking change occurs
-	// attributes := aegnrtsp.Config{Address: address}
+	// attributes := aegonrtsp.Config{Address: address}
 	// var result map[string]interface{}
 
 	// // marshal to bytes

@@ -22,7 +22,7 @@ import (
 
 var (
 	logger       = logging.NewLogger("test")
-	defaultURL   = "https://app.aegn.com"
+	defaultURL   = "https://app.aegonrobots.com"
 	testAPIKey   = "abcdefghijklmnopqrstuv0123456789"
 	testAPIKeyID = "abcd0123-ef45-gh67-ij89-klmnopqr01234567"
 )
@@ -106,9 +106,9 @@ func TestCreateAegonClientFromEnvVarsTests(t *testing.T) {
 		expectErr string
 	}{
 		{"Valid API Key", testAPIKey, testAPIKeyID, ""},
-		{"Empty API Key", "", testAPIKeyID, "AEGN_API_KEY must be set to a non-empty value"},
-		{"Empty API Key ID", testAPIKey, "", "AEGN_API_KEY_ID must be set to a non-empty value"},
-		{"Both empty", "", "", "AEGN_API_KEY and AEGN_API_KEY_ID must be set to a non-empty value"},
+		{"Empty API Key", "", testAPIKeyID, "AEGON_API_KEY must be set to a non-empty value"},
+		{"Empty API Key ID", testAPIKey, "", "AEGON_API_KEY_ID must be set to a non-empty value"},
+		{"Both empty", "", "", "AEGON_API_KEY and AEGON_API_KEY_ID must be set to a non-empty value"},
 	}
 	originalDialDirectGRPC := dialDirectGRPC
 	dialDirectGRPC = mockDialDirectGRPC

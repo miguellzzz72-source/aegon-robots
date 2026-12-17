@@ -250,7 +250,7 @@ func TestPlainGoRenderHasNoSlotMarkers(t *testing.T) {
 	test.That(t, source, test.ShouldContainSubstring, "func init()")
 	test.That(t, source, test.ShouldContainSubstring, "errUnimplemented")
 	// "errors" is not injected here. client.go may already import it, and
-	// aegn module generate runs goimports, which adds the import when it is missing.
+	// aegon module generate runs goimports, which adds the import when it is missing.
 	test.That(t, source, test.ShouldNotContainSubstring, "\t\"errors\"")
 	test.That(t, source, test.ShouldNotContainSubstring, "    return New")
 	test.That(t, source, test.ShouldContainSubstring, "\treturn New")
@@ -332,7 +332,7 @@ assert "return super().new(config, dependencies)" in plain
 assert "return [], []" in plain
 assert "/*inline-slot:" not in plain
 assert "import *" not in plain
-assert "from aegn.services.generic import Generic" in plain
+assert "from aegon.services.generic import Generic" in plain
 assert plain.count("async def do_command") == 1
 assert "get_status" in plain
 
@@ -351,7 +351,7 @@ for name in ("imports", "fields", "validate", "init", "do-command"):
     assert slotted.count(end) == 1, (name, slotted)
 assert "/*inline-slot:bases*/" in slotted
 assert "import *" not in slotted
-assert "/*inline-slot:imports*/\nfrom aegn.services.generic import Generic\n" in slotted
+assert "/*inline-slot:imports*/\nfrom aegon.services.generic import Generic\n" in slotted
 assert slotted.startswith("from typing import ClassVar"), repr(slotted[:40])
 warning = (
     "# IMPORTANT: Do not change the class name or the MODEL triplet below.\n"
@@ -388,15 +388,15 @@ import importlib.util, os, sys
 spec = importlib.util.spec_from_file_location("generate_stubs", sys.argv[1])
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
-os.environ["AEGN_PYTHON_SDK_VERSION"] = "0.80.0"
-assert mod.sdk_requirement() == "aegn-sdk==0.80.0", mod.sdk_requirement()
-assert mod.sdk_requirement("mlmodel") == "aegn-sdk[mlmodel]==0.80.0"
-os.environ["AEGN_PYTHON_SDK_VERSION"] = ""
-assert mod.sdk_requirement() == "aegn-sdk"
-targeted = mod.pip_install_command(["aegn-sdk==0.80.0"], "/tmp/inline-deps")
+os.environ["AEGON_PYTHON_SDK_VERSION"] = "0.80.0"
+assert mod.sdk_requirement() == "aegon-sdk==0.80.0", mod.sdk_requirement()
+assert mod.sdk_requirement("mlmodel") == "aegon-sdk[mlmodel]==0.80.0"
+os.environ["AEGON_PYTHON_SDK_VERSION"] = ""
+assert mod.sdk_requirement() == "aegon-sdk"
+targeted = mod.pip_install_command(["aegon-sdk==0.80.0"], "/tmp/inline-deps")
 assert "--target" in targeted and "/tmp/inline-deps" in targeted, targeted
 assert "--isolated" in targeted
-plain = mod.pip_install_command(["aegn-sdk"])
+plain = mod.pip_install_command(["aegon-sdk"])
 assert "--target" not in plain, plain
 `, script)
 	out, err := cmd.CombinedOutput()

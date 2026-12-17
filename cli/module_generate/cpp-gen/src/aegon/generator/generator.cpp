@@ -1,8 +1,8 @@
-#include <aegn/generator/generator.hpp>
+#include <aegon/generator/generator.hpp>
 
-#include <aegn/generator/compilation_db.hpp>
-#include <aegn/generator/compiler_info.hpp>
-#include <aegn/generator/template_constants.hpp>
+#include <aegon/generator/compilation_db.hpp>
+#include <aegon/generator/compiler_info.hpp>
+#include <aegon/generator/template_constants.hpp>
 
 #include <clang/AST/PrettyPrinter.h>
 #include <clang/AST/QualTypeNames.h>
@@ -29,7 +29,7 @@
 // rule applies to CMake `${...}` refs in the CMakeLists template: write
 // `${{VAR}` (not `${{VAR}}`) to emit `${VAR}`.
 
-namespace aegn::gen {
+namespace aegon::gen {
 
 Generator Generator::create(Generator::ModuleInfo moduleInfo,
                             Generator::CppTreeInfo cppInfo,
@@ -129,11 +129,11 @@ void Generator::header_prefix() {
 
     const char* fmt =
         R"--(
-class {0} : public aegn::sdk::{1} {{
+class {0} : public aegon::sdk::{1} {{
 public:
-    {0}(const aegn::sdk::Dependencies& deps, const aegn::sdk::ResourceConfig& cfg);
+    {0}(const aegon::sdk::Dependencies& deps, const aegon::sdk::ResourceConfig& cfg);
 
-    static std::vector<std::string> validate(const aegn::sdk::ResourceConfig& cfg);
+    static std::vector<std::string> validate(const aegon::sdk::ResourceConfig& cfg);
 
 )--";
 
@@ -153,7 +153,7 @@ namespace {1} {
                               fmt_str::moduleSnake);
 
     const char* ctorFmt = R"--(
-{0}::{0}(const aegn::sdk::Dependencies& deps, const aegn::sdk::ResourceConfig& cfg)
+{0}::{0}(const aegon::sdk::Dependencies& deps, const aegon::sdk::ResourceConfig& cfg)
     : {1}(cfg) {{
     // TODO: initialize your resource here.
     // `deps` provides access to other resources this component depends on.
@@ -163,10 +163,10 @@ namespace {1} {
 )--";
     *srcOut_ << llvm::formatv(ctorFmt, fmt_str::modelPascal, resourceSubtypePascal_)
              << llvm::formatv(R"--(
-// validate is called by the Aegon SDK before constructing the resource.
+// validate is called by the Aegon robots SDK before constructing the resource.
 // Return the names of any resources that must exist before this resource can be built.
 // Throw an exception if cfg contains invalid configuration.
-std::vector<std::string> {0}::validate(const aegn::sdk::ResourceConfig& cfg) {{
+std::vector<std::string> {0}::validate(const aegon::sdk::ResourceConfig& cfg) {{
     return {{};
 }
 
@@ -177,10 +177,10 @@ std::vector<std::string> {0}::validate(const aegn::sdk::ResourceConfig& cfg) {{
 template <>
 const char* Generator::include_fmt<Generator::ResourceType::component>() {
     constexpr const char* fmt = R"--(
-#include <aegn/sdk/common/proto_value.hpp>
-#include <aegn/sdk/{0}>
-#include <aegn/sdk/config/resource.hpp>
-#include <aegn/sdk/module/service.hpp>
+#include <aegon/sdk/common/proto_value.hpp>
+#include <aegon/sdk/{0}>
+#include <aegon/sdk/config/resource.hpp>
+#include <aegon/sdk/module/service.hpp>
 
 )--";
 
@@ -190,10 +190,10 @@ const char* Generator::include_fmt<Generator::ResourceType::component>() {
 template <>
 const char* Generator::include_fmt<Generator::ResourceType::service>() {
     constexpr const char* fmt = R"--(
-#include <aegn/sdk/common/proto_value.hpp>
-#include <aegn/sdk/config/resource.hpp>
-#include <aegn/sdk/module/service.hpp>
-#include <aegn/sdk/{0}>
+#include <aegon/sdk/common/proto_value.hpp>
+#include <aegon/sdk/config/resource.hpp>
+#include <aegon/sdk/module/service.hpp>
+#include <aegon/sdk/{0}>
 
 )--";
 
@@ -216,13 +216,13 @@ void Generator::do_stubs() {
 
     using namespace clang::ast_matchers;
 
-    std::string qualName = ("aegn::sdk::" + resourceSubtypePascal_);
+    std::string qualName = ("aegon::sdk::" + resourceSubtypePascal_);
 
     DeclarationMatcher methodMatcher =
         cxxMethodDecl(isPure(), hasParent(cxxRecordDecl(hasName(qualName)))).bind("method");
 
     DeclarationMatcher stoppableMatcher =
-        cxxRecordDecl(hasName(qualName), isDerivedFrom("aegn::sdk::Stoppable")).bind("stoppable");
+        cxxRecordDecl(hasName(qualName), isDerivedFrom("aegon::sdk::Stoppable")).bind("stoppable");
 
     struct MethodPrinter : MatchFinder::MatchCallback {
         MethodPrinter(llvm::raw_ostream& headerOut_, llvm::raw_ostream& srcOut_)
@@ -309,10 +309,10 @@ void Generator::do_stubs() {
                 // it's friday afternoon and i am writing this out manually rather than with my
                 // method printing helpers
 
-                headerOut << "    void stop(const aegn::sdk::ProtoStruct & extra) override;\n\n";
+                headerOut << "    void stop(const aegon::sdk::ProtoStruct & extra) override;\n\n";
 
                 srcOut << "void " << fmt_str::modelPascal
-                       << "::stop(const aegn::sdk::ProtoStruct & extra)\n{\n"
+                       << "::stop(const aegon::sdk::ProtoStruct & extra)\n{\n"
                        << R"--(    throw std::logic_error("\"stop\" not implemented");)--"
                        << "\n}\n\n";
             }
@@ -340,34 +340,34 @@ void Generator::main_fn(llvm::raw_ostream& moduleFile) {
 #include <memory>
 #include <vector>
 
-#include <aegn/sdk/common/exception.hpp>
-#include <aegn/sdk/common/instance.hpp>
-#include <aegn/sdk/log/logging.hpp>
-#include <aegn/sdk/registry/registry.hpp>
+#include <aegon/sdk/common/exception.hpp>
+#include <aegon/sdk/common/instance.hpp>
+#include <aegon/sdk/log/logging.hpp>
+#include <aegon/sdk/registry/registry.hpp>
 
 
 )--",
                       fmt_str::modelSnake)
                << "int main(int argc, char** argv) try {\n"
                << llvm::formatv(R"--(
-    // Every Aegon C++ SDK program must have one and only one Instance object which is created before
+    // Every Aegon robots C++ SDK program must have one and only one Instance object which is created before
     // any other SDK objects and stays alive until all of them are destroyed.
-    aegn::sdk::Instance inst;
+    aegon::sdk::Instance inst;
 
-    // Write general log statements using the AEGN_SDK_LOG macro.
-    AEGN_SDK_LOG(info) << "Starting up {1} module";
+    // Write general log statements using the AEGON_SDK_LOG macro.
+    AEGON_SDK_LOG(info) << "Starting up {1} module";
 
-    aegn::sdk::Model model("{0}", "{1}", "{2}");)--",
+    aegon::sdk::Model model("{0}", "{1}", "{2}");)--",
                                 fmt_str::ns,
                                 fmt_str::moduleName,
                                 fmt_str::modelName)
                << "\n\n"
                << llvm::formatv(
                       R"--(
-    auto mr = std::make_shared<aegn::sdk::ModelRegistration>(
-        aegn::sdk::API::get<aegn::sdk::{0}>(),
+    auto mr = std::make_shared<aegon::sdk::ModelRegistration>(
+        aegon::sdk::API::get<aegon::sdk::{0}>(),
         model,
-        [](aegn::sdk::Dependencies deps, aegn::sdk::ResourceConfig cfg) {
+        [](aegon::sdk::Dependencies deps, aegon::sdk::ResourceConfig cfg) {
             return std::make_unique<{1}>(deps, cfg);
         },
         &{1}::validate);
@@ -377,12 +377,12 @@ void Generator::main_fn(llvm::raw_ostream& moduleFile) {
                << "\n\n"
                <<
         R"--(
-    std::vector<std::shared_ptr<aegn::sdk::ModelRegistration>> mrs = {mr};
-    auto my_mod = std::make_shared<aegn::sdk::ModuleService>(argc, argv, mrs);
+    std::vector<std::shared_ptr<aegon::sdk::ModelRegistration>> mrs = {mr};
+    auto my_mod = std::make_shared<aegon::sdk::ModuleService>(argc, argv, mrs);
     my_mod->serve();
 
     return EXIT_SUCCESS;
-} catch (const aegn::sdk::Exception& ex) {
+} catch (const aegon::sdk::Exception& ex) {
     std::cerr << "main failed with exception: " << ex.what() << "\n";
     return EXIT_FAILURE;
 }
@@ -394,7 +394,7 @@ void Generator::cmakelists(llvm::raw_ostream& outFile) {
 cmake_minimum_required(VERSION 3.25 FATAL_ERROR)
 
 project({0}
-    DESCRIPTION "Aegon C++ {0} Module"
+    DESCRIPTION "Aegon robots C++ {0} Module"
     LANGUAGES CXX
 )
 
@@ -402,7 +402,7 @@ project({0}
 set(THREADS_PREFER_PTHREAD_FLAG ON)
 find_package(Threads REQUIRED)
 
-find_package(aegn-cpp-sdk CONFIG REQUIRED COMPONENTS aegnsdk)
+find_package(aegon-cpp-sdk CONFIG REQUIRED COMPONENTS aegonsdk)
 
 add_executable({0}
     main.cpp
@@ -412,7 +412,7 @@ add_executable({0}
 target_include_directories({0} PUBLIC src)
 
 target_link_libraries({0}
-    aegn-cpp-sdk::aegnsdk
+    aegon-cpp-sdk::aegonsdk
 )
 
 install(
@@ -476,7 +476,7 @@ class {0}Recipe(ConanFile):
         cmake_layout(self)
 
     def configure(self):
-        self.options["aegn-cpp-sdk"].shared = False
+        self.options["aegon-cpp-sdk"].shared = False
 
     def generate(self):
         deps = CMakeDeps(self)
@@ -494,7 +494,7 @@ class {0}Recipe(ConanFile):
         cmake.install()
 
     def requirements(self):
-        self.requires("aegn-cpp-sdk/{2}")
+        self.requires("aegon-cpp-sdk/{2}")
 )--",
                              fmt_str::modulePascal,
                              fmt_str::moduleName,
@@ -528,4 +528,4 @@ std::string Generator::resourceToSource(llvm::StringRef resourceSubtype,
                          (srcType == SrcType::hpp) ? "hpp" : "cpp");
 }
 
-}  // namespace aegn::gen
+}  // namespace aegon::gen

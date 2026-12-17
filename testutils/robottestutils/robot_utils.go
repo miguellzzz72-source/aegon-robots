@@ -94,12 +94,12 @@ func MakeTempConfig(t *testing.T, cfg *config.Config, logger logging.Logger) (st
 	return file.Name(), file.Close()
 }
 
-// ServerProcessCfg is an opaque type used to configure the aegn server
+// ServerProcessCfg is an opaque type used to configure the aegon server
 // started by [ServerAsSeparateProcess]. Use the opts arg to that function to
 // customize the server process's behavior.
 type ServerProcessCfg struct {
 	processConfig pexec.ProcessConfig
-	aegnHome      string
+	aegonHome      string
 }
 
 // ServerProcessOption can be used to modify the behavior of ServerAsSeparateProcess.
@@ -112,16 +112,16 @@ func WithoutRestart() ServerProcessOption {
 	}
 }
 
-// WithAegonHome sets the path that will be used as the aegn home directory. A
+// WithAegonHome sets the path that will be used as the aegon home directory. A
 // temporary directory that is automatically removed at the end of the test is
 // used by default.
 func WithAegonHome(path string) ServerProcessOption {
 	return func(pc *ServerProcessCfg) {
-		pc.aegnHome = path
+		pc.aegonHome = path
 	}
 }
 
-// ServerAsSeparateProcess builds the aegn server and returns an unstarted ManagedProcess for
+// ServerAsSeparateProcess builds the aegon server and returns an unstarted ManagedProcess for
 // the built binary.
 func ServerAsSeparateProcess(t *testing.T, cfgFileName string, logger logging.Logger, opts ...ServerProcessOption) pexec.ManagedProcess {
 	serverPath := rtestutils.BuildAegonServer(t)
@@ -131,7 +131,7 @@ func ServerAsSeparateProcess(t *testing.T, cfgFileName string, logger logging.Lo
 		o(&cfg)
 	}
 
-	testTempHome := cfg.aegnHome
+	testTempHome := cfg.aegonHome
 	if testTempHome == "" {
 		if runtime.GOOS == "windows" {
 			// these end up very long in CI for windows, overriding to avoid 103-char limit.
@@ -139,12 +139,12 @@ func ServerAsSeparateProcess(t *testing.T, cfgFileName string, logger logging.Lo
 			err := os.MkdirAll(shortTmp, 0o700)
 			test.That(t, err, test.ShouldBeNil)
 			//nolint: usetesting
-			testTempHome, err = os.MkdirTemp(shortTmp, "aegn-test-*")
+			testTempHome, err = os.MkdirTemp(shortTmp, "aegon-test-*")
 			test.That(t, err, test.ShouldBeNil)
 			t.Cleanup(func() { os.RemoveAll(testTempHome) }) //nolint:errcheck
 		} else {
 			// use a temporary home directory so that it doesn't collide with
-			// the user's/other tests' aegn home directory
+			// the user's/other tests' aegon home directory
 			testTempHome = t.TempDir()
 		}
 	}
@@ -167,7 +167,7 @@ func ServerAsSeparateProcess(t *testing.T, cfgFileName string, logger logging.Lo
 	return server
 }
 
-// StopServerProcess stops a aegn-server subprocess started by [ServerAsSeparateProcess] and
+// StopServerProcess stops a aegon-server subprocess started by [ServerAsSeparateProcess] and
 // asserts that it shut down cleanly.
 //
 // Prefer this to asserting on [pexec.ManagedProcess.Stop] directly. If the server has not been

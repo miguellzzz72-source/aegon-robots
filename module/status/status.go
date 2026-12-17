@@ -26,5 +26,5 @@ type Status struct {
 	Error               error
 	ConsecutiveFailures uint
 	Version             string // package version the running process started from; empty outside Ready.
-	ReadyCount          uint   // how many times a module with this name has become ready since aegn-server started.
+	ReadyCount          uint   // how many times a module with this name has become ready since aegon-server started.
 }

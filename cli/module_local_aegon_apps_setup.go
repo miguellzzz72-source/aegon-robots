@@ -40,9 +40,9 @@ type localAppTestingServer struct {
 // LocalAppTestingAction is the action for the local-app-testing command.
 func LocalAppTestingAction(ctx context.Context, cmd *cli.Command, args localAppTestingArgs) error {
 	serverPort := 8012
-	aegnClient, err := newAegonClient(ctx, cmd)
+	aegonClient, err := newAegonClient(ctx, cmd)
 	if err != nil {
-		printf(cmd.Root().ErrWriter, "error initializing the Aegon client: "+err.Error())
+		printf(cmd.Root().ErrWriter, "error initializing the Aegon robots client: "+err.Error())
 		return err
 	}
 
@@ -51,22 +51,22 @@ func LocalAppTestingAction(ctx context.Context, cmd *cli.Command, args localAppT
 		logger:    cmd.Root().Writer,
 	}
 
-	printf(cmd.Root().Writer, "Starting server to locally test aegn apps on %s", localAppTesting.serverURL)
+	printf(cmd.Root().Writer, "Starting server to locally test aegon apps on %s", localAppTesting.serverURL)
 	printf(cmd.Root().Writer, "Proxying local app from: %s", args.AppURL)
 	printf(cmd.Root().Writer, "Press Ctrl+C to stop the server")
 
 	var httpServer *http.Server
 
-	// Single-machine Aegon app
+	// Single-machine Aegon robots app
 	if args.MachineID != "" {
-		printf(cmd.Root().Writer, "Local testing for a single-machine Aegon app, machine ID: %s", args.MachineID)
+		printf(cmd.Root().Writer, "Local testing for a single-machine Aegon robots app, machine ID: %s", args.MachineID)
 
-		machineAPIKeyID, machineAPIKey, err := getMachineAPIKeys(ctx, aegnClient.client, args.MachineID)
+		machineAPIKeyID, machineAPIKey, err := getMachineAPIKeys(ctx, aegonClient.client, args.MachineID)
 		if err != nil {
 			return err
 		}
 
-		machineHostname, err := getMachineHostname(ctx, aegnClient.client, args.MachineID)
+		machineHostname, err := getMachineHostname(ctx, aegonClient.client, args.MachineID)
 		if err != nil {
 			return err
 		}
@@ -81,13 +81,13 @@ func LocalAppTestingAction(ctx context.Context, cmd *cli.Command, args localAppT
 			return err
 		}
 	} else {
-		// Multi machine Aegon app
-		printf(cmd.Root().Writer, "Local testing for a multi-machine Aegon app")
+		// Multi machine Aegon robots app
+		printf(cmd.Root().Writer, "Local testing for a multi-machine Aegon robots app")
 
-		currentToken, found := aegnClient.conf.Auth.(*token)
+		currentToken, found := aegonClient.conf.Auth.(*token)
 		if !found || currentToken.AccessToken == "" {
 			return errors.New("you need an access token configured in the CLI to proceed. " +
-				"Run the `aegn login` command to re-authenticate, do NOT use an API key")
+				"Run the `aegon login` command to re-authenticate, do NOT use an API key")
 		}
 
 		httpServer, err = localAppTesting.setupHTTPServerMultiMachineApp(args.AppURL, currentToken.AccessToken)
@@ -116,8 +116,8 @@ func LocalAppTestingAction(ctx context.Context, cmd *cli.Command, args localAppT
 	return nil
 }
 
-func getMachineAPIKeys(ctx context.Context, aegnAppClient apppb.AppServiceClient, machineID string) (string, string, error) {
-	resp, err := aegnAppClient.GetRobotAPIKeys(ctx, &apppb.GetRobotAPIKeysRequest{
+func getMachineAPIKeys(ctx context.Context, aegonAppClient apppb.AppServiceClient, machineID string) (string, string, error) {
+	resp, err := aegonAppClient.GetRobotAPIKeys(ctx, &apppb.GetRobotAPIKeysRequest{
 		RobotId: machineID,
 	})
 	if err != nil {
@@ -132,8 +132,8 @@ func getMachineAPIKeys(ctx context.Context, aegnAppClient apppb.AppServiceClient
 	return keys[0].GetApiKey().GetId(), keys[0].GetApiKey().GetKey(), nil
 }
 
-func getMachineHostname(ctx context.Context, aegnAppClient apppb.AppServiceClient, machineID string) (string, error) {
-	resp, err := aegnAppClient.GetRobotParts(ctx, &apppb.GetRobotPartsRequest{
+func getMachineHostname(ctx context.Context, aegonAppClient apppb.AppServiceClient, machineID string) (string, error) {
+	resp, err := aegonAppClient.GetRobotParts(ctx, &apppb.GetRobotPartsRequest{
 		RobotId: machineID,
 	})
 	if err != nil {
@@ -150,7 +150,7 @@ func getMachineHostname(ctx context.Context, aegnAppClient apppb.AppServiceClien
 	return "", errors.New("Could not resolve machine hostname, no main part found")
 }
 
-// setupHTTPServerSingleMachineApp creates and configures an HTTP server for a single-machine Aegon app.
+// setupHTTPServerSingleMachineApp creates and configures an HTTP server for a single-machine Aegon robots app.
 func (l *localAppTestingServer) setupHTTPServerSingleMachineApp(targetURL string) (*http.Server, error) {
 	// Endpoint to start the flow
 	http.HandleFunc("/start", l.singleMachineCookieSetup)
@@ -327,7 +327,7 @@ func (l *localAppTestingServer) addBaseTagToHTMLResponse() func(resp *http.Respo
 	}
 }
 
-// setupHTTPServerMultiMachineApp creates and configures an HTTP server for a multi-machine Aegon app.
+// setupHTTPServerMultiMachineApp creates and configures an HTTP server for a multi-machine Aegon robots app.
 func (l *localAppTestingServer) setupHTTPServerMultiMachineApp(targetURL, accessToken string) (*http.Server, error) {
 	// Endpoint to start the flow
 	http.HandleFunc("/start", l.multiMachineCookieSetup(accessToken))

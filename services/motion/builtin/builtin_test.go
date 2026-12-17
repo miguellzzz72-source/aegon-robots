@@ -21,7 +21,7 @@ import (
 	fakearm "go.aegonrobots.com/rdk/components/arm/fake"
 	_ "go.aegonrobots.com/rdk/components/register"
 	"go.aegonrobots.com/rdk/config"
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/motionplan"
 	"go.aegonrobots.com/rdk/motionplan/armplanning"
@@ -66,7 +66,7 @@ func dialMotionClient(t *testing.T, ms motion.Service) motion.Service {
 	go rpcServer.Serve(listener)
 	t.Cleanup(func() { test.That(t, rpcServer.Stop(), test.ShouldBeNil) })
 
-	conn, err := aegngrpc.Dial(context.Background(), listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	t.Cleanup(func() { test.That(t, conn.Close(), test.ShouldBeNil) })
 	client, err := motion.NewClientFromConn(context.Background(), conn, "", ms.Name(), logger)

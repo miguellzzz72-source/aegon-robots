@@ -13,23 +13,23 @@ import (
 )
 
 const (
-	// ProxyCallerRequestsMetric counts calls carrying aegn-proxy-caller metadata that user_permissions
+	// ProxyCallerRequestsMetric counts calls carrying aegon-proxy-caller metadata that user_permissions
 	// allowed or rejected, labeled by the calling machine, the originating caller, the resource, and
 	// the decision.
-	ProxyCallerRequestsMetric = "aegn.proxy_caller.requests"
+	ProxyCallerRequestsMetric = "aegon.proxy_caller.requests"
 
 	// ProxyCallerMachineAttribute is the identity of the calling machine.
-	ProxyCallerMachineAttribute = attribute.Key("aegn.proxy_caller.machine")
-	// ProxyCallerCallerAttribute is the first aegn-proxy-caller label: the caller that started the
+	ProxyCallerMachineAttribute = attribute.Key("aegon.proxy_caller.machine")
+	// ProxyCallerCallerAttribute is the first aegon-proxy-caller label: the caller that started the
 	// chain of calls.
-	ProxyCallerCallerAttribute = attribute.Key("aegn.proxy_caller.caller")
+	ProxyCallerCallerAttribute = attribute.Key("aegon.proxy_caller.caller")
 	// ProxyCallerDecisionAttribute is "allowed" or "rejected".
-	ProxyCallerDecisionAttribute = attribute.Key("aegn.proxy_caller.decision")
+	ProxyCallerDecisionAttribute = attribute.Key("aegon.proxy_caller.decision")
 
 	// unknownProxyCallKey replaces a caller label or resource name that is not known to this
 	// machine.
 	unknownProxyCallKey = "unknown"
-	// invalidProxyCallKey is the caller of a call whose aegn-proxy-caller metadata did not parse.
+	// invalidProxyCallKey is the caller of a call whose aegon-proxy-caller metadata did not parse.
 	invalidProxyCallKey = "invalid"
 	// anyResourceProxyCallKey is the resource of a stream rejected before its first message, which
 	// names the resource, arrives.
@@ -54,7 +54,7 @@ type proxyCallSeries struct {
 	allowed bool
 }
 
-// ProxyCallerStats counts calls carrying aegn-proxy-caller metadata that user_permissions allowed
+// ProxyCallerStats counts calls carrying aegon-proxy-caller metadata that user_permissions allowed
 // or rejected, for FTDC and OTel.
 type ProxyCallerStats struct {
 	logger logging.Logger
@@ -74,7 +74,7 @@ type ProxyCallerStats struct {
 func newProxyCallerStats(logger logging.Logger) *ProxyCallerStats {
 	s := &ProxyCallerStats{logger: logger}
 	requests, err := otel.Meter("go.aegonrobots.com/rdk/robot/web").Int64Counter(ProxyCallerRequestsMetric,
-		metric.WithDescription("Calls carrying aegn-proxy-caller metadata allowed or rejected by user_permissions."))
+		metric.WithDescription("Calls carrying aegon-proxy-caller metadata allowed or rejected by user_permissions."))
 	if err != nil {
 		logger.Warnw("Failed to create proxy caller metric", "metric", ProxyCallerRequestsMetric, "err", err)
 		return s

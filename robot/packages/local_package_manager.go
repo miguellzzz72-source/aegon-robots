@@ -56,7 +56,7 @@ func NewLocalManager(packagesParentDir string, logger logging.Logger) (ManagerSy
 	packagesDataDir := filepath.Join(packagesDir, "data")
 	// Eagerly create packages-local in production so CLI reload-local can shell-copy a tarball
 	// into it before the module is configured and installPackage/Sync runs. Skip during tests
-	// to avoid littering every test's isolated aegn home; installPackage still MkdirAlls nested
+	// to avoid littering every test's isolated aegon home; installPackage still MkdirAlls nested
 	// type dirs (e.g. data/module) on demand when Sync runs.
 	if !testing.Testing() {
 		if err := ensureLocalPackageDirs(packagesDir, packagesDataDir); err != nil {

@@ -613,7 +613,7 @@ ph2C/7IgjA==
 		Auth:      remoteAuth,
 	}
 	remoteDiffManager := config.Remote{
-		ManagedBy: "aegn",
+		ManagedBy: "aegon",
 		Auth:      remoteAuth,
 	}
 	noCloudCfg := &config.Config{Remotes: []config.Remote{}}

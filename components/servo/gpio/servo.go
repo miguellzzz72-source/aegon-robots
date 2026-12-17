@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/pkg/errors"
-	aegnutils "go.aegonrobots.com/utils"
+	aegonutils "go.aegonrobots.com/utils"
 
 	"go.aegonrobots.com/rdk/components/board"
 	"go.aegonrobots.com/rdk/components/servo"
@@ -307,7 +307,7 @@ func (s *servoGPIO) findPWMResolution(ctx context.Context) error {
 		if err != nil {
 			return errors.Wrap(err, "couldn't search for PWM resolution")
 		}
-		if !aegnutils.SelectContextOrWait(ctx, 3*time.Millisecond) {
+		if !aegonutils.SelectContextOrWait(ctx, 3*time.Millisecond) {
 			return errors.New("context canceled while looking for servo's PWM resolution")
 		}
 		realPct, err := s.pin.PWM(ctx, nil)

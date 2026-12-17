@@ -11,7 +11,7 @@ import (
 
 func TestLogAegonEnvVariablesMasksAPIKey(t *testing.T) {
 	t.Setenv(APIKeyEnvVar, "process-env-secret")
-	t.Setenv("AEGN_Api_Key", "mixed-case-secret")
+	t.Setenv("AEGON_Api_Key", "mixed-case-secret")
 	t.Setenv(APIKeyIDEnvVar, "key-id")
 	logger, logs := logging.NewObservedTestLogger(t)
 

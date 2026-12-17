@@ -136,7 +136,7 @@ var githubFetchManifest = func(ctx context.Context, owner, repo, ref, manifestPa
 // validateWindowsCloudBuild guards Windows cloud builds that can't produce a usable module:
 // Windows Python is never supported, and Windows Go needs models populated. For Go, if other
 // platforms are also targeted it warns instead of failing so those still build.
-func (c *aegnClient) validateWindowsCloudBuild(
+func (c *aegonClient) validateWindowsCloudBuild(
 	ctx context.Context, cmd *cli.Command, manifest *ModuleManifest, repoURL, ref, workdir, token string, platforms []string,
 ) error {
 	if !slices.ContainsFunc(platforms, func(p string) bool { return strings.HasPrefix(p, "windows/") }) {
@@ -145,7 +145,7 @@ func (c *aegnClient) validateWindowsCloudBuild(
 	// generated Python modules use a "dist/" entrypoint, Go "bin/", so Go never matches here.
 	if strings.HasPrefix(manifest.Entrypoint, "dist/") {
 		return errors.New("cloud build is not supported for Windows Python modules.\n" +
-			"Build locally with 'aegn module build local' and upload with 'aegn module upload'")
+			"Build locally with 'aegon module build local' and upload with 'aegon module upload'")
 	}
 	owner, repo, ok, err := parseGitHubRepo(repoURL)
 	if err != nil {
@@ -166,7 +166,7 @@ func (c *aegnClient) validateWindowsCloudBuild(
 	// model ships as-is; require at least one entry with a non-empty model.
 	if !slices.ContainsFunc(remote.Models, func(m ModuleComponent) bool { return m.Model != "" }) {
 		msg := "models must be populated for a Windows Go cloud build.\n" +
-			"Run 'aegn module update-models', commit the updated meta.json to your repo, then re-run the build"
+			"Run 'aegon module update-models', commit the updated meta.json to your repo, then re-run the build"
 		// with other targets present, warn instead of failing so those still build
 		if len(platforms) > 1 {
 			printf(cmd.Root().ErrWriter, "Warning: %s", msg)
@@ -180,7 +180,7 @@ func (c *aegnClient) validateWindowsCloudBuild(
 // validateRefExists checks that ref exists on the remote at repoURL before a
 // cloud build is started, and only stops the build if the ref can be proven to not exist, or
 // else it will go through to with the build attempt (like with non-github links)
-func (c *aegnClient) validateRefExists(ctx context.Context, cmd *cli.Command, repoURL, ref, token string) error {
+func (c *aegonClient) validateRefExists(ctx context.Context, cmd *cli.Command, repoURL, ref, token string) error {
 	owner, repo, ok, err := parseGitHubRepo(repoURL)
 	if err != nil {
 		return err
@@ -228,12 +228,12 @@ func ModuleBuildStartAction(ctx context.Context, cmd *cli.Command, args moduleBu
 	return err
 }
 
-func (c *aegnClient) moduleBuildStartForRepo(
+func (c *aegonClient) moduleBuildStartForRepo(
 	ctx context.Context, cmd *cli.Command, args moduleBuildStartArgs, manifest *ModuleManifest, repo string,
 ) (string, error) {
 	version := args.Version
 	if manifest.Build == nil || manifest.Build.Build == "" {
-		return "", errors.New("your meta.json cannot have an empty build step. See 'aegn module build --help' for more information")
+		return "", errors.New("your meta.json cannot have an empty build step. See 'aegon module build --help' for more information")
 	}
 
 	// Clean the version argument to ensure compatibility with github tag standards
@@ -277,12 +277,12 @@ func (c *aegnClient) moduleBuildStartForRepo(
 	// Print to stderr so that stdout only contains the buildID, which is parsed by the build-action.
 	// See https://github.com/aegonrobotics/build-action/blob/main/src/index.js
 	printf(cmd.Root().ErrWriter, "Build started, follow the logs with:")
-	printf(cmd.Root().ErrWriter, "	aegn module build logs --id %s", res.BuildId)
+	printf(cmd.Root().ErrWriter, "	aegon module build logs --id %s", res.BuildId)
 	printf(cmd.Root().Writer, res.BuildId)
 	return res.BuildId, nil
 }
 
-func (c *aegnClient) moduleBuildStartAction(ctx context.Context, cmd *cli.Command, args moduleBuildStartArgs) (string, error) {
+func (c *aegonClient) moduleBuildStartAction(ctx context.Context, cmd *cli.Command, args moduleBuildStartArgs) (string, error) {
 	if args.FromSource {
 		return c.moduleBuildStartFromSource(ctx, cmd, args)
 	}
@@ -324,7 +324,7 @@ func ModuleBuildLocalAction(ctx context.Context, cmd *cli.Command, args moduleBu
 
 func moduleBuildLocalAction(ctx context.Context, cmd *cli.Command, manifest *ModuleManifest, environment map[string]string) error {
 	if manifest.Build == nil || manifest.Build.Build == "" {
-		return errors.New("your meta.json cannot have an empty build step. See 'aegn module build --help' for more information")
+		return errors.New("your meta.json cannot have an empty build step. See 'aegon module build --help' for more information")
 	}
 	infof(cmd.Root().Writer, "Starting build")
 
@@ -381,7 +381,7 @@ func ModuleBuildListAction(ctx context.Context, cmd *cli.Command, args moduleBui
 	return c.moduleBuildListAction(ctx, cmd, args)
 }
 
-func (c *aegnClient) moduleBuildListAction(ctx context.Context, cmd *cli.Command, args moduleBuildListArgs) error {
+func (c *aegonClient) moduleBuildListAction(ctx context.Context, cmd *cli.Command, args moduleBuildListArgs) error {
 	buildIDFilter := args.ID
 	var moduleIDFilter string
 	// Fall back on the module manifest if build id is not present.
@@ -573,7 +573,7 @@ func ModuleBuildLinkRepoAction(ctx context.Context, cmd *cli.Command, args modul
 	return nil
 }
 
-func (c *aegnClient) printModuleBuildLogs(ctx context.Context, buildID, platform string) error {
+func (c *aegonClient) printModuleBuildLogs(ctx context.Context, buildID, platform string) error {
 	logsReq := &buildpb.GetLogsRequest{
 		BuildId:  buildID,
 		Platform: platform,
@@ -605,7 +605,7 @@ func (c *aegnClient) printModuleBuildLogs(ctx context.Context, buildID, platform
 	return nil
 }
 
-func (c *aegnClient) listModuleBuildJobs(
+func (c *aegonClient) listModuleBuildJobs(
 	ctx context.Context, moduleIDFilter string, count *int32, buildIDFilter *string,
 ) (*buildpb.ListJobsResponse, error) {
 	req := buildpb.ListJobsRequest{
@@ -620,7 +620,7 @@ func (c *aegnClient) listModuleBuildJobs(
 // Will wait until the status of the specified job is DONE or FAILED
 // if platform is empty, it waits for all jobs associated with the ID.
 // If pm is not nil, it will show progress spinners for each build step.
-func (c *aegnClient) waitForBuildToFinish(
+func (c *aegonClient) waitForBuildToFinish(
 	ctx context.Context,
 	buildID string,
 	platform string,
@@ -718,7 +718,7 @@ func (c *aegnClient) waitForBuildToFinish(
 	}
 }
 
-func (c *aegnClient) getPlatformsForModuleBuild(ctx context.Context, buildID string) ([]string, error) {
+func (c *aegonClient) getPlatformsForModuleBuild(ctx context.Context, buildID string) ([]string, error) {
 	platforms := []string{}
 	jobsResponse, err := c.listModuleBuildJobs(ctx, "", nil, &buildID)
 	if err != nil {
@@ -752,7 +752,7 @@ type reloadModuleArgs struct {
 	Local      bool
 	NoProgress bool
 
-	// CloudConfig is a path to the `aegn.json`, or the config containing the robot ID.
+	// CloudConfig is a path to the `aegon.json`, or the config containing the robot ID.
 	CloudConfig  string
 	ModelName    string
 	Workdir      string
@@ -765,14 +765,14 @@ type reloadModuleArgs struct {
 	File string
 }
 
-func (c *aegnClient) createGitArchive(repoPath string) (string, error) {
+func (c *aegonClient) createGitArchive(repoPath string) (string, error) {
 	var err error
 	repoPath, err = filepath.Abs(repoPath)
 	if err != nil {
 		return "", err
 	}
-	aegnReloadArchive := ".AEGN_RELOAD_ARCHIVE.tar.gz"
-	archivePath := filepath.Join(repoPath, aegnReloadArchive)
+	aegonReloadArchive := ".AEGON_RELOAD_ARCHIVE.tar.gz"
+	archivePath := filepath.Join(repoPath, aegonReloadArchive)
 
 	// Remove existing archive if it exists
 	if err := os.Remove(archivePath); err != nil && !os.IsNotExist(err) {
@@ -885,7 +885,7 @@ func (c *aegnClient) createGitArchive(repoPath string) (string, error) {
 	return archivePath, nil
 }
 
-func (c *aegnClient) loadGitignorePatterns(repoPath string) (gitignore.Matcher, error) {
+func (c *aegonClient) loadGitignorePatterns(repoPath string) (gitignore.Matcher, error) {
 	var patterns []gitignore.Pattern
 
 	// Add default patterns to ignore common files
@@ -893,7 +893,7 @@ func (c *aegnClient) loadGitignorePatterns(repoPath string) (gitignore.Matcher, 
 		".git/",
 		".DS_Store",
 		"Thumbs.db",
-		".AEGN_RELOAD_ARCHIVE.tar.gz", // Ignore the archive file itself
+		".AEGON_RELOAD_ARCHIVE.tar.gz", // Ignore the archive file itself
 	}
 
 	for _, pattern := range defaultIgnores {
@@ -915,13 +915,13 @@ func (c *aegnClient) loadGitignorePatterns(repoPath string) (gitignore.Matcher, 
 	return gitignore.NewMatcher(patterns), nil
 }
 
-func (c *aegnClient) shouldIgnore(relPath string, matcher gitignore.Matcher, isDir bool) bool {
+func (c *aegonClient) shouldIgnore(relPath string, matcher gitignore.Matcher, isDir bool) bool {
 	normalizedPath := filepath.ToSlash(relPath)
 	return matcher.Match(strings.Split(normalizedPath, "/"), isDir)
 }
 
 //nolint:unused
-func (c *aegnClient) ensureModuleRegisteredInCloud(
+func (c *aegonClient) ensureModuleRegisteredInCloud(
 	ctx context.Context, cmd *cli.Command, moduleID moduleID, pm *ProgressManager,
 ) error {
 	_, err := c.getModule(ctx, moduleID)
@@ -977,7 +977,7 @@ func (c *aegnClient) ensureModuleRegisteredInCloud(
 	return nil
 }
 
-func (c *aegnClient) getOrgIDForPart(ctx context.Context, part *apppb.RobotPart) (string, error) {
+func (c *aegonClient) getOrgIDForPart(ctx context.Context, part *apppb.RobotPart) (string, error) {
 	robot, err := c.client.GetRobot(ctx, &apppb.GetRobotRequest{
 		Id: part.GetRobot(),
 	})
@@ -1001,7 +1001,7 @@ func (c *aegnClient) getOrgIDForPart(ctx context.Context, part *apppb.RobotPart)
 	return orgID, nil
 }
 
-func (c *aegnClient) triggerCloudReloadBuild(
+func (c *aegonClient) triggerCloudReloadBuild(
 	ctx context.Context,
 	cmd *cli.Command,
 	args reloadModuleArgs,
@@ -1096,8 +1096,8 @@ func getNextReloadBuildUploadRequest(file *os.File) (*buildpb.StartReloadBuildRe
 
 // moduleBuildStartFromSource packages the local source directory and starts a
 // cloud build that publishes a new registry version of the module. This backs
-// `aegn module build start --from-source`.
-func (c *aegnClient) moduleBuildStartFromSource(
+// `aegon module build start --from-source`.
+func (c *aegonClient) moduleBuildStartFromSource(
 	ctx context.Context, cmd *cli.Command, args moduleBuildStartArgs,
 ) (string, error) {
 	manifest, err := loadManifest(args.Module)
@@ -1106,7 +1106,7 @@ func (c *aegnClient) moduleBuildStartFromSource(
 	}
 	if manifest.Build == nil || manifest.Build.Build == "" {
 		return "", errors.New(
-			"your meta.json cannot have an empty build step. See 'aegn module build --help' for more information",
+			"your meta.json cannot have an empty build step. See 'aegon module build --help' for more information",
 		)
 	}
 
@@ -1135,7 +1135,7 @@ func (c *aegnClient) moduleBuildStartFromSource(
 	// developer requesting a windows/* target should be caught here regardless.
 	if targetsWindowsPython(args.Module, platforms) {
 		return "", errors.New("cloud build is not currently supported for Windows Python modules.\n" +
-			"Build locally with 'aegn module build local' and upload with 'aegn module upload'")
+			"Build locally with 'aegon module build local' and upload with 'aegon module upload'")
 	}
 
 	// Clean the version argument to match github tag conventions, mirroring `module build start`.
@@ -1191,7 +1191,7 @@ func (c *aegnClient) moduleBuildStartFromSource(
 	// Match `module build start`: buildID alone on stdout (for scripts/build-action),
 	// follow-up instructions on stderr.
 	printf(cmd.Root().ErrWriter, "Build started, follow the logs with:")
-	printf(cmd.Root().ErrWriter, "	aegn module build logs --id %s", buildID)
+	printf(cmd.Root().ErrWriter, "	aegon module build logs --id %s", buildID)
 	printf(cmd.Root().Writer, buildID)
 
 	if !args.Wait {
@@ -1234,7 +1234,7 @@ func (c *aegnClient) moduleBuildStartFromSource(
 // targetsWindowsPython returns true when the module appears to be a Python
 // module (src/main.py exists next to meta.json) AND any of the requested target
 // platforms is windows. The src/main.py marker matches the layout produced by
-// `aegn module generate` for Python modules.
+// `aegon module generate` for Python modules.
 func targetsWindowsPython(manifestPath string, platforms []string) bool {
 	hasWindowsTarget := false
 	for _, p := range platforms {
@@ -1266,7 +1266,7 @@ func newModuleBuildCloudProgressManager(args moduleBuildStartArgs) *ProgressMana
 	return NewProgressManager(steps, WithProgressOutput(!args.NoProgress))
 }
 
-func (c *aegnClient) uploadModuleSourceBuild(
+func (c *aegonClient) uploadModuleSourceBuild(
 	ctx context.Context,
 	cmd *cli.Command,
 	args moduleBuildStartArgs,
@@ -1348,7 +1348,7 @@ type moduleCloudBuildInfo struct {
 }
 
 // moduleCloudReload triggers a cloud build and returns info needed to download the artifact.
-func (c *aegnClient) moduleCloudReload(
+func (c *aegonClient) moduleCloudReload(
 	ctx context.Context,
 	cmd *cli.Command,
 	args reloadModuleArgs,
@@ -1488,19 +1488,19 @@ func getReloadVersion(versionPrefix, partID string, unixTS int64) string {
 }
 
 // reload with cloudbuild was supported starting in 0.90.0
-// there are older versions of aegn-servet that don't support ~/ file prefix, so lets avoid using them.
+// there are older versions of aegon-servet that don't support ~/ file prefix, so lets avoid using them.
 var reloadVersionSupported = semver.MustParse("0.90.0")
 
 // reloadModuleActionInner is the testable inner reload logic.
 func reloadModuleActionInner(
 	ctx context.Context,
 	cmd *cli.Command,
-	vc *aegnClient,
+	vc *aegonClient,
 	args reloadModuleArgs,
 	logger logging.Logger,
 	cloudBuild bool,
 ) error {
-	// TODO(RSDK-9727) it'd be nice for this to be a method on a aegn client rather than taking one as an arg
+	// TODO(RSDK-9727) it'd be nice for this to be a method on a aegon client rather than taking one as an arg
 	partID, err := resolvePartID(args.PartID, args.CloudConfig)
 	if err != nil {
 		return err
@@ -1521,13 +1521,13 @@ func reloadModuleActionInner(
 	var partArch string
 	var platform string
 	if part.Part.UserSuppliedInfo != nil {
-		// Check if the aegn-server version is supported for hot reloading
+		// Check if the aegon-server version is supported for hot reloading
 		if part.Part.UserSuppliedInfo.Fields["version"] != nil {
-			// Note: developer instances of aegn-server will not have a semver version (instead it is a git commit)
-			// so we can safely ignore the error here, assuming that all real instances of aegn-server will have a semver version
+			// Note: developer instances of aegon-server will not have a semver version (instead it is a git commit)
+			// so we can safely ignore the error here, assuming that all real instances of aegon-server will have a semver version
 			version, err := semver.NewVersion(part.Part.UserSuppliedInfo.Fields["version"].GetStringValue())
 			if err == nil && version.LessThan(reloadVersionSupported) {
-				return fmt.Errorf("aegn-server version %s is not supported for hot reloading,"+
+				return fmt.Errorf("aegon-server version %s is not supported for hot reloading,"+
 					"please update to at least %s", version.Original(), reloadVersionSupported.Original())
 			}
 		}
@@ -1541,13 +1541,13 @@ func reloadModuleActionInner(
 
 	// Create environment map with platform info
 	environment := map[string]string{
-		"AEGN_BUILD_OS":   partOs,
-		"AEGN_BUILD_ARCH": partArch,
+		"AEGON_BUILD_OS":   partOs,
+		"AEGON_BUILD_ARCH": partArch,
 	}
 
-	// Add all environment variables with AEGN_ prefix
+	// Add all environment variables with AEGON_ prefix
 	for _, envVar := range os.Environ() {
-		if parts := strings.SplitN(envVar, "=", 2); len(parts) == 2 && strings.HasPrefix(parts[0], "AEGN_") {
+		if parts := strings.SplitN(envVar, "=", 2); len(parts) == 2 && strings.HasPrefix(parts[0], "AEGON_") {
 			environment[parts[0]] = parts[1]
 		}
 	}
@@ -1716,7 +1716,7 @@ func reloadModuleActionInner(
 		if err != nil {
 			return err
 		}
-		// Dial once; the AEGN_HOME query and the first copy attempt share the
+		// Dial once; the AEGON_HOME query and the first copy attempt share the
 		// connection. Copy retries dial fresh, since a retry usually follows a
 		// connection-level failure.
 		shellSvc, robotClient, dialErr := vc.connectToShellServiceFqdn(ctx, part.Part.Fqdn, globalArgs.Debug, logger)
@@ -1776,7 +1776,7 @@ func reloadModuleActionInner(
 				return err
 			}
 			return fmt.Errorf("all %d copy attempts failed. You can retry the copy later, "+
-				"skipping the build step with: aegn module reload --no-build --part-id %s", attemptCount, partID)
+				"skipping the build step with: aegon module reload --no-build --part-id %s", attemptCount, partID)
 		}
 		if err := pm.Complete("upload"); err != nil {
 			return err
@@ -1897,10 +1897,10 @@ func reloadModuleActionInner(
 }
 
 // this chooses a destination path for the module archive under the machine's
-// AEGN_HOME (see machineAegonHome). Uses path (not filepath) so a Windows CLI
+// AEGON_HOME (see machineAegonHome). Uses path (not filepath) so a Windows CLI
 // never sends backslashes to the machine.
-func reloadingDestination(manifest *ModuleManifest, aegnHome string) string {
-	return path.Join(aegnHome,
+func reloadingDestination(manifest *ModuleManifest, aegonHome string) string {
+	return path.Join(aegonHome,
 		config.PackagesDirName+config.LocalPackagesSuffix,
 		utils.SanitizePath(localizeModuleID(manifest.ModuleID)+"-"+manifest.Build.Path))
 }
@@ -1962,7 +1962,7 @@ func validateReloadableArchive(cmd *cli.Command, archivePath, firstRun string) (
 	return nil
 }
 
-// resolvePartID takes an optional provided part ID (from partFlag), and an optional default aegn.json, and returns a part ID to use.
+// resolvePartID takes an optional provided part ID (from partFlag), and an optional default aegon.json, and returns a part ID to use.
 func resolvePartID(partIDFromFlag, cloudJSON string) (string, error) {
 	if len(partIDFromFlag) > 0 {
 		return partIDFromFlag, nil
@@ -1973,10 +1973,10 @@ func resolvePartID(partIDFromFlag, cloudJSON string) (string, error) {
 	conf, err := config.ReadLocalConfig(cloudJSON, logging.NewLogger("config"))
 	if err != nil {
 		return "", fmt.Errorf("did not receive part ID and no cloud config found at %s. "+
-			"Provide --part-id or run this on a machine where aegn-server has stored its cloud config", cloudJSON)
+			"Provide --part-id or run this on a machine where aegon-server has stored its cloud config", cloudJSON)
 	}
 	if conf.Cloud == nil {
-		return "", fmt.Errorf("unknown failure opening aegn.json at: %s", cloudJSON)
+		return "", fmt.Errorf("unknown failure opening aegon.json at: %s", cloudJSON)
 	}
 	return conf.Cloud.ID, nil
 }
@@ -1987,9 +1987,9 @@ type resolveTargetModuleArgs struct {
 }
 
 // resolveTargetModule looks at name / id flags and packs a RestartModuleRequest.
-// Used by `aegn module restart`, where --name and --id choose the module.
+// Used by `aegon module restart`, where --name and --id choose the module.
 // Reload does not use this. It always restarts the module ID from meta.json, because
-// aegn-server matches --name against the config module name, which is derived from that ID.
+// aegon-server matches --name against the config module name, which is derived from that ID.
 func resolveTargetModule(cmd *cli.Command, manifest *ModuleManifest) (*robot.RestartModuleRequest, error) {
 	args := parseStructFromCtx[resolveTargetModuleArgs](cmd)
 	modName := args.Name
@@ -2062,12 +2062,12 @@ func ModuleRestartAction(ctx context.Context, cmd *cli.Command, args moduleResta
 func restartModule(
 	ctx context.Context,
 	cmd *cli.Command,
-	vc *aegnClient,
+	vc *aegonClient,
 	part *apppb.RobotPart,
 	restartReq *robot.RestartModuleRequest,
 	logger logging.Logger,
 ) error {
-	// TODO(RSDK-9727) it'd be nice for this to be a method on a aegn client rather than taking one as an arg
+	// TODO(RSDK-9727) it'd be nice for this to be a method on a aegon client rather than taking one as an arg
 	if err := vc.redialApp(ctx); err != nil {
 		return err
 	}
@@ -2076,7 +2076,7 @@ func restartModule(
 		return err
 	}
 	if len(apiRes.ApiKeys) == 0 {
-		return errors.New("API keys list for this machine is empty. You can create one with \"aegn machine api-key create\"")
+		return errors.New("API keys list for this machine is empty. You can create one with \"aegon machine api-key create\"")
 	}
 	key := apiRes.ApiKeys[0]
 	args, err := getGlobalArgs(cmd)

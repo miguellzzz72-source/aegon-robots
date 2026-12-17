@@ -12,7 +12,7 @@ import (
 	"go.aegonrobots.com/utils/rpc"
 
 	"go.aegonrobots.com/rdk/components/gripper"
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/referenceframe"
 	"go.aegonrobots.com/rdk/resource"
@@ -99,14 +99,14 @@ func TestClient(t *testing.T) {
 	t.Run("Failing client", func(t *testing.T) {
 		cancelCtx, cancel := context.WithCancel(context.Background())
 		cancel()
-		_, err := aegngrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
+		_, err := aegongrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err, test.ShouldBeError, context.Canceled)
 	})
 
 	// working
 	t.Run("gripper client 1", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		gripper1Client, err := gripper.NewClientFromConn(context.Background(), conn, "", gripper.Named(testGripperName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -192,7 +192,7 @@ func TestClient(t *testing.T) {
 	})
 
 	t.Run("gripper client Get3DModels", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := gripper.NewClientFromConn(context.Background(), conn, "", gripper.Named(testGripperName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -223,14 +223,14 @@ func TestClient(t *testing.T) {
 		// an Unimplemented answer, as from a module built against an older RDK, reaches the caller as such
 		injectGripper.Get3DModelsFunc = nil
 		_, err = modeled.Get3DModels(context.Background(), nil)
-		test.That(t, aegngrpc.IsUnimplementedError(err), test.ShouldBeTrue)
+		test.That(t, aegongrpc.IsUnimplementedError(err), test.ShouldBeTrue)
 
 		test.That(t, client.Close(context.Background()), test.ShouldBeNil)
 		test.That(t, conn.Close(), test.ShouldBeNil)
 	})
 
 	t.Run("gripper client 2", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client2, err := resourceAPI.RPCClient(context.Background(), conn, "", gripper.Named(failGripperName), logger)
 		test.That(t, err, test.ShouldBeNil)

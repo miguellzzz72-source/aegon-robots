@@ -1,8 +1,8 @@
 name: Publish Focal binary
-description: Authorize GCP and upload the built aegn-server to its channel.
+description: Authorize GCP and upload the built aegon-server to its channel.
 inputs:
   channel:
-    description: aegn-server channel name
+    description: aegon-server channel name
     required: true
   arch:
     description: uname -m of the built binary, for the summary URL
@@ -26,13 +26,13 @@ runs:
         process_gcloudignore: false
         headers: "cache-control: no-cache"
         path: etc/packaging/static/deploy/
-        destination: packages.aegn.com/apps/aegn-server/
-        glob: 'aegn-server-${{ inputs.channel }}-*'
+        destination: packages.aegonrobots.com/apps/aegon-server/
+        glob: 'aegon-server-${{ inputs.channel }}-*'
         parent: false
 
     - name: Summary
       shell: bash
       run: |
-        url="https://storage.googleapis.com/packages.aegn.com/apps/aegn-server/aegn-server-${{ inputs.channel }}-${{ inputs.arch }}"
-        echo "### aegn-server-${{ inputs.channel }}-${{ inputs.arch }}" >> "$GITHUB_STEP_SUMMARY"
+        url="https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/aegon-server-${{ inputs.channel }}-${{ inputs.arch }}"
+        echo "### aegon-server-${{ inputs.channel }}-${{ inputs.arch }}" >> "$GITHUB_STEP_SUMMARY"
         echo "$url" >> "$GITHUB_STEP_SUMMARY"

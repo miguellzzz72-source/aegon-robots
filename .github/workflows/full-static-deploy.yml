@@ -20,7 +20,7 @@ jobs:
   full-static-deploy:
     runs-on: ubuntu-latest
     env:
-      BUCKET: packages.aegn.com/apps/aegn-server
+      BUCKET: packages.aegonrobots.com/apps/aegon-server
       GOARCHES: amd64 arm64 arm
     steps:
     - name: Authorize GCP
@@ -40,8 +40,8 @@ jobs:
       run: |
         echo "### Published full-static binaries for ${{ inputs.channel }}" >> $GITHUB_STEP_SUMMARY
         for arch in amd64 arm64 arm; do
-          echo "- $arch https://storage.googleapis.com/${{ env.BUCKET }}/aegn-server-${{ inputs.channel }}-static-$arch" >> $GITHUB_STEP_SUMMARY
+          echo "- $arch https://storage.googleapis.com/${{ env.BUCKET }}/aegon-server-${{ inputs.channel }}-static-$arch" >> $GITHUB_STEP_SUMMARY
           if [ -n "${{ inputs.version }}" ]; then
-            echo "- $arch https://storage.googleapis.com/${{ env.BUCKET }}/aegn-server-${{ inputs.channel }}-${{ inputs.version }}-static-$arch" >> $GITHUB_STEP_SUMMARY
+            echo "- $arch https://storage.googleapis.com/${{ env.BUCKET }}/aegon-server-${{ inputs.channel }}-${{ inputs.version }}-static-$arch" >> $GITHUB_STEP_SUMMARY
           fi
         done

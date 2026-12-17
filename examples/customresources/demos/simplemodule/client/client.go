@@ -14,7 +14,7 @@ import (
 func main() {
 	logger := logging.NewLogger("client")
 
-	// Connect to the default localhost port for aegn-server.
+	// Connect to the default localhost port for aegon-server.
 	robot, err := client.New(
 		context.Background(),
 		"localhost:8080",

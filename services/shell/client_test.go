@@ -8,7 +8,7 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/rpc"
 
-	aegngrpc "go.aegonrobots.com/rdk/grpc"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/shell"
@@ -42,7 +42,7 @@ func TestClient(t *testing.T) {
 
 	// working client
 	t.Run("shell client", func(t *testing.T) {
-		conn, err := aegngrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 
 		client, err := shell.NewClientFromConn(context.Background(), conn, "", testSvcName1, logger)

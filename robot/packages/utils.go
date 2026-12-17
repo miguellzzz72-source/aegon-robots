@@ -31,10 +31,10 @@ const partialsDirName = "part"
 // cleanup partial downloads that were started this long ago
 const maxPartialAge = 72 * time.Hour
 
-// diskSpaceBlockingEnabled reports whether aegn-server should refuse an operation (download,
+// diskSpaceBlockingEnabled reports whether aegon-server should refuse an operation (download,
 // local copy, or unpack) when space is low. Default (unset) is false: low space is logged but the
 // operation proceeds (log-only). CheckDiskSpace takes this as an argument so each caller sets its
-// own policy; aegn-server's comes from the environment.
+// own policy; aegon-server's comes from the environment.
 func diskSpaceBlockingEnabled() bool {
 	return rutils.GetenvBool(rutils.AegonEnableDiskSpaceBlockEnvVar, false)
 }

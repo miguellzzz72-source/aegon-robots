@@ -36,18 +36,18 @@ func moduleStart(
 		}
 		if os.Getenv(NoModuleParentEnvVar) != "true" {
 			// Register a connection change handler so that if the connection back to the
-			// aegn-server fails, we try to reconnect but cancels the context
+			// aegon-server fails, we try to reconnect but cancels the context
 			// if reconnection fails. A connection failure usually means that the
-			// aegn-server has exited, so keeping the module process alive is not useful.
-			// Even if the aegn-server is still alive, there is no reason to keep a
-			// module alive if it can no longer talk to the parent aegn-server.
+			// aegon-server has exited, so keeping the module process alive is not useful.
+			// Even if the aegon-server is still alive, there is no reason to keep a
+			// module alive if it can no longer talk to the parent aegon-server.
 			//
 			// On systems with SIGPIPE such as Unix, this handler is unnecessary as
 			// [utils.ContextualMainWithSIGPIPE] will catch the SIGPIPE and cancel the context.
 			// On systems without SIGPIPE such as Windows, this is necessary to make sure
-			// module process are not leaked when the aegn-server exits unexpectedly.
+			// module process are not leaked when the aegon-server exits unexpectedly.
 			//
-			// If the aegn-server is truly still alive, it is expected that aegn-server
+			// If the aegon-server is truly still alive, it is expected that aegon-server
 			// will eventually restart the module through the OnUnexpectedExit handler.
 			mod.RegisterParentConnectionChangeHandler(func(rc *client.RobotClient) {
 				if !rc.Connected() {
@@ -55,10 +55,10 @@ func moduleStart(
 						cancelFunc()
 						return
 					}
-					// If aegn-server is alive, these logs can be used to debug.
+					// If aegon-server is alive, these logs can be used to debug.
 					// Otherwise, these logs will not go anywhere since the logger will
-					// only attempt to write to the dead aegn-server.
-					logger.Info("connection to aegn-server lost; attempting to reconnect")
+					// only attempt to write to the dead aegon-server.
+					logger.Info("connection to aegon-server lost; attempting to reconnect")
 					if err := rc.Connect(ctx); err != nil {
 						logger.Info("reconnect attempt failed; shutting down module")
 						cancelFunc()
