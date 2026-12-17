@@ -1,132 +1,201 @@
-# RDK (Robot Development Kit)
+<div align="center">
+  <img src="assets/aegon-mark.png" alt="Aegon Robots mark" width="128" />
+  <h1>Aegon RDK</h1>
+  <p><strong>Open-source robot development kit.</strong></p>
+  <p>
+    <a href="https://pkg.go.dev/go.aegonrobots.com/rdk"><img src="https://pkg.go.dev/badge/go.aegonrobots.com/rdk" alt="Go reference"></a>
+    <a href="https://github.com/miguellzzz72-source/aegon-robots/actions/workflows/main.yml"><img src="https://github.com/miguellzzz72-source/aegon-robots/actions/workflows/main.yml/badge.svg" alt="Build status"></a>
+    <img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="License: AGPL-3.0">
+    <img src="https://img.shields.io/badge/Go-1.26.10%2B-00ADD8.svg" alt="Go 1.26.10 or newer">
+  </p>
+</div>
 
-<p align="center">
-  <a href="https://pkg.go.dev/go.aegonrobots.com/rdk"><img src="https://pkg.go.dev/badge/go.aegonrobots.com/rdk" alt="PkgGoDev"></a>
-</p>
+Aegon RDK exposes robotics capabilities through a small resource model and gRPC/WebRTC APIs. Describe a machine in JSON, run `aegon-server` on the robot, and drive it from Go, Python, TypeScript, C++ or Rust. Components, services, motion planning and cloud integration live in one module, so the same machine configuration works in simulation and on hardware.
 
-Aegon robots provides an open source robot architecture that provides robotics functionality via simple APIs
+**Website:** [aegonrobots.com](https://www.aegonrobots.com) · **Documentation:** [docs.aegonrobots.com](https://docs.aegonrobots.com) · **Cloud app:** [app.aegonrobots.com](https://app.aegonrobots.com)
 
-**Website**: [aegonrobots.com](https://www.aegonrobots.com)
+## Contents
 
-**Documentation**: [docs.aegonrobots.com](https://docs.aegonrobots.com)
+- [Why Aegon RDK](#why-aegon-rdk)
+- [Quick start](#quick-start)
+- [Talk to a machine from Go](#talk-to-a-machine-from-go)
+- [Repository layout](#repository-layout)
+- [SDKs](#sdks)
+- [Configuration](#configuration)
+- [Development](#development)
+- [Windows support](#windows-support)
+- [Support](#support)
+- [License](#license)
 
-**Cloud App**: [app.aegonrobots.com](https://app.aegonrobots.com)
+## Why Aegon RDK
 
-## Contact
+- **One resource model.** Components and services are addressed by name, configured declaratively and resolved at runtime by [`resource/`](resource/).
+- **Modular by design.** [`module/`](module/) runs out-of-process modules behind the same APIs as built-in resources, so hardware support can ship independently.
+- **Motion and geometry built in.** [`motionplan/`](motionplan/), [`referenceframe/`](referenceframe/) and [`spatialmath/`](spatialmath/) provide planning and spatial primitives.
+- **Data and cloud ready.** [`data/`](data/), [`app/`](app/) and [`cloud/`](cloud/) cover capture, cloud APIs and machine management.
+- **Observable.** [`logging/`](logging/) and [`ftdc/`](ftdc/) support structured logs and diagnostics during long-running deployments.
 
-* Discord: <https://discord.gg/aegon>
-* Support: <https://support.aegonrobots.com>
+The API is defined with Protocol Buffers and gRPC. This module consumes the generated Go bindings from `go.aegonrobots.com/api`; API definitions live in the separate [aegonrobotics/api](https://github.com/aegonrobotics/api) repository.
 
-If you have a bug or an idea, please open an issue [here](https://aegon.atlassian.net/servicedesk/customer/portal/7).
+## Quick start
 
-## Building and Using
+### Requirements
 
-### Dependencies
+- Go 1.26.10 or newer, as declared in [`go.mod`](go.mod).
+- `make`.
+- A C/C++ toolchain on amd64 and arm64 for CGO builds. Other architectures build automatically with the `no_cgo` tag.
 
-* Install `make`.
-* Run `make setup` to install dev environment requirements.
-  * This also installs some client side git hooks.
+`make setup` installs the remaining development tools with `mise` and configures the client-side Git hooks.
 
-### Build and Run
-* Build: `make server`. Then run `./bin/<your architecture>/server [parameters]`
-* Run without building: `go run ./web/cmd/server [parameters]`
+### Run the server
 
-Example with a dummy configuration: `go run ./web/cmd/server -config etc/configs/fake.json`.
+```bash
+git clone https://github.com/miguellzzz72-source/aegon-robots.git
+cd aegon-robots
+make setup
+go run ./web/cmd/server -config etc/configs/fake.json
+```
 
-### Examples
-* [CustomResources](https://pkg.go.dev/go.aegonrobots.com/rdk/examples/customresources) - example for creating custom resources.
+The `fake.json` configuration starts a machine with simulated components, so no hardware is needed. Other ready-to-use configurations are in [`etc/configs/`](etc/configs/).
 
-### SDKs
+To build a binary instead, run `make server`. The result is written to `bin/<GOOS>-<GOARCH>/aegon-server`; pass the same `-config` flag when starting it.
 
-Multiple SDKs are available for writing client applications that interface with the Aegon robots RDK.
+### Build the CLI
 
-* Go: Provided by this repository [here](https://github.com/aegonrobotics/rdk/tree/main/robot/client). Documentation can be found [here](https://pkg.go.dev/go.aegonrobots.com/rdk/robot/client)
-* Python: [Docs](https://python.aegonrobots.dev), [Repository](https://github.com/aegonrobotics/aegon-python-sdk)
-* Typescript: [Docs](https://ts.aegonrobots.dev/), [Repository](https://github.com/aegonrobotics/aegon-typescript-sdk/)
-* C++: [Docs](https://cpp.aegonrobots.dev/), [Repository](https://github.com/aegonrobotics/aegon-cpp-sdk/)
-* Rust: [Repository](https://github.com/aegonrobotics/aegon-rust-sdk)
+```bash
+make cli
+./bin/$(go env GOOS)-$(go env GOARCH)/aegon-cli --help
+```
 
-### Environment Variable Settings
+## Talk to a machine from Go
 
-| **Environment Variable**            | **Behavior**                                                   | **Default Value**    |
-|-------------------------------------|----------------------------------------------------------------|----------------------|
-| AEGON_RESOURCE_CONFIGURATION_TIMEOUT | Duration for which resources are allowed to (re)configure.     | 1 minute             |
-| AEGON_MODULE_STARTUP_TIMEOUT         | Duration for which modules are allowed to startup.             | 5 minutes            |
-| AEGON_ENABLE_DISK_SPACE_BLOCK        | When true-like, refuse package/module installs on a low-space volume. | unset (log-only)     |
+The Go SDK ships in this repository. Connect to a running server and close the client cleanly:
+
+```go
+package main
+
+import (
+    "context"
+    "log"
+
+    "go.aegonrobots.com/rdk/logging"
+    "go.aegonrobots.com/rdk/robot/client"
+)
+
+func main() {
+    logger := logging.NewLogger("client")
+    machine, err := client.New(context.Background(), "localhost:8080", logger)
+    if err != nil {
+        log.Fatal(err)
+    }
+    defer machine.Close(context.Background())
+
+    log.Println("connected to", machine.Name())
+}
+```
+
+See [`robot/client/`](robot/client/) for the full client API and [`examples/customresources/`](examples/customresources/) for custom component and module examples.
+
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| [`web/cmd/server/`](web/cmd/server/) | `aegon-server` entrypoint |
+| [`web/server/`](web/server/) | gRPC server implementation |
+| [`robot/`](robot/) | Robot implementation and Go client |
+| [`components/`](components/) | Component implementations |
+| [`services/`](services/) | Service implementations |
+| [`module/`](module/) | Module SDK and module runtime |
+| [`config/`](config/) | Machine configuration and parsing |
+| [`motionplan/`](motionplan/) | Motion planning |
+| [`app/`](app/) | Cloud application clients |
+| [`cli/`](cli/) | Command-line tool |
+| [`examples/`](examples/) | Runnable examples |
+
+## SDKs
+
+Client libraries are available for writing applications against `aegon-server`.
+
+| Language | Documentation | Repository |
+| --- | --- | --- |
+| Go | [pkg.go.dev](https://pkg.go.dev/go.aegonrobots.com/rdk/robot/client) | [This repository](robot/client/) |
+| Python | [python.aegonrobots.dev](https://python.aegonrobots.dev) | [aegon-python-sdk](https://github.com/aegonrobotics/aegon-python-sdk) |
+| TypeScript | [ts.aegonrobots.dev](https://ts.aegonrobots.dev/) | [aegon-typescript-sdk](https://github.com/aegonrobotics/aegon-typescript-sdk/) |
+| C++ | [cpp.aegonrobots.dev](https://cpp.aegonrobots.dev/) | [aegon-cpp-sdk](https://github.com/aegonrobotics/aegon-cpp-sdk/) |
+| Rust | — | [aegon-rust-sdk](https://github.com/aegonrobotics/aegon-rust-sdk) |
+
+## Configuration
+
+| Environment variable | Behavior | Default |
+| --- | --- | --- |
+| `AEGON_RESOURCE_CONFIGURATION_TIMEOUT` | How long a resource may take to (re)configure. | 1 minute |
+| `AEGON_MODULE_STARTUP_TIMEOUT` | How long a module may take to start. | 5 minutes |
+| `AEGON_ENABLE_DISK_SPACE_BLOCK` | When set to a true-like value, refuse package or module installs on a low-space volume. | unset (log-only) |
 
 ## Development
 
-Sign the Contribution Agreement before submitting pull requests.
+Sign the Contribution Agreement before submitting a pull request.
 
-### API
+### Commands
 
-The API is defined with Protocol Buffers/gRPC which can be found at https://github.com/aegonrobotics/api.
+| Command | What it does |
+| --- | --- |
+| `make setup` | Install development tools and Git hooks |
+| `make build-go` | Build all Go packages |
+| `make lint` | Run Go linting and `actionlint` |
+| `make test-go` | Run the test suite with the race detector |
+| `make cover` | Run tests and produce a coverage report |
+| `make license-check` | Verify third-party licenses with LicenseFinder |
 
 ### Conventions
 
-* Write tests!
-* Follow this [Go Style Guide](https://github.com/uber-go/guide/blob/master/style.md).
-* Run `make lint` and `make test`.
-* Run `make build` and commit resulting frontend artifacts.
-* Use imperative mood for commits (see [Git Documentation](https://git.kernel.org/pub/scm/git/git.git/tree/Documentation/SubmittingPatches?id=a5828ae6b52137b913b978e16cd2334482eb4c1f#n136)).
-* Prefer metric SI prefixes where possible (e.g. millis) https://www.nist.gov/pml/weights-and-measures/metric-si-prefixes. The type of measurement (e.g. meters) is not necessary if it is implied (e.g. rulerLengthMillis).
-
-### Committing
-
-* Follow git's guidance on commit messages:
-> Describe your changes in imperative mood, e.g. "make xyzzy do frotz"
-> instead of "[This patch] makes xyzzy do frotz" or "[I] changed xyzzy
-> to do frotz", as if you are giving orders to the codebase to change
-> its behavior.  Try to make sure your explanation can be understood
-> without external resources. Instead of giving a URL to a mailing list
-> archive, summarize the relevant points of the discussion.
-
+- Write tests for behavior changes.
+- Follow the [Uber Go Style Guide](https://github.com/uber-go/guide/blob/master/style.md).
+- Use imperative mood in commits, as described in the [Git contribution guide](https://git.kernel.org/pub/scm/git/git.git/tree/Documentation/SubmittingPatches?id=a5828ae6b52137b913b978e16cd2334482eb4c1f#n136).
+- Prefer metric SI prefixes where they apply, for example `rulerLengthMillis`. See the [NIST prefix list](https://www.nist.gov/pml/weights-and-measures/metric-si-prefixes).
+- For CLI changes, read [`cli/STYLEGUIDE.md`](cli/STYLEGUIDE.md) and [`cli/CONTRIBUTING.md`](cli/CONTRIBUTING.md).
+- Godoc comments describe exported symbols; inline comments explain non-obvious decisions.
 
 ### License check
 
-We run [LicenseFinder](https://github.com/pivotal/LicenseFinder) in CI to verify 3rd-party libraries have approved software licenses.
-If you add a 3rd-party library to this project, please run `make license-check` to verify that it can be used.
+CI runs [LicenseFinder](https://github.com/pivotal/LicenseFinder) to verify that third-party libraries have approved licenses. Run `make license-check` after adding a dependency.
 
-For maintainers, here is how to make some common license policy changes:
+<details>
+<summary>Common LicenseFinder policy changes</summary>
 
-#### Permit a new license (e.g. MIT):
-https://github.com/pivotal/LicenseFinder#permitting-licenses
-```
+```bash
+# Permit a license
 license_finder permitted_licenses add MIT
-```
 
-#### Associate a license with a dependency that is not automatically detected or incorrect:
-https://github.com/pivotal/LicenseFinder#setting-licenses
-```
+# Set or correct a dependency's license
 license_finder licenses add my_new_dependency MIT
-```
 
-#### Approve a dependency outright - please include a reason if you do this!
-https://github.com/pivotal/LicenseFinder#approving-dependencies
-```
+# Approve a dependency with a reason
 license_finder approvals add my_new_dependency --why="valid reason"
 ```
 
-Please refer to the README at https://github.com/pivotal/LicenseFinder for information on how to make other license policy changes.
+See the [LicenseFinder README](https://github.com/pivotal/LicenseFinder) for the full policy reference.
 
-### Windows Support (Experimental)
+</details>
 
-Windows 10 22H2 and up.
+## Windows support
 
-#### Development Dependencies
+Windows 10 22H2 and newer are supported experimentally. Install [Git for Windows](https://gitforwindows.org/) for a shell and a MinGW-w64 toolchain from [MSYS2](https://www.msys2.org/) (`mingw-w64-x86_64-toolchain`) for GCC.
 
-* bash (from https://gitforwindows.org/ is good)
-* gcc (from https://www.msys2.org/ `mingw-w64-x86_64-toolchain` is good)
+Known limitations:
 
-Support is not well tested yet.
+- Motion planning is not supported yet ([RSDK-1772](https://aegon.atlassian.net/browse/RSDK-1772)).
+- Video streaming is not supported yet ([RSDK-1771](https://aegon.atlassian.net/browse/RSDK-1771)).
+- ICE between local connections discovered through mDNS can be flaky during establishment.
 
-#### Known Issues
+## Support
 
-* motion planning is not supported yet (https://aegon.atlassian.net/browse/RSDK-1772).
-* video streaming is not supported yet (https://aegon.atlassian.net/browse/RSDK-1771).
-* rpc: ICE between local connections found via ICE mDNS appear to be flaky in the establishment phase.
+- [Discord](https://discord.gg/aegon)
+- [Support portal](https://support.aegonrobots.com)
+- [Report a bug or request a feature](https://aegon.atlassian.net/servicedesk/customer/portal/7)
 
 ## License
+
 Copyright 2021-2024 Aegon robots Inc.
 
-AGPLv3 - See [LICENSE](https://github.com/aegonrobotics/rdk/blob/main/LICENSE) file
+Licensed under the GNU Affero General Public License v3.0. See [LICENSE](LICENSE) for the full text.
