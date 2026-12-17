@@ -1,4 +1,4 @@
-//go:build !windows && !no_cgo && viam_rdk_cgo_have_cxx20_rt
+//go:build !windows && !no_cgo && aegon_rdk_cgo_have_cxx20_rt
 
 package sim
 
@@ -10,10 +10,10 @@ import (
 	trajexrdk "github.com/viam-modules/trajex/go/totg/rdk"
 	"gorgonia.org/tensor"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/ml"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/mlmodel"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/ml"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/mlmodel"
 )
 
 // trajexTrajectoryGenerator is the cgo-required, TOTG-backed implementation.

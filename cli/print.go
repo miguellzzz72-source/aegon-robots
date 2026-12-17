@@ -11,7 +11,7 @@ import (
 	"github.com/fatih/color"
 )
 
-const asciiViam = `
+const asciiAegon = `
 @@BO..    "%@@B^%@@<      .}j.      !B@B$v'.    'nB$$$!
 .*@$%l   f$$@X  %$$+      &@$$      l$$$$@@^   "B$$$$@!
   (@$$0'M@$@:   B$$~    ~B$$@$@1    !$$BQ@@@q.0@$$0@$$!
@@ -80,9 +80,9 @@ func errorf(w io.Writer, format string, a ...interface{}) {
 	fmt.Fprintf(w, "%s", string(upperR)+toPrint[i:]) //nolint:errcheck
 }
 
-// viamLogo prints an ASCII Viam logo.
-func viamLogo(w io.Writer) {
-	if _, err := color.New(color.Bold, color.FgWhite).Fprint(w, asciiViam); err != nil {
+// aegonLogo prints an ASCII Aegon robots logo.
+func aegonLogo(w io.Writer) {
+	if _, err := color.New(color.Bold, color.FgWhite).Fprint(w, asciiAegon); err != nil {
 		log.Fatal(err)
 	}
 }

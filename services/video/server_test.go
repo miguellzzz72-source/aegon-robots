@@ -13,10 +13,10 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/grpc"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/video"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/video"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 type testGetVideoServer struct {

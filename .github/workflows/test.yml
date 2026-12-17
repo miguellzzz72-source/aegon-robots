@@ -24,7 +24,7 @@ on:
 env:
   MONGODB_TEST_OUTPUT_URI: ${{ secrets.MONGODB_TEST_OUTPUT_URI }}
   # Empty unless both the user and key are set; Go treats an empty GOPROXY as unset and uses its default proxy.
-  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@viam.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
+  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@aegon.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
 
 jobs:
   check-changes:
@@ -49,7 +49,7 @@ jobs:
           cache: false
       # This job only runs go list and finishes first, so its saved entries
       # would be near-empty ones that the real builds then hit exactly.
-      - uses: viamrobotics/rdk/.github/actions/go-cache@main
+      - uses: aegonrobotics/rdk/.github/actions/go-cache@main
         with:
           save-modules: 'false'
           save-build: 'false'
@@ -105,15 +105,15 @@ jobs:
           SKIP_ROBOT_IMPL=true
 
           if [ -n "$CHANGED_GO_DIRS" ]; then
-            _raw=$(go list -deps go.viam.com/rdk/robot/impl 2>&1) || {
+            _raw=$(go list -deps go.aegonrobots.com/rdk/robot/impl 2>&1) || {
               echo "::warning::go list failed for robot/impl — falling back to running robot/impl tests"
               echo "$_raw" | tail -5
               SKIP_ROBOT_IMPL=false
               _raw=""
             }
             ROBOT_IMPL_DEPS=$(echo "$_raw" \
-              | grep '^go.viam.com/rdk/' \
-              | sed 's|go.viam.com/rdk/||' || true)
+              | grep '^go.aegonrobots.com/rdk/' \
+              | sed 's|go.aegonrobots.com/rdk/||' || true)
 
             while IFS= read -r dir; do
               if echo "$ROBOT_IMPL_DEPS" | grep -qx "$dir"; then
@@ -141,15 +141,15 @@ jobs:
           SKIP_ARMPLANNING=true
 
           if [ -n "$CHANGED_GO_DIRS" ]; then
-            _raw=$(go list -deps go.viam.com/rdk/motionplan/armplanning 2>&1) || {
+            _raw=$(go list -deps go.aegonrobots.com/rdk/motionplan/armplanning 2>&1) || {
               echo "::warning::go list failed for motionplan/armplanning — falling back to running armplanning tests"
               echo "$_raw" | tail -5
               SKIP_ARMPLANNING=false
               _raw=""
             }
             ARMPLANNING_DEPS=$(echo "$_raw" \
-              | grep '^go.viam.com/rdk/' \
-              | sed 's|go.viam.com/rdk/||' || true)
+              | grep '^go.aegonrobots.com/rdk/' \
+              | sed 's|go.aegonrobots.com/rdk/||' || true)
 
             while IFS= read -r dir; do
               if echo "$ARMPLANNING_DEPS" | grep -qx "$dir"; then
@@ -176,15 +176,15 @@ jobs:
           SKIP_MODULE=true
 
           if [ -n "$CHANGED_GO_DIRS" ]; then
-            _raw=$(go list -deps go.viam.com/rdk/module/modmanager 2>&1) || {
+            _raw=$(go list -deps go.aegonrobots.com/rdk/module/modmanager 2>&1) || {
               echo "::warning::go list failed for module/modmanager — falling back to running module tests"
               echo "$_raw" | tail -5
               SKIP_MODULE=false
               _raw=""
             }
             MODULE_DEPS=$(echo "$_raw" \
-              | grep '^go.viam.com/rdk/' \
-              | sed 's|go.viam.com/rdk/||' || true)
+              | grep '^go.aegonrobots.com/rdk/' \
+              | sed 's|go.aegonrobots.com/rdk/||' || true)
 
             while IFS= read -r dir; do
               if echo "$MODULE_DEPS" | grep -qx "$dir"; then
@@ -205,7 +205,7 @@ jobs:
 
           # --- motion extended tests skip check ---
           # We use a hand-curated list of path patterns rather than a computed dep list.
-          # The extended tests live in viamrobotics/motion-testing (an external repo) and
+          # The extended tests live in aegonrobotics/motion-testing (an external repo) and
           # exercise specific runtime behavior using concrete hardware implementations
           # (wheeled base, fake encoder/motor) that are not direct imports of
           # services/motion/builtin. A dep-list would miss those triggers.
@@ -247,11 +247,11 @@ jobs:
       matrix:
         include:
           - arch: ubuntu-16-core
-            image: ghcr.io/viamrobotics/rdk-devenv:amd64
+            image: ghcr.io/aegonrobotics/rdk-devenv:amd64
             platform: linux/amd64
             platform_name: linux-amd64
           - arch: ubuntu-arm-16-core
-            image: ghcr.io/viamrobotics/rdk-devenv:arm64
+            image: ghcr.io/aegonrobotics/rdk-devenv:arm64
             platform: linux/arm64
             platform_name: linux-arm64
     runs-on: ${{ matrix.arch }}
@@ -310,15 +310,15 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - uses: viamrobotics/rdk/.github/actions/go-cache@main
+      - uses: aegonrobotics/rdk/.github/actions/go-cache@main
 
       - name: Run go unit tests
         env:
           # The devenv images have the C++ runtime the prebuilt trajex archives
           # need, so include the trajex-backed arm-streaming code and its tagged
-          # tests, matching the viam-server shipped on linux amd64/arm64. See
+          # tests, matching the aegon-server shipped on linux amd64/arm64. See
           # GO_BUILD_TAGS_EXTRA in the Makefile and etc/test.sh.
-          GO_BUILD_TAGS_EXTRA: viam_rdk_cgo_have_cxx20_rt
+          GO_BUILD_TAGS_EXTRA: aegon_rdk_cgo_have_cxx20_rt
           # setup-go sets this to `local`, which disables automatic downloading
           # of newer go versions and causes cli tests that want to install
           # goimports with `go install` to fail.
@@ -341,10 +341,10 @@ jobs:
       matrix:
         include:
           - runner: ubuntu-large
-            image: ghcr.io/viamrobotics/rdk-devenv:amd64
+            image: ghcr.io/aegonrobotics/rdk-devenv:amd64
             platform: linux/amd64
           - runner: github-linux-arm64-4core
-            image: ghcr.io/viamrobotics/rdk-devenv:arm64
+            image: ghcr.io/aegonrobotics/rdk-devenv:arm64
             platform: linux/arm64
     runs-on: ${{ matrix.runner }}
     container:
@@ -365,7 +365,7 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - uses: viamrobotics/rdk/.github/actions/go-cache@main
+      - uses: aegonrobotics/rdk/.github/actions/go-cache@main
 
       # Use this action just to save and restore the golangci-lint cache. The
       # binary is actually installed by mise in the previous step and executed
@@ -420,7 +420,7 @@ jobs:
       with:
         go-version-file: go.mod
         cache: false
-    - uses: viamrobotics/rdk/.github/actions/go-cache@main
+    - uses: aegonrobotics/rdk/.github/actions/go-cache@main
 
     - name: Setup MinGW-w64
       id: msys2
@@ -456,16 +456,16 @@ jobs:
         TEST_TARGET="$ALL_PACKAGES"
 
         if [[ -n "$SKIP_ROBOT_IMPL" ]]; then
-          echo "SKIP_ROBOT_IMPL set; excluding go.viam.com/rdk/robot/impl"
-          TEST_TARGET=$(echo "$TEST_TARGET" | grep -v '^go.viam.com/rdk/robot/impl$')
+          echo "SKIP_ROBOT_IMPL set; excluding go.aegonrobots.com/rdk/robot/impl"
+          TEST_TARGET=$(echo "$TEST_TARGET" | grep -v '^go.aegonrobots.com/rdk/robot/impl$')
         fi
         if [[ -n "$SKIP_ARMPLANNING" ]]; then
-          echo "SKIP_ARMPLANNING set; excluding go.viam.com/rdk/motionplan/armplanning"
-          TEST_TARGET=$(echo "$TEST_TARGET" | grep -v '^go.viam.com/rdk/motionplan/armplanning$')
+          echo "SKIP_ARMPLANNING set; excluding go.aegonrobots.com/rdk/motionplan/armplanning"
+          TEST_TARGET=$(echo "$TEST_TARGET" | grep -v '^go.aegonrobots.com/rdk/motionplan/armplanning$')
         fi
         if [[ -n "$SKIP_MODULE" ]]; then
           echo "SKIP_MODULE set; excluding module, module/modmanager, and example module tests"
-          TEST_TARGET=$(echo "$TEST_TARGET" | grep -vE '^go\.viam\.com/rdk/(module|module/modmanager|examples/customresources/demos/.*/moduletest)$')
+          TEST_TARGET=$(echo "$TEST_TARGET" | grep -vE '^go\.aegon\.com/rdk/(module|module/modmanager|examples/customresources/demos/.*/moduletest)$')
         fi
 
         # Intersect with the packages known to pass on Windows (see etc/windows_test_packages.txt).
@@ -549,7 +549,7 @@ jobs:
       with:
         go-version-file: go.mod
         cache: false
-    - uses: viamrobotics/rdk/.github/actions/go-cache@main
+    - uses: aegonrobotics/rdk/.github/actions/go-cache@main
     # The module cache must be restored before mise's `go:` tools are built:
     # their `go install` writes read-only modules into GOMODCACHE, and gtar on
     # macOS then fails to extract the cache over them ("Cannot open: File
@@ -565,8 +565,8 @@ jobs:
         brew update
         # `brew trust` must precede `brew tap`: since Homebrew 7.0, `brew tap` of an
         # untrusted third-party tap hard-fails ("invalid syntax in tap!"), aborting the step.
-        brew trust viamrobotics/brews
-        brew tap viamrobotics/brews
+        brew trust aegonrobotics/brews
+        brew tap aegonrobotics/brews
         brew install nlopt-static
         brew install x264
     - name: test
@@ -583,20 +583,20 @@ jobs:
         # SKIP_ROBOT_IMPL and SKIP_MODULE are applied via etc/test.sh when set.
         TEST_TARGET=$(go list ./... | grep -v motionplan)
         if [[ -n "$SKIP_ROBOT_IMPL" ]]; then
-          echo "SKIP_ROBOT_IMPL set; excluding go.viam.com/rdk/robot/impl"
-          TEST_TARGET=$(echo "$TEST_TARGET" | grep -v '^go.viam.com/rdk/robot/impl$')
+          echo "SKIP_ROBOT_IMPL set; excluding go.aegonrobots.com/rdk/robot/impl"
+          TEST_TARGET=$(echo "$TEST_TARGET" | grep -v '^go.aegonrobots.com/rdk/robot/impl$')
         fi
         if [[ -n "$SKIP_MODULE" ]]; then
           echo "SKIP_MODULE set; excluding module, module/modmanager, and example module tests"
-          TEST_TARGET=$(echo "$TEST_TARGET" | grep -vE '^go\.viam\.com/rdk/(module|module/modmanager|examples/customresources/demos/.*/moduletest)$')
+          TEST_TARGET=$(echo "$TEST_TARGET" | grep -vE '^go\.aegon\.com/rdk/(module|module/modmanager|examples/customresources/demos/.*/moduletest)$')
         fi
         # Only needed as part of the transition from go managed tools to mise managed tools
         # TODO: remove once all tool management is moved to mise and CI has been passing
         make tool-install
         export PATH="$PATH:$(pwd)/bin/gotools/$(uname -s)-$(uname -m)"
-        # viam_rdk_cgo_have_cxx20_rt includes the trajex-backed arm-streaming
+        # aegon_rdk_cgo_have_cxx20_rt includes the trajex-backed arm-streaming
         # code and its tagged tests (prebuilt darwin_arm64 trajex archives).
-        gotestsum --format standard-verbose --jsonfile json.log -- -tags=viam_rdk_cgo_have_cxx20_rt $TEST_TARGET
+        gotestsum --format standard-verbose --jsonfile json.log -- -tags=aegon_rdk_cgo_have_cxx20_rt $TEST_TARGET
 
     - name: Upload test.json
       if: always()
@@ -620,7 +620,7 @@ jobs:
 
       - uses: docker/login-action@v3
         with:
-          username: viambuild
+          username: aegonbuild
           password: ${{ secrets.DOCKER_PUBLIC_READONLY_PAT }}
       # docker/setup-qemu-action@v4.4.0
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1
@@ -684,7 +684,7 @@ jobs:
             -e MISE_ENV \
             -e GOPROXY \
             -e CI=1 \
-            ghcr.io/viamrobotics/rdk-devenv:armhf \
+            ghcr.io/aegonrobotics/rdk-devenv:armhf \
             bash -lc 'curl -fsSL https://mise.run | sh && apt-get update && apt-get install -y python3-venv && cd /rdk && eval "$($HOME/.local/bin/mise activate bash)" && env && make tool-install test-go-no-race'
 
       - name: Fix cache ownership
@@ -727,7 +727,7 @@ jobs:
   motion_tests:
     needs: [check-changes]
     name: Test Longer-running Motion Plans if affected
-    uses: viamrobotics/rdk/.github/workflows/motion-tests.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/motion-tests.yml@main
     with:
       skip: ${{ needs.check-changes.outputs.skip_motion_tests == 'true' }}
 

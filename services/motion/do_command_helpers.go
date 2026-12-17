@@ -7,7 +7,7 @@ import (
 	"github.com/go-viper/mapstructure/v2"
 	"google.golang.org/protobuf/encoding/protojson"
 
-	"go.viam.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/motionplan"
 )
 
 // DoCommand keys understood by the builtin motion service.

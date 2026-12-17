@@ -26,8 +26,8 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // Order specifies the order in which data is returned.
@@ -187,7 +187,7 @@ type BinaryDataByFilterResponse struct {
 
 // GetDatabaseConnectionResponse represents the response returned by GetDatabaseConnection.
 // It contains the hostname endpoint, a URI for connecting to the MongoDB Atlas Data Federation instance,
-// and a flag indicating whether a database user is configured for the Viam organization.
+// and a flag indicating whether a database user is configured for the Aegon robots organization.
 type GetDatabaseConnectionResponse struct {
 	Hostname        string
 	MongodbURI      string
@@ -299,11 +299,11 @@ type TabularDataSourceType int32
 const (
 	TabularDataSourceTypeUnspecified TabularDataSourceType = iota
 	// TabularDataSourceTypeStandard indicates reading from standard storage. This is the default
-	// option and available for all data synced to Viam.
+	// option and available for all data synced to Aegon robots.
 	TabularDataSourceTypeStandard
 	// TabularDataSourceTypeHotStorage indicates reading from hot storage. This is a premium feature
 	// requiring opting in specific data sources.
-	// See docs at https://docs.viam.com/data/hot-data-store/
+	// See docs at https://docs.aegonrobots.com/data/hot-data-store/
 	TabularDataSourceTypeHotStorage
 	// TabularDataSourceTypePipelineSink indicates reading the output of a data pipeline.
 	// When using this, a pipeline ID needs to be specified.
@@ -979,7 +979,7 @@ func (d *DataClient) UpdateBoundingBox(ctx context.Context, binaryDataID, bboxID
 
 // GetDatabaseConnection establishes a connection to a MongoDB Atlas Data Federation instance.
 // It returns the hostname endpoint, a URI for connecting to the database via MongoDB clients,
-// and a flag indicating whether a database user is configured for the Viam organization.
+// and a flag indicating whether a database user is configured for the Aegon robots organization.
 func (d *DataClient) GetDatabaseConnection(ctx context.Context, organizationID string) (*GetDatabaseConnectionResponse, error) {
 	resp, err := d.dataClient.GetDatabaseConnection(ctx, &pb.GetDatabaseConnectionRequest{
 		OrganizationId: organizationID,
@@ -994,7 +994,7 @@ func (d *DataClient) GetDatabaseConnection(ctx context.Context, organizationID s
 	}, nil
 }
 
-// ConfigureDatabaseUser configures a database user for the Viam organization's MongoDB Atlas Data Federation instance.
+// ConfigureDatabaseUser configures a database user for the Aegon robots organization's MongoDB Atlas Data Federation instance.
 func (d *DataClient) ConfigureDatabaseUser(
 	ctx context.Context,
 	organizationID string,

@@ -16,8 +16,8 @@ import (
 	"go.viam.com/utils/protoutils"
 	proto2 "google.golang.org/protobuf/proto"
 
-	spatial "go.viam.com/rdk/spatialmath"
-	rdkutils "go.viam.com/rdk/utils"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
 func TestFrameModelPart(t *testing.T) {

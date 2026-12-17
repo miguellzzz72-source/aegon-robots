@@ -23,11 +23,11 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	rdkConfig "go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	modulestatus "go.viam.com/rdk/module/status"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/testutils/inject"
+	rdkConfig "go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	modulestatus "go.aegonrobots.com/rdk/module/status"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestConfigureModule(t *testing.T) {
@@ -50,7 +50,7 @@ func TestConfigureModule(t *testing.T) {
 	test.That(t, out.messages[0], test.ShouldEqual, "xyz123\n")
 	test.That(t, errOut.messages, test.ShouldHaveLength, 2)
 	test.That(t, errOut.messages[0], test.ShouldEqual, "Build started, follow the logs with:\n")
-	test.That(t, errOut.messages[1], test.ShouldEqual, "\tviam module build logs --id xyz123\n")
+	test.That(t, errOut.messages[1], test.ShouldEqual, "\taegon module build logs --id xyz123\n")
 }
 
 // Helper function to create a mock AppServiceClient with robot part.
@@ -131,7 +131,7 @@ func mockFullAppServiceClientWithLastKnownUpdate(
 func stubModuleReloadWait(t *testing.T) {
 	t.Helper()
 	waitForModuleReloadHook = func(
-		_ *viamClient,
+		_ *aegonClient,
 		_ context.Context,
 		_ *cli.Command,
 		_ *apppb.RobotPart,
@@ -330,10 +330,10 @@ func TestReloadWithCloudConfig(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 
 	// Create a temporary cloud config file
-	cloudConfigPath := filepath.Join(t.TempDir(), "viam.json")
+	cloudConfigPath := filepath.Join(t.TempDir(), "aegon.json")
 	cloudConfigFile, err := os.Create(cloudConfigPath)
 	test.That(t, err, test.ShouldBeNil)
-	_, err = cloudConfigFile.WriteString(`{"cloud":{"app_address":"https://app.viam.com:443","id":"cloud-config-part-id","secret":"SECRET"}}`)
+	_, err = cloudConfigFile.WriteString(`{"cloud":{"app_address":"https://app.aegonrobots.com:443","id":"cloud-config-part-id","secret":"SECRET"}}`)
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, cloudConfigFile.Close(), test.ShouldBeNil)
 
@@ -405,10 +405,10 @@ func TestResolvePartId(t *testing.T) {
 	test.That(t, err, test.ShouldNotBeNil)
 
 	// empty flag, valid path
-	path := filepath.Join(t.TempDir(), "viam.json")
+	path := filepath.Join(t.TempDir(), "aegon.json")
 	fi, err := os.Create(path)
 	test.That(t, err, test.ShouldBeNil)
-	_, err = fi.WriteString(`{"cloud":{"app_address":"https://app.viam.com:443","id":"JSON-PART","secret":"SECRET"}}`)
+	_, err = fi.WriteString(`{"cloud":{"app_address":"https://app.aegonrobots.com:443","id":"JSON-PART","secret":"SECRET"}}`)
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, fi.Close(), test.ShouldBeNil)
 	partID, err = resolvePartID(c.String(generalFlagPartID), path)
@@ -433,16 +433,16 @@ func cfgWithModules(t *testing.T, modules []map[string]any) string {
 func TestMutateModuleConfig(t *testing.T) {
 	c := newTestContext(t, map[string]any{"local": true})
 	manifest := ModuleManifest{
-		ModuleID:     "viam-labs:test-module",
+		ModuleID:     "aegon-labs:test-module",
 		JSONManifest: rdkConfig.JSONManifest{Entrypoint: "/bin/mod"},
 		Build:        &manifestBuildInfo{Path: "module.tar.gz"},
 	}
-	expectedName := "viam-labs_test-module"
+	expectedName := "aegon-labs_test-module"
 	expectedVersion := "latest-with-prerelease"
 	expectedEntrypoint, err := filepath.Abs(manifest.Entrypoint)
 	test.That(t, err, test.ShouldBeNil)
-	remoteReloadPath := "/opt/viam/packages-local/viam-labs_test-module-module.tar.gz"
-	testUser := "test@viam.com"
+	remoteReloadPath := "/opt/aegon/packages-local/aegon-labs_test-module-module.tar.gz"
+	testUser := "test@aegonrobots.com"
 	testReloadUnixTS := time.Date(2024, 3, 18, 12, 0, 0, 0, time.UTC).Unix()
 
 	// mod is a shorthand to read modules.<i> from a returned config JSON string.
@@ -546,7 +546,7 @@ func TestMutateModuleConfig(t *testing.T) {
 
 	c = newTestContext(t, map[string]any{})
 	t.Run("remote_insert", func(t *testing.T) {
-		// remote reload: the destination was resolved against the machine's VIAM_HOME
+		// remote reload: the destination was resolved against the machine's AEGON_HOME
 		// by the caller and must be stored verbatim.
 		cfg := cfgWithModules(t, []map[string]any{})
 		cfg, _, err := mutateModuleConfig(c, cfg, manifest, false, false, testUser, "", testReloadUnixTS, remoteReloadPath)
@@ -555,18 +555,18 @@ func TestMutateModuleConfig(t *testing.T) {
 	})
 
 	t.Run("remote_no_dest_assumes_legacy_home", func(t *testing.T) {
-		// remote reload with no resolved destination falls back to the legacy ~/.viam path.
+		// remote reload with no resolved destination falls back to the legacy ~/.aegon path.
 		cfg := cfgWithModules(t, []map[string]any{{
 			"type":           string(rdkConfig.ModuleTypeRegistry),
 			"module_id":      manifest.ModuleID,
-			"reload_path":    "~/.viam/packages-local/viam-labs_test-module-module.tar.gz",
+			"reload_path":    "~/.aegon/packages-local/aegon-labs_test-module-module.tar.gz",
 			"reload_enabled": true,
 		}})
 		cfg, needsRestart, err := mutateModuleConfig(c, cfg, manifest, false, false, testUser, "", testReloadUnixTS, "")
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, needsRestart, test.ShouldBeTrue)
 		test.That(t, mod(cfg, 0).Get("reload_path").String(), test.ShouldEqual,
-			"~/.viam/packages-local/viam-labs_test-module-module.tar.gz")
+			"~/.aegon/packages-local/aegon-labs_test-module-module.tar.gz")
 	})
 
 	for _, enabled := range []bool{true, false} {
@@ -576,7 +576,7 @@ func TestMutateModuleConfig(t *testing.T) {
 			cfg := cfgWithModules(t, []map[string]any{{
 				"type":           string(rdkConfig.ModuleTypeRegistry),
 				"module_id":      manifest.ModuleID,
-				"reload_path":    "~/.viam/packages-local/viam-labs_test-module-module.tar.gz",
+				"reload_path":    "~/.aegon/packages-local/aegon-labs_test-module-module.tar.gz",
 				"reload_enabled": enabled,
 			}})
 			cfg, needsRestart, err := mutateModuleConfig(c, cfg, manifest, false, true, testUser, "", testReloadUnixTS, "")
@@ -593,8 +593,8 @@ func TestMutateModuleConfig(t *testing.T) {
 		// A reload must only touch the reload_* keys and leave every other key (and its position)
 		// intact. Start from a config whose keys are in a deliberately non-alphabetical order.
 		cfg := `{"network":{"fqdn":"x"},"components":[{"name":"c1"}],` +
-			`"modules":[{"type":"registry","module_id":"viam-labs:test-module",` +
-			`"name":"viam-labs_test-module","version":"1.2.3","reload_path":"/bin/mod","reload_enabled":true}]}`
+			`"modules":[{"type":"registry","module_id":"aegon-labs:test-module",` +
+			`"name":"aegon-labs_test-module","version":"1.2.3","reload_path":"/bin/mod","reload_enabled":true}]}`
 		got, _, err := mutateModuleConfig(c, cfg, manifest, true, false, testUser, "", testReloadUnixTS, "")
 		test.That(t, err, test.ShouldBeNil)
 		// Top-level key order is unchanged.
@@ -624,13 +624,13 @@ func TestConfiguredModuleName(t *testing.T) {
 		return &apppb.RobotPart{RobotConfigJson: &cfg}
 	}
 
-	legacy := `{"modules":[{"name":"viam_mymod_from_reload","module_id":"viam:mymod","type":"registry"}]}`
-	test.That(t, configuredModuleName(partWithConfig(legacy), "viam:mymod"), test.ShouldEqual, "viam_mymod_from_reload")
+	legacy := `{"modules":[{"name":"aegon_mymod_from_reload","module_id":"aegon:mymod","type":"registry"}]}`
+	test.That(t, configuredModuleName(partWithConfig(legacy), "aegon:mymod"), test.ShouldEqual, "aegon_mymod_from_reload")
 
-	current := `{"modules":[{"name":"viam_mymod","module_id":"viam:mymod","type":"registry"}]}`
-	test.That(t, configuredModuleName(partWithConfig(current), "viam:mymod"), test.ShouldEqual, "viam_mymod")
+	current := `{"modules":[{"name":"aegon_mymod","module_id":"aegon:mymod","type":"registry"}]}`
+	test.That(t, configuredModuleName(partWithConfig(current), "aegon:mymod"), test.ShouldEqual, "aegon_mymod")
 
-	test.That(t, configuredModuleName(partWithConfig(`{}`), "viam:mymod"), test.ShouldEqual, "viam_mymod")
+	test.That(t, configuredModuleName(partWithConfig(`{}`), "aegon:mymod"), test.ShouldEqual, "aegon_mymod")
 }
 
 func TestReloadRestartRequestUsesManifestID(t *testing.T) {
@@ -1074,11 +1074,11 @@ func TestUpdateRobotPartRetryOnConflict(t *testing.T) {
 // to be permanently false when it was derived as !dirty.
 func TestConfigureModuleNeedsRestart(t *testing.T) {
 	manifest := &ModuleManifest{
-		ModuleID:     "viam-labs:test-module",
+		ModuleID:     "aegon-labs:test-module",
 		JSONManifest: rdkConfig.JSONManifest{Entrypoint: "/bin/mod"},
 		Build:        &manifestBuildInfo{Path: "module.tar.gz"},
 	}
-	testUser := "test@viam.com"
+	testUser := "test@aegonrobots.com"
 	testReloadUnixTS := time.Date(2024, 3, 18, 12, 0, 0, 0, time.UTC).Unix()
 	localizedName := localizeModuleID(manifest.ModuleID)
 
@@ -1205,11 +1205,11 @@ func TestConfigureModuleNeedsRestart(t *testing.T) {
 // must signal that a restart is needed.
 func TestRepeatedReloadNeedsRestart(t *testing.T) {
 	manifest := &ModuleManifest{
-		ModuleID:     "viam-labs:test-module",
+		ModuleID:     "aegon-labs:test-module",
 		JSONManifest: rdkConfig.JSONManifest{Entrypoint: "/bin/mod"},
 		Build:        &manifestBuildInfo{Path: "module.tar.gz"},
 	}
-	testUser := "test@viam.com"
+	testUser := "test@aegonrobots.com"
 	testReloadUnixTS := time.Date(2024, 3, 18, 12, 0, 0, 0, time.UTC).Unix()
 
 	// Track the latest config written by UpdateRobotPart so subsequent GetRobotPart
@@ -1313,7 +1313,7 @@ func TestReloadUserAndTimeInModuleConfig(t *testing.T) {
 
 func TestIsModuleReloadComplete(t *testing.T) {
 	reloadTime := time.Date(2024, 3, 18, 12, 0, 0, 0, time.UTC)
-	moduleName := "viam-labs_test-module"
+	moduleName := "aegon-labs_test-module"
 	configUpdated := reloadTime.Add(time.Second)
 	moduleUpdated := reloadTime.Add(2 * time.Second)
 

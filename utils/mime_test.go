@@ -8,8 +8,8 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestFormatStringToMimeType(t *testing.T) {
@@ -27,14 +27,14 @@ func TestFormatStringToMimeType(t *testing.T) {
 			createImage: func() image.Image {
 				return image.NewRGBA(testRect)
 			},
-			expectedFormat: "vnd.viam.rgba",
+			expectedFormat: "vnd.aegon.rgba",
 		},
 		{
 			mimeType: utils.MimeTypeRawDepth,
 			createImage: func() image.Image {
 				return image.NewGray16(testRect)
 			},
-			expectedFormat: "vnd.viam.dep",
+			expectedFormat: "vnd.aegon.dep",
 		},
 		{
 			mimeType: utils.MimeTypeJPEG,

@@ -15,20 +15,20 @@ import (
 	"go.viam.com/utils/artifact"
 	"go.viam.com/utils/rpc"
 
-	viamgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/slam"
-	"go.viam.com/rdk/services/slam/internal/testhelper"
-	spatial "go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/vision"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/slam"
+	"go.aegonrobots.com/rdk/services/slam/internal/testhelper"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/vision"
 )
 
 const (
-	nameSucc               = "viam"
+	nameSucc               = "aegon"
 	nameFail               = "maiv"
 	chunkSizeInternalState = 2
 	chunkSizePointCloud    = 100
@@ -121,14 +121,14 @@ func TestClientWorkingService(t *testing.T) {
 	t.Run("test that context canceled stops client", func(t *testing.T) {
 		cancelCtx, cancel := context.WithCancel(context.Background())
 		cancel()
-		_, err = viamgrpc.Dial(cancelCtx, listener.Addr().String(), logger)
+		_, err = aegongrpc.Dial(cancelCtx, listener.Addr().String(), logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err.Error(), test.ShouldContainSubstring, "canceled")
 	})
 
 	//nolint:dupl
 	t.Run("client tests for using working SLAM client connection", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 
 		workingSLAMClient, err := slam.NewClientFromConn(context.Background(), conn, "", slam.Named(nameSucc), logger)
@@ -173,7 +173,7 @@ func TestClientWorkingService(t *testing.T) {
 	})
 
 	t.Run("client tests using working GRPC dial connection", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		workingDialedClient, err := slam.NewClientFromConn(context.Background(), conn, "", slam.Named(nameSucc), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -241,7 +241,7 @@ func TestClientWorkingService(t *testing.T) {
 
 	//nolint:dupl
 	t.Run("client tests using working GRPC dial connection converted to SLAM client", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		dialedClient, err := resourceAPI.RPCClient(context.Background(), conn, "", slam.Named(nameSucc), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -330,7 +330,7 @@ func TestFailingClient(t *testing.T) {
 	defer failingServer.Stop()
 
 	t.Run("client test using bad SLAM client connection", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 
 		failingSLAMClient, err := slam.NewClientFromConn(context.Background(), conn, "", slam.Named(nameFail), logger)
@@ -390,7 +390,7 @@ func TestFailingClient(t *testing.T) {
 	}
 
 	t.Run("client test with failed streaming callback function", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 
 		failingSLAMClient, err := slam.NewClientFromConn(context.Background(), conn, "", slam.Named(nameFail), logger)

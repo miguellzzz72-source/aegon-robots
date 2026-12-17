@@ -1,4 +1,4 @@
-//go:build !windows && !no_cgo && viam_rdk_cgo_have_cxx20_rt
+//go:build !windows && !no_cgo && aegon_rdk_cgo_have_cxx20_rt
 
 package builtin
 
@@ -12,10 +12,10 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 // streamRecorder logs the points streamed to each arm.

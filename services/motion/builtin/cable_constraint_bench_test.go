@@ -8,15 +8,15 @@ import (
 	"github.com/golang/geo/r3"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	robotimpl "go.viam.com/rdk/robot/impl"
-	"go.viam.com/rdk/services/motion"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	robotimpl "go.aegonrobots.com/rdk/robot/impl"
+	"go.aegonrobots.com/rdk/services/motion"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // BenchmarkDoCommandPlan measures a DoCommand "plan" call under three settings:

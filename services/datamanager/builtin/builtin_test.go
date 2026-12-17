@@ -23,25 +23,25 @@ import (
 	"go.viam.com/utils/rpc"
 	"google.golang.org/grpc"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/components/gantry"
-	"go.viam.com/rdk/components/sensor"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/internal/cloud"
-	cloudinject "go.viam.com/rdk/internal/testutils/inject"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/services/datamanager"
-	"go.viam.com/rdk/services/datamanager/builtin/capture"
-	"go.viam.com/rdk/services/datamanager/builtin/shared"
-	datasync "go.viam.com/rdk/services/datamanager/builtin/sync"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/components/gantry"
+	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/internal/cloud"
+	cloudinject "go.aegonrobots.com/rdk/internal/testutils/inject"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/services/datamanager"
+	"go.aegonrobots.com/rdk/services/datamanager/builtin/capture"
+	"go.aegonrobots.com/rdk/services/datamanager/builtin/shared"
+	datasync "go.aegonrobots.com/rdk/services/datamanager/builtin/sync"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 var (
@@ -168,7 +168,7 @@ func TestNew(t *testing.T) {
 		t.Run("returns successfully if config uses the default capture dir", func(t *testing.T) {
 			mockDeps := mockDeps(nil, nil)
 			c := &Config{}
-			test.That(t, c.getCaptureDir(logger), test.ShouldResemble, shared.ViamCaptureDotDir)
+			test.That(t, c.getCaptureDir(logger), test.ShouldResemble, shared.AegonCaptureDotDir)
 			b, err := New(
 				ctx,
 				mockDeps,
@@ -250,7 +250,7 @@ func TestReconfigure(t *testing.T) {
 		t.Run("returns successfully if config uses the default capture dir", func(t *testing.T) {
 			mockDeps := mockDeps(nil, nil)
 			c := &Config{}
-			test.That(t, c.getCaptureDir(logger), test.ShouldResemble, shared.ViamCaptureDotDir)
+			test.That(t, c.getCaptureDir(logger), test.ShouldResemble, shared.AegonCaptureDotDir)
 			err := b.(resource.BuiltInResource).BuiltInReconfigure(ctx, mockDeps, resource.Config{ConvertedAttributes: c})
 			test.That(t, err, test.ShouldBeNil)
 		})

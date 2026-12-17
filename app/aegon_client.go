@@ -11,12 +11,12 @@ import (
 
 	"go.viam.com/utils/rpc"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/utils"
 )
 
-// ViamClient is a gRPC client for method calls to Viam app.
-type ViamClient struct {
+// AegonClient is a gRPC client for method calls to Aegon robots app.
+type AegonClient struct {
 	conn               rpc.ClientConn
 	appClient          *AppClient
 	billingClient      *BillingClient
@@ -35,10 +35,10 @@ type Options struct {
 
 var dialDirectGRPC = rpc.DialDirectGRPC
 
-// CreateViamClientWithOptions creates a ViamClient with an Options struct.
-func CreateViamClientWithOptions(ctx context.Context, options Options, logger logging.Logger) (*ViamClient, error) {
+// CreateAegonClientWithOptions creates a AegonClient with an Options struct.
+func CreateAegonClientWithOptions(ctx context.Context, options Options, logger logging.Logger) (*AegonClient, error) {
 	if options.BaseURL == "" {
-		options.BaseURL = "https://app.viam.com"
+		options.BaseURL = "https://app.aegonrobots.com"
 	} else if !strings.HasPrefix(options.BaseURL, "http://") && !strings.HasPrefix(options.BaseURL, "https://") {
 		return nil, errors.New("use valid URL")
 	}
@@ -66,7 +66,7 @@ func CreateViamClientWithOptions(ctx context.Context, options Options, logger lo
 			return nil, err
 		}
 	}
-	return &ViamClient{conn: conn}, nil
+	return &AegonClient{conn: conn}, nil
 }
 
 // WithDialOptions creates a new Options struct with the given dial options.
@@ -76,23 +76,23 @@ func WithDialOptions(opts ...rpc.DialOption) Options {
 	}
 }
 
-// CreateViamClientWithAPIKey creates a ViamClient with an API key.
-func CreateViamClientWithAPIKey(
+// CreateAegonClientWithAPIKey creates a AegonClient with an API key.
+func CreateAegonClientWithAPIKey(
 	ctx context.Context, options Options, apiKey, apiKeyID string, logger logging.Logger,
-) (*ViamClient, error) {
+) (*AegonClient, error) {
 	options.Entity = apiKeyID
 	options.Credentials = rpc.Credentials{
 		Type:    rpc.CredentialsTypeAPIKey,
 		Payload: apiKey,
 	}
-	return CreateViamClientWithOptions(ctx, options, logger)
+	return CreateAegonClientWithOptions(ctx, options, logger)
 }
 
-// CreateViamClientFromEnvVars creates a ViamClient using credentials set in the environment
-// as `VIAM_API_KEY` and `VIAM_API_KEY_ID`. These will typically be set by the module manager
+// CreateAegonClientFromEnvVars creates a AegonClient using credentials set in the environment
+// as `AEGON_API_KEY` and `AEGON_API_KEY_ID`. These will typically be set by the module manager
 // and this API is primarily intended for use within modular resources, though can be used
 // in another context so long as the user manually sets the appropriate env vars.
-func CreateViamClientFromEnvVars(ctx context.Context, options *Options, logger logging.Logger) (*ViamClient, error) {
+func CreateAegonClientFromEnvVars(ctx context.Context, options *Options, logger logging.Logger) (*AegonClient, error) {
 	if options == nil {
 		options = &Options{}
 	}
@@ -110,11 +110,11 @@ func CreateViamClientFromEnvVars(ctx context.Context, options *Options, logger l
 		return nil, fmt.Errorf("%s must be set to a non-empty value", strings.Join(unset, " and "))
 	}
 
-	return CreateViamClientWithAPIKey(ctx, *options, apiKey, apiKeyID, logger)
+	return CreateAegonClientWithAPIKey(ctx, *options, apiKey, apiKeyID, logger)
 }
 
-// ConnectFromCLIToken creates a ViamClient using cached CLI credentials.
-func ConnectFromCLIToken(ctx context.Context, logger logging.Logger) (*ViamClient, error) {
+// ConnectFromCLIToken creates a AegonClient using cached CLI credentials.
+func ConnectFromCLIToken(ctx context.Context, logger logging.Logger) (*AegonClient, error) {
 	c, err := utils.ConfigFromPath(utils.GetCLICachePath())
 	if err != nil {
 		return nil, err
@@ -125,12 +125,12 @@ func ConnectFromCLIToken(ctx context.Context, logger logging.Logger) (*ViamClien
 		return nil, err
 	}
 
-	return CreateViamClientWithOptions(ctx, WithDialOptions(dopts...), logger)
+	return CreateAegonClientWithOptions(ctx, WithDialOptions(dopts...), logger)
 }
 
 // AppClient initializes and returns an AppClient instance used to make app method calls.
-// To use AppClient, you must first instantiate a ViamClient.
-func (c *ViamClient) AppClient() *AppClient {
+// To use AppClient, you must first instantiate a AegonClient.
+func (c *AegonClient) AppClient() *AppClient {
 	if c.appClient != nil {
 		return c.appClient
 	}
@@ -139,8 +139,8 @@ func (c *ViamClient) AppClient() *AppClient {
 }
 
 // BillingClient initializes and returns a BillingClient instance used to make app method calls.
-// To use BillingClient, you must first instantiate a ViamClient.
-func (c *ViamClient) BillingClient() *BillingClient {
+// To use BillingClient, you must first instantiate a AegonClient.
+func (c *AegonClient) BillingClient() *BillingClient {
 	if c.billingClient != nil {
 		return c.billingClient
 	}
@@ -149,8 +149,8 @@ func (c *ViamClient) BillingClient() *BillingClient {
 }
 
 // DataClient initializes and returns a DataClient instance used to make data method calls.
-// To use DataClient, you must first instantiate a ViamClient.
-func (c *ViamClient) DataClient() *DataClient {
+// To use DataClient, you must first instantiate a AegonClient.
+func (c *AegonClient) DataClient() *DataClient {
 	if c.dataClient != nil {
 		return c.dataClient
 	}
@@ -159,8 +159,8 @@ func (c *ViamClient) DataClient() *DataClient {
 }
 
 // MLTrainingClient initializes and returns a MLTrainingClient instance used to make ML training method calls.
-// To use MLTrainingClient, you must first instantiate a ViamClient.
-func (c *ViamClient) MLTrainingClient() *MLTrainingClient {
+// To use MLTrainingClient, you must first instantiate a AegonClient.
+func (c *AegonClient) MLTrainingClient() *MLTrainingClient {
 	if c.mlTrainingClient != nil {
 		return c.mlTrainingClient
 	}
@@ -169,8 +169,8 @@ func (c *ViamClient) MLTrainingClient() *MLTrainingClient {
 }
 
 // ProvisioningClient initializes and returns a ProvisioningClient instance used to make provisioning method calls.
-// To use ProvisioningClient, you must first instantiate a ViamClient.
-func (c *ViamClient) ProvisioningClient() *ProvisioningClient {
+// To use ProvisioningClient, you must first instantiate a AegonClient.
+func (c *AegonClient) ProvisioningClient() *ProvisioningClient {
 	if c.provisioningClient != nil {
 		return c.provisioningClient
 	}
@@ -179,6 +179,6 @@ func (c *ViamClient) ProvisioningClient() *ProvisioningClient {
 }
 
 // Close closes the gRPC connection.
-func (c *ViamClient) Close() error {
+func (c *AegonClient) Close() error {
 	return c.conn.Close()
 }

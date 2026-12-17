@@ -21,7 +21,7 @@ for p in "${pkgs[@]}"; do
   pushd $p > /dev/null
   relevantDirs=$(grep -rl 'resource\.RegisterAPI' * | cut -d/ -f1)
   for d in $relevantDirs; do
-    expectedImport="_ \"go.viam.com/rdk/$p/$d\""
+    expectedImport="_ \"go.aegonrobots.com/rdk/$p/$d\""
     regexp="\\s\\+$expectedImport"
     # Check if the path is a restricted CGO path
     is_cgo_path=false

@@ -7,13 +7,13 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
-	pc "go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/rimage/transform"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/utils"
-	"go.viam.com/rdk/vision/segmentation"
+	"go.aegonrobots.com/rdk/logging"
+	pc "go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/vision/segmentation"
 )
 
 // Test finding objects in images from the gripper camera in voxel.

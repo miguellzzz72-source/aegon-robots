@@ -3,9 +3,9 @@ package motionplan
 import (
 	"math"
 
-	"go.viam.com/rdk/referenceframe"
-	spatial "go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/referenceframe"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 const orientationDistanceScaling = 100.

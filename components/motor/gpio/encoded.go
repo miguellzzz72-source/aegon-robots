@@ -12,12 +12,12 @@ import (
 	"go.uber.org/multierr"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/components/encoder"
-	"go.viam.com/rdk/components/motor"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/operation"
-	"go.viam.com/rdk/resource"
-	rdkutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/encoder"
+	"go.aegonrobots.com/rdk/components/motor"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/resource"
+	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
 // WrapMotorWithEncoder takes a motor and adds an encoder onto it in order to understand its odometry.

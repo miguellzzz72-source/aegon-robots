@@ -3,5 +3,5 @@ package register
 
 import (
 	// for Sensors.
-	_ "go.viam.com/rdk/components/sensor/fake"
+	_ "go.aegonrobots.com/rdk/components/sensor/fake"
 )

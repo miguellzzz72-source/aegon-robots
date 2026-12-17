@@ -4,7 +4,7 @@ echo_to_stderr() {
     >&2 echo $1
 }
 
-if [[ -n "$VIAM_TEST_FAIL_RUN_FIRST" ]]; then
+if [[ -n "$AEGON_TEST_FAIL_RUN_FIRST" ]]; then
     echo_to_stderr "erroring... 1"
     echo_to_stderr "erroring... 2"
     echo "failed!"

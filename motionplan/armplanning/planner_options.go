@@ -7,9 +7,9 @@ import (
 	"runtime"
 	"time"
 
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // default values for planning options.

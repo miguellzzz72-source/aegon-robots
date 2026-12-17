@@ -6,12 +6,12 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	rtestutils "go.viam.com/rdk/testutils"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	rtestutils "go.aegonrobots.com/rdk/testutils"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 // TestModularValidateFailureThenRecovery drives a modular resource through a

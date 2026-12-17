@@ -4,7 +4,7 @@ package main_test
 import (
 	"testing"
 
-	"go.viam.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils"
 )
 
 func TestRTPPassthroughBuild(t *testing.T) {

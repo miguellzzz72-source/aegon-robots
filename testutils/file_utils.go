@@ -19,7 +19,7 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 const osDarwin = "darwin"
@@ -45,13 +45,13 @@ func (mm *mutexMap) get(key string) *sync.Mutex {
 // test parallelism. todo: test whether this is actually necessary.
 var buildMutex = mutexMap{mutexes: make(map[string]*sync.Mutex)}
 
-// BuildViamServer will attempt to build the viam-server (server-static if on linux). If successful, this function will
+// BuildAegonServer will attempt to build the aegon-server (server-static if on linux). If successful, this function will
 // return the path to the executable.
-func BuildViamServer(tb testing.TB) string {
+func BuildAegonServer(tb testing.TB) string {
 	tb.Helper()
 
 	buildOutputPath := tb.TempDir()
-	serverPath := filepath.Join(buildOutputPath, "viam-server-static")
+	serverPath := filepath.Join(buildOutputPath, "aegon-server-static")
 
 	var builder *exec.Cmd
 
@@ -59,7 +59,7 @@ func BuildViamServer(tb testing.TB) string {
 		command := "server-static"
 		if runtime.GOOS == osDarwin {
 			command = "server"
-			serverPath = filepath.Join(buildOutputPath, "viam-server")
+			serverPath = filepath.Join(buildOutputPath, "aegon-server")
 		}
 		//nolint: noctx
 		builder = exec.Command("make", command)
@@ -91,7 +91,7 @@ func BuildViamServer(tb testing.TB) string {
 		tb.Error(err)
 	}
 	if tb.Failed() {
-		tb.Fatal("failed to build viam-server executable")
+		tb.Fatal("failed to build aegon-server executable")
 	}
 	return serverPath
 }
@@ -166,8 +166,8 @@ func BuildTempModuleWithOpts(tb testing.TB, modDir, variant, ldflags string) str
 	builder.Dir = utils.ResolveFile(modDir)
 	out, err := builder.CombinedOutput()
 	// NOTE (Nick S): Workaround for the tickets below:
-	// https://viam.atlassian.net/browse/RSDK-7145
-	// https://viam.atlassian.net/browse/RSDK-7144
+	// https://aegon.atlassian.net/browse/RSDK-7145
+	// https://aegon.atlassian.net/browse/RSDK-7144
 	// Don't fail build if platform has known compile warnings (due to C deps)
 	isPlatformWithKnownCompileWarnings := runtime.GOARCH == "arm" || runtime.GOOS == osDarwin
 	hasCompilerWarnings := len(out) != 0

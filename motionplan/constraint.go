@@ -7,8 +7,8 @@ import (
 	"github.com/golang/geo/r3"
 	"gonum.org/v1/gonum/num/quat"
 
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // ErrOrientationConstraintViolated tags every orientation-tolerance failure

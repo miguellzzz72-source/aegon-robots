@@ -1,7 +1,7 @@
 // Package discovery implements the discovery service, which lets users surface resource configs for their machines to use.
 // For more information, see the [Discovery service docs].
 //
-// [Discovery service docs]: https://docs.viam.com/reference/apis/services/discovery/
+// [Discovery service docs]: https://docs.aegonrobots.com/reference/apis/services/discovery/
 package discovery
 
 import (
@@ -9,9 +9,9 @@ import (
 
 	pb "go.viam.com/api/service/discovery/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {
@@ -84,8 +84,8 @@ func FromProvider(provider resource.Provider, name string) (Service, error) {
 //
 // For more information, see the [discover resources method docs].
 //
-// [Discovery service docs]: https://docs.viam.com/reference/apis/services/discovery/
-// [discover resources method docs]: https://docs.viam.com/reference/apis/services/discovery/#discoverresources
+// [Discovery service docs]: https://docs.aegonrobots.com/reference/apis/services/discovery/
+// [discover resources method docs]: https://docs.aegonrobots.com/reference/apis/services/discovery/#discoverresources
 type Service interface {
 	resource.Resource
 	DiscoverResources(ctx context.Context, extra map[string]any) ([]resource.Config, error)

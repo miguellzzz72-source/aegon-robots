@@ -18,15 +18,15 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/components/audioin"
-	"go.viam.com/rdk/components/motor"
-	fakemotor "go.viam.com/rdk/components/motor/fake"
-	"go.viam.com/rdk/config"
-	rgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/testutils/robottestutils"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/audioin"
+	"go.aegonrobots.com/rdk/components/motor"
+	fakemotor "go.aegonrobots.com/rdk/components/motor/fake"
+	"go.aegonrobots.com/rdk/config"
+	rgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 // serviceMethods returns the fully qualified names of every method of a gRPC service.

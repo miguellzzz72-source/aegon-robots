@@ -3,14 +3,14 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/vision"
-	viz "go.viam.com/rdk/vision"
-	"go.viam.com/rdk/vision/classification"
-	"go.viam.com/rdk/vision/detection3d"
-	"go.viam.com/rdk/vision/objectdetection"
-	"go.viam.com/rdk/vision/viscapture"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/vision"
+	viz "go.aegonrobots.com/rdk/vision"
+	"go.aegonrobots.com/rdk/vision/classification"
+	"go.aegonrobots.com/rdk/vision/detection3d"
+	"go.aegonrobots.com/rdk/vision/objectdetection"
+	"go.aegonrobots.com/rdk/vision/viscapture"
 )
 
 // VisionService represents a fake instance of a vision service.

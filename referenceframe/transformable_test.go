@@ -8,7 +8,7 @@ import (
 	"github.com/golang/geo/r3"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 func TestPoseInFrame(t *testing.T) {

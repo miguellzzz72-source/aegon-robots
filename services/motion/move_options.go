@@ -9,7 +9,7 @@ import (
 	armpb "go.viam.com/api/component/arm/v1"
 	"google.golang.org/protobuf/encoding/protojson"
 
-	"go.viam.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/arm"
 )
 
 // MoveOptionsKey is the key in a Move's extra, or beside DoExecute in a DoCommand, that limits how fast

@@ -22,22 +22,22 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/components/motor"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/examples/customresources/apis/gizmoapi"
-	"go.viam.com/rdk/examples/customresources/apis/summationapi"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/client"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/robottestutils"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/motor"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/summationapi"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/client"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestMultipleModules(t *testing.T) {
 	logger, observer := logging.NewObservedTestLogger(t)
-	testViamHome := t.TempDir()
+	testAegonHome := t.TempDir()
 	var port int
 	success := false
 	for portTryNum := 0; portTryNum < 10; portTryNum++ {
@@ -47,7 +47,7 @@ func TestMultipleModules(t *testing.T) {
 		test.That(t, err, test.ShouldBeNil)
 
 		server := robottestutils.ServerAsSeparateProcess(t, cfgFilename, logger,
-			robottestutils.WithViamHome(testViamHome))
+			robottestutils.WithAegonHome(testAegonHome))
 
 		err = server.Start(context.Background())
 		test.That(t, err, test.ShouldBeNil)
@@ -77,10 +77,10 @@ func TestMultipleModules(t *testing.T) {
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, retDoTwo, test.ShouldEqual, "sum=4")
 
-		// Test that spans from both modules are sent to viam-server and eventually
+		// Test that spans from both modules are sent to aegon-server and eventually
 		// exported to its traces file on disk.
 		gtestutils.WaitForAssertionWithSleep(t, time.Millisecond*500, 20, func(t testing.TB) {
-			checkTraceContents(t, testViamHome,
+			checkTraceContents(t, testAegonHome,
 				spanExpectation{
 					service:      "rdk",
 					kind:         otlpv1.Span_SPAN_KIND_SERVER,
@@ -172,7 +172,7 @@ func TestMultipleModules(t *testing.T) {
 // spans.
 func TestWebRTCSpans(t *testing.T) {
 	logger, observer := logging.NewObservedTestLogger(t)
-	testViamHome := t.TempDir()
+	testAegonHome := t.TempDir()
 	var port int
 	success := false
 	for portTryNum := 0; portTryNum < 10; portTryNum++ {
@@ -185,14 +185,14 @@ func TestWebRTCSpans(t *testing.T) {
 			"network": {"bind_address": "localhost:%d"},
 			"tracing": {"enabled": true, "disk": true}
 		}`, port)
-		cfgFile, err := os.CreateTemp(t.TempDir(), "viam-test-config-*")
+		cfgFile, err := os.CreateTemp(t.TempDir(), "aegon-test-config-*")
 		test.That(t, err, test.ShouldBeNil)
 		_, err = cfgFile.WriteString(cfgJSON)
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, cfgFile.Close(), test.ShouldBeNil)
 
 		server := robottestutils.ServerAsSeparateProcess(t, cfgFile.Name(), logger,
-			robottestutils.WithViamHome(testViamHome))
+			robottestutils.WithAegonHome(testAegonHome))
 
 		err = server.Start(context.Background())
 		test.That(t, err, test.ShouldBeNil)
@@ -219,11 +219,11 @@ func TestWebRTCSpans(t *testing.T) {
 		test.That(t, err, test.ShouldBeNil)
 
 		gtestutils.WaitForAssertionWithSleep(t, time.Millisecond*500, 20, func(t testing.TB) {
-			checkTraceContents(t, testViamHome,
+			checkTraceContents(t, testAegonHome,
 				spanExpectation{
 					service:      "rdk",
 					kind:         otlpv1.Span_SPAN_KIND_SERVER,
-					rpcService:   "viam.component.motor.v1.MotorService",
+					rpcService:   "aegon.component.motor.v1.MotorService",
 					rpcMethod:    "IsMoving",
 					resourceName: "motor-1",
 				},
@@ -327,7 +327,7 @@ func modifyCfg(t *testing.T, cfgIn string, logger logging.Logger) (string, int, 
 	if err != nil {
 		return "", 0, err
 	}
-	file, err := os.CreateTemp(t.TempDir(), "viam-test-config-*")
+	file, err := os.CreateTemp(t.TempDir(), "aegon-test-config-*")
 	if err != nil {
 		return "", 0, err
 	}
@@ -344,12 +344,12 @@ type spanExpectation struct {
 	rpcService   string
 	rpcMethod    string
 	kind         otlpv1.Span_SpanKind
-	resourceName string // viam.resource.name attribute, if expected
+	resourceName string // aegon.resource.name attribute, if expected
 }
 
-// Check that all the specified services exist in the viam trace file
-func checkTraceContents(t testing.TB, viamHome string, expectations ...spanExpectation) {
-	tracesPath := filepath.Join(viamHome, ".viam", "trace", "local-config", "traces")
+// Check that all the specified services exist in the aegon trace file
+func checkTraceContents(t testing.TB, aegonHome string, expectations ...spanExpectation) {
+	tracesPath := filepath.Join(aegonHome, ".aegon", "trace", "local-config", "traces")
 	tracesFile, err := os.Open(tracesPath)
 	test.That(t, err, test.ShouldBeNil)
 	defer tracesFile.Close()
@@ -398,7 +398,7 @@ func checkTraceContents(t testing.TB, viamHome string, expectations ...spanExpec
 			if exp.rpcService != attrs[string(semconv.RPCServiceKey)] {
 				return false
 			}
-			if exp.resourceName != "" && exp.resourceName != attrs["viam.resource.name"] {
+			if exp.resourceName != "" && exp.resourceName != attrs["aegon.resource.name"] {
 				return false
 			}
 			return true

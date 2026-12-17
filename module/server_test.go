@@ -14,10 +14,10 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/reflection"
 
-	"go.viam.com/rdk/components/motor"
-	"go.viam.com/rdk/module"
-	"go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/motor"
+	"go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // dialBareServer connects to a gRPC server that serves none of the resource APIs, standing in
@@ -45,7 +45,7 @@ func TestNewHandlerMapFromProto(t *testing.T) {
 	motorHandler := &pb.HandlerDefinition{
 		Subtype: &robotpb.ResourceRPCSubtype{
 			Subtype:      protoutils.ResourceNameToProto(resource.Name{API: motor.API}),
-			ProtoService: "viam.component.motor.v1.MotorService",
+			ProtoService: "aegon.component.motor.v1.MotorService",
 		},
 		Models: []string{motorModel.String()},
 	}

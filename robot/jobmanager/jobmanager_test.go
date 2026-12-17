@@ -15,10 +15,10 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/reflection"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 // The stream grpcreflect.NewClientV1Alpha opens; leaked one-per-invocation without Reset.

@@ -11,7 +11,7 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/grpc/peer"
 
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 func TestNew(t *testing.T) {

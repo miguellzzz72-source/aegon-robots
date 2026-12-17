@@ -3,5 +3,5 @@ package register
 
 import (
 	// audio out import
-	_ "go.viam.com/rdk/components/audioout/fake"
+	_ "go.aegonrobots.com/rdk/components/audioout/fake"
 )

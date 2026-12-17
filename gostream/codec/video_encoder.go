@@ -5,7 +5,7 @@ import (
 	"context"
 	"image"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // DefaultKeyFrameInterval is the default interval chosen

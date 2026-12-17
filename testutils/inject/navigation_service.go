@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/navigation"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/navigation"
 )
 
 // NavigationService represents a fake instance of a navigation service.

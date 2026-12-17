@@ -11,8 +11,8 @@ import (
 	commonpb "go.viam.com/api/common/v1"
 	"go.viam.com/test"
 
-	spatial "go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // twoJointModelJSON is a small SVA document with two revolute joints, so tests can check that
@@ -53,7 +53,7 @@ func TestSetJointLimitsReachesTheBytes(t *testing.T) {
 	test.That(t, patched.OriginalFile, test.ShouldNotBeNil)
 	test.That(t, patched.OriginalFile.Extension, test.ShouldEqual, "json")
 
-	// re-parse the emitted document, the way viam-server does after GetKinematics
+	// re-parse the emitted document, the way aegon-server does after GetKinematics
 	reparsed, err := UnmarshalModelJSON(patched.OriginalFile.Bytes, "")
 	test.That(t, err, test.ShouldBeNil)
 

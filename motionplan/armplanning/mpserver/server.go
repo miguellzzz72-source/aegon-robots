@@ -21,12 +21,12 @@ import (
 	vizapi "github.com/viam-labs/motion-tools/client/api"
 	"github.com/viam-labs/motion-tools/draw"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/motionplan/armplanning"
-	"go.viam.com/rdk/motionplan/armplanning/viz"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/motionplan/armplanning"
+	"go.aegonrobots.com/rdk/motionplan/armplanning/viz"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // rdkRoot is resolved from this source file's location so the server runs
@@ -1661,13 +1661,14 @@ func visualizeLinearTrajectory(
 	}
 
 	plan := motionplan.NewSimplePlan(nil, motionplan.TrajectoryFromLinearInputs(steps))
-	err := viz.Visualize(ctx, req, plan, viz.Options{
-		ColorByMotion: true,
-		ShowShadows:   shadows,
-		FramePeriod:   renderFramePeriod,
-		GoalPosesID:   goalPosesEntityID,
-		GoalPosesName: "goal-poses",
-	}, logger)
+	opts := viz.NewDefaultOptions()
+	// Redraw in place: the same scene and goal poses are already displayed.
+	opts.ClearScene = false
+	opts.ShowShadows = shadows
+	opts.FramePeriod = renderFramePeriod
+	opts.GoalPosesID = goalPosesEntityID
+	opts.GoalPosesName = "goal-poses"
+	err := viz.Visualize(ctx, req, plan, opts, logger)
 	if ctx.Err() != nil {
 		return nil
 	}

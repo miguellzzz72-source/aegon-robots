@@ -20,10 +20,10 @@ import (
 	errw "github.com/pkg/errors"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	rutils "go.viam.com/rdk/utils"
-	"go.viam.com/rdk/utils/diskusage"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	rutils "go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils/diskusage"
 )
 
 const partialsDirName = "part"
@@ -31,12 +31,12 @@ const partialsDirName = "part"
 // cleanup partial downloads that were started this long ago
 const maxPartialAge = 72 * time.Hour
 
-// diskSpaceBlockingEnabled reports whether viam-server should refuse an operation (download,
+// diskSpaceBlockingEnabled reports whether aegon-server should refuse an operation (download,
 // local copy, or unpack) when space is low. Default (unset) is false: low space is logged but the
 // operation proceeds (log-only). CheckDiskSpace takes this as an argument so each caller sets its
-// own policy; viam-server's comes from the environment.
+// own policy; aegon-server's comes from the environment.
 func diskSpaceBlockingEnabled() bool {
-	return rutils.GetenvBool(rutils.ViamEnableDiskSpaceBlockEnvVar, false)
+	return rutils.GetenvBool(rutils.AegonEnableDiskSpaceBlockEnvVar, false)
 }
 
 // isTransientDiskSpaceError reports whether err is a low-space failure that should be retried

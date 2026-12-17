@@ -2,7 +2,7 @@
 // input tensors/arrays, pass them through an inference engine, and then return a map output tensors/arrays.
 // For more information, see the [ML model service docs].
 //
-// [ML model service docs]: https://docs.viam.com/vision/deploy-and-maintain/deploy-from-registry/
+// [ML model service docs]: https://docs.aegonrobots.com/vision/deploy-and-maintain/deploy-from-registry/
 package mlmodel
 
 import (
@@ -14,9 +14,9 @@ import (
 	vprotoutils "go.viam.com/utils/protoutils"
 	"gorgonia.org/tensor"
 
-	"go.viam.com/rdk/ml"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
+	"go.aegonrobots.com/rdk/ml"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {
@@ -36,7 +36,7 @@ func init() {
 // Infer example:
 //
 //	import (
-//		"go.viam.com/rdk/ml"
+//		"go.aegonrobots.com/rdk/ml"
 //		"gorgonia.org/tensor"
 //	 )
 //
@@ -61,9 +61,9 @@ func init() {
 //
 // For more information, see the [Metadata method docs].
 //
-// [ML model service docs]: https://docs.viam.com/reference/apis/services/ml/
-// [Infer method docs]: https://docs.viam.com/reference/apis/services/ml/#infer
-// [Metadata method docs]: https://docs.viam.com/reference/apis/services/ml/#metadata
+// [ML model service docs]: https://docs.aegonrobots.com/reference/apis/services/ml/
+// [Infer method docs]: https://docs.aegonrobots.com/reference/apis/services/ml/#infer
+// [Metadata method docs]: https://docs.aegonrobots.com/reference/apis/services/ml/#metadata
 type Service interface {
 	resource.Resource
 	// Infer returns an output tensor map after running an input tensor map through an interface model.

@@ -57,7 +57,7 @@ func getDefaultLocation(cmd *cli.Command) (string, error) {
 }
 
 // verifies that a passed org exists and is accessible, then sets it as the default within the config
-func (c *viamClient) setDefaultOrg(ctx context.Context, cmd *cli.Command, config *Config, orgStr string) (*Config, error) {
+func (c *aegonClient) setDefaultOrg(ctx context.Context, cmd *cli.Command, config *Config, orgStr string) (*Config, error) {
 	// we're setting a new default org, so try to verify that it actually exists and there's
 	// permission to access it
 	if orgStr != "" {
@@ -88,7 +88,7 @@ func (c *viamClient) setDefaultOrg(ctx context.Context, cmd *cli.Command, config
 	return config, nil
 }
 
-func (c *viamClient) writeDefaultOrg(ctx context.Context, cmd *cli.Command, config *Config, orgStr string) error {
+func (c *aegonClient) writeDefaultOrg(ctx context.Context, cmd *cli.Command, config *Config, orgStr string) error {
 	config, err := c.setDefaultOrg(ctx, cmd, config, orgStr)
 	if err != nil {
 		return err
@@ -98,7 +98,7 @@ func (c *viamClient) writeDefaultOrg(ctx context.Context, cmd *cli.Command, conf
 }
 
 func writeDefaultOrg(ctx context.Context, cmd *cli.Command, orgStr string) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -111,7 +111,7 @@ func writeDefaultOrg(ctx context.Context, cmd *cli.Command, orgStr string) error
 	return client.writeDefaultOrg(ctx, cmd, config, orgStr)
 }
 
-func (c *viamClient) setDefaultLocation(ctx context.Context, cmd *cli.Command, config *Config, locStr string) (*Config, error) {
+func (c *aegonClient) setDefaultLocation(ctx context.Context, cmd *cli.Command, config *Config, locStr string) (*Config, error) {
 	var err error
 	// we're setting a new default location arg, so verify that the location exists and is
 	// accessible given the current auth settings and default org argument.
@@ -173,7 +173,7 @@ func (c *viamClient) setDefaultLocation(ctx context.Context, cmd *cli.Command, c
 	return config, nil
 }
 
-func (c *viamClient) writeDefaultLocation(ctx context.Context, cmd *cli.Command, config *Config, locationStr string) error {
+func (c *aegonClient) writeDefaultLocation(ctx context.Context, cmd *cli.Command, config *Config, locationStr string) error {
 	config, err := c.setDefaultLocation(ctx, cmd, config, locationStr)
 	if err != nil {
 		return err
@@ -183,7 +183,7 @@ func (c *viamClient) writeDefaultLocation(ctx context.Context, cmd *cli.Command,
 }
 
 func writeDefaultLocation(ctx context.Context, cmd *cli.Command, locationStr string) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}

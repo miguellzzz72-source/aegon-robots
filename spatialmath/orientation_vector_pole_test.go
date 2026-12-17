@@ -12,10 +12,10 @@ import (
 	"go.viam.com/test"
 	"gonum.org/v1/gonum/num/quat"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
-// Regression tests for https://github.com/viamrobotics/rdk/issues/6627. The pole radius is applied to 1-|OZ|, which is about
+// Regression tests for https://github.com/aegonrobotics/rdk/issues/6627. The pole radius is applied to 1-|OZ|, which is about
 // half the tilt squared, so it reaches acos(1-1e-4) = 0.81 degrees from +/-Z. Orientations in that zone used to decode as if
 // they leaned toward +X, whatever OX/OY said, and came back from an API round trip up to 2x the tilt off.
 

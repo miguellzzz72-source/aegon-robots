@@ -7,7 +7,7 @@ bin/
 
 # Archive files
 *.tar.gz
-.VIAM_RELOAD_ARCHIVE.tar.gz
+.AEGON_RELOAD_ARCHIVE.tar.gz
 reload-*/
 
 # OS files

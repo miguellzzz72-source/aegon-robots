@@ -1,6 +1,6 @@
 package board
 
-import "go.viam.com/rdk/resource"
+import "go.aegonrobots.com/rdk/resource"
 
 // SPIConfig enumerates a specific, shareable SPI bus.
 type SPIConfig struct {

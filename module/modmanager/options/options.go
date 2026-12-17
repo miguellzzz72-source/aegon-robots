@@ -4,17 +4,17 @@ package modmanageroptions
 import (
 	"context"
 
-	"go.viam.com/rdk/ftdc"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/ftdc"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // Options configures a modManager.
 type Options struct {
 	UntrustedEnv bool
-	// ViamHomeDir is the root of Viam server configuration. This is ~/.viam for now but will become /opt/viam as part of viam-agent
-	ViamHomeDir string
-	// RobotCloudID is the ID of the robot in app.viam.com. Empty if this is a local-only robot
+	// AegonHomeDir is the root of Aegon robots server configuration. This is ~/.aegon for now but will become /opt/aegon as part of aegon-agent
+	AegonHomeDir string
+	// RobotCloudID is the ID of the robot in app.aegonrobots.com. Empty if this is a local-only robot
 	RobotCloudID string
 	// HandleOrphanedResources is a function that the module manager can call to
 	// handle orphaned resources the module manager no longer manages.

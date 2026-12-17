@@ -10,7 +10,7 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/artifact"
 
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 func TestGeometrySerialization(t *testing.T) {

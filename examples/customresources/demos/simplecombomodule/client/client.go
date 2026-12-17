@@ -7,18 +7,18 @@ package main
 import (
 	"context"
 
-	"go.viam.com/rdk/components/button"
-	"go.viam.com/rdk/components/sensor"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot/client"
+	"go.aegonrobots.com/rdk/components/button"
+	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/client"
 )
 
 func main() {
 	logger := logging.NewLogger("simplecombo-client")
 
 	ctx := context.Background()
-	// Connect to the default localhost port for viam-server, as configured by module.json.
+	// Connect to the default localhost port for aegon-server, as configured by module.json.
 	machine, err := client.New(ctx, "localhost:8080", logger)
 	if err != nil {
 		logger.Fatal(err)

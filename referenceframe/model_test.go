@@ -12,8 +12,8 @@ import (
 	"go.viam.com/test"
 	proto2 "google.golang.org/protobuf/proto"
 
-	spatial "go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestModelLoading(t *testing.T) {

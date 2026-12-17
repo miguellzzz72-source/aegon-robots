@@ -5,7 +5,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/camera/videosource"
+	"go.aegonrobots.com/rdk/components/camera/videosource"
 )
 
 func TestWebcamValidation(t *testing.T) {

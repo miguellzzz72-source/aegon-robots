@@ -7,11 +7,11 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 func TestFromReaderValidate(t *testing.T) {

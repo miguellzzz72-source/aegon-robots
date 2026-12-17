@@ -2,7 +2,7 @@
 // create custom visualizers to be rendered in the client.
 // For more information, see the [WorldStateStore service docs].
 //
-// [WorldStateStore service docs]: https://docs.viam.com/reference/apis/services/world-state-store/
+// [WorldStateStore service docs]: https://docs.aegonrobots.com/reference/apis/services/world-state-store/
 package worldstatestore
 
 import (
@@ -13,8 +13,8 @@ import (
 	commonpb "go.viam.com/api/common/v1"
 	pb "go.viam.com/api/service/worldstatestore/v1"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {
@@ -110,10 +110,10 @@ func FromProvider(provider resource.Provider, name string) (Service, error) {
 //
 // For more information, see the [stream transform changes method docs].
 //
-// [WorldStateStore service docs]: https://docs.viam.com/reference/apis/services/world-state-store/
-// [list uuids method docs]: https://docs.viam.com/reference/apis/services/world-state-store/#listuuids
-// [get transform method docs]: https://docs.viam.com/reference/apis/services/world-state-store/#gettransform
-// [stream transform changes method docs]: https://docs.viam.com/reference/apis/services/world-state-store/#streamtransformchanges
+// [WorldStateStore service docs]: https://docs.aegonrobots.com/reference/apis/services/world-state-store/
+// [list uuids method docs]: https://docs.aegonrobots.com/reference/apis/services/world-state-store/#listuuids
+// [get transform method docs]: https://docs.aegonrobots.com/reference/apis/services/world-state-store/#gettransform
+// [stream transform changes method docs]: https://docs.aegonrobots.com/reference/apis/services/world-state-store/#streamtransformchanges
 type Service interface {
 	resource.Resource
 	ListUUIDs(ctx context.Context, extra map[string]any) ([][]byte, error)

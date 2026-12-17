@@ -9,8 +9,8 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 var intel515ParamsPath = utils.ResolveFile("rimage/transform/data/intel515_parameters.json")

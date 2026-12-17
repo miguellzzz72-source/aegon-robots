@@ -16,15 +16,15 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/components/motor"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot/client"
-	robotimpl "go.viam.com/rdk/robot/impl"
-	"go.viam.com/rdk/session"
-	"go.viam.com/rdk/testutils/robottestutils"
+	"go.aegonrobots.com/rdk/components/motor"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/client"
+	robotimpl "go.aegonrobots.com/rdk/robot/impl"
+	"go.aegonrobots.com/rdk/session"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
 )
 
 func TestSessionsMixedClients(t *testing.T) {

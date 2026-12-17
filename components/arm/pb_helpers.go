@@ -4,8 +4,8 @@ import (
 	pb "go.viam.com/api/component/arm/v1"
 	"google.golang.org/protobuf/types/known/durationpb"
 
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // MoveOptions define parameters to be obeyed during arm movement.

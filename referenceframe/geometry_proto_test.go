@@ -9,8 +9,8 @@ import (
 	commonpb "go.viam.com/api/common/v1"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 func TestGeometryProtobufRoundTrip(t *testing.T) {
@@ -234,8 +234,8 @@ func TestNewGeometryFromProtoErrors(t *testing.T) {
 
 	for _, testCase := range testCases {
 		t.Run(testCase.name, func(t *testing.T) {
-			viamGeom, err := NewGeometryFromProto(testCase.geometry)
-			test.That(t, viamGeom, test.ShouldBeNil)
+			aegonGeom, err := NewGeometryFromProto(testCase.geometry)
+			test.That(t, aegonGeom, test.ShouldBeNil)
 			test.That(t, err.Error(), test.ShouldContainSubstring, testCase.expectedErr)
 		})
 	}

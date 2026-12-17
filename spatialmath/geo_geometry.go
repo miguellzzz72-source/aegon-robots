@@ -7,7 +7,7 @@ import (
 	geo "github.com/kellydunn/golang-geo"
 	commonpb "go.viam.com/api/common/v1"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // GeoGeometry is a struct to store the location and geometric structure of an obstacle in a geospatial environment.

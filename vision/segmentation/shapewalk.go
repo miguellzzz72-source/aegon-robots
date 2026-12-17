@@ -6,9 +6,9 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // TODO.
@@ -210,7 +210,7 @@ func (ws *walkState) computeIfPixelIsCluster(p image.Point, path []image.Point) 
 		if ws.options.Debug {
 			ws.logger.Debugf("\t\t %v %v %v %0.3f threshold: %0.3f depthThreshold: %0.3f", prev, good, prevColor.Hex(), d, threshold, depthThreshold)
 			if !good && d-threshold < .2 {
-				ws.logger.Debugf("\t\t\t http://www.viam.com/color.html?#1=%s&2=%s", myColor.Hex()[1:], prevColor.Hex()[1:])
+				ws.logger.Debugf("\t\t\t http://www.aegonrobots.com/color.html?#1=%s&2=%s", myColor.Hex()[1:], prevColor.Hex()[1:])
 			}
 		}
 

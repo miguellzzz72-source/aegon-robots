@@ -13,13 +13,13 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/operation"
-	"go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot/framesystem"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // serviceServer implements the ArmService from arm.proto.

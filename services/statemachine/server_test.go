@@ -10,11 +10,11 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/statemachine"
-	"go.viam.com/rdk/services/task"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/statemachine"
+	"go.aegonrobots.com/rdk/services/task"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func newServer(t *testing.T) (pb.StateMachineServiceServer, *inject.StateMachine) {

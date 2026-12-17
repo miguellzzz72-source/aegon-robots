@@ -1,8 +1,8 @@
 package generic
 
 import (
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 type method int64

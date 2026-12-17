@@ -3,9 +3,9 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/slam"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/slam"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // SLAMService represents a fake instance of a slam service.

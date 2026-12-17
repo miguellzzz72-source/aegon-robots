@@ -14,7 +14,7 @@ import (
 	"go.uber.org/multierr"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/components/board"
 )
 
 type digitalInterrupt struct {
@@ -41,7 +41,7 @@ func newDigitalInterrupt(
 	defer utils.UncheckedErrorFunc(chip.Close)
 
 	line, err := chip.OpenLineWithEvents(
-		uint32(pinMapping.GPIO), gpio.Input, gpio.BothEdges, "viam-interrupt",
+		uint32(pinMapping.GPIO), gpio.Input, gpio.BothEdges, "aegon-interrupt",
 	)
 	if err != nil {
 		return nil, err

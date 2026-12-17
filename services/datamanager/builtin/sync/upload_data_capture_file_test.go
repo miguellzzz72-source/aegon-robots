@@ -16,15 +16,15 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/grpc"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/components/powersensor"
-	"go.viam.com/rdk/components/sensor"
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/logging"
-	rprotoutils "go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/vision"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/components/powersensor"
+	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/logging"
+	rprotoutils "go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/vision"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestUploadDataCaptureFile(t *testing.T) {

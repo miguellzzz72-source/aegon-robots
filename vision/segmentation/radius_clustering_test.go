@@ -7,12 +7,12 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/artifact"
 
-	pc "go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/utils"
-	"go.viam.com/rdk/vision"
-	"go.viam.com/rdk/vision/segmentation"
+	pc "go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/vision"
+	"go.aegonrobots.com/rdk/vision/segmentation"
 )
 
 func TestRadiusClusteringValidate(t *testing.T) {

@@ -20,15 +20,15 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/components/base"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/client"
-	"go.viam.com/rdk/robot/web"
-	"go.viam.com/rdk/session"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/testutils/robottestutils"
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/client"
+	"go.aegonrobots.com/rdk/robot/web"
+	"go.aegonrobots.com/rdk/session"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
 )
 
 /*

@@ -8,8 +8,8 @@ import (
 
 	servicepb "go.viam.com/api/service/shell/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 func init() {
@@ -26,11 +26,11 @@ func init() {
 }
 
 const (
-	// GetViamHomeCommand is the DoCommand key clients send to ask for the machine's
-	// VIAM_HOME directory, which only the machine itself can resolve (see ViamHomePrefix).
-	GetViamHomeCommand = "get_viam_home"
-	// ViamHomeKey is the DoCommand response key holding the machine's VIAM_HOME directory.
-	ViamHomeKey = "viam_home"
+	// GetAegonHomeCommand is the DoCommand key clients send to ask for the machine's
+	// AEGON_HOME directory, which only the machine itself can resolve (see AegonHomePrefix).
+	GetAegonHomeCommand = "get_aegon_home"
+	// AegonHomeKey is the DoCommand response key holding the machine's AEGON_HOME directory.
+	AegonHomeKey = "aegon_home"
 )
 
 // A Service handles shells for a local robot.

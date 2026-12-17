@@ -11,7 +11,7 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/artifact"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 func writePicture(img image.Image, p string) error {

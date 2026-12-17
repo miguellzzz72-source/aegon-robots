@@ -1,4 +1,4 @@
-ARG MAIN_TAG=ghcr.io/viamrobotics/canon
+ARG MAIN_TAG=ghcr.io/aegonrobotics/canon
 ARG BASE_TAG=amd64
 
 FROM $MAIN_TAG:$BASE_TAG as builder

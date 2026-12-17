@@ -1,7 +1,7 @@
 // Package camera defines an image capturing device.
 // For more information, see the [camera component docs].
 //
-// [camera component docs]: https://docs.viam.com/reference/components/camera/
+// [camera component docs]: https://docs.aegonrobots.com/reference/components/camera/
 package camera
 
 import (
@@ -15,15 +15,15 @@ import (
 	"github.com/pkg/errors"
 	pb "go.viam.com/api/component/camera/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/gostream"
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/rimage/transform"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // ErrMIMETypeBytesMismatch indicates that the NamedImage's mimeType does not match the image bytes header.
@@ -263,10 +263,10 @@ func (ni *NamedImage) Bounds() (image.Rectangle, error) {
 //
 // For more information, see the [Close method docs].
 //
-// [camera component docs]: https://docs.viam.com/reference/apis/components/camera/
-// [Images method docs]: https://docs.viam.com/reference/apis/components/camera/#getimages
-// [NextPointCloud method docs]: https://docs.viam.com/reference/apis/components/camera/#getpointcloud
-// [Close method docs]: https://docs.viam.com/reference/apis/components/camera/#close
+// [camera component docs]: https://docs.aegonrobots.com/reference/apis/components/camera/
+// [Images method docs]: https://docs.aegonrobots.com/reference/apis/components/camera/#getimages
+// [NextPointCloud method docs]: https://docs.aegonrobots.com/reference/apis/components/camera/#getpointcloud
+// [Close method docs]: https://docs.aegonrobots.com/reference/apis/components/camera/#close
 type Camera interface {
 	resource.Resource
 	resource.Shaped

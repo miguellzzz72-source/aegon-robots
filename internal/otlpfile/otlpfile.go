@@ -12,7 +12,7 @@ import (
 	v1 "go.opentelemetry.io/proto/otlp/trace/v1"
 	"gopkg.in/natefinch/lumberjack.v2"
 
-	"go.viam.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/protoutils"
 )
 
 // Client is a type satisfies [otlptrace.Client] but writes to disk instead of

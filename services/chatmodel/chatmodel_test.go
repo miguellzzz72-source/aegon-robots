@@ -6,7 +6,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/services/chatmodel"
+	"go.aegonrobots.com/rdk/services/chatmodel"
 )
 
 func TestAccumulator(t *testing.T) {

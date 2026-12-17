@@ -3,6 +3,6 @@ package register
 
 import (
 	// register generic.
-	_ "go.viam.com/rdk/services/generic"
-	_ "go.viam.com/rdk/services/generic/fake"
+	_ "go.aegonrobots.com/rdk/services/generic"
+	_ "go.aegonrobots.com/rdk/services/generic/fake"
 )

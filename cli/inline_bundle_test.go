@@ -12,8 +12,8 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/cli/module_generate/modulegen"
-	gen "go.viam.com/rdk/cli/module_generate/scripts"
+	"go.aegonrobots.com/rdk/cli/module_generate/modulegen"
+	gen "go.aegonrobots.com/rdk/cli/module_generate/scripts"
 )
 
 func TestRewritePlaceholdersRemovesGeneratorNames(t *testing.T) {
@@ -89,11 +89,11 @@ func TestGoSDKRootDownloadsATagTheCheckoutIsNot(t *testing.T) {
 }
 
 func TestModuleDirFromDownload(t *testing.T) {
-	dir, err := moduleDirFromDownload([]byte(`{"Path":"go.viam.com/rdk","Version":"v1.8.0","Dir":"/modcache/rdk@v1.8.0"}`+"\n"), "v1.8.0")
+	dir, err := moduleDirFromDownload([]byte(`{"Path":"go.aegonrobots.com/rdk","Version":"v1.8.0","Dir":"/modcache/rdk@v1.8.0"}`+"\n"), "v1.8.0")
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, dir, test.ShouldEqual, "/modcache/rdk@v1.8.0")
 
-	_, err = moduleDirFromDownload([]byte(`{"Path":"go.viam.com/rdk","Version":"v1.8.0","Error":"not found"}`+"\n"), "v1.8.0")
+	_, err = moduleDirFromDownload([]byte(`{"Path":"go.aegonrobots.com/rdk","Version":"v1.8.0","Error":"not found"}`+"\n"), "v1.8.0")
 	test.That(t, err, test.ShouldNotBeNil)
 	test.That(t, err.Error(), test.ShouldContainSubstring, "not found")
 }
@@ -102,17 +102,17 @@ func TestPinGoModuleReportsTheVersionTidySelected(t *testing.T) {
 	previous := runCommand
 	runCommand = func(_ context.Context, dir, _ string, args ...string) error {
 		if len(args) > 0 && args[0] == "mod" {
-			block := "module inlinemodule\n\ngo 1.26.10\n\nrequire go.viam.com/rdk v1.15.0\n"
+			block := "module inlinemodule\n\ngo 1.26.10\n\nrequire go.aegonrobots.com/rdk v1.15.0\n"
 			if err := os.WriteFile(filepath.Join(dir, "go.mod"), []byte(block), 0o644); err != nil {
 				return err
 			}
-			return os.WriteFile(filepath.Join(dir, "go.sum"), []byte("go.viam.com/rdk v1.15.0 h1:abc\n"), 0o644)
+			return os.WriteFile(filepath.Join(dir, "go.sum"), []byte("go.aegonrobots.com/rdk v1.15.0 h1:abc\n"), 0o644)
 		}
 		return nil
 	}
 	t.Cleanup(func() { runCommand = previous })
 
-	_, _, err := pinGoModule(t.Context(), "v1.8.0", []string{"go.viam.com/rdk/vision/detection3d"})
+	_, _, err := pinGoModule(t.Context(), "v1.8.0", []string{"go.aegonrobots.com/rdk/vision/detection3d"})
 	test.That(t, err, test.ShouldNotBeNil)
 	test.That(t, err.Error(), test.ShouldContainSubstring, "v1.15.0")
 	test.That(t, err.Error(), test.ShouldContainSubstring, "v1.8.0")
@@ -127,11 +127,11 @@ func TestGoBundleUsesLocalStubsAndPinsTheTag(t *testing.T) {
 		calls = append(calls, name+" "+strings.Join(args, " "))
 		if len(args) > 0 && args[0] == "mod" {
 			// tidy rewrites a single require line into a block. The checker has to accept that.
-			block := "module inlinemodule\n\ngo 1.25.0\n\nrequire (\n\tgo.viam.com/rdk " + tag + "\n)\n"
+			block := "module inlinemodule\n\ngo 1.25.0\n\nrequire (\n\tgo.aegonrobots.com/rdk " + tag + "\n)\n"
 			if err := os.WriteFile(filepath.Join(dir, "go.mod"), []byte(block), 0o644); err != nil {
 				return err
 			}
-			return os.WriteFile(filepath.Join(dir, "go.sum"), []byte("go.viam.com/rdk "+tag+" h1:abc\n"), 0o644)
+			return os.WriteFile(filepath.Join(dir, "go.sum"), []byte("go.aegonrobots.com/rdk "+tag+" h1:abc\n"), 0o644)
 		}
 		return nil
 	}
@@ -141,14 +141,14 @@ func TestGoBundleUsesLocalStubsAndPinsTheTag(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, bundle.SDKVersion, test.ShouldEqual, tag)
 	test.That(t, calls, test.ShouldResemble, []string{
-		"go get go.viam.com/rdk@" + tag,
+		"go get go.aegonrobots.com/rdk@" + tag,
 		"go mod tidy",
 	})
-	test.That(t, goModRequires(bundle.Shell["go.mod"], "go.viam.com/rdk", tag), test.ShouldBeTrue)
+	test.That(t, goModRequires(bundle.Shell["go.mod"], "go.aegonrobots.com/rdk", tag), test.ShouldBeTrue)
 	test.That(t, bundle.Shell["go.mod"], test.ShouldContainSubstring, "module ${inline_module_name_lower}\n")
 	test.That(t, bundle.Shell["go.mod"], test.ShouldNotContainSubstring, "module inlinemodule")
-	test.That(t, bundle.Shell["go.mod"], test.ShouldContainSubstring, "go.viam.com/rdk "+tag)
-	test.That(t, bundle.Shell["go.sum"], test.ShouldContainSubstring, "go.viam.com/rdk "+tag)
+	test.That(t, bundle.Shell["go.mod"], test.ShouldContainSubstring, "go.aegonrobots.com/rdk "+tag)
+	test.That(t, bundle.Shell["go.sum"], test.ShouldContainSubstring, "go.aegonrobots.com/rdk "+tag)
 
 	shell := bundle.Shell["module.go"]
 	for _, token := range []string{
@@ -250,7 +250,7 @@ func TestPlainGoRenderHasNoSlotMarkers(t *testing.T) {
 	test.That(t, source, test.ShouldContainSubstring, "func init()")
 	test.That(t, source, test.ShouldContainSubstring, "errUnimplemented")
 	// "errors" is not injected here. client.go may already import it, and
-	// viam module generate runs goimports, which adds the import when it is missing.
+	// aegon module generate runs goimports, which adds the import when it is missing.
 	test.That(t, source, test.ShouldNotContainSubstring, "\t\"errors\"")
 	test.That(t, source, test.ShouldNotContainSubstring, "    return New")
 	test.That(t, source, test.ShouldContainSubstring, "\treturn New")
@@ -332,7 +332,7 @@ assert "return super().new(config, dependencies)" in plain
 assert "return [], []" in plain
 assert "/*inline-slot:" not in plain
 assert "import *" not in plain
-assert "from viam.services.generic import Generic" in plain
+assert "from aegon.services.generic import Generic" in plain
 assert plain.count("async def do_command") == 1
 assert "get_status" in plain
 
@@ -351,7 +351,7 @@ for name in ("imports", "fields", "validate", "init", "do-command"):
     assert slotted.count(end) == 1, (name, slotted)
 assert "/*inline-slot:bases*/" in slotted
 assert "import *" not in slotted
-assert "/*inline-slot:imports*/\nfrom viam.services.generic import Generic\n" in slotted
+assert "/*inline-slot:imports*/\nfrom aegon.services.generic import Generic\n" in slotted
 assert slotted.startswith("from typing import ClassVar"), repr(slotted[:40])
 warning = (
     "# IMPORTANT: Do not change the class name or the MODEL triplet below.\n"
@@ -388,15 +388,15 @@ import importlib.util, os, sys
 spec = importlib.util.spec_from_file_location("generate_stubs", sys.argv[1])
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
-os.environ["VIAM_PYTHON_SDK_VERSION"] = "0.80.0"
-assert mod.sdk_requirement() == "viam-sdk==0.80.0", mod.sdk_requirement()
-assert mod.sdk_requirement("mlmodel") == "viam-sdk[mlmodel]==0.80.0"
-os.environ["VIAM_PYTHON_SDK_VERSION"] = ""
-assert mod.sdk_requirement() == "viam-sdk"
-targeted = mod.pip_install_command(["viam-sdk==0.80.0"], "/tmp/inline-deps")
+os.environ["AEGON_PYTHON_SDK_VERSION"] = "0.80.0"
+assert mod.sdk_requirement() == "aegon-sdk==0.80.0", mod.sdk_requirement()
+assert mod.sdk_requirement("mlmodel") == "aegon-sdk[mlmodel]==0.80.0"
+os.environ["AEGON_PYTHON_SDK_VERSION"] = ""
+assert mod.sdk_requirement() == "aegon-sdk"
+targeted = mod.pip_install_command(["aegon-sdk==0.80.0"], "/tmp/inline-deps")
 assert "--target" in targeted and "/tmp/inline-deps" in targeted, targeted
 assert "--isolated" in targeted
-plain = mod.pip_install_command(["viam-sdk"])
+plain = mod.pip_install_command(["aegon-sdk"])
 assert "--target" not in plain, plain
 `, script)
 	out, err := cmd.CombinedOutput()
@@ -412,7 +412,7 @@ func TestAssembledGoModulesBuild(t *testing.T) {
 	pairs := placeholderPairs(modules[0])
 
 	dir := t.TempDir()
-	goMod := "module example.com/inlinecheck\n\ngo 1.26.10\n\nrequire go.viam.com/rdk v0.0.0\n\nreplace go.viam.com/rdk => " +
+	goMod := "module example.com/inlinecheck\n\ngo 1.26.10\n\nrequire go.aegonrobots.com/rdk v0.0.0\n\nreplace go.aegonrobots.com/rdk => " +
 		root + "\n"
 	test.That(t, os.WriteFile(filepath.Join(dir, "go.mod"), []byte(goMod), 0o644), test.ShouldBeNil)
 
@@ -441,11 +441,11 @@ func goBundleWithFakeTidy(t *testing.T, root, tag string) languageBundle {
 	previous := runCommand
 	runCommand = func(_ context.Context, dir, _ string, args ...string) error {
 		if len(args) > 0 && args[0] == "mod" {
-			block := "module inlinemodule\n\ngo 1.25.0\n\nrequire (\n\tgo.viam.com/rdk " + tag + "\n)\n"
+			block := "module inlinemodule\n\ngo 1.25.0\n\nrequire (\n\tgo.aegonrobots.com/rdk " + tag + "\n)\n"
 			if err := os.WriteFile(filepath.Join(dir, "go.mod"), []byte(block), 0o644); err != nil {
 				return err
 			}
-			return os.WriteFile(filepath.Join(dir, "go.sum"), []byte("go.viam.com/rdk "+tag+" h1:abc\n"), 0o644)
+			return os.WriteFile(filepath.Join(dir, "go.sum"), []byte("go.aegonrobots.com/rdk "+tag+" h1:abc\n"), 0o644)
 		}
 		return nil
 	}

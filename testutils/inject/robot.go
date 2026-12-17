@@ -11,17 +11,17 @@ import (
 	datasyncpb "go.viam.com/api/app/datasync/v1"
 	"go.viam.com/utils/pexec"
 
-	"go.viam.com/rdk/cloud"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/operation"
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/framesystem"
-	"go.viam.com/rdk/robot/packages"
-	"go.viam.com/rdk/session"
+	"go.aegonrobots.com/rdk/cloud"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	"go.aegonrobots.com/rdk/robot/packages"
+	"go.aegonrobots.com/rdk/session"
 )
 
 // Robot is an injected robot.

@@ -6,10 +6,10 @@ import (
 
 	"github.com/golang/geo/r3"
 
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/motionplan/ik"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/motionplan/ik"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 const (

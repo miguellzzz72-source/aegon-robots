@@ -8,9 +8,9 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/tunnel"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/tunnel"
 )
 
 func TestReaderSenderLoop(t *testing.T) {

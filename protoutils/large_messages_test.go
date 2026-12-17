@@ -7,7 +7,7 @@ import (
 	"go.viam.com/utils/protoutils"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 func TestRecordMessageSize(t *testing.T) {

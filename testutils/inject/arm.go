@@ -6,10 +6,10 @@ import (
 
 	commonpb "go.viam.com/api/common/v1"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // Arm is an injected arm.

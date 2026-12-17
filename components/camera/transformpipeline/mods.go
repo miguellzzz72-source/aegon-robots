@@ -11,12 +11,12 @@ import (
 	"go.viam.com/utils/trace"
 	"golang.org/x/image/draw"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/rimage/transform"
-	"go.viam.com/rdk/utils"
-	"go.viam.com/rdk/vision/objectdetection"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/vision/objectdetection"
 )
 
 // rotateConfig are the attributes for a rotate transform.

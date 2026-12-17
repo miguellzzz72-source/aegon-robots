@@ -11,7 +11,7 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/protobuf/proto"
 
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // conversionURDF references its meshes the ROS way, so the package root resolution is exercised,

@@ -2,11 +2,11 @@
 package viscapture
 
 import (
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/vision"
-	"go.viam.com/rdk/vision/classification"
-	"go.viam.com/rdk/vision/detection3d"
-	"go.viam.com/rdk/vision/objectdetection"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/vision"
+	"go.aegonrobots.com/rdk/vision/classification"
+	"go.aegonrobots.com/rdk/vision/detection3d"
+	"go.aegonrobots.com/rdk/vision/objectdetection"
 )
 
 // VisCapture is a struct providing bundled capture of vision objects.

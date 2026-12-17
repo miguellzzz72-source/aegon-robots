@@ -1,15 +1,15 @@
 // Package sensor defines an abstract sensing device that can provide measurement readings.
 // For more information, see the [sensor component docs].
 //
-// [sensor component docs]: https://docs.viam.com/reference/apis/components/sensor/
+// [sensor component docs]: https://docs.aegonrobots.com/reference/apis/components/sensor/
 package sensor
 
 import (
 	pb "go.viam.com/api/component/sensor/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {

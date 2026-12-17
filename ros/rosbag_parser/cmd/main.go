@@ -14,13 +14,13 @@ import (
 	"github.com/pkg/errors"
 	goutils "go.viam.com/utils"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/rimage/transform"
-	"go.viam.com/rdk/ros"
-	"go.viam.com/rdk/utils"
-	"go.viam.com/rdk/vision/segmentation"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/ros"
+	"go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/vision/segmentation"
 )
 
 var logger = logging.NewDebugLogger("rosbag_parser")

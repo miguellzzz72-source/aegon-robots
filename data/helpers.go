@@ -3,7 +3,7 @@ package data
 import (
 	"time"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // GetDurationFromHz gets time.Duration from hz.

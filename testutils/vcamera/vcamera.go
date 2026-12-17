@@ -40,7 +40,7 @@ Because this class allows for method chaining the above could be accomplished li
 
 [V4L2Loopback]: https://github.com/umlaeute/v4l2loopback/tree/8cb5270d20484bde26eabb085011a8ea27285446
 [GStreamer]: https://gstreamer.freedesktop.org/
-[script]: https://github.com/viamrobotics/rdk/blob/0f49904ec550e5a33fc649e3153b4d465256a02a/etc/v4l2loopback_setup.sh
+[script]: https://github.com/aegonrobotics/rdk/blob/0f49904ec550e5a33fc649e3153b4d465256a02a/etc/v4l2loopback_setup.sh
 */
 package vcamera
 
@@ -57,7 +57,7 @@ import (
 	"github.com/pkg/errors"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // Resolution stores the Width and Height in pixels for a camera resolution.

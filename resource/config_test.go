@@ -5,14 +5,14 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/components/base"
-	"go.viam.com/rdk/components/movementsensor"
-	"go.viam.com/rdk/components/sensor"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/motion"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/motion"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // FakeConvertedAttributes is a helper for testing if validation works.

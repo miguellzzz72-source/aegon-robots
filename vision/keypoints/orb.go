@@ -9,7 +9,7 @@ import (
 
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // ORBConfig contains the parameters / configs needed to compute ORB features.

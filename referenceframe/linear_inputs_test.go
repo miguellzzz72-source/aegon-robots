@@ -6,7 +6,7 @@ import (
 
 	"go.viam.com/test"
 
-	spatial "go.viam.com/rdk/spatialmath"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
 )
 
 func TestLinearInputs(t *testing.T) {

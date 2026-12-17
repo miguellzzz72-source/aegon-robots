@@ -5,15 +5,15 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/components/gantry"
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/components/sensor"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/gantry"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 var (

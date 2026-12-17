@@ -14,13 +14,13 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/testutils"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	datasync "go.viam.com/rdk/services/datamanager/builtin/sync"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	datasync "go.aegonrobots.com/rdk/services/datamanager/builtin/sync"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestDataCaptureEnabled(t *testing.T) {
@@ -357,7 +357,7 @@ func TestOrphanedProgFilesRenamedOnStartupOnlyIntegration(t *testing.T) {
 	captureDir := t.TempDir()
 	orphanTime := processStartTime.Add(-time.Hour)
 
-	// Simulate a crashed previous viam-server process: create a real capture file,
+	// Simulate a crashed previous aegon-server process: create a real capture file,
 	// complete it (Close renames it to .capture), rename it back to .prog, and
 	// backdate its mtime to before this process started.
 	f, err := data.NewCaptureFile(captureDir, &v1.DataCaptureMetadata{Type: v1.DataType_DATA_TYPE_TABULAR_SENSOR})

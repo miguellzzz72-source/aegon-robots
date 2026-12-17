@@ -16,12 +16,12 @@ import (
 	"go.viam.com/utils/rpc"
 	"google.golang.org/protobuf/types/known/durationpb"
 
-	"go.viam.com/rdk/logging"
-	protoRdkUtils "go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	spatial "go.viam.com/rdk/spatialmath"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	protoRdkUtils "go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 // FromProto converts the RobotConfig to the internal rdk equivalent.

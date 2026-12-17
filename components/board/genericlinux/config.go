@@ -3,10 +3,10 @@ package genericlinux
 import (
 	"fmt"
 
-	"go.viam.com/rdk/components/board"
-	"go.viam.com/rdk/components/board/mcp3008helper"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/components/board/mcp3008helper"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // A Config describes the configuration of a board and all of its connected parts.

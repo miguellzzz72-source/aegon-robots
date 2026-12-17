@@ -10,10 +10,10 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/grpc"
 
-	"go.viam.com/rdk/internal/cloud"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/utils/contextutils"
+	"go.aegonrobots.com/rdk/internal/cloud"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/utils/contextutils"
 )
 
 const (

@@ -1,12 +1,12 @@
-// Package packages contains utilities and manager to sync Viam packages defined in the RDK config from the Viam app to the local robot.
+// Package packages contains utilities and manager to sync Aegon robots packages defined in the RDK config from the Aegon robots app to the local robot.
 package packages
 
 import (
 	"context"
 	"errors"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 type (

@@ -13,17 +13,17 @@ import (
 	"go.viam.com/utils/testutils"
 	"google.golang.org/grpc/metadata"
 
-	"go.viam.com/rdk/components/audioin"
-	"go.viam.com/rdk/config"
-	rgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/testutils/robottestutils"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/audioin"
+	"go.aegonrobots.com/rdk/config"
+	rgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
-// proxyCallerRecorder records the viam-proxy-caller values of the last unary and streaming calls
+// proxyCallerRecorder records the aegon-proxy-caller values of the last unary and streaming calls
 // a remote's resource received.
 type proxyCallerRecorder struct {
 	mu     sync.Mutex
@@ -48,7 +48,7 @@ func (r *proxyCallerRecorder) last() (unary, stream []string) {
 	return r.unary, r.stream
 }
 
-// recordingAudioIn records the viam-proxy-caller values of the DoCommand and GetAudio calls it
+// recordingAudioIn records the aegon-proxy-caller values of the DoCommand and GetAudio calls it
 // receives.
 func recordingAudioIn(name string, rec *proxyCallerRecorder) audioin.AudioIn {
 	a := inject.NewAudioIn(name)

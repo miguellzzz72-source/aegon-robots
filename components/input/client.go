@@ -13,9 +13,9 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/logging"
-	rprotoutils "go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/logging"
+	rprotoutils "go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // client implements InputControllerServiceClient.

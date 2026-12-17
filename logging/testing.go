@@ -25,7 +25,7 @@ type testAppender struct {
 // in parallel, the best-effort algorithm can map log lines to the wrong test. This is most
 // noticeable when json logging is enabled. Where each log line has its test name, e.g:
 //
-// {"Time":"2024-01-23T09:26:57.843619918-05:00","Action":"output","Package":"go.viam.com/rdk/robot","Test":"TestSessions/window_size=2s","Output":"local_robot.go:760: 2024-01-23T09:26:57.843-0500\tDEBUG\t\timpl/local_robot.go:760\thandlingweak update for..."}
+// {"Time":"2024-01-23T09:26:57.843619918-05:00","Action":"output","Package":"go.aegonrobots.com/rdk/robot","Test":"TestSessions/window_size=2s","Output":"local_robot.go:760: 2024-01-23T09:26:57.843-0500\tDEBUG\t\timpl/local_robot.go:760\thandlingweak update for..."}
 //
 // A note about the filename/line that Go prepends to these test logs. Go normally finds this by
 // walking up a couple stack frames to discover where a call to `t.Log` came from. However, it's

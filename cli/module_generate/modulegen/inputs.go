@@ -96,7 +96,7 @@ type GoModuleTmpl struct {
 	// ReturnType is the constructor's result type, such as resource.Resource or motor.Motor.
 	ReturnType string
 	// CaptureSlots wraps the API-specific regions in markers so the inline bundle can
-	// split them from the shared shell. viam module generate leaves this false.
+	// split them from the shared shell. aegon module generate leaves this false.
 	CaptureSlots bool
 }
 

@@ -36,7 +36,7 @@ func CreateCustomIndexAction(ctx context.Context, cmd *cli.Command, args createC
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID to create a custom index")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -78,7 +78,7 @@ func DeleteCustomIndexAction(ctx context.Context, cmd *cli.Command, args deleteC
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID to delete a custom index")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -114,7 +114,7 @@ func ListCustomIndexesAction(ctx context.Context, cmd *cli.Command, args listCus
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID to list custom indexes")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}

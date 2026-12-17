@@ -10,17 +10,17 @@ import (
 	commonpb "go.viam.com/api/common/v1"
 	"go.viam.com/test"
 
-	_ "go.viam.com/rdk/components/arm/fake"
-	_ "go.viam.com/rdk/components/gripper/fake"
-	"go.viam.com/rdk/config"
-	rdkgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/robot/framesystem"
-	robotimpl "go.viam.com/rdk/robot/impl"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/testutils/inject"
-	rdkutils "go.viam.com/rdk/utils"
+	_ "go.aegonrobots.com/rdk/components/arm/fake"
+	_ "go.aegonrobots.com/rdk/components/gripper/fake"
+	"go.aegonrobots.com/rdk/config"
+	rdkgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	robotimpl "go.aegonrobots.com/rdk/robot/impl"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
 func TestEmptyConfigFrameService(t *testing.T) {

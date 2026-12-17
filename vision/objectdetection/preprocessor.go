@@ -5,7 +5,7 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage"
 )
 
 // Preprocessor will apply processing to an input image before feeding it into the detector.

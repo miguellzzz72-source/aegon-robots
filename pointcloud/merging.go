@@ -8,7 +8,7 @@ import (
 	"github.com/golang/geo/r3"
 	"github.com/lucasb-eyer/go-colorful"
 
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // ApplyOffset takes a point cloud and an offset pose and applies the offset to each of the points in the source point cloud.

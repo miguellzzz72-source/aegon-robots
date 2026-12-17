@@ -6,7 +6,7 @@ import (
 	"go.uber.org/zap/zaptest/observer"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 func ptr[T any](v T) *T { return &v }
@@ -227,7 +227,7 @@ func TestSummarizeDNS(t *testing.T) {
 	}
 
 	t.Run("all healthy", func(t *testing.T) {
-		s := summarizeDNS([]*DNSResult{conn(nil), conn(nil), resolve("viam.com", 20, nil)})
+		s := summarizeDNS([]*DNSResult{conn(nil), conn(nil), resolve("aegonrobots.com", 20, nil)})
 		test.That(t, s.Status, test.ShouldEqual, FamilyOK)
 		test.That(t, s.ConnectionsOK, test.ShouldEqual, 2)
 		test.That(t, s.ConnectionsTotal, test.ShouldEqual, 2)
@@ -240,13 +240,13 @@ func TestSummarizeDNS(t *testing.T) {
 	// resolver, while system resolution still works. Resolution is the signal
 	// that matters, so a connection failure alone must not read as down.
 	t.Run("connection failures with working resolution are degraded", func(t *testing.T) {
-		s := summarizeDNS([]*DNSResult{conn(ptr("refused")), conn(nil), resolve("viam.com", 20, nil)})
+		s := summarizeDNS([]*DNSResult{conn(ptr("refused")), conn(nil), resolve("aegonrobots.com", 20, nil)})
 		test.That(t, s.Status, test.ShouldEqual, FamilyDegraded)
 		test.That(t, s.ConnectionsOK, test.ShouldEqual, 1)
 	})
 
 	t.Run("no resolutions succeeded is down", func(t *testing.T) {
-		s := summarizeDNS([]*DNSResult{conn(nil), resolve("viam.com", 0, ptr("timeout"))})
+		s := summarizeDNS([]*DNSResult{conn(nil), resolve("aegonrobots.com", 0, ptr("timeout"))})
 		test.That(t, s.Status, test.ShouldEqual, FamilyDown)
 		test.That(t, s.ResolutionsOK, test.ShouldEqual, 0)
 		test.That(t, s.ResolutionsTotal, test.ShouldEqual, 1)
@@ -271,7 +271,7 @@ func TestSummarizeDNS(t *testing.T) {
 	// Timing is only used for the slow check. A resolution that succeeded
 	// without a recorded duration still counts as a success.
 	t.Run("successful resolution with no timing still counts", func(t *testing.T) {
-		s := summarizeDNS([]*DNSResult{{TestType: ResolutionDNSTestType, Hostname: ptr("viam.com")}})
+		s := summarizeDNS([]*DNSResult{{TestType: ResolutionDNSTestType, Hostname: ptr("aegonrobots.com")}})
 		test.That(t, s.Status, test.ShouldEqual, FamilyOK)
 		test.That(t, s.ResolutionsOK, test.ShouldEqual, 1)
 		test.That(t, s.MaxResolutionMS, test.ShouldBeNil)
@@ -349,7 +349,7 @@ func TestLogHealthFields(t *testing.T) {
 	}
 
 	// Every key is present on every line so a consumer never has to tell an
-	// unmeasured reading apart from a viam-server too old to report it.
+	// unmeasured reading apart from a aegon-server too old to report it.
 	t.Run("reports none when nothing was slow", func(t *testing.T) {
 		logger, logs := logging.NewObservedTestLogger(t)
 		logHealth(logger, HealthSnapshot{DNS: DNSSummary{Status: FamilyOK}})

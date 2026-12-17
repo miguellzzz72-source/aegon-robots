@@ -23,11 +23,11 @@ import (
 	pb "go.viam.com/api/app/packages/v1"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	rutils "go.viam.com/rdk/utils"
-	"go.viam.com/rdk/utils/diskusage"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	rutils "go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils/diskusage"
 )
 
 const (

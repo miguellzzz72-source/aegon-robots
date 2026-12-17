@@ -11,13 +11,13 @@ import (
 	"os"
 	"sync/atomic"
 
-	"go.viam.com/rdk/components/sensor"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/module"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/resource"
 )
 
-var model = resource.NewModel("viam-test", "demo", "singleton-sensor")
+var model = resource.NewModel("aegon-test", "demo", "singleton-sensor")
 
 type config struct {
 	LockPath string `json:"lock_path"`

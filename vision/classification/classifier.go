@@ -7,7 +7,7 @@ import (
 	"image"
 	"sort"
 
-	"go.viam.com/rdk/vision"
+	"go.aegonrobots.com/rdk/vision"
 )
 
 // Classification returns a confidence score of the classification and a label of the class.

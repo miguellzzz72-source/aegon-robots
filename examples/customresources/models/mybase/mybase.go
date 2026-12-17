@@ -10,11 +10,11 @@ import (
 	"github.com/pkg/errors"
 	"go.uber.org/multierr"
 
-	"go.viam.com/rdk/components/base"
-	"go.viam.com/rdk/components/motor"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/motor"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 var (
@@ -75,7 +75,7 @@ func (b *myBase) reconfigure(ctx context.Context, deps resource.Dependencies, co
 		b.geometries = []spatialmath.Geometry{geometry}
 	}
 
-	// Good practice to stop motors, but also this effectively tests https://viam.atlassian.net/browse/RSDK-2496
+	// Good practice to stop motors, but also this effectively tests https://aegon.atlassian.net/browse/RSDK-2496
 	return multierr.Combine(b.left.Stop(context.Background(), nil), b.right.Stop(context.Background(), nil))
 }
 

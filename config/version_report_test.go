@@ -10,9 +10,9 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/protobuf/types/known/durationpb"
 
-	"go.viam.com/rdk/config/testutils"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/config/testutils"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 func TestConfigRequestReportsVersions(t *testing.T) {
@@ -43,7 +43,7 @@ func TestConfigRequestReportsVersions(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	defer appConn.Close()
 
-	t.Run("viam_server_uptime is measured from process start", func(t *testing.T) {
+	t.Run("aegon_server_uptime is measured from process start", func(t *testing.T) {
 		before := time.Since(processStartedAt)
 		_, err := readFromCloud(ctx, robotPartID, &prevCloudCfg, false, logger, appConn, nil)
 		test.That(t, err, test.ShouldBeNil)
@@ -51,8 +51,8 @@ func TestConfigRequestReportsVersions(t *testing.T) {
 
 		info := fakeServer.LastAgentInfo()
 		test.That(t, info, test.ShouldNotBeNil)
-		test.That(t, info.ViamServerUptime, test.ShouldNotBeNil)
-		uptime := info.ViamServerUptime.AsDuration()
+		test.That(t, info.AegonServerUptime, test.ShouldNotBeNil)
+		uptime := info.AegonServerUptime.AsDuration()
 		test.That(t, uptime, test.ShouldBeGreaterThanOrEqualTo, before)
 		test.That(t, uptime, test.ShouldBeLessThanOrEqualTo, after)
 		test.That(t, info.ModuleVersions, test.ShouldBeEmpty)
@@ -60,8 +60,8 @@ func TestConfigRequestReportsVersions(t *testing.T) {
 
 	t.Run("robot state comes from the provider", func(t *testing.T) {
 		want := []*pb.ModuleVersionInfo{
-			{ModuleId: "viam:raspberry-pi", RunningVersion: "1.2.0", RunningFor: durationpb.New(time.Minute)},
-			{ModuleId: "viam:realsense"},
+			{ModuleId: "aegon:raspberry-pi", RunningVersion: "1.2.0", RunningFor: durationpb.New(time.Minute)},
+			{ModuleId: "aegon:realsense"},
 		}
 		calls := 0
 		provider := func(info *pb.AgentInfo) {
@@ -80,12 +80,12 @@ func TestConfigRequestReportsVersions(t *testing.T) {
 		test.That(t, info.ModuleVersions[0], test.ShouldResembleProto, want[0])
 		test.That(t, info.ModuleVersions[1], test.ShouldResembleProto, want[1])
 		test.That(t, info.ReconfigureBlocked, test.ShouldBeTrue)
-		test.That(t, info.ViamServerUptime, test.ShouldNotBeNil)
+		test.That(t, info.AegonServerUptime, test.ShouldNotBeNil)
 	})
 }
 
 func TestModuleEqualsIgnoresPackageVersion(t *testing.T) {
-	a := Module{Name: "m", ExePath: "/a", Type: ModuleTypeRegistry, ModuleID: "viam:m", PackageVersion: "1.0.0"}
+	a := Module{Name: "m", ExePath: "/a", Type: ModuleTypeRegistry, ModuleID: "aegon:m", PackageVersion: "1.0.0"}
 	b := a
 	b.PackageVersion = "2.0.0"
 	test.That(t, a.Equals(b), test.ShouldBeTrue)

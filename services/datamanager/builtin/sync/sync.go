@@ -24,11 +24,11 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/connectivity"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/internal/cloud"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/services/datamanager"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/internal/cloud"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/services/datamanager"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // CheckDeleteExcessFilesInterval temporarily public for tests.
@@ -40,7 +40,7 @@ const (
 	// DatasetDir is a subdirectory of the capture directory that holds any files that are simultaneously uploaded
 	// and added to a dataset outside of the regularly scheduled sync.
 	DatasetDir = "datasetUpload"
-	// grpcConnectionTimeout defines the timeout for getting a connection with app.viam.com.
+	// grpcConnectionTimeout defines the timeout for getting a connection with app.aegonrobots.com.
 	grpcConnectionTimeout = 10 * time.Second
 	// durationBetweenAcquireConnection defines how long to wait after a call to cloud.AcquireConnection fails
 	// with a transient error.

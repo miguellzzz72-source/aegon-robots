@@ -13,13 +13,13 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/robot/framesystem"
-	"go.viam.com/rdk/services/motion"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	"go.aegonrobots.com/rdk/services/motion"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 const defaultTeleopSmoothAlpha = 0.5

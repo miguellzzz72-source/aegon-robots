@@ -9,12 +9,12 @@ import (
 	"go.viam.com/utils/rpc"
 	"gorgonia.org/tensor"
 
-	viamgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/ml"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/mlmodel"
-	"go.viam.com/rdk/testutils/inject"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/ml"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/mlmodel"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 const (
@@ -51,14 +51,14 @@ func TestClient(t *testing.T) {
 	t.Run("Failing client", func(t *testing.T) {
 		cancelCtx, cancel := context.WithCancel(context.Background())
 		cancel()
-		_, err = viamgrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
+		_, err = aegongrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err.Error(), test.ShouldContainSubstring, "canceled")
 	})
 
 	// working
 	t.Run("ml model client infer", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := mlmodel.NewClientFromConn(context.Background(), conn, "", mlmodel.Named(testMLModelServiceName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -92,7 +92,7 @@ func TestClient(t *testing.T) {
 		test.That(t, conn.Close(), test.ShouldBeNil)
 	})
 	t.Run("ml model client metadata", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := mlmodel.NewClientFromConn(context.Background(), conn, "", mlmodel.Named(testMLModelServiceName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -122,7 +122,7 @@ func TestClient(t *testing.T) {
 	})
 
 	t.Run("ml model client status", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := mlmodel.NewClientFromConn(context.Background(), conn, "", mlmodel.Named(testMLModelServiceName), logger)
 		test.That(t, err, test.ShouldBeNil)

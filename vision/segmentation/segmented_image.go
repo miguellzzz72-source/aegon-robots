@@ -6,7 +6,7 @@ import (
 
 	"github.com/lucasb-eyer/go-colorful"
 
-	"go.viam.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage"
 )
 
 // SegmentedImage TODO.

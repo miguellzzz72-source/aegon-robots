@@ -1,9 +1,9 @@
-//go:build windows || no_cgo || !viam_rdk_cgo_have_cxx20_rt
+//go:build windows || no_cgo || !aegon_rdk_cgo_have_cxx20_rt
 
 package sim
 
 import (
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // newTrajectoryGenerator returns the no-cgo fallback. The fake ignores

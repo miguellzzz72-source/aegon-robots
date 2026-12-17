@@ -7,8 +7,8 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // BenchmarkCableConstraintCheck measures the function returned by newCableConstraintCheck. A

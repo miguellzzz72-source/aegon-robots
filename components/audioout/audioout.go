@@ -6,10 +6,10 @@ import (
 
 	pb "go.viam.com/api/component/audioout/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func init() {

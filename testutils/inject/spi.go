@@ -1,7 +1,7 @@
 package inject
 
 import (
-	"go.viam.com/rdk/components/board/genericlinux/buses"
+	"go.aegonrobots.com/rdk/components/board/genericlinux/buses"
 )
 
 // SPI is an injected SPI.

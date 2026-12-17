@@ -8,9 +8,9 @@ import (
 	streampb "go.viam.com/api/stream/v1"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestRemoteTargetedBy(t *testing.T) {

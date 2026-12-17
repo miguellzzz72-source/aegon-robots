@@ -6,10 +6,10 @@ import (
 	"github.com/golang/geo/r3"
 	commonpb "go.viam.com/api/common/v1"
 
-	"go.viam.com/rdk/components/base"
-	rdkgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/components/base"
+	rdkgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // Base is an injected base.

@@ -1,7 +1,7 @@
 package utils
 
 import (
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // NewFilePathDebugLogger is intended as a debug only tool & should not be used in prod

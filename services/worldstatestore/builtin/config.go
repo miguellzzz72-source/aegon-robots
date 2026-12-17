@@ -1,7 +1,7 @@
 package builtin
 
 import (
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 const transformsKey = "transforms"

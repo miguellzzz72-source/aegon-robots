@@ -21,11 +21,11 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	putils "go.viam.com/rdk/robot/packages/testutils"
-	rutils "go.viam.com/rdk/utils"
-	"go.viam.com/rdk/utils/diskusage"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	putils "go.aegonrobots.com/rdk/robot/packages/testutils"
+	rutils "go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils/diskusage"
 )
 
 func newPackageManager(t *testing.T,
@@ -404,7 +404,7 @@ func TestCloud(t *testing.T) {
 		packageDir, pm := newPackageManager(t, client, fakeServer, logger, "")
 		defer utils.UncheckedErrorFunc(func() error { return pm.Close(context.Background()) })
 
-		t.Setenv(rutils.ViamEnableDiskSpaceBlockEnvVar, "true")
+		t.Setenv(rutils.AegonEnableDiskSpaceBlockEnvVar, "true")
 		orig := diskusage.EnoughFreeSpaceFunc
 		// Report low only for the unpack step, identified by its target dir: the download pre-filter
 		// checks the ".download" archive path, while unpackFile extracts into a "*.tmp" dir. Keying
@@ -731,7 +731,7 @@ func TestDownloadFileWithChecksum(t *testing.T) {
 	t.Run("refuses when low on space and blocking is enabled", func(t *testing.T) {
 		// Refused before any file is written, and the pre-filter sizes the requirement as
 		// Content-Length plus the MinFreeBytes floor.
-		t.Setenv(rutils.ViamEnableDiskSpaceBlockEnvVar, "true")
+		t.Setenv(rutils.AegonEnableDiskSpaceBlockEnvVar, "true")
 		orig := diskusage.EnoughFreeSpaceFunc
 		var gotRequired uint64
 		diskusage.EnoughFreeSpaceFunc = func(_ string, minBytes uint64) (bool, uint64, error) {
@@ -756,7 +756,7 @@ func TestDownloadFileWithChecksum(t *testing.T) {
 		// the remaining bytes (Content-Length minus the partial), not the full artifact. Refuse so we
 		// assert the requirement without exercising resume, and confirm the partial is left intact for
 		// a later retry.
-		t.Setenv(rutils.ViamEnableDiskSpaceBlockEnvVar, "true")
+		t.Setenv(rutils.AegonEnableDiskSpaceBlockEnvVar, "true")
 		orig := diskusage.EnoughFreeSpaceFunc
 		var gotRequired uint64
 		diskusage.EnoughFreeSpaceFunc = func(_ string, minBytes uint64) (bool, uint64, error) {

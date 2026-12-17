@@ -5,13 +5,13 @@ import (
 	"context"
 	"image"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/services/vision"
-	rdkutils "go.viam.com/rdk/utils"
-	"go.viam.com/rdk/vision/classification"
-	"go.viam.com/rdk/vision/objectdetection"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/services/vision"
+	rdkutils "go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/vision/classification"
+	"go.aegonrobots.com/rdk/vision/objectdetection"
 )
 
 // Model is the model of the fake buildin camera.

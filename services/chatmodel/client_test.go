@@ -10,11 +10,11 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/rpc"
 
-	viamgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/chatmodel"
-	"go.viam.com/rdk/services/chatmodel/fake"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/chatmodel"
+	"go.aegonrobots.com/rdk/services/chatmodel/fake"
 )
 
 const testName = "llm"
@@ -40,7 +40,7 @@ func newTestClient(t *testing.T) chatmodel.Service {
 	go rpcServer.Serve(listener)
 	t.Cleanup(func() { test.That(t, rpcServer.Stop(), test.ShouldBeNil) })
 
-	conn, err := viamgrpc.Dial(context.Background(), listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	t.Cleanup(func() { test.That(t, conn.Close(), test.ShouldBeNil) })
 	client, err := chatmodel.NewClientFromConn(context.Background(), conn, "", chatmodel.Named(testName), logger)

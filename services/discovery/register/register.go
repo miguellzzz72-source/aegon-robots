@@ -3,5 +3,5 @@ package register
 
 import (
 	// for discovery models.
-	_ "go.viam.com/rdk/services/discovery/fake"
+	_ "go.aegonrobots.com/rdk/services/discovery/fake"
 )

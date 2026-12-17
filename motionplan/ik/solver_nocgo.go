@@ -9,8 +9,8 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 // CreateNloptSolver is not supported on no_cgo builds.

@@ -6,9 +6,9 @@ import (
 
 	"go.viam.com/test"
 
-	models3d "go.viam.com/rdk/components/arm/fake/3d_models"
-	"go.viam.com/rdk/components/arm/kinematics"
-	"go.viam.com/rdk/referenceframe"
+	models3d "go.aegonrobots.com/rdk/components/arm/fake/3d_models"
+	"go.aegonrobots.com/rdk/components/arm/kinematics"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 const testArmName = "arm"

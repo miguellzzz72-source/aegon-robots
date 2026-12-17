@@ -1,7 +1,7 @@
 // Package motion is the service that allows you to plan and execute movements.
 // For more information, see the [motion service docs].
 //
-// [motion service docs]: https://docs.viam.com/reference/services/motion/
+// [motion service docs]: https://docs.aegonrobots.com/reference/services/motion/
 package motion
 
 import (
@@ -14,13 +14,13 @@ import (
 	pb "go.viam.com/api/service/motion/v1"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 func init() {
@@ -344,15 +344,15 @@ type PlanWithStatus struct {
 //
 // For more information, see the [PlanHistory method docs].
 //
-// [motion service docs]: https://docs.viam.com/reference/apis/services/motion/
-// [Move method docs]: https://docs.viam.com/reference/apis/services/motion/#move
-// [MoveOnMap method docs]: https://docs.viam.com/reference/apis/services/motion/#moveonmap
-// [MoveOnGlobe method docs]: https://docs.viam.com/reference/apis/services/motion/#moveonglobe
-// [StopPlan method docs]: https://docs.viam.com/reference/apis/services/motion/#stopplan
-// [ListPlanStatuses method docs]: https://docs.viam.com/reference/apis/services/motion/#listplanstatuses
-// [PlanHistory method docs]: https://docs.viam.com/reference/apis/services/motion/#getplan
+// [motion service docs]: https://docs.aegonrobots.com/reference/apis/services/motion/
+// [Move method docs]: https://docs.aegonrobots.com/reference/apis/services/motion/#move
+// [MoveOnMap method docs]: https://docs.aegonrobots.com/reference/apis/services/motion/#moveonmap
+// [MoveOnGlobe method docs]: https://docs.aegonrobots.com/reference/apis/services/motion/#moveonglobe
+// [StopPlan method docs]: https://docs.aegonrobots.com/reference/apis/services/motion/#stopplan
+// [ListPlanStatuses method docs]: https://docs.aegonrobots.com/reference/apis/services/motion/#listplanstatuses
+// [PlanHistory method docs]: https://docs.aegonrobots.com/reference/apis/services/motion/#getplan
 //
-// [GetPose method docs]: https://docs.viam.com/reference/apis/services/motion/#getpose
+// [GetPose method docs]: https://docs.aegonrobots.com/reference/apis/services/motion/#getpose
 type Service interface {
 	resource.Resource
 

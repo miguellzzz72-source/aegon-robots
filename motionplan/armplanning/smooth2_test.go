@@ -6,8 +6,8 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 func TestWineCrazyTouch3(t *testing.T) {

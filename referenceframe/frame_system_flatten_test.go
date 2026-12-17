@@ -7,8 +7,8 @@ import (
 
 	"go.viam.com/test"
 
-	spatial "go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestFlattenSerialModel(t *testing.T) {

@@ -7,7 +7,7 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // NewRemoteResourceClashError is used when you are more than one resource with the same name exist.

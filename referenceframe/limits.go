@@ -7,7 +7,7 @@ import (
 	"math"
 	"slices"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // ErrURDFLimitsUnsupported is returned when limits are set on a URDF-backed kinematics document.

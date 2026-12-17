@@ -16,20 +16,20 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/config"
-	rdkgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/config"
+	rdkgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 const (
 	testKeyID     = "c6f77790-5405-488a-9c9c-9612402fb9b0"
 	testAppUserID = "a1b2c3d4-0000-4000-8000-000000000001"
-	getImages     = "/viam.component.camera.v1.CameraService/GetImages"
-	getReadings   = "/viam.component.sensor.v1.SensorService/GetReadings"
+	getImages     = "/aegon.component.camera.v1.CameraService/GetImages"
+	getReadings   = "/aegon.component.sensor.v1.SensorService/GetReadings"
 	listStreams   = "/proto.stream.v1.StreamService/ListStreams"
 	addStream     = "/proto.stream.v1.StreamService/AddStream"
-	resourceNames = "/viam.robot.v1.RobotService/ResourceNames"
-	machineStatus = "/viam.robot.v1.RobotService/GetMachineStatus"
+	resourceNames = "/aegon.robot.v1.RobotService/ResourceNames"
+	machineStatus = "/aegon.robot.v1.RobotService/GetMachineStatus"
 	authenticate  = "/proto.rpc.v1.AuthService/Authenticate"
 )
 
@@ -379,7 +379,7 @@ func TestUserPermsAuthorizerDenialLogging(t *testing.T) {
 	// app user ID and e-mail on the auth metadata.
 	ctx := rpc.ContextWithAuthEntity(context.Background(), rpc.EntityInfo{
 		Entity:       "95ae43d3-a007-4e75-afd0-ea9317758a48",
-		AuthMetadata: map[string]string{"app_user_id": "11111", "email": "steve@viam.com"},
+		AuthMetadata: map[string]string{"app_user_id": "11111", "email": "steve@aegonrobots.com"},
 	})
 	assertDenied(t, ra.authorize(ctx, getImages, &camerapb.GetImagesRequest{Name: "cam1"}))
 
@@ -390,7 +390,7 @@ func TestUserPermsAuthorizerDenialLogging(t *testing.T) {
 	test.That(t, fields["resource"], test.ShouldEqual, "cam1")
 	test.That(t, fields["auth_type"], test.ShouldEqual, "app-user-id")
 	test.That(t, fields["auth_id"], test.ShouldEqual, "11111")
-	test.That(t, fields["email"], test.ShouldEqual, "steve@viam.com")
+	test.That(t, fields["email"], test.ShouldEqual, "steve@aegonrobots.com")
 
 	// An api-key caller (no app_user_id/email) logs auth_type api-key-id and no email.
 	logs.TakeAll()
@@ -466,7 +466,7 @@ func TestUserPermsStreamInterceptorGate(t *testing.T) {
 }
 
 // ctxWithProxyCallers simulates a request from a machine authenticated as machineKeyID that
-// labels the callers it acts for with viam-proxy-caller metadata.
+// labels the callers it acts for with aegon-proxy-caller metadata.
 func ctxWithProxyCallers(machineKeyID string, labels ...string) context.Context {
 	md := metadata.MD{}
 	for _, label := range labels {

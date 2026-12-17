@@ -6,8 +6,8 @@ package webstream
 import (
 	"context"
 
-	"go.viam.com/rdk/gostream"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // streamVideoSource starts a stream from a video source with a throttled error handler.

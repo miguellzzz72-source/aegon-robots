@@ -7,8 +7,8 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // handleOrphanedOpenSequences should:

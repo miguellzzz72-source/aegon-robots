@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"sync"
 
-	"go.viam.com/rdk/examples/customresources/apis/gizmoapi"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // Model is the full model definition.

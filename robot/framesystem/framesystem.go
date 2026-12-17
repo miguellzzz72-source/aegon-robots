@@ -11,13 +11,13 @@ import (
 	commonpb "go.viam.com/api/common/v1"
 	"go.viam.com/utils/trace"
 
-	rdkgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	rdkgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // LocalFrameSystemName is the default name of the frame system created by the service.
@@ -456,7 +456,7 @@ func (svc *frameSystemService) TransformPointCloud(ctx context.Context, srcpc po
 // CurrentInputs will get present inputs for a framesystem from a robot and return a map of those inputs, as well as a map of the
 // InputEnabled resources that those inputs came from.
 // Client-side impl at robot/client/client.go CurrentInputs diverges — no proto RPC to forward to.
-// See https://viam.atlassian.net/browse/RSDK-14393.
+// See https://aegon.atlassian.net/browse/RSDK-14393.
 func (svc *frameSystemService) CurrentInputs(ctx context.Context) (referenceframe.FrameSystemInputs, error) {
 	fs, err := NewFromService(ctx, svc, nil)
 	if err != nil {

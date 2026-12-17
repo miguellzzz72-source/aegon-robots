@@ -1,4 +1,4 @@
-//go:build !windows && !no_cgo && viam_rdk_cgo_have_cxx20_rt
+//go:build !windows && !no_cgo && aegon_rdk_cgo_have_cxx20_rt
 
 package streaming
 
@@ -13,10 +13,10 @@ import (
 	trajexrdk "github.com/viam-modules/trajex/go/rdk"
 	totgstream "github.com/viam-modules/trajex/go/totg/streaming"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/services/motion/builtin/streaming/diagnostics"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/services/motion/builtin/streaming/diagnostics"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 const (

@@ -8,7 +8,7 @@ import (
 	"github.com/pkg/errors"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage"
 )
 
 func TestBuildFunc(t *testing.T) {

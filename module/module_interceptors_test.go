@@ -19,14 +19,14 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/config"
-	rdkgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	robotimpl "go.viam.com/rdk/robot/impl"
-	rtestutils "go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/robottestutils"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/config"
+	rdkgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	robotimpl "go.aegonrobots.com/rdk/robot/impl"
+	rtestutils "go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
 )
 
 // unsafeConnect creates a new grpc.ClientConn server running on localhost:port. This does not wait for

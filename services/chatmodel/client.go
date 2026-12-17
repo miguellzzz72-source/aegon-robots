@@ -10,9 +10,9 @@ import (
 	"go.viam.com/utils/rpc"
 	"go.viam.com/utils/trace"
 
-	"go.viam.com/rdk/logging"
-	rprotoutils "go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/logging"
+	rprotoutils "go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 type client struct {

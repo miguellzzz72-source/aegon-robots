@@ -7,9 +7,9 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/services/chatmodel"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/services/chatmodel"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestAudioInfoFromMimeType(t *testing.T) {

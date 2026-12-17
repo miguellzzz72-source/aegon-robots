@@ -2,16 +2,16 @@
 package main
 
 import (
-	"go.viam.com/rdk/components/base"
-	"go.viam.com/rdk/examples/customresources/apis/gizmoapi"
-	"go.viam.com/rdk/examples/customresources/apis/summationapi"
-	"go.viam.com/rdk/examples/customresources/models/mybase"
-	"go.viam.com/rdk/examples/customresources/models/mygizmo"
-	"go.viam.com/rdk/examples/customresources/models/mynavigation"
-	"go.viam.com/rdk/examples/customresources/models/mysum"
-	"go.viam.com/rdk/module"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/navigation"
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/summationapi"
+	"go.aegonrobots.com/rdk/examples/customresources/models/mybase"
+	"go.aegonrobots.com/rdk/examples/customresources/models/mygizmo"
+	"go.aegonrobots.com/rdk/examples/customresources/models/mynavigation"
+	"go.aegonrobots.com/rdk/examples/customresources/models/mysum"
+	"go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/navigation"
 )
 
 func main() {

@@ -14,13 +14,13 @@ import (
 	"go.mongodb.org/mongo-driver/mongo/options"
 	goutils "go.viam.com/utils"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot/framesystem"
-	"go.viam.com/rdk/services/datamanager"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	"go.aegonrobots.com/rdk/services/datamanager"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 // TODO: re-determine if queue size is optimal given we now support 10khz+ capture rates

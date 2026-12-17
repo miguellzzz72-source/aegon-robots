@@ -6,7 +6,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // robotSizedGraph builds a graph shaped like a robot with one remote: the

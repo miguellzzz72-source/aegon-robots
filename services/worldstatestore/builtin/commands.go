@@ -12,8 +12,8 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/worldstatestore"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/worldstatestore"
 )
 
 // The DoCommands that change the store. Each takes a list of transforms, so many can be changed

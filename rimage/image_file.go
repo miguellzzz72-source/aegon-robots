@@ -21,7 +21,7 @@ import (
 	"go.viam.com/utils"
 	"go.viam.com/utils/trace"
 
-	ut "go.viam.com/rdk/utils"
+	ut "go.aegonrobots.com/rdk/utils"
 )
 
 // RGBABitmapMagicNumber represents the magic number for our custom header
@@ -47,10 +47,10 @@ const RawDepthHeaderLength = 24
 func init() {
 	// Here we register the custom format above so that we can simply use image.Decode
 	// so long as the raw RGBA data has the appropriate header
-	// Make sure that format registration names e.g. "vnd.viam.rgba" are trailing substrings of
-	// its corresponding MIME type e.g. "image/vnd.viam.rgba" in mime.go. This is crucial to make sure
+	// Make sure that format registration names e.g. "vnd.aegon.rgba" are trailing substrings of
+	// its corresponding MIME type e.g. "image/vnd.aegon.rgba" in mime.go. This is crucial to make sure
 	// that our mime type handling is 1:1 with the registered formats.
-	image.RegisterFormat("vnd.viam.rgba", string(RGBABitmapMagicNumber),
+	image.RegisterFormat("vnd.aegon.rgba", string(RGBABitmapMagicNumber),
 		func(r io.Reader) (image.Image, error) {
 			rawBytes, err := io.ReadAll(r)
 			if err != nil {
@@ -86,7 +86,7 @@ func init() {
 
 	// Here we register our format for depth images so that we can use
 	// image.Decode as long as we have the appropriate header
-	image.RegisterFormat("vnd.viam.dep", string(DepthMapMagicNumber),
+	image.RegisterFormat("vnd.aegon.dep", string(DepthMapMagicNumber),
 		func(r io.Reader) (image.Image, error) {
 			dm, err := ReadDepthMap(r)
 			if err != nil {
@@ -322,7 +322,7 @@ func EncodeImage(ctx context.Context, img image.Image, mimeType string) ([]byte,
 	var buf bytes.Buffer
 	switch actualOutMIME {
 	case ut.MimeTypeRawDepth:
-		if _, err := WriteViamDepthMapTo(img, &buf); err != nil {
+		if _, err := WriteAegonDepthMapTo(img, &buf); err != nil {
 			return nil, err
 		}
 	case ut.MimeTypeRawRGBA:

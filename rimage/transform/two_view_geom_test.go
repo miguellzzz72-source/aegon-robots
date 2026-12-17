@@ -11,7 +11,7 @@ import (
 	"go.viam.com/utils/artifact"
 	"gonum.org/v1/gonum/mat"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 type poseGroundTruth struct {

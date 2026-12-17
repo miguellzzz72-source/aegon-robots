@@ -10,7 +10,7 @@ import (
 	"github.com/pkg/errors"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // controlBlockInternal Holds internal variables to control the flow of data between blocks.

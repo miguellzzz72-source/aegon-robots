@@ -10,7 +10,7 @@ import (
 	"go.viam.com/utils/protoutils"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 func mapTypeToProtobuf(mapType MapType) pb.MapType {

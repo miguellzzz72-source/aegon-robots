@@ -9,9 +9,9 @@ import (
 	pb "go.viam.com/api/component/arm/v1"
 	"go.viam.com/test"
 
-	frame "go.viam.com/rdk/referenceframe"
-	spatial "go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	frame "go.aegonrobots.com/rdk/referenceframe"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func BenchmarkFK(b *testing.B) {

@@ -1,7 +1,7 @@
 // Package gantry defines a robotic gantry with one or multiple axes.
 // For more information, see the [gantry component docs].
 //
-// [gantry component docs]: https://docs.viam.com/reference/components/gantry/
+// [gantry component docs]: https://docs.aegonrobots.com/reference/components/gantry/
 package gantry
 
 import (
@@ -9,10 +9,10 @@ import (
 
 	pb "go.viam.com/api/component/gantry/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/framesystem"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/framesystem"
 )
 
 func init() {
@@ -99,11 +99,11 @@ func AsSub(r Gantry) resource.Sub { return resource.AsSub(API, r) }
 //
 // For more information, see the [Home method docs].
 //
-// [gantry component docs]: https://docs.viam.com/reference/apis/components/gantry/
-// [Position method docs]: https://docs.viam.com/reference/apis/components/gantry/#getposition
-// [MoveToPosition method docs]: https://docs.viam.com/reference/apis/components/gantry/#movetoposition
-// [Lengths method docs]: https://docs.viam.com/reference/apis/components/gantry/#getlengths
-// [Home method docs]: https://docs.viam.com/reference/apis/components/gantry/#home
+// [gantry component docs]: https://docs.aegonrobots.com/reference/apis/components/gantry/
+// [Position method docs]: https://docs.aegonrobots.com/reference/apis/components/gantry/#getposition
+// [MoveToPosition method docs]: https://docs.aegonrobots.com/reference/apis/components/gantry/#movetoposition
+// [Lengths method docs]: https://docs.aegonrobots.com/reference/apis/components/gantry/#getlengths
+// [Home method docs]: https://docs.aegonrobots.com/reference/apis/components/gantry/#home
 type Gantry interface {
 	resource.Resource
 	resource.Shaped

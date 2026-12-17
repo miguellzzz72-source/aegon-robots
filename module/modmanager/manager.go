@@ -19,17 +19,17 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/ftdc"
-	rdkgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	modlib "go.viam.com/rdk/module"
-	modmanageroptions "go.viam.com/rdk/module/modmanager/options"
-	modulestatus "go.viam.com/rdk/module/status"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot/framesystem"
-	"go.viam.com/rdk/robot/packages"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/ftdc"
+	rdkgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	modlib "go.aegonrobots.com/rdk/module"
+	modmanageroptions "go.aegonrobots.com/rdk/module/modmanager/options"
+	modulestatus "go.aegonrobots.com/rdk/module/status"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	"go.aegonrobots.com/rdk/robot/packages"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 var (
@@ -37,8 +37,8 @@ var (
 	errMessageExitStatus143     = "exit status 143"
 	logLevelArgumentTemplate    = "--log-level=%s"
 	errModularResourcesDisabled = errors.New("modular resources disabled in untrusted environment")
-	// name of the folder under the viamHomeDir that holds all the folders for the module data
-	// ex: /home/walle/.viam/module-data/<cloud-robot-id>/<module-name>
+	// name of the folder under the aegonHomeDir that holds all the folders for the module data
+	// ex: /home/walle/.aegon/module-data/<cloud-robot-id>/<module-name>
 	parentModuleDataFolderName = "module-data"
 )
 
@@ -56,7 +56,7 @@ func NewManager(
 		parentAddrs:             parentAddrs,
 		rMap:                    resourceModuleMap{},
 		untrustedEnv:            options.UntrustedEnv,
-		viamHomeDir:             options.ViamHomeDir,
+		aegonHomeDir:             options.AegonHomeDir,
 		moduleDataParentDir:     getModuleDataParentDirectory(options),
 		handleOrphanedResources: options.HandleOrphanedResources,
 		restartCtx:              restartCtx,
@@ -135,14 +135,14 @@ type Manager struct {
 	parentAddrs  config.ParentSockAddrs
 	rMap         resourceModuleMap
 	untrustedEnv bool
-	// viamHomeDir is the absolute path to the viam home directory. Ex: /home/walle/.viam
-	// `viamHomeDir` may only be the empty string in testing
-	viamHomeDir string
+	// aegonHomeDir is the absolute path to the aegon home directory. Ex: /home/walle/.aegon
+	// `aegonHomeDir` may only be the empty string in testing
+	aegonHomeDir string
 	// packagesDir is the PackagesPath from a config.Config. It's used for resolving paths for local tarball modules.
 	packagesDir string
 	// moduleDataParentDir is the absolute path to the current robots module data directory.
-	// Ex: /home/walle/.viam/module-data/<cloud-robot-id>
-	// it is empty if the modmanageroptions.Options.viamHomeDir was empty
+	// Ex: /home/walle/.aegon/module-data/<cloud-robot-id>
+	// it is empty if the modmanageroptions.Options.aegonHomeDir was empty
 	moduleDataParentDir     string
 	handleOrphanedResources func(ctx context.Context, rNames []resource.Name)
 	restartCtx              context.Context
@@ -206,10 +206,10 @@ func (mgr *Manager) Handles() map[string]modlib.HandlerMap {
 // An allowed list of specific namespaces that are allowed to run in an untrusted environment.
 // We want to allow running all of our official modules even in an untrusted environment.
 var allowedModulesNamespaces = map[string]bool{
-	"viam": true,
+	"aegon": true,
 }
 
-// Checks if the modules added in an untrusted environment are Viam modules
+// Checks if the modules added in an untrusted environment are Aegon robots modules
 // and returns `true` and a list of their configs if any exist in the passed-in slice.
 func checkIfAllowed(confs ...config.Module) (
 	allowed bool /*false*/, newConfs []config.Module,
@@ -355,7 +355,7 @@ func (mgr *Manager) startModuleProcess(mod *module, oue pexec.UnexpectedExitHand
 		mgr.restartCtx,
 		mgr.parentAddr(mod),
 		oue,
-		mgr.viamHomeDir,
+		mgr.aegonHomeDir,
 		mgr.packagesDir,
 	)
 }
@@ -923,7 +923,7 @@ func (mgr *Manager) CleanModuleDataDirectory(confs []config.Module) error {
 		if _, expected := expectedDirs[dir]; !expected {
 			// This is already checked in module.add(), however there is no harm in double-checking before recursively deleting directories
 			if !strings.HasPrefix(filepath.Clean(dir), filepath.Clean(mgr.moduleDataParentDir)) {
-				return errors.Errorf("attempted to delete a module data dir %q which is not in the viam module data directory %q",
+				return errors.Errorf("attempted to delete a module data dir %q which is not in the aegon module data directory %q",
 					dir, mgr.moduleDataParentDir)
 			}
 			mgr.logger.Infow("Removing module data directory", "dir", dir)
@@ -1158,7 +1158,7 @@ func (mgr *Manager) FirstRun(ctx context.Context, conf config.Module) error {
 			return err
 		}
 	}
-	env := getFullEnvironment(conf, pkgsDir, dataDir, mgr.viamHomeDir)
+	env := getFullEnvironment(conf, pkgsDir, dataDir, mgr.aegonHomeDir)
 
 	return conf.FirstRun(ctx, pkgsDir, dataDir, env, mgr.logger)
 }
@@ -1167,25 +1167,25 @@ func getFullEnvironment(
 	cfg config.Module,
 	packagesDir string,
 	dataDir string,
-	viamHomeDir string,
+	aegonHomeDir string,
 ) map[string]string {
 	environment := map[string]string{
-		rutils.HomeEnvVar:  viamHomeDir,
-		"VIAM_MODULE_DATA": dataDir,
-		"VIAM_MODULE_NAME": cfg.Name,
+		rutils.HomeEnvVar:  aegonHomeDir,
+		"AEGON_MODULE_DATA": dataDir,
+		"AEGON_MODULE_NAME": cfg.Name,
 	}
 
 	if cfg.Type == config.ModuleTypeRegistry {
-		environment["VIAM_MODULE_ID"] = cfg.ModuleID
+		environment["AEGON_MODULE_ID"] = cfg.ModuleID
 	}
 
-	// For local modules, we set VIAM_MODULE_ROOT to the parent directory of the unpacked module.
-	// VIAM_MODULE_ROOT is filled out by app.viam.com in cloud robots.
+	// For local modules, we set AEGON_MODULE_ROOT to the parent directory of the unpacked module.
+	// AEGON_MODULE_ROOT is filled out by app.aegonrobots.com in cloud robots.
 	if cfg.Type == config.ModuleTypeLocal {
 		moduleRoot, err := cfg.ExeDir(packages.LocalPackagesDir(packagesDir))
 		// err should never not be nil since we are working with local modules
 		if err == nil {
-			environment["VIAM_MODULE_ROOT"] = moduleRoot
+			environment["AEGON_MODULE_ROOT"] = moduleRoot
 		}
 	}
 
@@ -1208,17 +1208,17 @@ func DepsToNames(deps resource.Dependencies) []string {
 // getModuleDataParentDirectory generates the Manager's moduleDataParentDirectory.
 // This directory should contain exactly one directory for each module present on the modmanager
 // For cloud robots, it will generate a directory in the form:
-// options.ViamHomeDir/module-data/<cloud-robot-id>
+// options.AegonHomeDir/module-data/<cloud-robot-id>
 // For local robots, it should be in the form
-// options.ViamHomeDir/module-data/local.
+// options.AegonHomeDir/module-data/local.
 // For local robots in a testing environment (where no cloud ID is set), it should be in the form:
 // [temp-dir]/module-data/local-testing-[random-string-to-avoid-collisions].
 //
-// If no ViamHomeDir is provided, this will return an empty moduleDataParentDirectory (and no module data directories will be created).
+// If no AegonHomeDir is provided, this will return an empty moduleDataParentDirectory (and no module data directories will be created).
 func getModuleDataParentDirectory(options modmanageroptions.Options) string {
 	// if the home directory is empty, this is probably being run from an unrelated test
 	// and creating a file could lead to race conditions
-	if options.ViamHomeDir == "" {
+	if options.AegonHomeDir == "" {
 		return ""
 	}
 	robotID := options.RobotCloudID
@@ -1229,7 +1229,7 @@ func getModuleDataParentDirectory(options modmanageroptions.Options) string {
 
 		robotID = "local"
 	}
-	return filepath.Join(options.ViamHomeDir, parentModuleDataFolderName, robotID)
+	return filepath.Join(options.AegonHomeDir, parentModuleDataFolderName, robotID)
 }
 
 // These are the module status setters. Pending and Unhealthy are public

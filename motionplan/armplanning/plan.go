@@ -8,7 +8,7 @@ import (
 	commonpb "go.viam.com/api/common/v1"
 	"go.viam.com/utils/trace"
 
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 // PlanState is a struct which holds both a referenceframe.FrameSystemPoses and a configuration.

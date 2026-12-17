@@ -14,8 +14,8 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils"
 
-	spatial "go.viam.com/rdk/spatialmath"
-	rdkutils "go.viam.com/rdk/utils"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
 const defaultFloatPrecision = 1e-8

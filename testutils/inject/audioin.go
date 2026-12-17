@@ -3,9 +3,9 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/components/audioin"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/audioin"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // AudioIn is an injected audioin component.

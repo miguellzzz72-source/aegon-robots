@@ -8,7 +8,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // UnimplementedError is returned any time a gRPC method is unimplemented.

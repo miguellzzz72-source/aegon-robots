@@ -9,12 +9,12 @@ import (
 	"path/filepath"
 
 	v1 "go.viam.com/api/app/datasync/v1"
-	viamutils "go.viam.com/utils"
+	aegonutils "go.viam.com/utils"
 	"go.viam.com/utils/rpc"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 type uploader struct {
@@ -24,7 +24,7 @@ type uploader struct {
 	logger         logging.Logger
 
 	toUpload chan string
-	worker   *viamutils.StoppableWorkers
+	worker   *aegonutils.StoppableWorkers
 }
 
 func newUploader(cloudConn rpc.ClientConn, ftdcDir, partID string, logger logging.Logger) *uploader {
@@ -38,7 +38,7 @@ func newUploader(cloudConn rpc.ClientConn, ftdcDir, partID string, logger loggin
 }
 
 func (uploader *uploader) start() {
-	uploader.worker = viamutils.NewBackgroundStoppableWorkers(uploader.uploadRunner)
+	uploader.worker = aegonutils.NewBackgroundStoppableWorkers(uploader.uploadRunner)
 }
 
 func (uploader *uploader) stopAndJoin() {
@@ -113,7 +113,7 @@ func (uploader *uploader) uploadFile(ctx context.Context, filename string) error
 	if err != nil {
 		return fmt.Errorf("failure opening filename for upload: %w", err)
 	}
-	defer viamutils.UncheckedErrorFunc(file.Close)
+	defer aegonutils.UncheckedErrorFunc(file.Close)
 
 	uploadBuf := make([]byte, 32*1024)
 	for {

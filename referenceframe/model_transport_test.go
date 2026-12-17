@@ -8,8 +8,8 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/protobuf/proto"
 
-	spatial "go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // meshModel is a slide with a collision mesh on its base and on the sliding joint, and a visual

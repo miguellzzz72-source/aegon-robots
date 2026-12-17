@@ -3,8 +3,8 @@ package register
 
 import (
 	// Load all movementsensors.
-	_ "go.viam.com/rdk/components/movementsensor/fake"
-	_ "go.viam.com/rdk/components/movementsensor/merged"
-	_ "go.viam.com/rdk/components/movementsensor/replay"
-	_ "go.viam.com/rdk/components/movementsensor/wheeledodometry"
+	_ "go.aegonrobots.com/rdk/components/movementsensor/fake"
+	_ "go.aegonrobots.com/rdk/components/movementsensor/merged"
+	_ "go.aegonrobots.com/rdk/components/movementsensor/replay"
+	_ "go.aegonrobots.com/rdk/components/movementsensor/wheeledodometry"
 )

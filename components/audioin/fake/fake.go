@@ -9,11 +9,11 @@ import (
 
 	goutils "go.viam.com/utils"
 
-	"go.viam.com/rdk/components/audioin"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/audioin"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 func init() {

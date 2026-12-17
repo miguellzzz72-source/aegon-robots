@@ -9,15 +9,15 @@ import (
 	"github.com/pkg/errors"
 	commonpb "go.viam.com/api/common/v1"
 
-	"go.viam.com/rdk/components/arm"
-	models3d "go.viam.com/rdk/components/arm/fake/3d_models"
-	"go.viam.com/rdk/components/arm/kinematics"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/components/arm"
+	models3d "go.aegonrobots.com/rdk/components/arm/fake/3d_models"
+	"go.aegonrobots.com/rdk/components/arm/kinematics"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // errAttrCfgPopulation is the returned error if the Config's fields are fully populated.

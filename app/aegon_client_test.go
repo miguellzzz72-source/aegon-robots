@@ -16,13 +16,13 @@ import (
 	"go.viam.com/utils/rpc"
 	"google.golang.org/grpc"
 
-	"go.viam.com/rdk/logging"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 var (
 	logger       = logging.NewLogger("test")
-	defaultURL   = "https://app.viam.com"
+	defaultURL   = "https://app.aegonrobots.com"
 	testAPIKey   = "abcdefghijklmnopqrstuv0123456789"
 	testAPIKeyID = "abcd0123-ef45-gh67-ij89-klmnopqr01234567"
 )
@@ -53,7 +53,7 @@ func mockDialDirectGRPC(
 	return &MockConn{}, nil
 }
 
-func TestCreateViamClientWithOptions(t *testing.T) {
+func TestCreateAegonClientWithOptions(t *testing.T) {
 	urlTests := []struct {
 		name      string
 		baseURL   string
@@ -83,7 +83,7 @@ func TestCreateViamClientWithOptions(t *testing.T) {
 					Payload: tt.payload,
 				},
 			}
-			client, err := CreateViamClientWithOptions(context.Background(), opts, logger)
+			client, err := CreateAegonClientWithOptions(context.Background(), opts, logger)
 			if (err != nil) != tt.expectErr {
 				t.Errorf("Expected error: %v, got: %v", tt.expectErr, err)
 			}
@@ -98,7 +98,7 @@ func TestCreateViamClientWithOptions(t *testing.T) {
 	}
 }
 
-func TestCreateViamClientFromEnvVarsTests(t *testing.T) {
+func TestCreateAegonClientFromEnvVarsTests(t *testing.T) {
 	apiKeyTests := []struct {
 		name      string
 		apiKey    string
@@ -106,9 +106,9 @@ func TestCreateViamClientFromEnvVarsTests(t *testing.T) {
 		expectErr string
 	}{
 		{"Valid API Key", testAPIKey, testAPIKeyID, ""},
-		{"Empty API Key", "", testAPIKeyID, "VIAM_API_KEY must be set to a non-empty value"},
-		{"Empty API Key ID", testAPIKey, "", "VIAM_API_KEY_ID must be set to a non-empty value"},
-		{"Both empty", "", "", "VIAM_API_KEY and VIAM_API_KEY_ID must be set to a non-empty value"},
+		{"Empty API Key", "", testAPIKeyID, "AEGON_API_KEY must be set to a non-empty value"},
+		{"Empty API Key ID", testAPIKey, "", "AEGON_API_KEY_ID must be set to a non-empty value"},
+		{"Both empty", "", "", "AEGON_API_KEY and AEGON_API_KEY_ID must be set to a non-empty value"},
 	}
 	originalDialDirectGRPC := dialDirectGRPC
 	dialDirectGRPC = mockDialDirectGRPC
@@ -117,7 +117,7 @@ func TestCreateViamClientFromEnvVarsTests(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Setenv(rutils.APIKeyEnvVar, tt.apiKey)
 			t.Setenv(rutils.APIKeyIDEnvVar, tt.apiKeyID)
-			client, err := CreateViamClientFromEnvVars(context.Background(), &Options{}, logger)
+			client, err := CreateAegonClientFromEnvVars(context.Background(), &Options{}, logger)
 			if tt.expectErr != "" {
 				test.That(t, err, test.ShouldNotBeNil)
 				test.That(t, err.Error(), test.ShouldEqual, tt.expectErr)
@@ -130,7 +130,7 @@ func TestCreateViamClientFromEnvVarsTests(t *testing.T) {
 	}
 }
 
-func TestCreateViamClientWithAPIKeyTests(t *testing.T) {
+func TestCreateAegonClientWithAPIKeyTests(t *testing.T) {
 	apiKeyTests := []struct {
 		name      string
 		apiKey    string
@@ -143,7 +143,7 @@ func TestCreateViamClientWithAPIKeyTests(t *testing.T) {
 	}
 	for _, tt := range apiKeyTests {
 		t.Run(tt.name, func(t *testing.T) {
-			client, err := CreateViamClientWithAPIKey(context.Background(), Options{}, tt.apiKey, tt.apiKeyID, logger)
+			client, err := CreateAegonClientWithAPIKey(context.Background(), Options{}, tt.apiKey, tt.apiKeyID, logger)
 			if (err != nil) != tt.expectErr {
 				t.Errorf("Expected error: %v, got: %v", tt.expectErr, err)
 			}
@@ -170,7 +170,7 @@ func TestNewAppClients(t *testing.T) {
 			Payload: testAPIKeyID,
 		},
 	}
-	client, err := CreateViamClientWithOptions(context.Background(), opts, logger)
+	client, err := CreateAegonClientWithOptions(context.Background(), opts, logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer client.Close()
 

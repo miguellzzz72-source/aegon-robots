@@ -14,7 +14,7 @@ import (
 	"go.viam.com/utils"
 	"gotest.tools/gotestsum/testjson"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 var logger = logging.NewDebugLogger("analyzetests")

@@ -8,20 +8,20 @@ on:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+-rc[0-9]+'
 
-# To test workflow updates you need to work in a branch directly on viamrobotics/rdk
-# and tag your working branch instead of @main in any viamrobotics/rdk "uses" below.
+# To test workflow updates you need to work in a branch directly on aegonrobotics/rdk
+# and tag your working branch instead of @main in any aegonrobotics/rdk "uses" below.
 # Don't forget to tag back to @main before merge.
 
 jobs:
   test:
-    uses: viamrobotics/rdk/.github/workflows/test.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/test.yml@main
     secrets:
       MONGODB_TEST_OUTPUT_URI: ${{ secrets.MONGODB_TEST_OUTPUT_URI }}
       DOCKER_PUBLIC_READONLY_PAT: ${{ secrets.DOCKER_PUBLIC_READONLY_PAT }}
       ARTIFACTORY_GOLANG_KEY: ${{ secrets.ARTIFACTORY_GOLANG_KEY }}
 
   staticbuild-build:
-    uses: viamrobotics/rdk/.github/workflows/staticbuild-build.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/staticbuild-build.yml@main
     with:
       release_type: 'rc'
     secrets:
@@ -30,7 +30,7 @@ jobs:
 
   staticbuild-deploy:
     needs: [test, staticbuild-build]
-    uses: viamrobotics/rdk/.github/workflows/staticbuild-deploy.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/staticbuild-deploy.yml@main
     with:
       date: ${{ needs.staticbuild-build.outputs.date }}
       release_type: 'rc'
@@ -39,7 +39,7 @@ jobs:
 
   droid:
     needs: test
-    uses: viamrobotics/rdk/.github/workflows/droid.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/droid.yml@main
     with:
       release_type: 'rc'
     secrets:
@@ -82,7 +82,7 @@ jobs:
   run-sdk-integration-networking-tests:
     needs: [staticbuild-deploy, extract-rc-version]
     if: ${{ success() }}
-    uses: viamrobotics/rdk/.github/workflows/trigger-networking-tests.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/trigger-networking-tests.yml@main
     with:
       version: ${{ needs.extract-rc-version.outputs.version }}
       rc_number: ${{ needs.extract-rc-version.outputs.rc_number }}

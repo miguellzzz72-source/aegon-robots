@@ -3,7 +3,7 @@ package register
 
 import (
 	// register bases.
-	_ "go.viam.com/rdk/components/base/fake"
-	_ "go.viam.com/rdk/components/base/sensorcontrolled"
-	_ "go.viam.com/rdk/components/base/wheeled"
+	_ "go.aegonrobots.com/rdk/components/base/fake"
+	_ "go.aegonrobots.com/rdk/components/base/sensorcontrolled"
+	_ "go.aegonrobots.com/rdk/components/base/wheeled"
 )

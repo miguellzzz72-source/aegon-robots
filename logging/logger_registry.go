@@ -9,7 +9,7 @@ import (
 
 // activityLoggerSuffix is the reserved final name segment for activity loggers. Each
 // process's activity logger is named <root logger name>.activity (e.g. "rdk.activity"
-// for viam-server, "viam-agent.activity" for viam-agent); the cloud identifies activity
+// for aegon-server, "aegon-agent.activity" for aegon-agent); the cloud identifies activity
 // by this suffix, so it must be kept in sync with the backend.
 const activityLoggerSuffix = "activity"
 

@@ -30,7 +30,7 @@ import (
 	"go.viam.com/utils"
 	"golang.org/x/tools/cover"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 var logger = logging.NewDebugLogger("analyzetests")

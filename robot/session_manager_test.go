@@ -8,11 +8,11 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/testutils"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/session"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/session"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestSessionManager(t *testing.T) {

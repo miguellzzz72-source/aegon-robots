@@ -11,8 +11,8 @@ import (
 	"google.golang.org/protobuf/types/known/anypb"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.viam.com/rdk/data"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/data"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 type method int64

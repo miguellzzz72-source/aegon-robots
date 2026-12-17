@@ -6,7 +6,7 @@ import (
 	"math"
 	"sync"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // plannedTrajectory is the uniformly-sampled trajectory shape produced by a

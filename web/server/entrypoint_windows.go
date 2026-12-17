@@ -3,7 +3,7 @@
 package server
 
 import (
-	"go.viam.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/gostream"
 )
 
 func makeStreamConfig() gostream.StreamConfig {

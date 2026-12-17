@@ -11,9 +11,9 @@ import (
 	streampb "go.viam.com/api/stream/v1"
 	"go.viam.com/utils/rpc"
 
-	"go.viam.com/rdk/gostream"
-	"go.viam.com/rdk/resource"
-	webstream "go.viam.com/rdk/robot/web/stream"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/resource"
+	webstream "go.aegonrobots.com/rdk/robot/web/stream"
 )
 
 // Reconfigure updates the stream server audio and video streams with the new resources.

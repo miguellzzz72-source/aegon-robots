@@ -11,7 +11,7 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/grpc"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // newTestSync builds a Sync wired to a mock cloud client. If connected is true the

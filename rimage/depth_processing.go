@@ -7,7 +7,7 @@ import (
 
 	"github.com/golang/geo/r2"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // PreprocessDepthMap applies data cleaning and smoothing procedures to an input depth map, and optional rgb image.

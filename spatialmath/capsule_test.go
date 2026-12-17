@@ -7,7 +7,7 @@ import (
 	"github.com/golang/geo/r3"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func makeTestCapsule(o Orientation, pt r3.Vector, radius, length float64) Geometry {

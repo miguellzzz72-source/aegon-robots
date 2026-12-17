@@ -1,9 +1,9 @@
 package main
 
 import (
-	"go.viam.com/rdk/module"
-	"go.viam.com/rdk/resource"
-	{{.ResourceSubtypeAlias}} "go.viam.com/rdk/{{.ResourceType}}s/{{.ResourceSubtype}}"
+	"go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/resource"
+	{{.ResourceSubtypeAlias}} "go.aegonrobots.com/rdk/{{.ResourceType}}s/{{.ResourceSubtype}}"
 
 	"{{.ModuleLowercase}}"
 )

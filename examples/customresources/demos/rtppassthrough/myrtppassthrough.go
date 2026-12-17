@@ -4,11 +4,11 @@ package main
 import (
 	"context"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/components/camera/fake"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/module"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/components/camera/fake"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 var model = resource.NewModel("acme", "camera", "fake")

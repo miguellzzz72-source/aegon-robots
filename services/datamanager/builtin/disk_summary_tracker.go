@@ -7,9 +7,9 @@ import (
 
 	goutils "go.viam.com/utils"
 
-	"go.viam.com/rdk/logging"
-	rutils "go.viam.com/rdk/utils"
-	"go.viam.com/rdk/utils/diskusage"
+	"go.aegonrobots.com/rdk/logging"
+	rutils "go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils/diskusage"
 )
 
 // diskSummaryTracker runs in the background and periodically (every minute) collects

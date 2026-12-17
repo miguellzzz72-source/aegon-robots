@@ -8,10 +8,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/statemachine"
-	"go.viam.com/rdk/services/task"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/statemachine"
+	"go.aegonrobots.com/rdk/services/task"
 )
 
 func init() {

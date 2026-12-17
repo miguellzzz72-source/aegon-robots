@@ -25,17 +25,17 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/logging"
-	modulestatus "go.viam.com/rdk/module/status"
-	"go.viam.com/rdk/operation"
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/packages"
-	"go.viam.com/rdk/session"
-	"go.viam.com/rdk/tunnel"
+	"go.aegonrobots.com/rdk/logging"
+	modulestatus "go.aegonrobots.com/rdk/module/status"
+	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/packages"
+	"go.aegonrobots.com/rdk/session"
+	"go.aegonrobots.com/rdk/tunnel"
 )
 
 // logTSKey is the key used in conjunction with the timestamp of logs received
@@ -66,7 +66,7 @@ func New(robot robot.LocalRobot) pb.RobotServiceServer {
 func (s *Server) Close() {
 }
 
-// SendTraces sends OTLP spans to be recorded by viam server. It should only be
+// SendTraces sends OTLP spans to be recorded by aegon server. It should only be
 // called from modules.
 func (s *Server) SendTraces(ctx context.Context, req *pb.SendTracesRequest) (*pb.SendTracesResponse, error) {
 	return nil, s.robot.WriteTraceMessages(ctx, req.ResourceSpans)

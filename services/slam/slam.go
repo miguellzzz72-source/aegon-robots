@@ -2,7 +2,7 @@
 // This is an Experimental package.
 // For more information, see the [SLAM service docs].
 //
-// [SLAM service docs]: https://docs.viam.com/reference/services/slam/
+// [SLAM service docs]: https://docs.aegonrobots.com/reference/services/slam/
 package slam
 
 import (
@@ -14,12 +14,12 @@ import (
 	pb "go.viam.com/api/service/slam/v1"
 	"go.viam.com/utils/trace"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // TBD 05/04/2022: Needs more work once GRPC is included (future PR).
@@ -177,11 +177,11 @@ func FromProvider(provider resource.Provider, name string) (Service, error) {
 //
 // For more information, see the [Properties method docs].
 //
-// [SLAM service docs]: https://docs.viam.com/reference/apis/services/slam/
-// [Position method docs]: https://docs.viam.com/reference/apis/services/slam/#getposition
-// [PointCloudMap method docs]: https://docs.viam.com/reference/apis/services/slam/#getpointcloudmap
-// [InternalState method docs]: https://docs.viam.com/reference/apis/services/slam/#getinternalstate
-// [Properties method docs]: https://docs.viam.com/reference/apis/services/slam/#getproperties
+// [SLAM service docs]: https://docs.aegonrobots.com/reference/apis/services/slam/
+// [Position method docs]: https://docs.aegonrobots.com/reference/apis/services/slam/#getposition
+// [PointCloudMap method docs]: https://docs.aegonrobots.com/reference/apis/services/slam/#getpointcloudmap
+// [InternalState method docs]: https://docs.aegonrobots.com/reference/apis/services/slam/#getinternalstate
+// [Properties method docs]: https://docs.aegonrobots.com/reference/apis/services/slam/#getproperties
 type Service interface {
 	resource.Resource
 	Position(ctx context.Context) (spatialmath.Pose, error)

@@ -11,9 +11,9 @@ import (
 	"google.golang.org/protobuf/types/known/anypb"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/logging"
-	tu "go.viam.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/logging"
+	tu "go.aegonrobots.com/rdk/testutils"
 )
 
 // DoCommandTestConfig holds configuration for DoCommand tests.

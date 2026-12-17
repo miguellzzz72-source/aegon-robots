@@ -13,8 +13,8 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	rprotoutils "go.viam.com/rdk/protoutils"
-	rutils "go.viam.com/rdk/utils"
+	rprotoutils "go.aegonrobots.com/rdk/protoutils"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 // CaptureFunc allows the creation of simple Capturers with anonymous functions.

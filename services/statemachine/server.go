@@ -12,10 +12,10 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/logging"
-	rprotoutils "go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/task"
+	"go.aegonrobots.com/rdk/logging"
+	rprotoutils "go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/task"
 )
 
 type serviceServer struct {

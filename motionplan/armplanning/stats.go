@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"go.viam.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/motionplan"
 )
 
 // JointDeltaStats holds statistics about delta values for a single joint.

@@ -16,16 +16,16 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/services/shell"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/services/shell"
 )
 
-// traces are stored at VIAM_HOME/trace/[part-id]/traces
+// traces are stored at AEGON_HOME/trace/[part-id]/traces
 const tracesRelativePath = "trace"
 
 var (
-	tracesRootDir     = shell.ViamHomePrefix
+	tracesRootDir     = shell.AegonHomePrefix
 	defaultTracesPath = path.Join(tracesRootDir, tracesRelativePath)
 )
 
@@ -34,7 +34,7 @@ type traceGetRemoteArgs struct {
 	Location     string
 	Machine      string
 	Part         string
-	ViamHomeDir  string
+	AegonHomeDir  string
 }
 
 type traceImportRemoteArgs struct {
@@ -50,7 +50,7 @@ type traceImportLocalArgs struct {
 }
 
 func traceImportRemoteAction(ctx context.Context, cmd *cli.Command, args traceImportRemoteArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -60,7 +60,7 @@ func traceImportRemoteAction(ctx context.Context, cmd *cli.Command, args traceIm
 		return err
 	}
 	logger := globalArgs.createLogger()
-	tmp, err := os.MkdirTemp("", "viamtraceimport")
+	tmp, err := os.MkdirTemp("", "aegontraceimport")
 	if err != nil {
 		return err
 	}
@@ -90,7 +90,7 @@ func traceImportRemoteAction(ctx context.Context, cmd *cli.Command, args traceIm
 	)
 }
 
-func (c *viamClient) tracesGetRemoteAction(
+func (c *aegonClient) tracesGetRemoteAction(
 	goCtx context.Context,
 	ctx *cli.Command,
 	flagArgs traceGetRemoteArgs,
@@ -107,9 +107,9 @@ func (c *viamClient) tracesGetRemoteAction(
 	// \ as path separators, and we don't want a cli running on Windows to send
 	// a path using \ to a *NIX machine.
 	src := path.Join(defaultTracesPath, part.Id)
-	// if target part has a non-default VIAM_HOME, the caller can specify it.
-	if flagArgs.ViamHomeDir != "" {
-		src = path.Join(flagArgs.ViamHomeDir, tracesRelativePath, part.Id)
+	// if target part has a non-default AEGON_HOME, the caller can specify it.
+	if flagArgs.AegonHomeDir != "" {
+		src = path.Join(flagArgs.AegonHomeDir, tracesRelativePath, part.Id)
 	}
 	// if getAll is set then download the entire directory, including rotated
 	// files. Otherwise just get the current file.
@@ -146,7 +146,7 @@ func (c *viamClient) tracesGetRemoteAction(
 }
 
 func tracePrintRemoteAction(ctx context.Context, cmd *cli.Command, args traceGetRemoteArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -156,7 +156,7 @@ func tracePrintRemoteAction(ctx context.Context, cmd *cli.Command, args traceGet
 		return err
 	}
 	logger := globalArgs.createLogger()
-	tmp, err := os.MkdirTemp("", "viamtraceimport")
+	tmp, err := os.MkdirTemp("", "aegontraceimport")
 	if err != nil {
 		return err
 	}
@@ -204,7 +204,7 @@ func traceGetRemoteAction(ctx context.Context, cmd *cli.Command, args traceGetRe
 		return wrongNumArgsError{numArgs, 0, 1}
 	}
 
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}

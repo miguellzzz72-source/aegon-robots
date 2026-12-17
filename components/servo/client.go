@@ -8,9 +8,9 @@ import (
 	"go.viam.com/utils/protoutils"
 	"go.viam.com/utils/rpc"
 
-	"go.viam.com/rdk/logging"
-	rprotoutils "go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/logging"
+	rprotoutils "go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // client implements ServoServiceClient.

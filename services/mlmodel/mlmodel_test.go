@@ -7,7 +7,7 @@ import (
 	"go.viam.com/test"
 	"gorgonia.org/tensor"
 
-	"go.viam.com/rdk/ml"
+	"go.aegonrobots.com/rdk/ml"
 )
 
 func TestTensorRoundTrip(t *testing.T) {

@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/components/sensor"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // Sensor is an injected sensor.

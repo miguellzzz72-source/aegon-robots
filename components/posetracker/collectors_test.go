@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	posetracker "go.viam.com/rdk/components/posetracker"
-	datatu "go.viam.com/rdk/data/testutils"
-	"go.viam.com/rdk/testutils/inject"
+	posetracker "go.aegonrobots.com/rdk/components/posetracker"
+	datatu "go.aegonrobots.com/rdk/data/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 const (

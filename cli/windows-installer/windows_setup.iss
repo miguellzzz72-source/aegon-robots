@@ -1,10 +1,10 @@
-; Inno Setup script for the Viam CLI Windows installer.
+; Inno Setup script for the Aegon robots CLI Windows installer.
 
-#define MyAppName "Viam CLI"
+#define MyAppName "Aegon robots CLI"
 #define MyAppVersion "0.1.0"
-#define MyAppPublisher "Viam, Inc."
-#define MyAppURL "https://viam.com"
-#define MyAppExeName "viam.exe"
+#define MyAppPublisher "Aegon robots, Inc."
+#define MyAppURL "https://aegonrobots.com"
+#define MyAppExeName "aegon.exe"
 
 [Setup]
 AppId={{72E1C125-27FB-4A75-A4BE-16122DF6460D}
@@ -22,7 +22,7 @@ DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=commandline
 OutputDir=releases
-OutputBaseFilename=viam-cli-windows-installer
+OutputBaseFilename=aegon-cli-windows-installer
 SolidCompression=yes
 WizardStyle=modern
 ChangesEnvironment=yes
@@ -31,7 +31,7 @@ ChangesEnvironment=yes
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Files]
-Source: "build\viam.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "build\aegon.exe"; DestDir: "{app}"; Flags: ignoreversion
 
 [Registry]
 Root: HKCU; Subkey: "Environment"; ValueType: expandsz; ValueName: "Path"; \

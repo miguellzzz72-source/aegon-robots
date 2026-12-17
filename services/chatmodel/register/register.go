@@ -3,5 +3,5 @@ package register
 
 import (
 	// for chat model models.
-	_ "go.viam.com/rdk/services/chatmodel/fake"
+	_ "go.aegonrobots.com/rdk/services/chatmodel/fake"
 )

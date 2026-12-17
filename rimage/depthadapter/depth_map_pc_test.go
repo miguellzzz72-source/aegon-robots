@@ -12,10 +12,10 @@ import (
 	"go.viam.com/utils"
 	"go.viam.com/utils/artifact"
 
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/rimage/depthadapter"
-	"go.viam.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage/depthadapter"
+	"go.aegonrobots.com/rdk/rimage/transform"
 )
 
 // Intrinsics for the Intel 515 used to capture rimage/board2.dat.gz.

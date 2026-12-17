@@ -18,7 +18,7 @@ import (
 	lzf "github.com/zhuyie/golzf"
 	"gonum.org/v1/gonum/num/quat"
 
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // PCDType is the format of a pcd file.

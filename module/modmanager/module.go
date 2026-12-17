@@ -28,17 +28,17 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/ftdc"
-	"go.viam.com/rdk/ftdc/sys"
-	rdkgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	modlib "go.viam.com/rdk/module"
-	"go.viam.com/rdk/operation"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot/packages"
-	rutils "go.viam.com/rdk/utils"
-	"go.viam.com/rdk/utils/contextutils/metadata"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/ftdc"
+	"go.aegonrobots.com/rdk/ftdc/sys"
+	rdkgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	modlib "go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/packages"
+	rutils "go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils/contextutils/metadata"
 )
 
 type module struct {
@@ -94,12 +94,12 @@ func (m *module) dial() error {
 			rdkgrpc.EnsureTimeoutUnaryClientInterceptor,
 			grpc_retry.UnaryClientInterceptor(),
 			operation.UnaryClientInterceptor,
-			metadata.ViamClientToServerMetadataUnaryClientInterceptor,
+			metadata.AegonClientToServerMetadataUnaryClientInterceptor,
 		),
 		grpc.WithChainStreamInterceptor(
 			grpc_retry.StreamClientInterceptor(),
 			operation.StreamClientInterceptor,
-			metadata.ViamClientToServerMetadataStreamClientInterceptor,
+			metadata.AegonClientToServerMetadataStreamClientInterceptor,
 		),
 		grpc.WithStatsHandler(otelStatsHandler),
 	)
@@ -207,9 +207,9 @@ func (m *module) checkReady(ctx context.Context, parentAddr string) error {
 			m.logger.CWarnw(ctx, "Unable to create PeerConnection with module. Ignoring.", "err", err)
 		}
 
-		// The `ReadyRespones` also includes the Viam `API`s and `Model`s the module provides. This
+		// The `ReadyRespones` also includes the Aegon robots `API`s and `Model`s the module provides. This
 		// will be used to construct "generic Client" objects that can execute gRPC commands for
-		// methods that are not part of the viam-server's API proto.
+		// methods that are not part of the aegon-server's API proto.
 		m.handles, err = modlib.NewHandlerMapFromProto(ctx, resp.Handlermap, m.sharedConn.GrpcConn())
 		return err
 	}
@@ -218,7 +218,7 @@ func (m *module) checkReady(ctx context.Context, parentAddr string) error {
 // returns true if this module should be run in TCP mode.
 // (based on either global setting or per-module setting).
 func (m *module) tcpMode() bool {
-	use, _ := rutils.OnlyUseViamTCPSockets()
+	use, _ := rutils.OnlyUseAegonTCPSockets()
 	return use || m.cfg.TCPMode
 }
 
@@ -232,7 +232,7 @@ func (m *module) startProcess(
 	ctx context.Context,
 	parentAddr string,
 	oue pexec.UnexpectedExitHandler,
-	viamHomeDir string,
+	aegonHomeDir string,
 	packagesDir string,
 ) error {
 	var err error
@@ -254,18 +254,18 @@ func (m *module) startProcess(
 		}
 	}
 
-	// We evaluate the Module's ExePath absolutely in the viam-server process so that
+	// We evaluate the Module's ExePath absolutely in the aegon-server process so that
 	// setting the CWD does not cause issues with relative process names
 	absoluteExePath, err := m.cfg.EvaluateExePath(packages.LocalPackagesDir(packagesDir))
 	if err != nil {
 		return err
 	}
-	moduleEnvironment := m.getFullEnvironment(viamHomeDir, packagesDir)
-	// Prefer VIAM_MODULE_ROOT as the current working directory if present but fallback to the directory of the exepath
-	moduleWorkingDirectory, ok := moduleEnvironment["VIAM_MODULE_ROOT"]
+	moduleEnvironment := m.getFullEnvironment(aegonHomeDir, packagesDir)
+	// Prefer AEGON_MODULE_ROOT as the current working directory if present but fallback to the directory of the exepath
+	moduleWorkingDirectory, ok := moduleEnvironment["AEGON_MODULE_ROOT"]
 	if !ok {
 		moduleWorkingDirectory = filepath.Dir(absoluteExePath)
-		m.logger.CDebugw(ctx, "VIAM_MODULE_ROOT was not passed to module. Defaulting to module's working directory",
+		m.logger.CDebugw(ctx, "AEGON_MODULE_ROOT was not passed to module. Defaulting to module's working directory",
 			"module", m.cfg.Name, "dir", moduleWorkingDirectory)
 	} else {
 		m.logger.CInfow(ctx, "Starting module in working directory", "module", m.cfg.Name, "dir", moduleWorkingDirectory)
@@ -278,7 +278,7 @@ func (m *module) startProcess(
 	stderrLogger := m.logger.Sublogger("StdErr")
 	stderrLogger.NeverDeduplicate()
 
-	moduleEnvironment[rutils.ViamModuleAddress] = m.addr
+	moduleEnvironment[rutils.AegonModuleAddress] = m.addr
 
 	// Previous versions of rdk passed `unix://<address>` to gRPC, which does not
 	// work with Windows paths that include a drive letter. Modules built with
@@ -331,7 +331,7 @@ func (m *module) startProcess(
 	defer checkTicker.Stop()
 
 	m.logger.CInfow(ctx, "Starting up module", "module", m.cfg.Name, "tcp_mode", tcpMode)
-	rutils.LogViamEnvVariables("Starting module with following Viam environment variables", moduleEnvironment, m.logger)
+	rutils.LogAegonEnvVariables("Starting module with following Aegon robots environment variables", moduleEnvironment, m.logger)
 
 	ctxTimeout, cancel := context.WithTimeout(ctx, rutils.GetModuleStartupTimeout(m.logger))
 	defer cancel()
@@ -506,8 +506,8 @@ func (m *module) cleanupAfterCrash(mgr *Manager) {
 	}
 }
 
-func (m *module) getFullEnvironment(viamHomeDir, packagesDir string) map[string]string {
-	return getFullEnvironment(m.cfg, packagesDir, m.dataDir, viamHomeDir)
+func (m *module) getFullEnvironment(aegonHomeDir, packagesDir string) map[string]string {
+	return getFullEnvironment(m.cfg, packagesDir, m.dataDir, aegonHomeDir)
 }
 
 func (m *module) getFTDCName() string {

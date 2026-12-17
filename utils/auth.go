@@ -14,7 +14,7 @@ const (
 
 	// CredentialsTypeRobotLocationSecret is for credentials used against the cloud managing this robot's location.
 	//
-	// Deprecated: viam-server no longer accepts this credential type on direct dials (RSDK-14908);
+	// Deprecated: aegon-server no longer accepts this credential type on direct dials (RSDK-14908);
 	// use an API key. Still valid for authenticating to app signaling.
 	CredentialsTypeRobotLocationSecret = "robot-location-secret"
 

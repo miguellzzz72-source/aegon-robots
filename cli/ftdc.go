@@ -5,7 +5,7 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"go.viam.com/rdk/ftdc/parser"
+	"go.aegonrobots.com/rdk/ftdc/parser"
 )
 
 type ftdcArgs struct {

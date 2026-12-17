@@ -6,7 +6,7 @@
 #include <unordered_map>
 #include <vector>
 
-namespace viam::gen {
+namespace aegon::gen {
 
 // An implementation of a clang CompilationDatabase to be used to instantiate a ClangTool
 // for module generation.
@@ -30,4 +30,4 @@ struct GeneratorCompDB : clang::tooling::CompilationDatabase {
     std::vector<clang::tooling::CompileCommand> commands_;
 };
 
-}  // namespace viam::gen
+}  // namespace aegon::gen

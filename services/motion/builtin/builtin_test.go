@@ -17,20 +17,20 @@ import (
 	"go.viam.com/utils/protoutils"
 	"go.viam.com/utils/rpc"
 
-	"go.viam.com/rdk/components/arm"
-	fakearm "go.viam.com/rdk/components/arm/fake"
-	_ "go.viam.com/rdk/components/register"
-	"go.viam.com/rdk/config"
-	viamgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/motionplan/armplanning"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot/framesystem"
-	robotimpl "go.viam.com/rdk/robot/impl"
-	"go.viam.com/rdk/services/motion"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/components/arm"
+	fakearm "go.aegonrobots.com/rdk/components/arm/fake"
+	_ "go.aegonrobots.com/rdk/components/register"
+	"go.aegonrobots.com/rdk/config"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/motionplan/armplanning"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	robotimpl "go.aegonrobots.com/rdk/robot/impl"
+	"go.aegonrobots.com/rdk/services/motion"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 func setupMotionServiceFromConfig(t *testing.T, configFilename string) (motion.Service, func()) {
@@ -66,7 +66,7 @@ func dialMotionClient(t *testing.T, ms motion.Service) motion.Service {
 	go rpcServer.Serve(listener)
 	t.Cleanup(func() { test.That(t, rpcServer.Stop(), test.ShouldBeNil) })
 
-	conn, err := viamgrpc.Dial(context.Background(), listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	t.Cleanup(func() { test.That(t, conn.Close(), test.ShouldBeNil) })
 	client, err := motion.NewClientFromConn(context.Background(), conn, "", ms.Name(), logger)

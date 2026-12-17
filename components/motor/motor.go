@@ -1,7 +1,7 @@
 // Package motor defines machines that convert electricity into rotary motion.
 // For more information, see the [motor component docs].
 //
-// [motor component docs]: https://docs.viam.com/reference/components/motor/
+// [motor component docs]: https://docs.aegonrobots.com/reference/components/motor/
 package motor
 
 import (
@@ -11,9 +11,9 @@ import (
 
 	pb "go.viam.com/api/component/motor/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {
@@ -121,15 +121,15 @@ var API = resource.APINamespaceRDK.WithComponentType(SubtypeName)
 //
 // For more information, see the [IsPowered method docs].
 //
-// [motor component docs]: https://docs.viam.com/reference/apis/components/motor/
-// [SetPower method docs]: https://docs.viam.com/reference/apis/components/motor/#setpower
-// [GoFor method docs]: https://docs.viam.com/reference/apis/components/motor/#gofor
-// [GoTo method docs]: https://docs.viam.com/reference/apis/components/motor/#goto
-// [SetRPM method docs]: https://docs.viam.com/reference/apis/components/motor/#setrpm
-// [ResetZeroPosition method docs]: https://docs.viam.com/reference/apis/components/motor/#resetzeroposition
-// [Position method docs]: https://docs.viam.com/reference/apis/components/motor/#getposition
-// [Properties method docs]: https://docs.viam.com/reference/apis/components/motor/#getproperties
-// [IsPowered method docs]: https://docs.viam.com/reference/apis/components/motor/#ispowered
+// [motor component docs]: https://docs.aegonrobots.com/reference/apis/components/motor/
+// [SetPower method docs]: https://docs.aegonrobots.com/reference/apis/components/motor/#setpower
+// [GoFor method docs]: https://docs.aegonrobots.com/reference/apis/components/motor/#gofor
+// [GoTo method docs]: https://docs.aegonrobots.com/reference/apis/components/motor/#goto
+// [SetRPM method docs]: https://docs.aegonrobots.com/reference/apis/components/motor/#setrpm
+// [ResetZeroPosition method docs]: https://docs.aegonrobots.com/reference/apis/components/motor/#resetzeroposition
+// [Position method docs]: https://docs.aegonrobots.com/reference/apis/components/motor/#getposition
+// [Properties method docs]: https://docs.aegonrobots.com/reference/apis/components/motor/#getproperties
+// [IsPowered method docs]: https://docs.aegonrobots.com/reference/apis/components/motor/#ispowered
 type Motor interface {
 	resource.Resource
 	resource.Actuator

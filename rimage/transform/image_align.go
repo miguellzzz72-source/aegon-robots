@@ -9,8 +9,8 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/rimage"
 )
 
 // IntelConfig is an alignment config for some Intel camera.

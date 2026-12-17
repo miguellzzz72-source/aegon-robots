@@ -1,7 +1,7 @@
 package gostream
 
 import (
-	"go.viam.com/rdk/gostream/codec"
+	"go.aegonrobots.com/rdk/gostream/codec"
 )
 
 // A StreamConfig describes how a Stream should be managed.

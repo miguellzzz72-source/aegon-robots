@@ -16,9 +16,9 @@ import (
 	"go.viam.com/utils"
 	"gonum.org/v1/gonum/optimize"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/rimage/transform"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 func main() {

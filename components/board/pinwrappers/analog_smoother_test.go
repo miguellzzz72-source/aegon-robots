@@ -10,9 +10,9 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/testutils"
 
-	"go.viam.com/rdk/components/board"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 type testAnalog struct {

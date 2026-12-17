@@ -17,12 +17,12 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/artifact"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/motionplan/ik"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/motionplan/ik"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestOrbOneSeed(t *testing.T) {

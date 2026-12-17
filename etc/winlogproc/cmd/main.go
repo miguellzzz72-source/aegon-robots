@@ -1,5 +1,5 @@
 // Command winlogproc collects and/or processes Windows log dumps from
-// viam-server's two appenders (classic Event Log and ETW), producing
+// aegon-server's two appenders (classic Event Log and ETW), producing
 // compact time<TAB>level<TAB>message TSVs.
 //
 // Three invocations:
@@ -29,14 +29,14 @@ import (
 	"path/filepath"
 	"time"
 
-	"go.viam.com/rdk/etc/winlogproc"
+	"go.aegonrobots.com/rdk/etc/winlogproc"
 )
 
 func main() {
 	// Collect-mode overrides.
-	etlDir := flag.String("etl-dir", "", "directory containing per-session .etl files (default: $VIAM_HOME/logs)")
-	source := flag.String("source", "", "Application Event Log source (default: viam-server)")
-	session := flag.String("session", "", "ETW session name to flush before reading (default: viam-server-trace)")
+	etlDir := flag.String("etl-dir", "", "directory containing per-session .etl files (default: $AEGON_HOME/logs)")
+	source := flag.String("source", "", "Application Event Log source (default: aegon-server)")
+	session := flag.String("session", "", "ETW session name to flush before reading (default: aegon-server-trace)")
 	out := flag.String("out", "", "output directory (default: ./winlogs-<timestamp>)")
 	afterStr := flag.String("after", "", "eventlog filter: only events at or after this RFC3339 time")
 	beforeStr := flag.String("before", "", "eventlog filter: only events at or before this RFC3339 time")

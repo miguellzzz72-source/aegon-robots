@@ -60,20 +60,20 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/cli/module_generate/modulegen"
-	rconfig "go.viam.com/rdk/config"
-	"go.viam.com/rdk/ftdc"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/client"
-	"go.viam.com/rdk/services/shell"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/cli/module_generate/modulegen"
+	rconfig "go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/ftdc"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/client"
+	"go.aegonrobots.com/rdk/services/shell"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 const (
-	rdkReleaseURL = "https://api.github.com/repos/viamrobotics/rdk/releases/latest"
+	rdkReleaseURL = "https://api.github.com/repos/aegonrobotics/rdk/releases/latest"
 	osWindows     = "windows"
 	osLinux       = "linux"
 	// logoMaxSize is the maximum size of a logo in bytes.
@@ -87,79 +87,79 @@ const (
 	yellow = "\033[1;33m%s\033[0m"
 )
 
-// ftdc data is stored at VIAM_HOME/diagnostics.data/[part-id]
+// ftdc data is stored at AEGON_HOME/diagnostics.data/[part-id]
 const ftdcRelativePath = "diagnostics.data"
 
-// legacyViamHomeDir is where the CLI assumed viam-server kept its data before it
-// learned to let the machine resolve its own VIAM_HOME.
-const legacyViamHomeDir = "~/.viam"
+// legacyAegonHomeDir is where the CLI assumed aegon-server kept its data before it
+// learned to let the machine resolve its own AEGON_HOME.
+const legacyAegonHomeDir = "~/.aegon"
 
 var (
 	errNoShellService = errors.New("shell service is not enabled on this machine part")
 	// errShellRequiresCloud reports that a cloud configuration is required to
 	// use the shell service due to a dependence on cloud metadata.
-	errShellRequiresCloud = errors.New("shell service requires a robot configured through viam cloud")
+	errShellRequiresCloud = errors.New("shell service requires a robot configured through aegon cloud")
 	// errConnectToPart tags a failure to reach a machine part. An offline or unresolvable
 	// host comes back as codes.NotFound, the same code the shell service returns for a
 	// missing path, so callers that treat gRPC codes as verdicts about the copy itself must
 	// check for this first.
 	errConnectToPart = errors.New("could not connect to machine part")
-	ftdcPath         = path.Join(shell.ViamHomePrefix, ftdcRelativePath)
+	ftdcPath         = path.Join(shell.AegonHomePrefix, ftdcRelativePath)
 )
 
-// legacyViamHomePath rewrites a shell.ViamHomePrefix path to the directory the CLI used
+// legacyAegonHomePath rewrites a shell.AegonHomePrefix path to the directory the CLI used
 // to hardcode, reporting whether src was rooted at the prefix at all.
 //
-// A viam-server predating the prefix does not know how to expand it. A machine that old
-// either has VIAM_HOME unset — in which case ~/.viam is the right answer — or was
+// A aegon-server predating the prefix does not know how to expand it. A machine that old
+// either has AEGON_HOME unset — in which case ~/.aegon is the right answer — or was
 // already failing this command before the prefix existed.
-func legacyViamHomePath(src string) (string, bool) {
-	rest, found := strings.CutPrefix(src, shell.ViamHomePrefix)
+func legacyAegonHomePath(src string) (string, bool) {
+	rest, found := strings.CutPrefix(src, shell.AegonHomePrefix)
 	if !found {
 		return "", false
 	}
 	// Intentional use of path instead of filepath: Windows understands both / and
 	// \ as path separators, and we don't want a cli running on Windows to send
 	// a path using \ to a *NIX machine.
-	return path.Join(legacyViamHomeDir, rest), true
+	return path.Join(legacyAegonHomeDir, rest), true
 }
 
-type machineViamHomeArgs struct {
+type machineAegonHomeArgs struct {
 	Home string
 }
 
-// machineViamHome resolves the target machine's VIAM_HOME directory: the --home
+// machineAegonHome resolves the target machine's AEGON_HOME directory: the --home
 // override if set, otherwise the machine's own answer over shellSvc, otherwise
 // the legacy default for machines too old to answer. Pass a nil shellSvc when
 // the machine could not be dialed.
-func (c *viamClient) machineViamHome(ctx context.Context, cmd *cli.Command, shellSvc shell.Service) string {
-	if args := parseStructFromCtx[machineViamHomeArgs](cmd); args.Home != "" {
+func (c *aegonClient) machineAegonHome(ctx context.Context, cmd *cli.Command, shellSvc shell.Service) string {
+	if args := parseStructFromCtx[machineAegonHomeArgs](cmd); args.Home != "" {
 		// Intentional use of path instead of filepath: Windows understands both / and
 		// \ as path separators, and we don't want a cli running on Windows to send
 		// a path using \ to a *NIX machine.
-		return path.Join(args.Home, ".viam")
+		return path.Join(args.Home, ".aegon")
 	}
 	err := errors.New("machine could not be reached")
 	if shellSvc != nil {
 		var resp map[string]interface{}
-		if resp, err = shellSvc.DoCommand(ctx, map[string]interface{}{shell.GetViamHomeCommand: true}); err == nil {
-			if home, ok := resp[shell.ViamHomeKey].(string); ok && home != "" {
+		if resp, err = shellSvc.DoCommand(ctx, map[string]interface{}{shell.GetAegonHomeCommand: true}); err == nil {
+			if home, ok := resp[shell.AegonHomeKey].(string); ok && home != "" {
 				return home
 			}
 			err = fmt.Errorf("unexpected response %v", resp)
 		}
 	}
 	// A wrong guess here puts the archive and reload_path outside the machine's real
-	// VIAM_HOME, so surface the fallback instead of hiding it behind --debug.
+	// AEGON_HOME, so surface the fallback instead of hiding it behind --debug.
 	warningf(cmd.Root().ErrWriter,
-		"machine did not report its VIAM_HOME (%v); assuming %s. Pass --home if that is wrong for this machine",
-		err, legacyViamHomeDir)
-	return legacyViamHomeDir
+		"machine did not report its AEGON_HOME (%v); assuming %s. Pass --home if that is wrong for this machine",
+		err, legacyAegonHomeDir)
+	return legacyAegonHomeDir
 }
 
-// viamClient wraps a cli.Context and provides all the CLI command functionality
+// aegonClient wraps a cli.Context and provides all the CLI command functionality
 // needed to talk to the app and data services but not directly to robot parts.
-type viamClient struct {
+type aegonClient struct {
 	c                   *cli.Command
 	conf                *Config
 	conn                rpc.ClientConn
@@ -195,14 +195,14 @@ func ListOrganizationsAction(ctx context.Context, cmd *cli.Command, args listOrg
 	if err != nil {
 		return err
 	}
-	c, err := newViamClient(ctx, cmd)
+	c, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return c.listOrganizationsAction(ctx, cmd, asJSON)
 }
 
-func (c *viamClient) listOrganizationsAction(ctx context.Context, cmd *cli.Command, asJSON bool) error {
+func (c *aegonClient) listOrganizationsAction(ctx context.Context, cmd *cli.Command, asJSON bool) error {
 	orgs, err := c.listOrganizations(ctx)
 	if err != nil {
 		return errors.Wrap(err, "could not list organizations")
@@ -239,7 +239,7 @@ type organizationsSupportEmailSetArgs struct {
 
 // OrganizationsSupportEmailSetAction corresponds to `organizations support-email set`.
 func OrganizationsSupportEmailSetAction(ctx context.Context, cmd *cli.Command, args organizationsSupportEmailSetArgs) error {
-	c, err := newViamClient(ctx, cmd)
+	c, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -257,7 +257,7 @@ func OrganizationsSupportEmailSetAction(ctx context.Context, cmd *cli.Command, a
 	return c.organizationsSupportEmailSetAction(ctx, cmd, orgID, supportEmail)
 }
 
-func (c *viamClient) organizationsSupportEmailSetAction(ctx context.Context, cmd *cli.Command, orgID, supportEmail string) error {
+func (c *aegonClient) organizationsSupportEmailSetAction(ctx context.Context, cmd *cli.Command, orgID, supportEmail string) error {
 	_, err := c.client.OrganizationSetSupportEmail(ctx, &apppb.OrganizationSetSupportEmailRequest{
 		OrgId: orgID,
 		Email: supportEmail,
@@ -275,7 +275,7 @@ type organizationsSupportEmailGetArgs struct {
 
 // OrganizationsSupportEmailGetAction corresponds to `organizations support-email get`.
 func OrganizationsSupportEmailGetAction(ctx context.Context, cmd *cli.Command, args organizationsSupportEmailGetArgs) error {
-	c, err := newViamClient(ctx, cmd)
+	c, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -288,7 +288,7 @@ func OrganizationsSupportEmailGetAction(ctx context.Context, cmd *cli.Command, a
 	return c.organizationsSupportEmailGetAction(ctx, cmd, orgID)
 }
 
-func (c *viamClient) organizationsSupportEmailGetAction(ctx context.Context, cmd *cli.Command, orgID string) error {
+func (c *aegonClient) organizationsSupportEmailGetAction(ctx context.Context, cmd *cli.Command, orgID string) error {
 	resp, err := c.client.OrganizationGetSupportEmail(ctx, &apppb.OrganizationGetSupportEmailRequest{
 		OrgId: orgID,
 	})
@@ -333,7 +333,7 @@ func DisableAuthServiceConfirmation(ctx context.Context, cmd *cli.Command, args 
 
 // DisableAuthServiceAction corresponds to 'organizations auth-service disable'.
 func DisableAuthServiceAction(ctx context.Context, cmd *cli.Command, args disableAuthServiceArgs) error {
-	c, err := newViamClient(ctx, cmd)
+	c, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -341,7 +341,7 @@ func DisableAuthServiceAction(ctx context.Context, cmd *cli.Command, args disabl
 	return c.disableAuthServiceAction(ctx, cmd, args.OrgID)
 }
 
-func (c *viamClient) disableAuthServiceAction(ctx context.Context, cmd *cli.Command, orgID string) error {
+func (c *aegonClient) disableAuthServiceAction(ctx context.Context, cmd *cli.Command, orgID string) error {
 	if orgID == "" {
 		return errors.New("cannot disable auth service without an organization ID")
 	}
@@ -360,7 +360,7 @@ type enableAuthServiceArgs struct {
 
 // EnableAuthServiceAction corresponds to 'organizations auth-service enable'.
 func EnableAuthServiceAction(ctx context.Context, cmd *cli.Command, args enableAuthServiceArgs) error {
-	c, err := newViamClient(ctx, cmd)
+	c, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -373,7 +373,7 @@ func EnableAuthServiceAction(ctx context.Context, cmd *cli.Command, args enableA
 	return c.enableAuthServiceAction(ctx, cmd, args.OrgID)
 }
 
-func (c *viamClient) enableAuthServiceAction(ctx context.Context, cmd *cli.Command, orgID string) error {
+func (c *aegonClient) enableAuthServiceAction(ctx context.Context, cmd *cli.Command, orgID string) error {
 	_, err := c.client.EnableAuthService(ctx, &apppb.EnableAuthServiceRequest{OrgId: orgID})
 	if err != nil {
 		return err
@@ -390,7 +390,7 @@ type updateBillingServiceArgs struct {
 
 // UpdateBillingServiceAction corresponds to `organizations billing-service update`.
 func UpdateBillingServiceAction(ctx context.Context, cmd *cli.Command, args updateBillingServiceArgs) error {
-	c, err := newViamClient(ctx, cmd)
+	c, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -407,7 +407,7 @@ func UpdateBillingServiceAction(ctx context.Context, cmd *cli.Command, args upda
 	return c.updateBillingServiceAction(ctx, cmd, orgID, address)
 }
 
-func (c *viamClient) updateBillingServiceAction(ctx context.Context, cmd *cli.Command, orgID, addressAsString string) error {
+func (c *aegonClient) updateBillingServiceAction(ctx context.Context, cmd *cli.Command, orgID, addressAsString string) error {
 	address, err := parseBillingAddress(addressAsString)
 	if err != nil {
 		return err
@@ -443,14 +443,14 @@ func GetBillingConfigAction(ctx context.Context, cmd *cli.Command, args getBilli
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID to get billing config for")
 	}
-	c, err := newViamClient(ctx, cmd)
+	c, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return c.getBillingConfig(ctx, cmd, args.OrgID)
 }
 
-func (c *viamClient) getBillingConfig(ctx context.Context, cmd *cli.Command, orgID string) error {
+func (c *aegonClient) getBillingConfig(ctx context.Context, cmd *cli.Command, orgID string) error {
 	resp, err := c.client.GetBillingServiceConfig(ctx, &apppb.GetBillingServiceConfigRequest{
 		OrgId: orgID,
 	})
@@ -485,7 +485,7 @@ type organizationEnableBillingServiceArgs struct {
 
 // OrganizationEnableBillingServiceAction corresponds to `organizations billing enable`.
 func OrganizationEnableBillingServiceAction(ctx context.Context, cmd *cli.Command, args organizationEnableBillingServiceArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -502,7 +502,7 @@ func OrganizationEnableBillingServiceAction(ctx context.Context, cmd *cli.Comman
 	return client.organizationEnableBillingServiceAction(ctx, cmd, orgID, address)
 }
 
-func (c *viamClient) organizationEnableBillingServiceAction(ctx context.Context, cmd *cli.Command, orgID, addressAsString string) error {
+func (c *aegonClient) organizationEnableBillingServiceAction(ctx context.Context, cmd *cli.Command, orgID, addressAsString string) error {
 	address, err := parseBillingAddress(addressAsString)
 	if err != nil {
 		return err
@@ -525,7 +525,7 @@ type organizationDisableBillingServiceArgs struct {
 
 // OrganizationDisableBillingServiceAction corresponds to `organizations billing disable`.
 func OrganizationDisableBillingServiceAction(ctx context.Context, cmd *cli.Command, args organizationDisableBillingServiceArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -536,7 +536,7 @@ func OrganizationDisableBillingServiceAction(ctx context.Context, cmd *cli.Comma
 	return client.organizationDisableBillingServiceAction(ctx, cmd, orgID)
 }
 
-func (c *viamClient) organizationDisableBillingServiceAction(ctx context.Context, cmd *cli.Command, orgID string) error {
+func (c *aegonClient) organizationDisableBillingServiceAction(ctx context.Context, cmd *cli.Command, orgID string) error {
 	if _, err := c.client.DisableBillingService(ctx, &apppb.DisableBillingServiceRequest{
 		OrgId: orgID,
 	}); err != nil {
@@ -554,7 +554,7 @@ type organizationsLogoSetArgs struct {
 
 // OrganizationLogoSetAction corresponds to `organizations logo set`.
 func OrganizationLogoSetAction(ctx context.Context, cmd *cli.Command, args organizationsLogoSetArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -571,7 +571,7 @@ func OrganizationLogoSetAction(ctx context.Context, cmd *cli.Command, args organ
 	return client.organizationLogoSetAction(ctx, cmd, orgID, logoFilePath)
 }
 
-func (c *viamClient) organizationLogoSetAction(ctx context.Context, cmd *cli.Command, orgID, logoFilePath string) error {
+func (c *aegonClient) organizationLogoSetAction(ctx context.Context, cmd *cli.Command, orgID, logoFilePath string) error {
 	logoFile, err := os.Open(filepath.Clean(logoFilePath))
 	if err != nil {
 		return errors.WithMessagef(err, "could not open logo file: %s", logoFilePath)
@@ -610,7 +610,7 @@ type organizationsLogoGetArgs struct {
 
 // OrganizationsLogoGetAction corresponds to `organizations logo get`.
 func OrganizationsLogoGetAction(ctx context.Context, cmd *cli.Command, args organizationsLogoGetArgs) error {
-	c, err := newViamClient(ctx, cmd)
+	c, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -623,7 +623,7 @@ func OrganizationsLogoGetAction(ctx context.Context, cmd *cli.Command, args orga
 	return c.organizationsLogoGetAction(ctx, cmd, args.OrgID)
 }
 
-func (c *viamClient) organizationsLogoGetAction(ctx context.Context, cmd *cli.Command, orgID string) error {
+func (c *aegonClient) organizationsLogoGetAction(ctx context.Context, cmd *cli.Command, orgID string) error {
 	resp, err := c.client.OrganizationGetLogo(ctx, &apppb.OrganizationGetLogoRequest{
 		OrgId: orgID,
 	})
@@ -646,7 +646,7 @@ type listOAuthAppsArgs struct {
 
 // ListOAuthAppsAction corresponds to `organizations auth-service oauth-app list`.
 func ListOAuthAppsAction(ctx context.Context, cmd *cli.Command, args listOAuthAppsArgs) error {
-	c, err := newViamClient(ctx, cmd)
+	c, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -659,7 +659,7 @@ func ListOAuthAppsAction(ctx context.Context, cmd *cli.Command, args listOAuthAp
 	return c.listOAuthAppsAction(ctx, cmd, orgID)
 }
 
-func (c *viamClient) listOAuthAppsAction(ctx context.Context, cmd *cli.Command, orgID string) error {
+func (c *aegonClient) listOAuthAppsAction(ctx context.Context, cmd *cli.Command, orgID string) error {
 	resp, err := c.client.ListOAuthApps(ctx, &apppb.ListOAuthAppsRequest{
 		OrgId: orgID,
 	})
@@ -690,14 +690,14 @@ func ListLocationsAction(ctx context.Context, cmd *cli.Command, args listLocatio
 	if err != nil {
 		return err
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return client.listLocationsAction(ctx, cmd, args, asJSON)
 }
 
-func (c *viamClient) listLocationsAction(ctx context.Context, cmd *cli.Command, args listLocationsArgs, asJSON bool) error {
+func (c *aegonClient) listLocationsAction(ctx context.Context, cmd *cli.Command, args listLocationsArgs, asJSON bool) error {
 	jsonLocs := []jsonObject{}
 	listLocations := func(orgID string) error {
 		locs, err := c.listLocations(ctx, orgID)
@@ -781,14 +781,14 @@ func MachinesPartListAction(ctx context.Context, cmd *cli.Command, args machines
 	if err != nil {
 		return err
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return client.machinesPartListAction(ctx, cmd, args, asJSON)
 }
 
-func (c *viamClient) machinesPartListAction(ctx context.Context, cmd *cli.Command, args machinesPartListArgs, asJSON bool) error {
+func (c *aegonClient) machinesPartListAction(ctx context.Context, cmd *cli.Command, args machinesPartListArgs, asJSON bool) error {
 	if err := c.ensureLoggedIn(ctx); err != nil {
 		return err
 	}
@@ -824,7 +824,7 @@ func printOrgAndLocNames(ctx *cli.Command, orgName, locName string) {
 	printf(ctx.Root().Writer, "%s -> %s", orgName, locName)
 }
 
-func (c *viamClient) listAllRobotsInOrg(ctx context.Context, cmd *cli.Command, orgStr string, asJSON bool) error {
+func (c *aegonClient) listAllRobotsInOrg(ctx context.Context, cmd *cli.Command, orgStr string, asJSON bool) error {
 	if err := c.selectOrganization(ctx, orgStr); err != nil {
 		return err
 	}
@@ -872,7 +872,7 @@ type machineWithMainPart struct {
 }
 
 // locationMachines lists a location's machines with each one's main part ID.
-func (c *viamClient) locationMachines(ctx context.Context, orgStr, locStr string) ([]machineWithMainPart, error) {
+func (c *aegonClient) locationMachines(ctx context.Context, orgStr, locStr string) ([]machineWithMainPart, error) {
 	robots, err := c.listRobots(ctx, orgStr, locStr)
 	if err != nil {
 		return nil, errors.Wrap(err, "could not list machines")
@@ -898,7 +898,7 @@ func (c *viamClient) locationMachines(ctx context.Context, orgStr, locStr string
 }
 
 // machinesJSON adds the selected organization and location to each machine.
-func (c *viamClient) machinesJSON(machines []machineWithMainPart) ([]jsonObject, error) {
+func (c *aegonClient) machinesJSON(machines []machineWithMainPart) ([]jsonObject, error) {
 	out := make([]jsonObject, 0, len(machines))
 	for _, m := range machines {
 		obj, err := protoJSONObject(m.robot, robotJSONFields)
@@ -916,7 +916,7 @@ func (c *viamClient) machinesJSON(machines []machineWithMainPart) ([]jsonObject,
 	return out, nil
 }
 
-func (c *viamClient) listLocationRobots(ctx context.Context, cmd *cli.Command, orgStr, locStr string, asJSON bool) error {
+func (c *aegonClient) listLocationRobots(ctx context.Context, cmd *cli.Command, orgStr, locStr string, asJSON bool) error {
 	machines, err := c.locationMachines(ctx, orgStr, locStr)
 	if err != nil {
 		return err
@@ -943,7 +943,7 @@ func (c *viamClient) listLocationRobots(ctx context.Context, cmd *cli.Command, o
 	return nil
 }
 
-func (c *viamClient) lookupMachineByName(ctx context.Context, name, locStr, orgStr string) (*apppb.Robot, error) {
+func (c *aegonClient) lookupMachineByName(ctx context.Context, name, locStr, orgStr string) (*apppb.Robot, error) {
 	if _, err := uuid.Parse(name); err == nil { // a robot ID was passed as the name
 		req := apppb.GetRobotRequest{Id: name}
 		resp, err := c.client.GetRobot(ctx, &req)
@@ -992,7 +992,7 @@ func (c *viamClient) lookupMachineByName(ctx context.Context, name, locStr, orgS
 	return robot, nil
 }
 
-func (c *viamClient) lookupLocationID(ctx context.Context, locStr, orgStr string) (string, error) {
+func (c *aegonClient) lookupLocationID(ctx context.Context, locStr, orgStr string) (string, error) {
 	var err error
 	foundLocs := []*apppb.Location{}
 	orgs := []*apppb.Organization{}
@@ -1053,7 +1053,7 @@ func CreateMachineAction(ctx context.Context, cmd *cli.Command, args createMachi
 	if args.Location == "" {
 		return errors.New("must provide a location to create a machine in")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1081,7 +1081,7 @@ type deleteMachineActionArgs struct {
 
 // DeleteMachineAction is the corresponding action for 'machines delete'.
 func DeleteMachineAction(ctx context.Context, cmd *cli.Command, args deleteMachineActionArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1113,7 +1113,7 @@ func UpdateMachineAction(ctx context.Context, cmd *cli.Command, args updateMachi
 	if args.NewName == "" && args.Location == "" {
 		return errors.New("must pass a new name or new location to update the machine")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1158,7 +1158,7 @@ func ListRobotsAction(ctx context.Context, cmd *cli.Command, args listRobotsActi
 	if err != nil {
 		return err
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1177,7 +1177,7 @@ type robotsStatusArgs struct {
 	Format       string
 }
 
-func (c *viamClient) getOrgAndLocationNamesForRobot(ctx context.Context, robot *apppb.Robot) (string, string, error) {
+func (c *aegonClient) getOrgAndLocationNamesForRobot(ctx context.Context, robot *apppb.Robot) (string, string, error) {
 	orgs, err := c.client.GetOrganizationsWithAccessToLocation(
 		ctx, &apppb.GetOrganizationsWithAccessToLocationRequest{LocationId: robot.Location},
 	)
@@ -1203,14 +1203,14 @@ func RobotsStatusAction(ctx context.Context, cmd *cli.Command, args robotsStatus
 	if err != nil {
 		return err
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return client.robotsStatusAction(ctx, cmd, args, asJSON)
 }
 
-func (c *viamClient) robotsStatusAction(ctx context.Context, cmd *cli.Command, args robotsStatusArgs, asJSON bool) error {
+func (c *aegonClient) robotsStatusAction(ctx context.Context, cmd *cli.Command, args robotsStatusArgs, asJSON bool) error {
 	orgStr := args.Organization
 	locStr := args.Location
 	robot, err := c.robot(ctx, orgStr, locStr, args.Machine)
@@ -1276,7 +1276,7 @@ type robotsLogsArgs struct {
 
 // RobotsLogsAction is the corresponding Action for 'machines logs'.
 func RobotsLogsAction(ctx context.Context, cmd *cli.Command, args robotsLogsArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1284,7 +1284,7 @@ func RobotsLogsAction(ctx context.Context, cmd *cli.Command, args robotsLogsArgs
 	return client.robotsLogsAction(ctx, cmd, args)
 }
 
-func (c *viamClient) robotsLogsAction(ctx context.Context, cmd *cli.Command, args robotsLogsArgs) error {
+func (c *aegonClient) robotsLogsAction(ctx context.Context, cmd *cli.Command, args robotsLogsArgs) error {
 	if args.Count < 0 {
 		return errors.Errorf("%q cannot be negative", generalFlagCount)
 	}
@@ -1334,7 +1334,7 @@ func (c *viamClient) robotsLogsAction(ctx context.Context, cmd *cli.Command, arg
 }
 
 // fetchLogs fetches logs for all parts and writes them to the provided writer.
-func (c *viamClient) fetchAndSaveLogs(
+func (c *aegonClient) fetchAndSaveLogs(
 	ctx context.Context, robot *apppb.Robot, parts []*apppb.RobotPart, args robotsLogsArgs, writer io.Writer,
 ) error {
 	for i, part := range parts {
@@ -1379,7 +1379,7 @@ func logOrderFromArg(order string) (*apppb.LogOrder, error) {
 }
 
 // streamLogsForPart streams logs for a specific part directly to a file.
-func (c *viamClient) streamLogsForPart(ctx context.Context, part *apppb.RobotPart, args robotsLogsArgs, writer io.Writer) error {
+func (c *aegonClient) streamLogsForPart(ctx context.Context, part *apppb.RobotPart, args robotsLogsArgs, writer io.Writer) error {
 	startTime, err := parseTimeString(args.Start)
 	if err != nil {
 		return errors.Wrap(err, "invalid start time format")
@@ -1475,7 +1475,7 @@ func (c *viamClient) streamLogsForPart(ctx context.Context, part *apppb.RobotPar
 // getRobotPartLogsPage fetches a single page of logs, retrying transient failures. Exporting the
 // logs of a busy machine is hundreds of sequential requests over several minutes, so a connection
 // app drops partway through must not cost the user the whole export.
-func (c *viamClient) getRobotPartLogsPage(
+func (c *aegonClient) getRobotPartLogsPage(
 	ctx context.Context, req *apppb.GetRobotPartLogsRequest,
 ) (*apppb.GetRobotPartLogsResponse, error) {
 	var lastErr error
@@ -1546,7 +1546,7 @@ type machinesPartCreateArgs struct {
 }
 
 func machinesPartCreateAction(ctx context.Context, cmd *cli.Command, args machinesPartCreateArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1575,7 +1575,7 @@ type machinesPartDeleteArgs struct {
 }
 
 func machinesPartDeleteAction(ctx context.Context, cmd *cli.Command, args machinesPartDeleteArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1654,7 +1654,7 @@ func robotsPartAddResourceAction(ctx context.Context, cmd *cli.Command, args rob
 	if args.API == "" && args.ResourceSubtype == "" {
 		return errors.New("cannot add a resource of unknown subtype; a subtype or fully qualified API triplet must be specified")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1746,7 +1746,7 @@ type robotsPartRemoveResourceArgs struct {
 }
 
 func robotsPartRemoveResourceAction(ctx context.Context, cmd *cli.Command, args robotsPartRemoveResourceArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1828,7 +1828,7 @@ func resourceDisableAction(ctx context.Context, cmd *cli.Command, args resourceE
 }
 
 func resourceEnableDisable(ctx context.Context, cmd *cli.Command, args resourceEnableDisableArgs, disable bool) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1918,7 +1918,7 @@ func machinesPartUpdateResourceAction(ctx context.Context, cmd *cli.Command, arg
 		return err
 	}
 
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -2001,7 +2001,7 @@ type machinesPartDeleteTriggerArgs struct {
 }
 
 func machinesPartAddTriggerAction(ctx context.Context, cmd *cli.Command, args machinesPartAddTriggerArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -2438,7 +2438,7 @@ func toAnySlice(ss []string) []any {
 }
 
 func machinesPartDeleteTriggerAction(ctx context.Context, cmd *cli.Command, args machinesPartDeleteTriggerArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -2989,7 +2989,7 @@ type machinesPartAddJobArgs struct {
 }
 
 func machinesPartAddJobAction(ctx context.Context, cmd *cli.Command, args machinesPartAddJobArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -3210,7 +3210,7 @@ type machinesPartUpdateJobArgs struct {
 }
 
 func machinesPartUpdateJobAction(ctx context.Context, cmd *cli.Command, args machinesPartUpdateJobArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -3277,7 +3277,7 @@ type machinesPartDeleteJobArgs struct {
 }
 
 func machinesPartDeleteJobAction(ctx context.Context, cmd *cli.Command, args machinesPartDeleteJobArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -3334,7 +3334,7 @@ type robotsPartStatusArgs struct {
 
 // RobotsPartStatusAction is the corresponding Action for 'machines part status'.
 func RobotsPartStatusAction(ctx context.Context, cmd *cli.Command, args robotsPartStatusArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -3382,14 +3382,14 @@ const historyFetchPageSize = 100
 
 // machinesPartHistoryAction is the corresponding action for 'machines part history'.
 func machinesPartHistoryAction(ctx context.Context, cmd *cli.Command, args machinesPartHistoryArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return client.machinesPartHistoryAction(ctx, cmd, args)
 }
 
-func (c *viamClient) machinesPartHistoryAction(ctx context.Context, cmd *cli.Command, args machinesPartHistoryArgs) error {
+func (c *aegonClient) machinesPartHistoryAction(ctx context.Context, cmd *cli.Command, args machinesPartHistoryArgs) error {
 	if args.Count < 0 {
 		return errors.Errorf("%q cannot be negative", generalFlagCount)
 	}
@@ -3487,14 +3487,14 @@ func marshalConfigJSON(config *structpb.Struct) (string, error) {
 
 // machinesPartConfigAction is the corresponding action for 'machines part config'.
 func machinesPartConfigAction(ctx context.Context, cmd *cli.Command, args machinesPartConfigArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return client.machinesPartConfigAction(ctx, cmd, args)
 }
 
-func (c *viamClient) machinesPartConfigAction(ctx context.Context, cmd *cli.Command, args machinesPartConfigArgs) error {
+func (c *aegonClient) machinesPartConfigAction(ctx context.Context, cmd *cli.Command, args machinesPartConfigArgs) error {
 	at, err := parseTimeString(args.At)
 	if err != nil {
 		return err
@@ -3520,7 +3520,7 @@ func (c *viamClient) machinesPartConfigAction(ctx context.Context, cmd *cli.Comm
 	if err != nil {
 		return err
 	}
-	// The config JSON is the only thing on stdout so `viam machines part config ... > file.json`
+	// The config JSON is the only thing on stdout so `aegon machines part config ... > file.json`
 	// captures a clean file; any human-facing notes go to stderr via warningf.
 	printf(cmd.Root().Writer, "%s", out)
 	return nil
@@ -3534,7 +3534,7 @@ func (c *viamClient) machinesPartConfigAction(ctx context.Context, cmd *cli.Comm
 // GetRobotPartHistory returns entries newest-first (the server sorts by edit time descending), so
 // with Start bounding the query to edits at/after `at`, the earliest edit after `at` is simply the
 // last entry we see — we page to the end and keep the most recent assignment.
-func (c *viamClient) robotPartConfigAt(ctx context.Context, partID string, at time.Time) (*structpb.Struct, error) {
+func (c *aegonClient) robotPartConfigAt(ctx context.Context, partID string, at time.Time) (*structpb.Struct, error) {
 	startTime := timestamppb.New(at)
 	pageLimit := int64(historyFetchPageSize)
 	var pageToken string
@@ -3588,7 +3588,7 @@ type robotsPartAddFragmentArgs struct {
 
 // RobotsPartAddFragmentAction is the corresponding action for 'machines part fragments add'
 func RobotsPartAddFragmentAction(ctx context.Context, cmd *cli.Command, args robotsPartAddFragmentArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -3673,7 +3673,7 @@ type robotsPartRemoveFragmentArgs struct {
 }
 
 // given a map of fragment names to IDs, allows the user to select one and returns the chosen name/ID
-func (c *viamClient) selectFragment(fragmentNamesToIDs map[string]string) (string, string, error) {
+func (c *aegonClient) selectFragment(fragmentNamesToIDs map[string]string) (string, string, error) {
 	huhOptions := []huh.Option[string]{}
 
 	for name := range fragmentNamesToIDs {
@@ -3700,7 +3700,7 @@ func (c *viamClient) selectFragment(fragmentNamesToIDs map[string]string) (strin
 }
 
 // getFragmentMap returns a map of the given part's fragment names to IDs
-func (c *viamClient) getFragmentMap(ctx context.Context, cmd *cli.Command, part *apppb.RobotPart) (map[string]string, error) {
+func (c *aegonClient) getFragmentMap(ctx context.Context, cmd *cli.Command, part *apppb.RobotPart) (map[string]string, error) {
 	conf := part.GetRobotConfig().AsMap()
 
 	fragments, ok := conf["fragments"].([]any)
@@ -3727,7 +3727,7 @@ func (c *viamClient) getFragmentMap(ctx context.Context, cmd *cli.Command, part 
 
 // RobotsPartRemoveFragmentAction is the corresponding action for `machines part fragments remove`
 func RobotsPartRemoveFragmentAction(ctx context.Context, cmd *cli.Command, args robotsPartRemoveFragmentArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -3814,14 +3814,14 @@ type fragmentListArgs struct {
 
 // fragmentListAction is the corresponding action for 'fragment list'.
 func fragmentListAction(ctx context.Context, cmd *cli.Command, args fragmentListArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return client.fragmentListAction(ctx, cmd, args)
 }
 
-func (c *viamClient) fragmentListAction(ctx context.Context, cmd *cli.Command, args fragmentListArgs) error {
+func (c *aegonClient) fragmentListAction(ctx context.Context, cmd *cli.Command, args fragmentListArgs) error {
 	// An empty --organization falls back to the default (or first) org, so the flag stays optional
 	// and configured default-org values are respected.
 	if err := c.selectOrganization(ctx, args.Organization); err != nil {
@@ -3877,14 +3877,14 @@ type fragmentGetArgs struct {
 
 // fragmentGetAction is the corresponding action for 'fragment get'.
 func fragmentGetAction(ctx context.Context, cmd *cli.Command, args fragmentGetArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return client.fragmentGetAction(ctx, cmd, args)
 }
 
-func (c *viamClient) fragmentGetAction(ctx context.Context, cmd *cli.Command, args fragmentGetArgs) error {
+func (c *aegonClient) fragmentGetAction(ctx context.Context, cmd *cli.Command, args fragmentGetArgs) error {
 	req := apppb.GetFragmentRequest{Id: args.Fragment}
 	if args.Version != "" {
 		req.Version = &args.Version
@@ -3912,14 +3912,14 @@ type fragmentHistoryArgs struct {
 
 // fragmentHistoryAction is the corresponding action for 'fragment history'.
 func fragmentHistoryAction(ctx context.Context, cmd *cli.Command, args fragmentHistoryArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return client.fragmentHistoryAction(ctx, cmd, args)
 }
 
-func (c *viamClient) fragmentHistoryAction(ctx context.Context, cmd *cli.Command, args fragmentHistoryArgs) error {
+func (c *aegonClient) fragmentHistoryAction(ctx context.Context, cmd *cli.Command, args fragmentHistoryArgs) error {
 	if args.Count < 0 {
 		return errors.Errorf("%q cannot be negative", generalFlagCount)
 	}
@@ -4000,7 +4000,7 @@ type robotsPartLogsArgs struct {
 
 // RobotsPartLogsAction is the corresponding Action for 'machines part logs'.
 func RobotsPartLogsAction(ctx context.Context, cmd *cli.Command, args robotsPartLogsArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -4008,7 +4008,7 @@ func RobotsPartLogsAction(ctx context.Context, cmd *cli.Command, args robotsPart
 	return client.robotsPartLogsAction(ctx, cmd, args)
 }
 
-func (c *viamClient) robotsPartLogsAction(ctx context.Context, cmd *cli.Command, args robotsPartLogsArgs) error {
+func (c *aegonClient) robotsPartLogsAction(ctx context.Context, cmd *cli.Command, args robotsPartLogsArgs) error {
 	if args.Count < 0 {
 		return errors.Errorf("%q cannot be negative", generalFlagCount)
 	}
@@ -4086,7 +4086,7 @@ type robotsPartRestartArgs struct {
 
 // RobotsPartRestartAction is the corresponding Action for 'machines part restart'.
 func RobotsPartRestartAction(ctx context.Context, cmd *cli.Command, args robotsPartRestartArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -4094,7 +4094,7 @@ func RobotsPartRestartAction(ctx context.Context, cmd *cli.Command, args robotsP
 	return client.robotPartRestart(ctx, cmd, args)
 }
 
-func (c *viamClient) robotPartRestart(ctx context.Context, cmd *cli.Command, args robotsPartRestartArgs) error {
+func (c *aegonClient) robotPartRestart(ctx context.Context, cmd *cli.Command, args robotsPartRestartArgs) error {
 	orgStr := args.Organization
 	locStr := args.Location
 	robotStr := args.Machine
@@ -4124,7 +4124,7 @@ type machinesPartRunArgs struct {
 }
 
 // apiToGRPCServiceName converts a resource API to its gRPC service name.
-// For example: rdk:component:camera -> viam.component.camera.v1.CameraService
+// For example: rdk:component:camera -> aegon.component.camera.v1.CameraService
 func apiToGRPCServiceName(api resource.API) string {
 	// Convert subtype from snake_case to lowercase (remove underscores)
 	subtypeLower := strings.ReplaceAll(api.SubtypeName, "_", "")
@@ -4141,8 +4141,8 @@ func apiToGRPCServiceName(api resource.API) string {
 	subtypePascal := strings.Join(pascalParts, "")
 
 	// Build the full service name
-	// Format: viam.<type>.<subtype_no_underscore>.v1.<SubtypePascal>Service
-	return fmt.Sprintf("viam.%s.%s.v1.%sService", api.Type.Name, subtypeLower, subtypePascal)
+	// Format: aegon.<type>.<subtype_no_underscore>.v1.<SubtypePascal>Service
+	return fmt.Sprintf("aegon.%s.%s.v1.%sService", api.Type.Name, subtypeLower, subtypePascal)
 }
 
 // isShortMethodName returns true if the method name is a short form (no dots or slashes).
@@ -4185,7 +4185,7 @@ func MachinesPartRunAction(ctx context.Context, cmd *cli.Command, args machinesP
 		return errors.New("service method required")
 	}
 
-	viamClient, err := newViamClient(ctx, cmd)
+	aegonClient, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -4205,14 +4205,14 @@ func MachinesPartRunAction(ctx context.Context, cmd *cli.Command, args machinesP
 	// If component is specified, resolve the method and merge name into data
 	if args.Component != "" {
 		// Connect to the robot to get resource information
-		dialCtx, fqdn, rpcOpts, err := viamClient.prepareDial(
+		dialCtx, fqdn, rpcOpts, err := aegonClient.prepareDial(
 			ctx, args.Organization, args.Location, args.Machine, args.Part, globalArgs.Debug,
 		)
 		if err != nil {
 			return err
 		}
 
-		robotClient, err := viamClient.connectToRobot(dialCtx, fqdn, rpcOpts, globalArgs.Debug, logger)
+		robotClient, err := aegonClient.connectToRobot(dialCtx, fqdn, rpcOpts, globalArgs.Debug, logger)
 		if err != nil {
 			return err
 		}
@@ -4249,7 +4249,7 @@ func MachinesPartRunAction(ctx context.Context, cmd *cli.Command, args machinesP
 		}
 	}
 
-	return viamClient.runRobotPartCommand(
+	return aegonClient.runRobotPartCommand(
 		ctx,
 		args.Organization,
 		args.Location,
@@ -4274,7 +4274,7 @@ type robotsPartShellArgs struct {
 func RobotsPartShellAction(ctx context.Context, cmd *cli.Command, args robotsPartShellArgs) error {
 	infof(cmd.Root().Writer, "Ensure machine part has a valid shell type service")
 
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -4347,12 +4347,12 @@ type machinesPartGetFTDCArgs struct {
 	Location     string
 	Machine      string
 	Part         string
-	ViamHomeDir  string
+	AegonHomeDir  string
 }
 
 // MachinesPartGetFTDCAction is the corresponding Action for 'machines part get-ftdc'.
 func MachinesPartGetFTDCAction(ctx context.Context, cmd *cli.Command, args machinesPartGetFTDCArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -4368,7 +4368,7 @@ func MachinesPartGetFTDCAction(ctx context.Context, cmd *cli.Command, args machi
 
 // MachinesPartCopyFilesAction is the corresponding Action for 'machines part cp'.
 func MachinesPartCopyFilesAction(ctx context.Context, cmd *cli.Command, args machinesPartCopyFilesArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -4382,7 +4382,7 @@ func MachinesPartCopyFilesAction(ctx context.Context, cmd *cli.Command, args mac
 	return client.machinesPartCopyFilesAction(ctx, cmd, args, logger)
 }
 
-func (c *viamClient) machinesPartCopyFilesAction(
+func (c *aegonClient) machinesPartCopyFilesAction(
 	ctx context.Context,
 	cmd *cli.Command,
 	flagArgs machinesPartCopyFilesArgs,
@@ -4522,7 +4522,7 @@ func (c *viamClient) machinesPartCopyFilesAction(
 	return nil
 }
 
-func (c *viamClient) machinesPartGetFTDCAction(
+func (c *aegonClient) machinesPartGetFTDCAction(
 	ctx context.Context,
 	cmd *cli.Command,
 	flagArgs machinesPartGetFTDCArgs,
@@ -4552,9 +4552,9 @@ func (c *viamClient) machinesPartGetFTDCAction(
 	// \ as path separators, and we don't want a cli running on Windows to send
 	// a path using \ to a *NIX machine.
 	src := path.Join(ftdcPath, part.Id)
-	// if target part has a non-default VIAM_HOME, the caller can specify it.
-	if flagArgs.ViamHomeDir != "" {
-		src = path.Join(flagArgs.ViamHomeDir, ftdcRelativePath, part.Id)
+	// if target part has a non-default AEGON_HOME, the caller can specify it.
+	if flagArgs.AegonHomeDir != "" {
+		src = path.Join(flagArgs.AegonHomeDir, ftdcRelativePath, part.Id)
 	}
 	gArgs, err := getGlobalArgs(cmd)
 	quiet := err == nil && gArgs != nil && gArgs.Quiet
@@ -4615,19 +4615,19 @@ func RobotsPartTunnelAction(ctx context.Context, cmd *cli.Command, args robotsPa
 			return tunnelTraffic(ctx, cmd, robotClient, args.LocalPort, args.DestinationPort)
 		}
 		warningf(cmd.Root().ErrWriter,
-			"could not tunnel directly to %q (%s); falling back to resolving the machine through app.viam.com",
+			"could not tunnel directly to %q (%s); falling back to resolving the machine through app.aegonrobots.com",
 			args.Address, err,
 		)
 	case 0:
 	default:
 		warningf(cmd.Root().ErrWriter,
 			"--%s, --%s and --%s must all be provided to tunnel directly to a machine; "+
-				"falling back to resolving the machine through app.viam.com",
+				"falling back to resolving the machine through app.aegonrobots.com",
 			generalFlagAddress, generalFlagKeyID, loginFlagKey,
 		)
 	}
 
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -4635,7 +4635,7 @@ func RobotsPartTunnelAction(ctx context.Context, cmd *cli.Command, args robotsPa
 	return client.robotPartTunnel(ctx, cmd, args)
 }
 
-// connectToMachineDirectly dials a machine at an explicit address without contacting app.viam.com,
+// connectToMachineDirectly dials a machine at an explicit address without contacting app.aegonrobots.com,
 // authenticating with the machine api-key in args. Skips resource enumeration entirely - initial
 // refresh, periodic refresh and connection check: the sole caller tunnels, which needs nothing
 // but the robot service.
@@ -4727,7 +4727,7 @@ func serveTunnel(ctx context.Context, cmd *cli.Command, robotClient *client.Robo
 	return nil //nolint:nilerr
 }
 
-func (c *viamClient) robotPartTunnel(ctx context.Context, cmd *cli.Command, args robotsPartTunnelArgs) error {
+func (c *aegonClient) robotPartTunnel(ctx context.Context, cmd *cli.Command, args robotsPartTunnelArgs) error {
 	orgStr := args.Organization
 	locStr := args.Location
 	robotStr := args.Machine
@@ -4798,7 +4798,7 @@ func tunnelPortAllowed(ctx context.Context, lister tunnelLister, dest int) (allo
 // edit the machine's config, the port is added to traffic_tunnel_endpoints
 // automatically and we wait for the machine to pick up the new config before
 // returning.
-func (c *viamClient) ensureTunnelPortAllowed(
+func (c *aegonClient) ensureTunnelPortAllowed(
 	ctx context.Context, cmd *cli.Command, lister tunnelLister, args robotsPartTunnelArgs,
 ) error {
 	dest := args.DestinationPort
@@ -4875,7 +4875,7 @@ func (c *viamClient) ensureTunnelPortAllowed(
 			return nil
 		}
 		if !known {
-			// If we couldn't read the tunnel list, viam-server may have restarted due
+			// If we couldn't read the tunnel list, aegon-server may have restarted due
 			// the network config change and we may need to reconnect before retrying.
 			lister.Connect(ctx) //nolint: errcheck
 		}
@@ -5007,7 +5007,7 @@ func (conf *Config) checkUpdate(cmd *cli.Command) error {
 		// the local version is out of date, so we know to warn
 		if localVersion.LessThan(latestVersion) {
 			warningf(cmd.Root().ErrWriter, "CLI Update Check: Your CLI (%s) is out of date. Consider updating to version %s. "+
-				"Run 'viam update' or see https://docs.viam.com/cli/overview/#install", localVersion.Original(), latestVersion.Original())
+				"Run 'aegon update' or see https://docs.aegonrobots.com/cli/overview/#install", localVersion.Original(), latestVersion.Original())
 		}
 		return nil
 	}
@@ -5033,7 +5033,7 @@ func (conf *Config) checkUpdate(cmd *cli.Command) error {
 		}
 		warningf(cmd.Root().ErrWriter, "CLI Update Check: Your CLI is more than a week old. "+
 			"New CLI releases happen weekly; consider updating%s. "+
-			"Run 'viam update' or see https://docs.viam.com/cli/overview/#install", updateInstructions)
+			"Run 'aegon update' or see https://docs.aegonrobots.com/cli/overview/#install", updateInstructions)
 	}
 	return nil
 }
@@ -5100,7 +5100,7 @@ func UpdateCLIAction(ctx context.Context, cmd *cli.Command, args updateArgs) err
 	}
 
 	// 3. check if the running binary is the brew-installed one. If so, update via brew.
-	// If brew has viam but we're running a different binary (e.g. go install), skip brew
+	// If brew has aegon but we're running a different binary (e.g. go install), skip brew
 	// and fall through to binary replacement on the running binary.
 	isBrew, brewCheckErr := isRunningBrewBinary()
 	if brewCheckErr != nil {
@@ -5113,9 +5113,9 @@ func UpdateCLIAction(ctx context.Context, cmd *cli.Command, args updateArgs) err
 		if err := pm.Start("brew-upgrade"); err != nil {
 			return err
 		}
-		pm.UpdateText("  → Updating via Homebrew — do not cancel. To recover if deleted: brew reinstall viam")
+		pm.UpdateText("  → Updating via Homebrew — do not cancel. To recover if deleted: brew reinstall aegon")
 		// force brew to grab the latest version before it updates - it doesn't do it by default
-		refreshViamTap()
+		refreshAegonTap()
 		upgraded, brewErr := tryBrewUpgrade()
 		if brewErr != nil {
 			if failErr := pm.Fail("brew-upgrade", brewErr); failErr != nil {
@@ -5173,7 +5173,7 @@ func UpdateCLIAction(ctx context.Context, cmd *cli.Command, args updateArgs) err
 				return failErr
 			}
 			return errors.Errorf("CLI update via apt failed: %v\n"+
-				"To update manually: sudo apt update && sudo apt install --only-upgrade viam-cli", aptErr)
+				"To update manually: sudo apt update && sudo apt install --only-upgrade aegon-cli", aptErr)
 		}
 		installed, installedErr := installedDebVersion()
 		if installedErr != nil {
@@ -5258,9 +5258,9 @@ func UpdateCLIAction(ctx context.Context, cmd *cli.Command, args updateArgs) err
 }
 
 // brew doesn't automatically get the latest update from tap, so we manually refresh
-func refreshViamTap() {
+func refreshAegonTap() {
 	//nolint: noctx
-	repoOut, err := exec.Command("brew", "--repository", "viamrobotics/brews").Output()
+	repoOut, err := exec.Command("brew", "--repository", "aegonrobotics/brews").Output()
 	if err != nil {
 		return
 	}
@@ -5273,17 +5273,17 @@ func refreshViamTap() {
 	utils.UncheckedError(exec.Command("git", "-C", repoPath, "pull", "--ff-only", "--quiet").Run()) //nolint:gosec
 }
 
-// installedBrewVersion returns the version of viam currently installed by Homebrew
+// installedBrewVersion returns the version of aegon currently installed by Homebrew
 func installedBrewVersion() (*semver.Version, error) {
-	// output looks like: "viam 0.130.0"
+	// output looks like: "aegon 0.130.0"
 	//nolint: noctx
-	out, err := exec.Command("brew", "list", "--versions", "viam").Output()
+	out, err := exec.Command("brew", "list", "--versions", "aegon").Output()
 	if err != nil {
 		return nil, errors.Errorf("failed to get installed brew version: %v", err)
 	}
 	fields := strings.Fields(string(out))
 	if len(fields) < 2 {
-		return nil, errors.Errorf("unexpected `brew list --versions viam` output: %q", strings.TrimSpace(string(out)))
+		return nil, errors.Errorf("unexpected `brew list --versions aegon` output: %q", strings.TrimSpace(string(out)))
 	}
 	version, err := semver.NewVersion(fields[1])
 	if err != nil {
@@ -5294,16 +5294,16 @@ func installedBrewVersion() (*semver.Version, error) {
 
 // isRunningBrewBinary reports whether the currently executing binary is the one installed by Homebrew.
 // Returns (false, nil) when the currently executing binary is not the one installed by Homebrew.
-// Returns (false, error) when something goes wrong, stopping the whole viam update process.
+// Returns (false, error) when something goes wrong, stopping the whole aegon update process.
 func isRunningBrewBinary() (bool, error) {
 	if runtime.GOOS == osWindows {
 		return false, nil
 	}
-	// brew list viam will return err if brew is not installed, viam is not installed in brew, or if this command fails
-	// its extremely rare for this command to fail, but if it does then brew --prefix viam will also fail later on and
+	// brew list aegon will return err if brew is not installed, aegon is not installed in brew, or if this command fails
+	// its extremely rare for this command to fail, but if it does then brew --prefix aegon will also fail later on and
 	// we can't confirm the running binary path anyways
 	//nolint: noctx
-	if err := exec.Command("brew", "list", "viam").Run(); err != nil {
+	if err := exec.Command("brew", "list", "aegon").Run(); err != nil {
 		if errors.Is(err, exec.ErrNotFound) {
 			return false, nil
 		}
@@ -5313,7 +5313,7 @@ func isRunningBrewBinary() (bool, error) {
 		}
 		return false, errors.Errorf("failed to check brew installation: %v", err)
 	}
-	// brew has viam installed, now we compare brew binary and running binary
+	// brew has aegon installed, now we compare brew binary and running binary
 	execPath, err := os.Executable()
 	if err != nil {
 		return false, errors.Errorf("failed to get executable path: %v", err)
@@ -5323,15 +5323,15 @@ func isRunningBrewBinary() (bool, error) {
 		return false, errors.Errorf("failed to resolve executable path %q: %v", execPath, err)
 	}
 	//nolint: noctx
-	brewPrefixOut, err := exec.Command("brew", "--prefix", "viam").Output()
+	brewPrefixOut, err := exec.Command("brew", "--prefix", "aegon").Output()
 	if err != nil {
 		var exitErr *exec.ExitError
 		if errors.As(err, &exitErr) && len(exitErr.Stderr) > 0 {
-			return false, errors.Errorf("failed to get brew prefix for viam:\n%s", strings.TrimSpace(string(exitErr.Stderr)))
+			return false, errors.Errorf("failed to get brew prefix for aegon:\n%s", strings.TrimSpace(string(exitErr.Stderr)))
 		}
-		return false, errors.Wrap(err, "failed to get brew prefix for viam")
+		return false, errors.Wrap(err, "failed to get brew prefix for aegon")
 	}
-	brewBinary := filepath.Join(strings.TrimSpace(string(brewPrefixOut)), "bin", "viam")
+	brewBinary := filepath.Join(strings.TrimSpace(string(brewPrefixOut)), "bin", "aegon")
 	resolvedBrewBinary, err := filepath.EvalSymlinks(brewBinary)
 	if err != nil {
 		return false, errors.Errorf("failed to resolve brew binary path %q: %v", brewBinary, err)
@@ -5339,12 +5339,12 @@ func isRunningBrewBinary() (bool, error) {
 	return resolved == resolvedBrewBinary, nil
 }
 
-// tryBrewUpgrade attempts a Homebrew upgrade of viam. It should only be called after
+// tryBrewUpgrade attempts a Homebrew upgrade of aegon. It should only be called after
 // confirming the running binary is brew-managed via isRunningBrewBinary. upgraded reports
-// whether brew installed a newer version (false means viam was already at the tap's latest).
+// whether brew installed a newer version (false means aegon was already at the tap's latest).
 func tryBrewUpgrade() (bool, error) {
 	//nolint: noctx
-	out, err := exec.Command("brew", "upgrade", "viam").CombinedOutput()
+	out, err := exec.Command("brew", "upgrade", "aegon").CombinedOutput()
 	if err != nil {
 		return false, errors.Errorf("failed to upgrade CLI via brew: %v\n%s", err, strings.TrimSpace(string(out)))
 	}
@@ -5354,7 +5354,7 @@ func tryBrewUpgrade() (bool, error) {
 	return true, nil
 }
 
-// tryAptUpgrade upgrades viam-cli through apt, with sudo when not root.
+// tryAptUpgrade upgrades aegon-cli through apt, with sudo when not root.
 // Call only after isRunningAptBinary confirms the binary is dpkg-managed.
 func tryAptUpgrade() error {
 	var prefix []string
@@ -5366,7 +5366,7 @@ func tryAptUpgrade() error {
 	}
 	for _, args := range [][]string{
 		{"apt-get", "update"},
-		{"apt-get", "install", "--only-upgrade", "-y", "viam-cli"},
+		{"apt-get", "install", "--only-upgrade", "-y", "aegon-cli"},
 	} {
 		full := append(append([]string{}, prefix...), args...)
 		// fixed args, not user input
@@ -5381,10 +5381,10 @@ func tryAptUpgrade() error {
 	return nil
 }
 
-// installedDebVersion returns the version of the viam-cli deb currently installed.
+// installedDebVersion returns the version of the aegon-cli deb currently installed.
 func installedDebVersion() (*semver.Version, error) {
 	//nolint: noctx
-	out, err := exec.Command("dpkg-query", "-W", "-f=${Version}", "viam-cli").Output()
+	out, err := exec.Command("dpkg-query", "-W", "-f=${Version}", "aegon-cli").Output()
 	if err != nil {
 		return nil, errors.Errorf("failed to get installed deb version: %v", err)
 	}
@@ -5402,7 +5402,7 @@ var dpkgQueryOwnerFunc = func(path string) (string, error) {
 	return string(out), err
 }
 
-// isRunningAptBinary reports whether the running binary is owned by the viam-cli
+// isRunningAptBinary reports whether the running binary is owned by the aegon-cli
 // deb. Returns (false, nil) when dpkg is absent or does not own the path.
 func isRunningAptBinary() (bool, error) {
 	if runtime.GOOS != osLinux {
@@ -5425,12 +5425,12 @@ func isRunningAptBinary() (bool, error) {
 		}
 		return false, errors.Errorf("failed to query dpkg for %q: %v", resolved, err)
 	}
-	return strings.HasPrefix(strings.TrimSpace(out), "viam-cli:"), nil
+	return strings.HasPrefix(strings.TrimSpace(out), "aegon-cli:"), nil
 }
 
 func binaryURL() string {
 	// Determine binary URL based on OS and architecture
-	binaryURL := "https://storage.googleapis.com/packages.viam.com/apps/viam-cli/viam-cli-stable-" +
+	binaryURL := "https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-cli/aegon-cli-stable-" +
 		runtime.GOOS + "-" + runtime.GOARCH
 	if runtime.GOOS == osWindows {
 		binaryURL += ".exe" //nolint:goconst
@@ -5455,7 +5455,7 @@ func downloadBinaryIntoDir(binaryURL, directoryPath string) (string, error) {
 
 	// create a temp file that we write the downloaded binary into
 	goos := runtime.GOOS
-	tempFileName := "viam-cli-update"
+	tempFileName := "aegon-cli-update"
 	if goos == osWindows {
 		tempFileName += ".exe"
 	}
@@ -5470,7 +5470,7 @@ func downloadBinaryIntoDir(binaryURL, directoryPath string) (string, error) {
 			if goos == osWindows {
 				return "", errors.New("permission denied: run PowerShell as Administrator")
 			}
-			return "", errors.New("permission denied: run 'sudo viam update'")
+			return "", errors.New("permission denied: run 'sudo aegon update'")
 		}
 		return "", errors.Errorf("failed to create temp file: %v", err)
 	}
@@ -5488,7 +5488,7 @@ func downloadBinaryIntoDir(binaryURL, directoryPath string) (string, error) {
 	if goos != osWindows {
 		if err := os.Chmod(latestBinaryPath, 0o755); err != nil { //nolint:gosec
 			if os.IsPermission(err) {
-				return "", errors.New("permission denied: run 'sudo viam update'")
+				return "", errors.New("permission denied: run 'sudo aegon update'")
 			}
 			return "", errors.Errorf("failed to make binary executable: %v", err)
 		}
@@ -5514,7 +5514,7 @@ func replaceBinary(localBinaryPath, latestBinaryPath string) error {
 			if runtime.GOOS == osWindows {
 				return errors.New("permission denied: run PowerShell as Administrator")
 			}
-			return errors.New("permission denied: run 'sudo viam update'")
+			return errors.New("permission denied: run 'sudo aegon update'")
 		}
 		return errors.Errorf("failed to replace binary: %v", err)
 	}
@@ -5566,7 +5566,7 @@ func addToWindowsUserPATH(cmd *cli.Command, binaryDir string) error {
 		return errors.Wrap(err, "failed to update user PATH")
 	}
 
-	infof(cmd.Root().Writer, "Added %s to your user PATH. Restart your terminal to use 'viam' from anywhere.", cleanDir)
+	infof(cmd.Root().Writer, "Added %s to your user PATH. Restart your terminal to use 'aegon' from anywhere.", cleanDir)
 	return nil
 }
 
@@ -5611,16 +5611,16 @@ func VersionAction(ctx context.Context, cmd *cli.Command, args emptyArgs) error 
 	return nil
 }
 
-var defaultBaseURL = "https://app.viam.com:443"
+var defaultBaseURL = "https://app.aegonrobots.com:443"
 
 func isProdBaseURL(baseURL *url.URL) bool {
-	return strings.HasSuffix(baseURL.Hostname(), "viam.com")
+	return strings.HasSuffix(baseURL.Hostname(), "aegonrobots.com")
 }
 
-// Creates a new viam client, defaulting to _not_ passing the `disableBrowerOpen` arg (which
+// Creates a new aegon client, defaulting to _not_ passing the `disableBrowerOpen` arg (which
 // users don't even have an option of setting for any CLI method currently except `Login`).
-func newViamClient(ctx context.Context, cmd *cli.Command) (*viamClient, error) {
-	client, err := newViamClientInner(ctx, cmd, false)
+func newAegonClient(ctx context.Context, cmd *cli.Command) (*aegonClient, error) {
+	client, err := newAegonClientInner(ctx, cmd, false)
 	if err != nil {
 		return nil, err
 	}
@@ -5637,7 +5637,7 @@ func isTLSLocalhost(url *url.URL) bool {
 	return strings.HasPrefix(url.Host, "0.0.0.0") || strings.HasPrefix(url.Host, "localhost")
 }
 
-func newViamClientInner(ctx context.Context, cmd *cli.Command, disableBrowserOpen bool) (*viamClient, error) {
+func newAegonClientInner(ctx context.Context, cmd *cli.Command, disableBrowserOpen bool) (*aegonClient, error) {
 	baseURL, conf, err := getBaseURL(cmd)
 	if err != nil {
 		return nil, err
@@ -5661,7 +5661,7 @@ func newViamClientInner(ctx context.Context, cmd *cli.Command, disableBrowserOpe
 		authFlow = newStgCLIAuthFlow(cmd.Root().Writer, disableBrowserOpen)
 	}
 
-	return &viamClient{
+	return &aegonClient{
 		c:           cmd,
 		conf:        conf,
 		baseURL:     baseURL,
@@ -5712,7 +5712,7 @@ func getBaseURL(cmd *cli.Command) (*url.URL, *Config, error) {
 	return baseURL, conf, nil
 }
 
-func (c *viamClient) loadOrganizations(ctx context.Context) error {
+func (c *aegonClient) loadOrganizations(ctx context.Context) error {
 	resp, err := c.client.ListOrganizations(ctx, &apppb.ListOrganizationsRequest{})
 	if err != nil {
 		return err
@@ -5721,7 +5721,7 @@ func (c *viamClient) loadOrganizations(ctx context.Context) error {
 	return nil
 }
 
-func (c *viamClient) selectOrganization(ctx context.Context, orgStr string) error {
+func (c *aegonClient) selectOrganization(ctx context.Context, orgStr string) error {
 	if orgStr != "" && (c.selectedOrg.Id == orgStr || c.selectedOrg.Name == orgStr) {
 		return nil
 	}
@@ -5766,7 +5766,7 @@ func (c *viamClient) selectOrganization(ctx context.Context, orgStr string) erro
 // getOrg gets an org by an indentifying string. If the orgStr is an
 // org UUID, then this matchs on organization ID, otherwise this will match
 // on organization name.
-func (c *viamClient) getOrg(ctx context.Context, orgStr string) (*apppb.Organization, error) {
+func (c *aegonClient) getOrg(ctx context.Context, orgStr string) (*apppb.Organization, error) {
 	resp, err := c.client.ListOrganizations(ctx, &apppb.ListOrganizationsRequest{})
 	if err != nil {
 		return nil, err
@@ -5790,7 +5790,7 @@ func (c *viamClient) getOrg(ctx context.Context, orgStr string) (*apppb.Organiza
 
 // getUserOrgByPublicNamespace searches the logged in users orgs to see
 // if any have a matching public namespace.
-func (c *viamClient) getUserOrgByPublicNamespace(ctx context.Context, publicNamespace string) (*apppb.Organization, error) {
+func (c *aegonClient) getUserOrgByPublicNamespace(ctx context.Context, publicNamespace string) (*apppb.Organization, error) {
 	if err := c.loadOrganizations(ctx); err != nil {
 		return nil, err
 	}
@@ -5802,14 +5802,14 @@ func (c *viamClient) getUserOrgByPublicNamespace(ctx context.Context, publicName
 	return nil, errors.Errorf("none of your organizations have a public namespace of %q", publicNamespace)
 }
 
-func (c *viamClient) listOrganizations(ctx context.Context) ([]*apppb.Organization, error) {
+func (c *aegonClient) listOrganizations(ctx context.Context) ([]*apppb.Organization, error) {
 	if err := c.loadOrganizations(ctx); err != nil {
 		return nil, err
 	}
 	return (*c.orgs), nil
 }
 
-func (c *viamClient) loadLocations(ctx context.Context) error {
+func (c *aegonClient) loadLocations(ctx context.Context) error {
 	if c.selectedOrg.Id == "" {
 		return errors.New("must select organization first")
 	}
@@ -5821,7 +5821,7 @@ func (c *viamClient) loadLocations(ctx context.Context) error {
 	return nil
 }
 
-func (c *viamClient) selectLocation(ctx context.Context, locStr string) error {
+func (c *aegonClient) selectLocation(ctx context.Context, locStr string) error {
 	if locStr != "" && (c.selectedLoc.Id == locStr || c.selectedLoc.Name == locStr) {
 		return nil
 	}
@@ -5855,7 +5855,7 @@ func (c *viamClient) selectLocation(ctx context.Context, locStr string) error {
 	return nil
 }
 
-func (c *viamClient) listLocations(ctx context.Context, orgID string) ([]*apppb.Location, error) {
+func (c *aegonClient) listLocations(ctx context.Context, orgID string) ([]*apppb.Location, error) {
 	if err := c.selectOrganization(ctx, orgID); err != nil {
 		return nil, err
 	}
@@ -5865,7 +5865,7 @@ func (c *viamClient) listLocations(ctx context.Context, orgID string) ([]*apppb.
 	return (*c.locs), nil
 }
 
-func (c *viamClient) listRobots(ctx context.Context, orgStr, locStr string) ([]*apppb.Robot, error) {
+func (c *aegonClient) listRobots(ctx context.Context, orgStr, locStr string) ([]*apppb.Robot, error) {
 	if err := c.selectOrganization(ctx, orgStr); err != nil {
 		return nil, err
 	}
@@ -5881,7 +5881,7 @@ func (c *viamClient) listRobots(ctx context.Context, orgStr, locStr string) ([]*
 	return resp.Robots, nil
 }
 
-func (c *viamClient) robot(ctx context.Context, orgStr, locStr, robotStr string) (*apppb.Robot, error) {
+func (c *aegonClient) robot(ctx context.Context, orgStr, locStr, robotStr string) (*apppb.Robot, error) {
 	robots, err := c.listRobots(ctx, orgStr, locStr)
 	if err != nil {
 		return nil, err
@@ -5903,7 +5903,7 @@ func (c *viamClient) robot(ctx context.Context, orgStr, locStr, robotStr string)
 	return resp.GetRobot(), nil
 }
 
-func (c *viamClient) robotPart(ctx context.Context, orgStr, locStr, robotStr, partStr string) (*apppb.RobotPart, error) {
+func (c *aegonClient) robotPart(ctx context.Context, orgStr, locStr, robotStr, partStr string) (*apppb.RobotPart, error) {
 	part, err := c.robotPartInner(ctx, orgStr, locStr, robotStr, partStr)
 	if err == nil {
 		return part, nil
@@ -5919,7 +5919,7 @@ func (c *viamClient) robotPart(ctx context.Context, orgStr, locStr, robotStr, pa
 	return nil, multierr.Combine(err, err2)
 }
 
-func (c *viamClient) robotPartInner(ctx context.Context, orgStr, locStr, robotStr, partStr string) (*apppb.RobotPart, error) {
+func (c *aegonClient) robotPartInner(ctx context.Context, orgStr, locStr, robotStr, partStr string) (*apppb.RobotPart, error) {
 	parts, err := c.robotParts(ctx, orgStr, locStr, robotStr)
 	if err != nil {
 		return nil, err
@@ -5952,16 +5952,16 @@ func (c *viamClient) robotPartInner(ctx context.Context, orgStr, locStr, robotSt
 }
 
 // getRobotPart wraps GetRobotPart API.
-// note: overlaps with viamClient.robotPart, which wraps GetRobotParts.
+// note: overlaps with aegonClient.robotPart, which wraps GetRobotParts.
 // Use this variant if you don't know the robot ID.
-func (c *viamClient) getRobotPart(ctx context.Context, partID string) (*apppb.GetRobotPartResponse, error) {
+func (c *aegonClient) getRobotPart(ctx context.Context, partID string) (*apppb.GetRobotPartResponse, error) {
 	return c.client.GetRobotPart(ctx, &apppb.GetRobotPartRequest{Id: partID})
 }
 
 // updateRobotPart sends a robot config to the app backend as a raw JSON string.
 // Passing the config as JSON (rather than a structpb.Struct) preserves field order,
 // which matters because the config is stored and displayed as-is.
-func (c *viamClient) updateRobotPart(
+func (c *aegonClient) updateRobotPart(
 	ctx context.Context, part *apppb.RobotPart, confJSON string, lastKnownUpdate *timestamppb.Timestamp,
 ) error {
 	req := apppb.UpdateRobotPartRequest{
@@ -5978,7 +5978,7 @@ func (c *viamClient) updateRobotPart(
 // as a map[string]any. It marshals the map to JSON and delegates to updateRobotPart.
 // Note: field order is not preserved through the map; prefer updateRobotPart for flows
 // where order matters (e.g. module reload).
-func (c *viamClient) updateRobotPartFromMap(
+func (c *aegonClient) updateRobotPartFromMap(
 	ctx context.Context, part *apppb.RobotPart, confMap map[string]any, lastKnownUpdate *timestamppb.Timestamp,
 ) error {
 	confJSON, err := json.Marshal(confMap)
@@ -5988,7 +5988,7 @@ func (c *viamClient) updateRobotPartFromMap(
 	return c.updateRobotPart(ctx, part, string(confJSON), lastKnownUpdate)
 }
 
-func (c *viamClient) robotPartLogs(ctx context.Context, orgStr, locStr, robotStr, partStr string, errorsOnly bool,
+func (c *aegonClient) robotPartLogs(ctx context.Context, orgStr, locStr, robotStr, partStr string, errorsOnly bool,
 	numLogs int, start, end *timestamppb.Timestamp,
 ) ([]*commonpb.LogEntry, error) {
 	part, err := c.robotPart(ctx, orgStr, locStr, robotStr, partStr)
@@ -6038,7 +6038,7 @@ func (c *viamClient) robotPartLogs(ctx context.Context, orgStr, locStr, robotStr
 	return logs, nil
 }
 
-func (c *viamClient) robotParts(ctx context.Context, orgStr, locStr, robotStr string) ([]*apppb.RobotPart, error) {
+func (c *aegonClient) robotParts(ctx context.Context, orgStr, locStr, robotStr string) ([]*apppb.RobotPart, error) {
 	robot, err := c.robot(ctx, orgStr, locStr, robotStr)
 	if err != nil {
 		return nil, err
@@ -6052,7 +6052,7 @@ func (c *viamClient) robotParts(ctx context.Context, orgStr, locStr, robotStr st
 	return resp.Parts, nil
 }
 
-func (c *viamClient) printRobotPartLogsInner(logs []*commonpb.LogEntry, indent string) {
+func (c *aegonClient) printRobotPartLogsInner(logs []*commonpb.LogEntry, indent string) {
 	// Iterate over logs in reverse because they are returned in
 	// order of latest to oldest but we should print from oldest -> newest
 	for i := len(logs) - 1; i >= 0; i-- {
@@ -6075,7 +6075,7 @@ func (c *viamClient) printRobotPartLogsInner(logs []*commonpb.LogEntry, indent s
 	}
 }
 
-func (c *viamClient) printRobotPartLogs(ctx context.Context, orgStr, locStr, robotStr, partStr string,
+func (c *aegonClient) printRobotPartLogs(ctx context.Context, orgStr, locStr, robotStr, partStr string,
 	errorsOnly bool, indent, header string, numLogs int,
 	start, end *timestamppb.Timestamp,
 ) error {
@@ -6096,7 +6096,7 @@ func (c *viamClient) printRobotPartLogs(ctx context.Context, orgStr, locStr, rob
 }
 
 // tailRobotPartLogs tails and prints logs for the given robot part.
-func (c *viamClient) tailRobotPartLogs(
+func (c *aegonClient) tailRobotPartLogs(
 	ctx context.Context, orgStr, locStr, robotStr, partStr string, errorsOnly bool, indent, header string,
 ) error {
 	part, err := c.robotPart(ctx, orgStr, locStr, robotStr, partStr)
@@ -6127,7 +6127,7 @@ func (c *viamClient) tailRobotPartLogs(
 	}
 }
 
-func (c *viamClient) runRobotPartCommand(
+func (c *aegonClient) runRobotPartCommand(
 	ctx context.Context,
 	orgStr, locStr, robotStr, partStr string,
 	svcMethod, data string,
@@ -6227,7 +6227,7 @@ func (c *viamClient) runRobotPartCommand(
 	}
 }
 
-func (c *viamClient) connectToShellService(ctx context.Context, orgStr, locStr, robotStr, partStr string,
+func (c *aegonClient) connectToShellService(ctx context.Context, orgStr, locStr, robotStr, partStr string,
 	debug bool,
 	logger logging.Logger,
 ) (shell.Service, *client.RobotClient, error) {
@@ -6239,7 +6239,7 @@ func (c *viamClient) connectToShellService(ctx context.Context, orgStr, locStr, 
 }
 
 // connectToShellServiceFqdn is a shell service dialer that doesn't check org or re-fetch the part.
-func (c *viamClient) connectToShellServiceFqdn(
+func (c *aegonClient) connectToShellServiceFqdn(
 	ctx context.Context,
 	partFqdn string,
 	debug bool,
@@ -6252,7 +6252,7 @@ func (c *viamClient) connectToShellServiceFqdn(
 	return c.connectToShellServiceInner(ctx, dialCtx, fqdn, rpcOpts, debug, logger)
 }
 
-func (c *viamClient) connectToRobot(
+func (c *aegonClient) connectToRobot(
 	dialCtx context.Context,
 	fqdn string,
 	rpcOpts []rpc.DialOption,
@@ -6335,7 +6335,7 @@ func partShellServiceName(ctx context.Context, r robot.Robot) (resource.Name, er
 	return candidates[0], nil
 }
 
-func (c *viamClient) connectToShellServiceInner(
+func (c *aegonClient) connectToShellServiceInner(
 	ctx context.Context,
 	dialCtx context.Context,
 	fqdn string,
@@ -6375,7 +6375,7 @@ func (c *viamClient) connectToShellServiceInner(
 	return shellSvc, robotClient, nil
 }
 
-func (c *viamClient) startRobotPartShell(
+func (c *aegonClient) startRobotPartShell(
 	ctx context.Context,
 	orgStr, locStr, robotStr, partStr string,
 	debug bool,
@@ -6547,7 +6547,7 @@ func classifyCopyError(err error, isFrom bool) copyRetryVerdict {
 // It handles progress manager updates for each attempt and provides helpful error messages.
 // The copyFunc parameter allows for mocking in tests.
 // returns number of attempts made in case it terminates early due to nonretryable error
-func (c *viamClient) retryableCopy(
+func (c *aegonClient) retryableCopy(
 	cmd *cli.Command,
 	pm *ProgressManager,
 	copyFunc func() error,
@@ -6629,7 +6629,7 @@ func (c *viamClient) retryableCopy(
 	return maxCopyAttempts, copyErr
 }
 
-func (c *viamClient) copyFilesToMachine(
+func (c *aegonClient) copyFilesToMachine(
 	ctx context.Context,
 	orgStr, locStr, robotStr, partStr string,
 	debug bool,
@@ -6648,7 +6648,7 @@ func (c *viamClient) copyFilesToMachine(
 }
 
 // copyFilesToFqdn is a copyFilesToMachine variant that makes use of pre-fetched part FQDN.
-func (c *viamClient) copyFilesToFqdn(
+func (c *aegonClient) copyFilesToFqdn(
 	ctx context.Context,
 	fqdn string,
 	debug bool,
@@ -6667,7 +6667,7 @@ func (c *viamClient) copyFilesToFqdn(
 }
 
 // copyFilesToMachineInner is the common logic for both copyFiles variants.
-func (c *viamClient) copyFilesToMachineInner(
+func (c *aegonClient) copyFilesToMachineInner(
 	ctx context.Context,
 	shellSvc shell.Service,
 	robotClient *client.RobotClient,
@@ -6812,19 +6812,19 @@ func sctpBytesReceived(robotClient *client.RobotClient) (uint64, bool) {
 }
 
 // startCopyFTDC begins capturing the peer connection's SCTP transport stats to an FTDC file under
-// <ViamDotDir>/cp-diagnostics for the duration of a copy, so a slow transfer can be diagnosed
+// <AegonDotDir>/cp-diagnostics for the duration of a copy, so a slow transfer can be diagnosed
 // after the fact (read back with the standard FTDC parser). It is best-effort and a no-op for a
 // nil client or a non-WebRTC (direct) connection, which have no SCTP stats to capture. target
 // labels the file for the human. The returned function stops the capture, closes the file, and
 // returns its path ("" when nothing was captured).
-func (c *viamClient) startCopyFTDC(
+func (c *aegonClient) startCopyFTDC(
 	ctx context.Context, robotClient *client.RobotClient, target string, logger logging.Logger,
 ) func() string {
 	noop := func() string { return "" }
 	if robotClient == nil || robotClient.WebRTCStats() == nil {
 		return noop
 	}
-	dir := filepath.Join(rutils.ViamDotDir, "cp-diagnostics")
+	dir := filepath.Join(rutils.AegonDotDir, "cp-diagnostics")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		logger.Debugw("could not create diagnostics dir; skipping transfer capture", "err", err)
 		return noop
@@ -6919,7 +6919,7 @@ func sanitizeCopyFilename(target string) string {
 // suppressed. A negative totalSize means the byte count is unknown, and only the duration is
 // printed. A non-nil copyErr only changes the wording: the bytes are what crossed the wire before
 // the failure, and are worth seeing. Best-effort output that never fails the copy.
-func (c *viamClient) reportCopySummary(
+func (c *aegonClient) reportCopySummary(
 	totalSize int64, elapsed time.Duration, capturePath string, copyErr error, noProgress bool,
 ) {
 	if noProgress {
@@ -7028,7 +7028,7 @@ func (pr *progressReader) Close() error {
 	return pr.reader.Close()
 }
 
-func (c *viamClient) copyFilesFromMachine(
+func (c *aegonClient) copyFilesFromMachine(
 	ctx context.Context,
 	orgStr, locStr, robotStr, partStr string,
 	debug bool,
@@ -7055,12 +7055,12 @@ func (c *viamClient) copyFilesFromMachine(
 		return err
 	}
 
-	// A machine whose viam-server predates shell.ViamHomePrefix cannot expand it, so try
+	// A machine whose aegon-server predates shell.AegonHomePrefix cannot expand it, so try
 	// the path the CLI used to hardcode too. Retried on this connection rather than by
 	// the caller, since dialing the machine again would cost far more than the copy.
 	attempts := [][]string{paths}
 	if len(paths) == 1 {
-		if legacy, ok := legacyViamHomePath(paths[0]); ok {
+		if legacy, ok := legacyAegonHomePath(paths[0]); ok {
 			attempts = append(attempts, []string{legacy})
 		}
 	}
@@ -7090,11 +7090,11 @@ func (c *viamClient) copyFilesFromMachine(
 		if err == nil {
 			if i > 0 {
 				// Never hand back files from a path the caller did not ask for without
-				// saying so: on a machine mid-migration to viam-agent this directory can
+				// saying so: on a machine mid-migration to aegon-agent this directory can
 				// still hold stale data from before the move.
 				warningf(c.c.Root().Writer,
 					"%s could not be resolved by this machine, copied from %s instead",
-					shell.ViamHomePrefix, strings.Join(attempt, " "))
+					shell.AegonHomePrefix, strings.Join(attempt, " "))
 			}
 			firstErr = nil
 			break
@@ -7156,7 +7156,7 @@ const (
 
 // ReadOAuthAppAction is the corresponding action for 'organizations auth-service oauth-app read'.
 func ReadOAuthAppAction(ctx context.Context, cmd *cli.Command, args readOAuthAppArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -7168,7 +7168,7 @@ func ReadOAuthAppAction(ctx context.Context, cmd *cli.Command, args readOAuthApp
 	return client.readOAuthAppAction(ctx, cmd, args.OrgID, args.ClientID)
 }
 
-func (c *viamClient) readOAuthAppAction(ctx context.Context, cmd *cli.Command, orgID, clientID string) error {
+func (c *aegonClient) readOAuthAppAction(ctx context.Context, cmd *cli.Command, orgID, clientID string) error {
 	req := &apppb.ReadOAuthAppRequest{OrgId: orgID, ClientId: clientID}
 	resp, err := c.client.ReadOAuthApp(ctx, req)
 	if err != nil {
@@ -7239,7 +7239,7 @@ func DeleteOAuthAppConfirmation(ctx context.Context, cmd *cli.Command, args dele
 
 // DeleteOAuthAppAction is the corresponding action for 'oauth-app delete'.
 func DeleteOAuthAppAction(ctx context.Context, cmd *cli.Command, args deleteOAuthAppArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -7247,7 +7247,7 @@ func DeleteOAuthAppAction(ctx context.Context, cmd *cli.Command, args deleteOAut
 	return client.deleteOAuthAppAction(ctx, cmd, args.OrgID, args.ClientID)
 }
 
-func (c *viamClient) deleteOAuthAppAction(ctx context.Context, cmd *cli.Command, orgID, clientID string) error {
+func (c *aegonClient) deleteOAuthAppAction(ctx context.Context, cmd *cli.Command, orgID, clientID string) error {
 	req := &apppb.DeleteOAuthAppRequest{
 		OrgId:    orgID,
 		ClientId: clientID,
@@ -7284,7 +7284,7 @@ func pkceToProto(stringPKCE string) (apppb.PKCE, error) {
 		return apppb.PKCE_PKCE_UNSPECIFIED, nil
 	}
 	return apppb.PKCE_PKCE_UNSPECIFIED, errors.Errorf("--%s must be a valid PKCE, got %s. "+
-		"See `viam organizations auth-service oauth-app update --help` for supported options",
+		"See `aegon organizations auth-service oauth-app update --help` for supported options",
 		oauthAppFlagPKCE, stringPKCE)
 }
 
@@ -7310,7 +7310,7 @@ func clientAuthToProto(clientAuth string) (apppb.ClientAuthentication, error) {
 		return apppb.ClientAuthentication_CLIENT_AUTHENTICATION_UNSPECIFIED, nil
 	}
 	return apppb.ClientAuthentication_CLIENT_AUTHENTICATION_UNSPECIFIED, errors.Errorf("--%s must be a valid ClientAuthentication, got %s. "+
-		"See `viam organizations auth-service oauth-app update --help` for supported options",
+		"See `aegon organizations auth-service oauth-app update --help` for supported options",
 		oauthAppFlagClientAuthentication, clientAuth)
 }
 
@@ -7333,7 +7333,7 @@ func urlValidationToProto(urlValid string) (apppb.URLValidation, error) {
 		return apppb.URLValidation_URL_VALIDATION_UNSPECIFIED, nil
 	}
 	return apppb.URLValidation_URL_VALIDATION_UNSPECIFIED, errors.Errorf("--%s must be a valid UrlValidation, got %s. "+
-		"See `viam organizations auth-service oauth-app update --help` for supported options",
+		"See `aegon organizations auth-service oauth-app update --help` for supported options",
 		oauthAppFlagURLValidation, urlValid)
 }
 
@@ -7365,7 +7365,7 @@ func enabledGrantToProto(eg string) (apppb.EnabledGrant, error) {
 		return apppb.EnabledGrant_ENABLED_GRANT_UNSPECIFIED, nil
 	}
 	return apppb.EnabledGrant_ENABLED_GRANT_UNSPECIFIED, errors.Errorf("%s must consist of valid EnabledGrants, got %s. "+
-		"See `viam organizations auth-service oauth-app update --help` for supported options",
+		"See `aegon organizations auth-service oauth-app update --help` for supported options",
 		oauthAppFlagEnabledGrants, eg)
 }
 
@@ -7384,7 +7384,7 @@ type createOAuthAppArgs struct {
 
 // CreateOAuthAppAction is the corresponding action for 'oauth-app create'.
 func CreateOAuthAppAction(ctx context.Context, cmd *cli.Command, args createOAuthAppArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -7396,7 +7396,7 @@ func CreateOAuthAppAction(ctx context.Context, cmd *cli.Command, args createOAut
 	return client.createOAuthAppAction(ctx, cmd, args)
 }
 
-func (c *viamClient) createOAuthAppAction(ctx context.Context, cmd *cli.Command, args createOAuthAppArgs) error {
+func (c *aegonClient) createOAuthAppAction(ctx context.Context, cmd *cli.Command, args createOAuthAppArgs) error {
 	config, err := generateOAuthConfig(args.ClientAuthentication, args.Pkce, args.UrlValidation,
 		args.LogoutURI, args.InviteRedirectURI, args.OriginURIs, args.RedirectURIs, args.EnabledGrants)
 	if err != nil {
@@ -7435,7 +7435,7 @@ type updateOAuthAppArgs struct {
 
 // UpdateOAuthAppAction is the corresponding action for 'oauth-app update'.
 func UpdateOAuthAppAction(ctx context.Context, cmd *cli.Command, args updateOAuthAppArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -7443,7 +7443,7 @@ func UpdateOAuthAppAction(ctx context.Context, cmd *cli.Command, args updateOAut
 	return client.updateOAuthAppAction(ctx, cmd, args)
 }
 
-func (c *viamClient) updateOAuthAppAction(ctx context.Context, cmd *cli.Command, args updateOAuthAppArgs) error {
+func (c *aegonClient) updateOAuthAppAction(ctx context.Context, cmd *cli.Command, args updateOAuthAppArgs) error {
 	req, err := createUpdateOAuthAppRequest(args)
 	if err != nil {
 		return err

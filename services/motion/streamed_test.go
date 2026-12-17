@@ -17,13 +17,13 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/components/arm"
-	viamgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/motion"
-	injectmotion "go.viam.com/rdk/testutils/inject/motion"
+	"go.aegonrobots.com/rdk/components/arm"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/motion"
+	injectmotion "go.aegonrobots.com/rdk/testutils/inject/motion"
 )
 
 const testStreamedArmName = "arm1"
@@ -49,7 +49,7 @@ func setupStreamedServer(t *testing.T, logger logging.Logger, injectMS *injectmo
 
 	go rpcServer.Serve(listener)
 
-	conn, err := viamgrpc.Dial(context.Background(), listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 
 	t.Cleanup(func() {

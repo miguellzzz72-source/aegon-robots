@@ -6,8 +6,8 @@ import (
 
 	googlegrpc "google.golang.org/grpc"
 
-	rdkgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/robot"
+	rdkgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 // remoteTargetedBy returns the configured remote serving the resource that req addresses, or "" if

@@ -6,7 +6,7 @@ import (
 	"github.com/fogleman/gg"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 func TestGenerateSamplePairs(t *testing.T) {

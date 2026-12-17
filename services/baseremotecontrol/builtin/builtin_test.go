@@ -8,14 +8,14 @@ import (
 	"github.com/pkg/errors"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/base"
-	fakebase "go.viam.com/rdk/components/base/fake"
-	"go.viam.com/rdk/components/input"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/baseremotecontrol"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/components/base"
+	fakebase "go.aegonrobots.com/rdk/components/base/fake"
+	"go.aegonrobots.com/rdk/components/input"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/baseremotecontrol"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestBaseRemoteControl(t *testing.T) {

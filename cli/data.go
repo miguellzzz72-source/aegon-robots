@@ -30,7 +30,7 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.viam.com/rdk/data"
+	"go.aegonrobots.com/rdk/data"
 )
 
 const (
@@ -50,12 +50,12 @@ const (
 
 	serverErrorMessage = "received error from server"
 
-	viamCaptureDotSubdir = "/.viam/capture/"
+	aegonCaptureDotSubdir = "/.aegon/capture/"
 
 	noExistingADFErrCode = "NotFound"
 )
 
-var viamCaptureSubdirPattern = regexp.MustCompile(`.*` + viamCaptureDotSubdir)
+var aegonCaptureSubdirPattern = regexp.MustCompile(`.*` + aegonCaptureDotSubdir)
 
 var (
 	standardDataSourceType     = "standard"
@@ -127,7 +127,7 @@ type dataExportTabularArgs struct {
 
 // DataExportBinaryAction is the corresponding action for 'data export binary'.
 func DataExportBinaryAction(ctx context.Context, cmd *cli.Command, args dataExportBinaryArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -137,7 +137,7 @@ func DataExportBinaryAction(ctx context.Context, cmd *cli.Command, args dataExpo
 
 // DataExportBinaryIDsAction is the corresponding action for 'data export binary ids'.
 func DataExportBinaryIDsAction(ctx context.Context, cmd *cli.Command, args dataExportBinaryIDsArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -147,7 +147,7 @@ func DataExportBinaryIDsAction(ctx context.Context, cmd *cli.Command, args dataE
 
 // DataExportTabularAction is the corresponding action for 'data export tabular'.
 func DataExportTabularAction(ctx context.Context, cmd *cli.Command, args dataExportTabularArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -163,7 +163,7 @@ type dataQuerySQLArgs struct {
 
 // DataQuerySQLAction is the corresponding action for 'data query tabular sql'.
 func DataQuerySQLAction(ctx context.Context, cmd *cli.Command, args dataQuerySQLArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -183,7 +183,7 @@ type dataQueryMQLArgs struct {
 
 // DataQueryMQLAction is the corresponding action for 'data query tabular mql'.
 func DataQueryMQLAction(ctx context.Context, cmd *cli.Command, args dataQueryMQLArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -198,7 +198,7 @@ type dataQueryBinaryArgs struct {
 
 // DataQueryBinaryAction is the corresponding action for 'data query binary filter'.
 func DataQueryBinaryAction(ctx context.Context, cmd *cli.Command, args dataQueryBinaryArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -217,7 +217,7 @@ type dataTagByFilterArgs struct {
 
 // DataTagActionByFilter is the corresponding action for 'data tag filter'.
 func DataTagActionByFilter(ctx context.Context, cmd *cli.Command, args dataTagByFilterArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -250,7 +250,7 @@ type dataTagByIDsArgs struct {
 
 // DataTagActionByIDs is the corresponding action for 'data tag'.
 func DataTagActionByIDs(ctx context.Context, cmd *cli.Command, args dataTagByIDsArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -273,7 +273,7 @@ func DataTagActionByIDs(ctx context.Context, cmd *cli.Command, args dataTagByIDs
 
 // DataDeleteBinaryAction is the corresponding action for 'data delete'.
 func DataDeleteBinaryAction(ctx context.Context, cmd *cli.Command, args emptyArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -298,7 +298,7 @@ func DataDeleteTabularAction(ctx context.Context, cmd *cli.Command, args dataDel
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID to delete tabular data")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -344,7 +344,7 @@ func createDataFilter(cmd *cli.Command) (*datapb.Filter, error) {
 		filter.MimeType = args.MimeTypes
 	}
 	// We have some weirdness because the --tags flag can mean two completely different things.
-	// It could be either tags to filter by, or, if running 'viam data tag' it will mean the
+	// It could be either tags to filter by, or, if running 'aegon data tag' it will mean the
 	// tags to add to the data. To account for this, we have to check if we're running the tag
 	// command, and if so, to add the filter tags if we pass in --filter-tags.
 	if strings.Contains(cmd.UsageText, "tag") && len(args.FilterTags) != 0 {
@@ -439,7 +439,7 @@ func createCaptureInterval(startStr, endStr string) (*datapb.CaptureInterval, er
 	}, nil
 }
 
-func (c *viamClient) dataExportBinaryAction(ctx context.Context, cmd *cli.Command, args dataExportBinaryArgs) error {
+func (c *aegonClient) dataExportBinaryAction(ctx context.Context, cmd *cli.Command, args dataExportBinaryArgs) error {
 	filter, err := createDataFilter(cmd)
 	if err != nil {
 		return err
@@ -451,7 +451,7 @@ func (c *viamClient) dataExportBinaryAction(ctx context.Context, cmd *cli.Comman
 	return nil
 }
 
-func (c *viamClient) dataExportBinaryIDsAction(ctx context.Context, args dataExportBinaryIDsArgs) error {
+func (c *aegonClient) dataExportBinaryIDsAction(ctx context.Context, args dataExportBinaryIDsArgs) error {
 	if len(args.BinaryDataIDs) > 0 {
 		result := c.downloadBinary(ctx, args.Destination, args.Timeout, args.BinaryDataIDs...)
 		if result == nil { // nil result means success
@@ -462,7 +462,7 @@ func (c *viamClient) dataExportBinaryIDsAction(ctx context.Context, args dataExp
 	return nil
 }
 
-func (c *viamClient) dataExportTabularAction(ctx context.Context, cmd *cli.Command, args dataExportTabularArgs) error {
+func (c *aegonClient) dataExportTabularAction(ctx context.Context, cmd *cli.Command, args dataExportTabularArgs) error {
 	request, err := createExportTabularRequest(cmd)
 	if err != nil {
 		return err
@@ -475,7 +475,7 @@ func (c *viamClient) dataExportTabularAction(ctx context.Context, cmd *cli.Comma
 	return nil
 }
 
-func (c *viamClient) dataQuerySQLAction(ctx context.Context, args dataQuerySQLArgs) error {
+func (c *aegonClient) dataQuerySQLAction(ctx context.Context, args dataQuerySQLArgs) error {
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID")
 	}
@@ -494,7 +494,7 @@ func (c *viamClient) dataQuerySQLAction(ctx context.Context, args dataQuerySQLAr
 	return writeQueryResults(c.c.Root().Writer, args.Destination, resp.GetRawData())
 }
 
-func (c *viamClient) dataQueryMQLAction(ctx context.Context, args dataQueryMQLArgs) error {
+func (c *aegonClient) dataQueryMQLAction(ctx context.Context, args dataQueryMQLArgs) error {
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID")
 	}
@@ -584,7 +584,7 @@ func forEachBinaryDataByFilter(
 	}
 }
 
-func (c *viamClient) dataQueryBinaryAction(ctx context.Context, args dataQueryBinaryArgs, filter *datapb.Filter) error {
+func (c *aegonClient) dataQueryBinaryAction(ctx context.Context, args dataQueryBinaryArgs, filter *datapb.Filter) error {
 	// Output to a file under --destination, or stdout if omitted.
 	out := c.c.Root().Writer
 	var filePath string
@@ -696,7 +696,7 @@ func writeQueryResults(w io.Writer, dest string, rows [][]byte) error {
 }
 
 // BinaryData downloads binary data matching filter to dst.
-func (c *viamClient) binaryData(ctx context.Context, dst string, filter *datapb.Filter, parallelDownloads, timeout uint) error {
+func (c *aegonClient) binaryData(ctx context.Context, dst string, filter *datapb.Filter, parallelDownloads, timeout uint) error {
 	return c.performActionOnBinaryDataFromFilter(ctx,
 		func(ctx context.Context, id string) error {
 			return c.downloadBinary(ctx, dst, timeout, id)
@@ -712,7 +712,7 @@ func (c *viamClient) binaryData(ctx context.Context, dst string, filter *datapb.
 // a filter in batches and then performs actionOnBinaryData on each binary data in parallel.
 // Each time `logEveryN` actions have been performed, the printStatement logs a statement that takes in as
 // input how much binary data has been processed thus far.
-func (c *viamClient) performActionOnBinaryDataFromFilter(ctx context.Context,
+func (c *aegonClient) performActionOnBinaryDataFromFilter(ctx context.Context,
 	actionOnBinaryData func(ctx context.Context, id string) error,
 	filter *datapb.Filter, parallelActions uint, printStatement func(int32),
 ) error {
@@ -815,7 +815,7 @@ func isLargeFileError(err error) bool {
 		strings.Contains(err.Error(), "INCLUDE_BINARY_TOO_LARGE")
 }
 
-func (c *viamClient) downloadBinary(ctx context.Context, dst string, timeout uint, ids ...string) error {
+func (c *aegonClient) downloadBinary(ctx context.Context, dst string, timeout uint, ids ...string) error {
 	args, err := getGlobalArgs(c.c)
 	if err != nil {
 		return err
@@ -1025,7 +1025,7 @@ func dataFilePath(dst, fileName, ext string) string {
 // disk (or is zero-length). It does a metadata-only lookup so files we already
 // have aren't re-downloaded. On any uncertainty (request failure, mismatched
 // response count) it returns all ids so nothing is silently skipped.
-func (c *viamClient) skipAlreadyDownloaded(ctx context.Context, dst string, ids []string, debug bool) ([]string, error) {
+func (c *aegonClient) skipAlreadyDownloaded(ctx context.Context, dst string, ids []string, debug bool) ([]string, error) {
 	var resp *datapb.BinaryDataByIDsResponse
 	var err error
 	for count := 0; count < maxRetryCount; count++ {
@@ -1075,11 +1075,11 @@ func filenameForDownload(meta *datapb.BinaryMetadata) string {
 		fileName = timeRequested + "_" + fileName
 	}
 
-	// If the file name is not a data capture file but was manually saved in the default viam capture directory, remove
-	// that directory + home directories. Otherwise, the file will be hidden due to the .viam directory.
+	// If the file name is not a data capture file but was manually saved in the default aegon capture directory, remove
+	// that directory + home directories. Otherwise, the file will be hidden due to the .aegon directory.
 	// Use ReplaceAll rather than TrimPrefix since it will be stored under os.Getenv("HOME"), which differs between upload
 	// to export time.
-	fileName = viamCaptureSubdirPattern.ReplaceAllString(fileName, "")
+	fileName = aegonCaptureSubdirPattern.ReplaceAllString(fileName, "")
 
 	// The file name will end with .gz if the user uploaded a gzipped file. We will unzip it below, so remove the last
 	// .gz from the file name. If the user has gzipped the file multiple times, we will only unzip once.
@@ -1094,7 +1094,7 @@ func filenameForDownload(meta *datapb.BinaryMetadata) string {
 }
 
 // tabularData downloads unified tabular data and metadata for the requested data source and interval to the specified destination.
-func (c *viamClient) tabularData(dest string, request *datapb.ExportTabularDataRequest) error {
+func (c *aegonClient) tabularData(dest string, request *datapb.ExportTabularDataRequest) error {
 	if err := makeDestinationDirs(dest); err != nil {
 		return errors.Wrapf(err, "could not create destination directories")
 	}
@@ -1242,7 +1242,7 @@ func makeDestinationDirs(dst string) error {
 	return nil
 }
 
-func (c *viamClient) deleteBinaryData(filter *datapb.Filter) error {
+func (c *aegonClient) deleteBinaryData(filter *datapb.Filter) error {
 	resp, err := c.dataClient.DeleteBinaryDataByFilter(context.Background(),
 		&datapb.DeleteBinaryDataByFilterRequest{Filter: filter})
 	if err != nil {
@@ -1253,7 +1253,7 @@ func (c *viamClient) deleteBinaryData(filter *datapb.Filter) error {
 	return nil
 }
 
-func (c *viamClient) dataAddTagsToBinaryByFilter(ctx context.Context, filter *datapb.Filter, tags []string) error {
+func (c *aegonClient) dataAddTagsToBinaryByFilter(ctx context.Context, filter *datapb.Filter, tags []string) error {
 	parallelActions := uint(100)
 	return c.performActionOnBinaryDataFromFilter(ctx,
 		func(ctx context.Context, id string) error {
@@ -1268,7 +1268,7 @@ func (c *viamClient) dataAddTagsToBinaryByFilter(ctx context.Context, filter *da
 	)
 }
 
-func (c *viamClient) dataRemoveTagsFromBinaryByFilter(ctx context.Context, filter *datapb.Filter, tags []string) error {
+func (c *aegonClient) dataRemoveTagsFromBinaryByFilter(ctx context.Context, filter *datapb.Filter, tags []string) error {
 	parallelActions := uint(100)
 	return c.performActionOnBinaryDataFromFilter(ctx,
 		func(ctx context.Context, id string) error {
@@ -1283,7 +1283,7 @@ func (c *viamClient) dataRemoveTagsFromBinaryByFilter(ctx context.Context, filte
 	)
 }
 
-func (c *viamClient) dataAddTagsToBinaryByIDs(tags, binaryDataIDs []string) error {
+func (c *aegonClient) dataAddTagsToBinaryByIDs(tags, binaryDataIDs []string) error {
 	_, err := c.dataClient.AddTagsToBinaryDataByIDs(context.Background(),
 		&datapb.AddTagsToBinaryDataByIDsRequest{Tags: tags, BinaryDataIds: binaryDataIDs})
 	if err != nil {
@@ -1295,7 +1295,7 @@ func (c *viamClient) dataAddTagsToBinaryByIDs(tags, binaryDataIDs []string) erro
 
 // dataRemoveTagsFromData removes tags from data, with the specified org ID, location ID,
 // and file IDs.
-func (c *viamClient) dataRemoveTagsFromBinaryByIDs(tags, binaryDataIDs []string) error {
+func (c *aegonClient) dataRemoveTagsFromBinaryByIDs(tags, binaryDataIDs []string) error {
 	_, err := c.dataClient.RemoveTagsFromBinaryDataByIDs(context.Background(),
 		&datapb.RemoveTagsFromBinaryDataByIDsRequest{Tags: tags, BinaryDataIds: binaryDataIDs})
 	if err != nil {
@@ -1306,7 +1306,7 @@ func (c *viamClient) dataRemoveTagsFromBinaryByIDs(tags, binaryDataIDs []string)
 }
 
 // deleteTabularData delete tabular data matching filter.
-func (c *viamClient) deleteTabularData(orgID string, deleteOlderThanDays int) error {
+func (c *aegonClient) deleteTabularData(orgID string, deleteOlderThanDays int) error {
 	resp, err := c.dataClient.DeleteTabularData(context.Background(),
 		&datapb.DeleteTabularDataRequest{OrganizationId: orgID, DeleteOlderThanDays: uint32(deleteOlderThanDays)})
 	if err != nil {
@@ -1324,7 +1324,7 @@ type dataAddToDatasetByIDsArgs struct {
 
 // DataAddToDatasetByIDs is the corresponding action for 'dataset data add ids'.
 func DataAddToDatasetByIDs(ctx context.Context, cmd *cli.Command, args dataAddToDatasetByIDsArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1335,7 +1335,7 @@ func DataAddToDatasetByIDs(ctx context.Context, cmd *cli.Command, args dataAddTo
 }
 
 // dataAddToDatasetByIDs adds data, with the specified dataset ID and binary data IDs to the dataset corresponding to the dataset ID.
-func (c *viamClient) dataAddToDatasetByIDs(datasetID string, binaryDataIDs []string) error {
+func (c *aegonClient) dataAddToDatasetByIDs(datasetID string, binaryDataIDs []string) error {
 	_, err := c.dataClient.AddBinaryDataToDatasetByIDs(context.Background(),
 		&datapb.AddBinaryDataToDatasetByIDsRequest{DatasetId: datasetID, BinaryDataIds: binaryDataIDs})
 	if err != nil {
@@ -1351,7 +1351,7 @@ type dataAddToDatasetByFilterArgs struct {
 
 // DataAddToDatasetByFilter is the corresponding action for 'dataset data add filter'.
 func DataAddToDatasetByFilter(ctx context.Context, cmd *cli.Command, args dataAddToDatasetByFilterArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1366,7 +1366,7 @@ func DataAddToDatasetByFilter(ctx context.Context, cmd *cli.Command, args dataAd
 }
 
 // dataAddToDatasetByFilter adds data, with the specified filter to the dataset corresponding to the dataset ID.
-func (c *viamClient) dataAddToDatasetByFilter(ctx context.Context, filter *datapb.Filter, datasetID string) error {
+func (c *aegonClient) dataAddToDatasetByFilter(ctx context.Context, filter *datapb.Filter, datasetID string) error {
 	parallelActions := uint(100)
 
 	return c.performActionOnBinaryDataFromFilter(ctx,
@@ -1404,7 +1404,7 @@ type dataRemoveFromDatasetArgs struct {
 
 // DataRemoveFromDataset is the corresponding action for 'dataset data remove ids'.
 func DataRemoveFromDataset(ctx context.Context, cmd *cli.Command, args dataRemoveFromDatasetArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1415,7 +1415,7 @@ func DataRemoveFromDataset(ctx context.Context, cmd *cli.Command, args dataRemov
 }
 
 // dataRemoveFromDataset removes data, with the specified dataset ID and binary data IDs from the dataset corresponding to the dataset ID.
-func (c *viamClient) dataRemoveFromDataset(datasetID string, binaryDataIDs []string) error {
+func (c *aegonClient) dataRemoveFromDataset(datasetID string, binaryDataIDs []string) error {
 	_, err := c.dataClient.RemoveBinaryDataFromDatasetByIDs(context.Background(),
 		&datapb.RemoveBinaryDataFromDatasetByIDsRequest{DatasetId: datasetID, BinaryDataIds: binaryDataIDs})
 	if err != nil {
@@ -1431,7 +1431,7 @@ type dataRemoveFromDatasetByFilterArgs struct {
 
 // DataRemoveFromDatasetByFilter is the corresponding action for 'dataset data remove filter'.
 func DataRemoveFromDatasetByFilter(ctx context.Context, cmd *cli.Command, args dataRemoveFromDatasetByFilterArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1450,7 +1450,7 @@ func DataRemoveFromDatasetByFilter(ctx context.Context, cmd *cli.Command, args d
 }
 
 // dataRemoveFromDatasetByFilter removes binary data from the specified filter from dataset.
-func (c *viamClient) dataRemoveFromDatasetByFilter(ctx context.Context, filter *datapb.Filter, datasetID string) error {
+func (c *aegonClient) dataRemoveFromDatasetByFilter(ctx context.Context, filter *datapb.Filter, datasetID string) error {
 	if err := c.ensureLoggedIn(ctx); err != nil {
 		return err
 	}
@@ -1480,7 +1480,7 @@ func DataConfigureDatabaseUserConfirmation(ctx context.Context, cmd *cli.Command
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID to configure database user")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1521,7 +1521,7 @@ func DataConfigureDatabaseUserConfirmation(ctx context.Context, cmd *cli.Command
 
 // DataConfigureDatabaseUser is the corresponding action for 'data database configure'.
 func DataConfigureDatabaseUser(ctx context.Context, cmd *cli.Command, args dataConfigureDatabaseUserArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1531,10 +1531,10 @@ func DataConfigureDatabaseUser(ctx context.Context, cmd *cli.Command, args dataC
 	return nil
 }
 
-// dataConfigureDatabaseUser accepts a Viam organization ID and a password for the database user
-// being configured. Viam uses gRPC over TLS, so the entire request will be encrypted while in
+// dataConfigureDatabaseUser accepts a Aegon robots organization ID and a password for the database user
+// being configured. Aegon robots uses gRPC over TLS, so the entire request will be encrypted while in
 // flight, including the password.
-func (c *viamClient) dataConfigureDatabaseUser(orgID, password string) error {
+func (c *aegonClient) dataConfigureDatabaseUser(orgID, password string) error {
 	_, err := c.dataClient.ConfigureDatabaseUser(context.Background(),
 		&datapb.ConfigureDatabaseUserRequest{OrganizationId: orgID, Password: password})
 	if err != nil {
@@ -1553,7 +1553,7 @@ func DataGetDatabaseConnection(ctx context.Context, cmd *cli.Command, args dataG
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID to get a database connection")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -1568,7 +1568,7 @@ func DataGetDatabaseConnection(ctx context.Context, cmd *cli.Command, args dataG
 
 // dataGetDatabaseConnection gets the hostname of the MongoDB Atlas Data Federation instance
 // for the given organization ID.
-func (c *viamClient) dataGetDatabaseConnection(orgID string) (*datapb.GetDatabaseConnectionResponse, error) {
+func (c *aegonClient) dataGetDatabaseConnection(orgID string) (*datapb.GetDatabaseConnectionResponse, error) {
 	res, err := c.dataClient.GetDatabaseConnection(context.Background(), &datapb.GetDatabaseConnectionRequest{OrganizationId: orgID})
 	if err != nil {
 		return nil, errors.Wrapf(err, serverErrorMessage)

@@ -22,7 +22,7 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func createTestManifest(t *testing.T, path string, overrides map[string]any) string {
@@ -77,7 +77,7 @@ func TestValidateRefExists(t *testing.T) {
 	origGitHub := githubRefExists
 	t.Cleanup(func() { githubRefExists = origGitHub })
 
-	viamClient := &viamClient{}
+	aegonClient := &aegonClient{}
 	cmd := newTestContext(t, map[string]any{})
 
 	// stub: ref exists on github
@@ -103,12 +103,12 @@ func TestValidateRefExists(t *testing.T) {
 	}{
 		{"github ref found", refFound, "https://github.com/allisonschiang/filtered-audio-fix", "reftest", ""},
 		{"github ref not found", refNotFound, "https://github.com/allisonschiang/filtered-audio-fix", "typo", "not found"},
-		{"malformed github url", shouldNotBeCalled, "https://github.com/viamrobotics", "main", "missing the repo path"},
+		{"malformed github url", shouldNotBeCalled, "https://github.com/aegonrobotics", "main", "missing the repo path"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			githubRefExists = tc.stub
-			err := viamClient.validateRefExists(context.Background(), cmd, tc.url, tc.ref, "")
+			err := aegonClient.validateRefExists(context.Background(), cmd, tc.url, tc.ref, "")
 			if tc.wantErrSubstr == "" {
 				test.That(t, err, test.ShouldBeNil)
 			} else {
@@ -123,7 +123,7 @@ func TestValidateWindowsCloudBuild(t *testing.T) {
 	origFetch := githubFetchManifest
 	t.Cleanup(func() { githubFetchManifest = origFetch })
 
-	viamClient := &viamClient{}
+	aegonClient := &aegonClient{}
 	cmd := newTestContext(t, map[string]any{})
 
 	// remote manifest stubs
@@ -171,7 +171,7 @@ func TestValidateWindowsCloudBuild(t *testing.T) {
 			githubFetchManifest = tc.fetch
 			manifest := &ModuleManifest{}
 			manifest.Entrypoint = tc.entrypoint
-			err := viamClient.validateWindowsCloudBuild(context.Background(), cmd, manifest, tc.url, "main", "", "", tc.platforms)
+			err := aegonClient.validateWindowsCloudBuild(context.Background(), cmd, manifest, tc.url, "main", "", "", tc.platforms)
 			if tc.wantErrSubstr == "" {
 				test.That(t, err, test.ShouldBeNil)
 			} else {
@@ -205,7 +205,7 @@ func TestStartBuild(t *testing.T) {
 	test.That(t, out.messages[0], test.ShouldEqual, "xyz123\n")
 	test.That(t, errOut.messages, test.ShouldHaveLength, 2)
 	test.That(t, errOut.messages[0], test.ShouldEqual, "Build started, follow the logs with:\n")
-	test.That(t, errOut.messages[1], test.ShouldEqual, "\tviam module build logs --id xyz123\n")
+	test.That(t, errOut.messages[1], test.ShouldEqual, "\taegon module build logs --id xyz123\n")
 
 	// Modify manifest to set url to empty string
 	createTestManifest(t, manifest, map[string]any{"url": ""})
@@ -380,7 +380,7 @@ func TestModuleBuildStartFromSource(t *testing.T) {
 	test.That(t, out.messages, test.ShouldResemble, []string{"build-xyz\n"})
 	test.That(t, errOut.messages, test.ShouldHaveLength, 2)
 	test.That(t, errOut.messages[0], test.ShouldEqual, "Build started, follow the logs with:\n")
-	test.That(t, errOut.messages[1], test.ShouldEqual, "\tviam module build logs --id build-xyz\n")
+	test.That(t, errOut.messages[1], test.ShouldEqual, "\taegon module build logs --id build-xyz\n")
 }
 
 func TestTargetsWindowsPython(t *testing.T) {
@@ -781,7 +781,7 @@ func writeFile(t *testing.T, path, content string) {
 }
 
 func TestCreateGitArchive(t *testing.T) {
-	newClient := func() *viamClient {
+	newClient := func() *aegonClient {
 		_, vc, _, _ := setup(&inject.AppServiceClient{}, nil, &inject.BuildServiceClient{}, map[string]any{}, "token")
 		return vc
 	}
@@ -885,10 +885,10 @@ func TestCreateGitArchive(t *testing.T) {
 		test.That(t, files, test.ShouldResemble, []string{"a.txt", "sub/b.txt"})
 	})
 
-	t.Run("viamboat-style nested gitignore", func(t *testing.T) {
+	t.Run("aegonboat-style nested gitignore", func(t *testing.T) {
 		root := t.TempDir()
 
-		// Root .gitignore (like viamboat: no node_modules rule)
+		// Root .gitignore (like aegonboat: no node_modules rule)
 		writeFile(t, filepath.Join(root, ".gitignore"), "bin\nmodule.tar.gz\n")
 		writeFile(t, filepath.Join(root, "main.go"), "package main")
 		writeFile(t, filepath.Join(root, "bin", "module"), "binary")
@@ -935,12 +935,12 @@ func TestCreateGitArchive(t *testing.T) {
 
 func TestReloadingDestination(t *testing.T) {
 	manifest := &ModuleManifest{
-		ModuleID: "viam-labs:test-module",
+		ModuleID: "aegon-labs:test-module",
 		Build:    &manifestBuildInfo{Path: "module.tar.gz"},
 	}
 	// forward slashes regardless of the CLI's platform: the path is for the machine
-	test.That(t, reloadingDestination(manifest, "/opt/viam"),
-		test.ShouldEqual, "/opt/viam/packages-local/viam-labs_test-module-module.tar.gz")
-	test.That(t, reloadingDestination(manifest, legacyViamHomeDir),
-		test.ShouldEqual, "~/.viam/packages-local/viam-labs_test-module-module.tar.gz")
+	test.That(t, reloadingDestination(manifest, "/opt/aegon"),
+		test.ShouldEqual, "/opt/aegon/packages-local/aegon-labs_test-module-module.tar.gz")
+	test.That(t, reloadingDestination(manifest, legacyAegonHomeDir),
+		test.ShouldEqual, "~/.aegon/packages-local/aegon-labs_test-module-module.tar.gz")
 }

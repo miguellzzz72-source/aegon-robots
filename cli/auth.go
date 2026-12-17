@@ -30,7 +30,7 @@ import (
 	"go.viam.com/utils/rpc"
 	"golang.org/x/term"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 type authFlow struct {
@@ -51,11 +51,11 @@ type authFlow struct {
 const (
 	defaultOpenIDDiscoveryPath = "/.well-known/openid-configuration"
 
-	prodAuthDomain = "https://viam-prod.fusionauth.io"
+	prodAuthDomain = "https://aegon-prod.fusionauth.io"
 	prodAudience   = "c1e41724-9b29-479f-abcc-7bfbe2e3309a"
 	prodClientID   = "c1e41724-9b29-479f-abcc-7bfbe2e3309a" // native client ID
 
-	stgAuthDomain = "https://viam.fusionauth.io"
+	stgAuthDomain = "https://aegon.fusionauth.io"
 	stgAudience   = "d7eb6419-301c-4ef1-a5e5-8e8bf28a87c0"
 	stgClientID   = "d7eb6419-301c-4ef1-a5e5-8e8bf28a87c0" // native client ID
 
@@ -114,7 +114,7 @@ type token struct {
 	User userData `json:"user_data"`
 }
 
-// apiKey holds an id/value pair used to authenticate with app.viam.
+// apiKey holds an id/value pair used to authenticate with app.aegon.
 type apiKey struct {
 	KeyID     string `json:"key_id"`
 	KeyCrypto string `json:"key_crypto"`
@@ -126,21 +126,21 @@ type loginActionArgs struct {
 
 // LoginAction is the corresponding Action for 'login'.
 func LoginAction(ctx context.Context, cmd *cli.Command, args loginActionArgs) error {
-	c, err := newViamClientInner(ctx, cmd, args.DisableBrowserOpen)
+	c, err := newAegonClientInner(ctx, cmd, args.DisableBrowserOpen)
 	if err != nil {
 		return err
 	}
 	return c.loginAction(ctx, cmd)
 }
 
-func (c *viamClient) loginAction(ctx context.Context, cmd *cli.Command) error {
+func (c *aegonClient) loginAction(ctx context.Context, cmd *cli.Command) error {
 	loggedInMessage := func(t *token, alreadyLoggedIn bool) {
 		already := "Already l"
 		if !alreadyLoggedIn {
 			already = "L"
-			// only print the viam logo if we are in an interative terminal
+			// only print the aegon logo if we are in an interative terminal
 			if term.IsTerminal(int(os.Stdout.Fd())) {
-				viamLogo(cmd.Root().Writer)
+				aegonLogo(cmd.Root().Writer)
 			}
 		}
 
@@ -196,20 +196,20 @@ type loginWithAPIKeyArgs struct {
 
 // LoginWithAPIKeyAction is the corresponding Action for `login api-key`.
 func LoginWithAPIKeyAction(ctx context.Context, cmd *cli.Command, args loginWithAPIKeyArgs) error {
-	c, err := newViamClientInner(ctx, cmd, false)
+	c, err := newAegonClientInner(ctx, cmd, false)
 	if err != nil {
 		return err
 	}
 	if err := c.loginWithAPIKeyAction(ctx, cmd, args); err != nil {
 		return err
 	}
-	// Only `viam login api-key` prints this. ensureLoggedIn also calls loginWithAPIKeyAction to log a
+	// Only `aegon login api-key` prints this. ensureLoggedIn also calls loginWithAPIKeyAction to log a
 	// profile back in, and printing there would put this line before other commands' output.
 	printf(cmd.Root().Writer, "Successfully logged in with api key %q", args.KeyID)
 	return nil
 }
 
-func (c viamClient) loginWithAPIKeyAction(ctx context.Context, cmd *cli.Command, args loginWithAPIKeyArgs) error {
+func (c aegonClient) loginWithAPIKeyAction(ctx context.Context, cmd *cli.Command, args loginWithAPIKeyArgs) error {
 	key := apiKey{
 		KeyID:     args.KeyID,
 		KeyCrypto: args.Key,
@@ -230,25 +230,25 @@ func (c viamClient) loginWithAPIKeyAction(ctx context.Context, cmd *cli.Command,
 
 // PrintAccessTokenAction is the corresponding Action for 'print-access-token'.
 func PrintAccessTokenAction(ctx context.Context, cmd *cli.Command, args emptyArgs) error {
-	c, err := newViamClient(ctx, cmd)
+	c, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return c.printAccessTokenAction(cmd)
 }
 
-func (c *viamClient) printAccessTokenAction(cmd *cli.Command) error {
+func (c *aegonClient) printAccessTokenAction(cmd *cli.Command) error {
 	if token, ok := c.conf.Auth.(*token); ok {
 		printf(cmd.Root().Writer, token.AccessToken)
 	} else {
-		return errors.New("not logged in as a user. Cannot print access token. Run \"viam login\" to sign in with your account")
+		return errors.New("not logged in as a user. Cannot print access token. Run \"aegon login\" to sign in with your account")
 	}
 	return nil
 }
 
 // LogoutAction is the corresponding Action for 'logout'.
 func LogoutAction(ctx context.Context, cmd *cli.Command, args emptyArgs) error {
-	// Create basic viam client; no need to check base URL.
+	// Create basic aegon client; no need to check base URL.
 	conf, err := ConfigFromCache(cmd)
 	if err != nil {
 		if !os.IsNotExist(err) {
@@ -257,14 +257,14 @@ func LogoutAction(ctx context.Context, cmd *cli.Command, args emptyArgs) error {
 		conf = &Config{}
 	}
 
-	vc := &viamClient{
+	vc := &aegonClient{
 		c:    cmd,
 		conf: conf,
 	}
 	return vc.logoutAction(cmd)
 }
 
-func (c *viamClient) logoutAction(cmd *cli.Command) error {
+func (c *aegonClient) logoutAction(cmd *cli.Command) error {
 	auth := c.conf.Auth
 	if auth == nil {
 		printf(cmd.Root().Writer, "Already logged out")
@@ -279,14 +279,14 @@ func (c *viamClient) logoutAction(cmd *cli.Command) error {
 
 // WhoAmIAction is the corresponding Action for 'whoami'.
 func WhoAmIAction(ctx context.Context, cmd *cli.Command, args emptyArgs) error {
-	c, err := newViamClient(ctx, cmd)
+	c, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return c.whoAmIAction(cmd)
 }
 
-func (c *viamClient) whoAmIAction(cmd *cli.Command) error {
+func (c *aegonClient) whoAmIAction(cmd *cli.Command) error {
 	auth := c.conf.Auth
 	if auth == nil {
 		warningf(cmd.Root().Writer, "Not logged in. Run \"login\" command")
@@ -296,7 +296,7 @@ func (c *viamClient) whoAmIAction(cmd *cli.Command) error {
 	return nil
 }
 
-func (c *viamClient) generateDefaultKeyName() string {
+func (c *aegonClient) generateDefaultKeyName() string {
 	// Default name is in the form myusername@gmail.com-2009-11-10T23:00:00Z
 	// or key-uuid-2009-11-10T23:00:00Z if it was created by a key
 	return fmt.Sprintf("%s-%s", c.conf.Auth, time.Now().Format(time.RFC3339))
@@ -309,14 +309,14 @@ type organizationsAPIKeyCreateArgs struct {
 
 // OrganizationsAPIKeyCreateAction corresponds to `organizations api-key create`.
 func OrganizationsAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args organizationsAPIKeyCreateArgs) error {
-	c, err := newViamClient(ctx, cmd)
+	c, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return c.organizationsAPIKeyCreateAction(ctx, cmd, args)
 }
 
-func (c *viamClient) organizationsAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args organizationsAPIKeyCreateArgs) error {
+func (c *aegonClient) organizationsAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args organizationsAPIKeyCreateArgs) error {
 	var err error
 	orgID := args.OrgID
 	if orgID == "" {
@@ -338,7 +338,7 @@ func (c *viamClient) organizationsAPIKeyCreateAction(ctx context.Context, cmd *c
 	return nil
 }
 
-func (c *viamClient) createOrganizationAPIKey(ctx context.Context, orgID, keyName string) (*apppb.CreateKeyResponse, error) {
+func (c *aegonClient) createOrganizationAPIKey(ctx context.Context, orgID, keyName string) (*apppb.CreateKeyResponse, error) {
 	req := &apppb.CreateKeyRequest{
 		Authorizations: []*apppb.Authorization{
 			{
@@ -364,7 +364,7 @@ type locationAPIKeyCreateArgs struct {
 
 // LocationAPIKeyCreateAction corresponds to `location api-key create`.
 func LocationAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args locationAPIKeyCreateArgs) error {
-	c, err := newViamClient(ctx, cmd)
+	c, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -373,7 +373,7 @@ func LocationAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args loca
 	return err
 }
 
-func (c *viamClient) locationAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args locationAPIKeyCreateArgs) error {
+func (c *aegonClient) locationAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args locationAPIKeyCreateArgs) error {
 	locationID := args.LocationID
 	orgID := args.OrgID
 	keyName := args.Name
@@ -426,7 +426,7 @@ type robotAPIKeyCreateArgs struct {
 
 // RobotAPIKeyCreateAction corresponds to `machine api-key create`.
 func RobotAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args robotAPIKeyCreateArgs) error {
-	c, err := newViamClient(ctx, cmd)
+	c, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -434,7 +434,7 @@ func RobotAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args robotAP
 	return err
 }
 
-func (c *viamClient) robotAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args robotAPIKeyCreateArgs) error {
+func (c *aegonClient) robotAPIKeyCreateAction(ctx context.Context, cmd *cli.Command, args robotAPIKeyCreateArgs) error {
 	robotID := args.MachineID
 	keyName := args.Name
 	orgID := args.OrgID
@@ -489,14 +489,14 @@ type apiKeyDeleteArgs struct {
 
 // APIKeyDeleteAction corresponds to `location api-key delete` and `machine api-key delete`.
 func APIKeyDeleteAction(ctx context.Context, cmd *cli.Command, args apiKeyDeleteArgs) error {
-	c, err := newViamClient(ctx, cmd)
+	c, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return c.apiKeyDeleteAction(ctx, cmd, args)
 }
 
-func (c *viamClient) apiKeyDeleteAction(ctx context.Context, cmd *cli.Command, args apiKeyDeleteArgs) error {
+func (c *aegonClient) apiKeyDeleteAction(ctx context.Context, cmd *cli.Command, args apiKeyDeleteArgs) error {
 	keyID := args.KeyID
 	if keyID == "" {
 		return errors.New("cannot delete an api-key without an ID")
@@ -510,7 +510,7 @@ func (c *viamClient) apiKeyDeleteAction(ctx context.Context, cmd *cli.Command, a
 	return nil
 }
 
-func (c *viamClient) ensureLoggedInInner(ctx context.Context) error {
+func (c *aegonClient) ensureLoggedInInner(ctx context.Context) error {
 	if c.client != nil {
 		return nil
 	}
@@ -547,7 +547,7 @@ func (c *viamClient) ensureLoggedInInner(ctx context.Context) error {
 }
 
 // setAppClients points the app service clients at conn.
-func (c *viamClient) setAppClients(conn rpc.ClientConn) {
+func (c *aegonClient) setAppClients(conn rpc.ClientConn) {
 	c.conn = conn
 	c.dialedApp = true
 	c.client = apppb.NewAppServiceClient(conn)
@@ -564,7 +564,7 @@ func (c *viamClient) setAppClients(conn rpc.ClientConn) {
 // authentication material was obtained. Uses the same helper as (*Config).Token/ConnectToApp so
 // there is a single refresh path; API-key logins are a no-op. Any refresh error clears cached
 // credentials so the next command prompts for re-authentication rather than replaying a broken token.
-func (c *viamClient) refreshAuthIfExpired(ctx context.Context) (bool, error) {
+func (c *aegonClient) refreshAuthIfExpired(ctx context.Context) (bool, error) {
 	// A prior refresh in this process may have logged us out (e.g. a copy retry after a
 	// revoked token). DialOptions dereferences Auth, so report the logout instead of panicking.
 	if c.conf.Auth == nil {
@@ -590,10 +590,10 @@ func (c *viamClient) refreshAuthIfExpired(ctx context.Context) (bool, error) {
 
 // dialApp refreshes an expired login and dials app. It runs for every connection made, so a
 // re-dial authenticates with current material rather than the material the process started with.
-func (c *viamClient) dialApp(ctx context.Context) (rpc.ClientConn, error) {
+func (c *aegonClient) dialApp(ctx context.Context) (rpc.ClientConn, error) {
 	// a failed refresh below can log out, which clears Auth; DialOptions would panic on it.
 	if c.conf.Auth == nil {
-		return nil, errors.New("not logged in: run the following command to login:\n\tviam login")
+		return nil, errors.New("not logged in: run the following command to login:\n\taegon login")
 	}
 
 	if _, err := c.refreshAuthIfExpired(ctx); err != nil {
@@ -608,7 +608,7 @@ func (c *viamClient) dialApp(ctx context.Context) (rpc.ClientConn, error) {
 	return rpc.DialDirectGRPC(ctx, c.baseURL.Host, nil, rpcOpts...)
 }
 
-func (c *viamClient) ensureLoggedIn(ctx context.Context) error {
+func (c *aegonClient) ensureLoggedIn(ctx context.Context) error {
 	firstPassErr := c.ensureLoggedInInner(ctx)
 	// if err is nil we're good, if we have no profile set then trying to login with a profile is meaningless
 	if firstPassErr == nil || c.conf.profile == "" {
@@ -646,7 +646,7 @@ func (c *viamClient) ensureLoggedIn(ctx context.Context) error {
 // gRPC's idle keepalive pings with a GOAWAY. Streams open on the connection are torn down. The
 // service clients keep pointing at it, so app work that forgets redialApp gets a closed-connection
 // error rather than a nil panic.
-func (c *viamClient) closeAppConn() {
+func (c *aegonClient) closeAppConn() {
 	if c.conn == nil {
 		return
 	}
@@ -658,7 +658,7 @@ func (c *viamClient) closeAppConn() {
 // the top of anything that talks to app and can be reached after a machine dial; it is a no-op
 // unless closeAppConn actually closed a connection: a client whose service clients were injected
 // rather than dialed has no connection to rebuild.
-func (c *viamClient) redialApp(ctx context.Context) error {
+func (c *aegonClient) redialApp(ctx context.Context) error {
 	if c.conn != nil || !c.dialedApp {
 		return nil
 	}
@@ -671,7 +671,7 @@ func (c *viamClient) redialApp(ctx context.Context) error {
 }
 
 // logout logs out the client and clears the config.
-func (c *viamClient) logout() error {
+func (c *aegonClient) logout() error {
 	if err := removeConfigFromCache(); err != nil && !os.IsNotExist(err) {
 		return err
 	}
@@ -679,7 +679,7 @@ func (c *viamClient) logout() error {
 	return nil
 }
 
-func (c *viamClient) prepareDial(
+func (c *aegonClient) prepareDial(
 	ctx context.Context,
 	orgStr, locStr, robotStr, partStr string,
 	debug bool,
@@ -701,7 +701,7 @@ func (c *viamClient) prepareDial(
 	return c.prepareDialInner(ctx, part.Fqdn, debug)
 }
 
-func (c *viamClient) prepareDialInner(
+func (c *aegonClient) prepareDialInner(
 	ctx context.Context,
 	partFqdn string,
 	debug bool,
@@ -886,7 +886,7 @@ func (a *authFlow) directUser(code *deviceCodeResponse) error {
 	if !a.disableBrowserOpen {
 		suggestedLoginMethods = " through the opened browser window or"
 	}
-	infof(a.console, `You can log into Viam%s by following the URL below.
+	infof(a.console, `You can log into Aegon robots%s by following the URL below.
 Ensure the code in the URL matches the one shown in your browser.
   %s`, suggestedLoginMethods, code.VerificationURIComplete)
 

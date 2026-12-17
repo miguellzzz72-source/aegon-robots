@@ -20,11 +20,11 @@ import (
 	"go.viam.com/utils/rpc"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	spatial "go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 var testOrientation, _ = spatial.NewOrientationConfig(spatial.NewZeroOrientation())
@@ -788,12 +788,12 @@ func TestAuthConfigToProto(t *testing.T) {
 					Permissions: []Permission{
 						{
 							Resources:      []string{"_machine"},
-							AllowedMethods: []string{"/viam.robot.v1.RobotService/ResourceNames"},
+							AllowedMethods: []string{"/aegon.robot.v1.RobotService/ResourceNames"},
 						},
 						{
 							Resources: []string{"cam1", "cam2"},
 							AllowedMethods: []string{
-								"/viam.component.camera.v1.CameraService/GetImages",
+								"/aegon.component.camera.v1.CameraService/GetImages",
 								"/proto.stream.v1.StreamService/AddStream",
 							},
 						},
@@ -804,7 +804,7 @@ func TestAuthConfigToProto(t *testing.T) {
 					Permissions: []Permission{
 						{
 							Resources:      []string{"sensor1"},
-							AllowedMethods: []string{"/viam.component.sensor.v1.SensorService/GetReadings"},
+							AllowedMethods: []string{"/aegon.component.sensor.v1.SensorService/GetReadings"},
 						},
 					},
 				},
@@ -813,7 +813,7 @@ func TestAuthConfigToProto(t *testing.T) {
 					Permissions: []Permission{
 						{
 							Resources:      []string{"_machine"},
-							AllowedMethods: []string{"/viam.robot.v1.RobotService/GetMachineStatus"},
+							AllowedMethods: []string{"/aegon.robot.v1.RobotService/GetMachineStatus"},
 						},
 					},
 				},
@@ -843,7 +843,7 @@ func TestAuthConfigToProto(t *testing.T) {
 					Permissions: []Permission{
 						{
 							Resources:      []string{"_machine"},
-							AllowedMethods: []string{"/viam.robot.v1.RobotService/ResourceNames"},
+							AllowedMethods: []string{"/aegon.robot.v1.RobotService/ResourceNames"},
 						},
 					},
 				},
@@ -871,7 +871,7 @@ func TestAuthConfigToProto(t *testing.T) {
 					Permissions: []Permission{
 						{
 							Resources:      []string{"cam1"},
-							AllowedMethods: []string{"/viam.component.camera.v1.CameraService/GetImages"},
+							AllowedMethods: []string{"/aegon.component.camera.v1.CameraService/GetImages"},
 						},
 					},
 				},
@@ -1195,7 +1195,7 @@ func TestMaintenanceConfigToProtoFollowPart(t *testing.T) {
 	logger := logging.NewTestLogger(t)
 	testMaintenanceConfig := MaintenanceConfig{
 		FollowPart: &FollowPartRef{
-			Address: "main.example.viam.cloud",
+			Address: "main.example.aegonrobots.cloud",
 			Auth: RemoteAuth{
 				Entity: "entity-123",
 				Credentials: &rpc.Credentials{
@@ -1208,7 +1208,7 @@ func TestMaintenanceConfigToProtoFollowPart(t *testing.T) {
 
 	proto, err := MaintenanceConfigToProto(&testMaintenanceConfig)
 	test.That(t, err, test.ShouldBeNil)
-	test.That(t, proto.GetFollowPart().GetAddress(), test.ShouldEqual, "main.example.viam.cloud")
+	test.That(t, proto.GetFollowPart().GetAddress(), test.ShouldEqual, "main.example.aegonrobots.cloud")
 	test.That(t, proto.GetFollowPart().GetAuth().GetEntity(), test.ShouldEqual, "entity-123")
 
 	out, err := MaintenanceConfigFromProto(proto, logger)

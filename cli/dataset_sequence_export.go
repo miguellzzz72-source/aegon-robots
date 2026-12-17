@@ -31,7 +31,7 @@ const sequenceBinaryDir = "binary_data"
 // referenced by binary_data.parquet into dst/binary_data/<id><ext>.
 // parallel and timeout govern the blob downloads (mirroring the binary
 // dataset flow).
-func (c *viamClient) downloadSequenceDataset(
+func (c *aegonClient) downloadSequenceDataset(
 	ctx context.Context, datasetID, dst string,
 	pollInterval, maxWait time.Duration,
 	downloadBinaryData bool, parallel, timeout uint,
@@ -79,7 +79,7 @@ type sequenceBlobJob struct {
 //
 // Fail-fast on first error with multierr aggregation — mirrors the binary
 // dataset flow's performActionOnBinaryDataFromFilter.
-func (c *viamClient) downloadSequenceBinaryBlobs(
+func (c *aegonClient) downloadSequenceBinaryBlobs(
 	ctx context.Context, datasetID, dst string, parallel, timeout uint,
 ) error {
 	binaryDir := filepath.Join(dst, sequenceBinaryDir)
@@ -142,7 +142,7 @@ func (c *viamClient) downloadSequenceBinaryBlobs(
 // streamSequenceBinaryJobs pages through every sequence in the dataset and,
 // for each, pages through its binary data records, pushing one job per blob
 // into work. Returns the first error it encounters.
-func (c *viamClient) streamSequenceBinaryJobs(
+func (c *aegonClient) streamSequenceBinaryJobs(
 	ctx context.Context, datasetID string, work chan<- sequenceBlobJob,
 ) error {
 	sequenceIDs, err := c.allSequenceIDsForDataset(ctx, datasetID)
@@ -179,7 +179,7 @@ func (c *viamClient) streamSequenceBinaryJobs(
 	return nil
 }
 
-func (c *viamClient) allSequenceIDsForDataset(
+func (c *aegonClient) allSequenceIDsForDataset(
 	ctx context.Context, datasetID string,
 ) ([]string, error) {
 	var ids []string
@@ -205,7 +205,7 @@ func (c *viamClient) allSequenceIDsForDataset(
 // fetchAndWriteSequenceBlob downloads one binary by ID and writes its bytes
 // to binaryDir/<id><ext>. Already-present files with non-zero size are
 // skipped so re-runs after a partial download don't redo work.
-func (c *viamClient) fetchAndWriteSequenceBlob(
+func (c *aegonClient) fetchAndWriteSequenceBlob(
 	ctx context.Context, binaryDir string, job sequenceBlobJob, timeout uint,
 ) error {
 	dstPath := filepath.Join(binaryDir, job.binaryDataID+job.fileExt)
@@ -275,7 +275,7 @@ func downloadSignedURL(ctx context.Context, signedURL, dst string) error {
 // pollUntilTerminal calls GetSequenceDatasetExport every pollInterval until
 // the job leaves RUNNING. Returns the terminal response on COMPLETED;
 // returns an error on FAILED, ctx cancellation, or after maxWait elapses.
-func (c *viamClient) pollUntilTerminal(
+func (c *aegonClient) pollUntilTerminal(
 	ctx context.Context, jobID string, pollInterval, maxWait time.Duration,
 ) (*datasetpb.GetSequenceDatasetExportResponse, error) {
 	deadline := time.Now().Add(maxWait)

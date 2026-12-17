@@ -8,12 +8,12 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/rpc"
 
-	viamgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/generic"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/generic"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 var (
@@ -60,13 +60,13 @@ func TestClient(t *testing.T) {
 	t.Run("Failing client", func(t *testing.T) {
 		cancelCtx, cancel := context.WithCancel(context.Background())
 		cancel()
-		_, err = viamgrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
+		_, err = aegongrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err, test.ShouldBeError, context.Canceled)
 	})
 
 	t.Run("client tests for working generic", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		workingGenericClient, err := generic.NewClientFromConn(context.Background(), conn, "", generic.Named(testGenericName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -96,7 +96,7 @@ func TestClient(t *testing.T) {
 	})
 
 	t.Run("client tests for failing generic", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		failingGenericClient, err := generic.NewClientFromConn(context.Background(), conn, "", generic.Named(failGenericName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -110,7 +110,7 @@ func TestClient(t *testing.T) {
 	})
 
 	t.Run("dialed client tests for working generic", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := resourceAPI.RPCClient(context.Background(), conn, "", generic.Named(testGenericName), logger)
 		test.That(t, err, test.ShouldBeNil)

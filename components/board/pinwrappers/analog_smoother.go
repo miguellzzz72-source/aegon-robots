@@ -11,10 +11,10 @@ import (
 	"github.com/pkg/errors"
 	goutils "go.viam.com/utils"
 
-	"go.viam.com/rdk/components/board"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 var errStopReading = errors.New("stop reading")

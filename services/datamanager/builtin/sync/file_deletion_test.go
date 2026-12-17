@@ -9,8 +9,8 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/utils/diskusage"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/utils/diskusage"
 )
 
 func TestFileDeletion(t *testing.T) {

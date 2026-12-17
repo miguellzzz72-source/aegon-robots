@@ -16,14 +16,14 @@ import (
 	"github.com/golang/geo/r3"
 	geo "github.com/kellydunn/golang-geo"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/components/movementsensor"
-	gizmoapi "go.viam.com/rdk/examples/customresources/apis/gizmoapi"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/module"
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/components/movementsensor"
+	gizmoapi "go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // Model is registered under every API it serves via RegisterMultiAPI.

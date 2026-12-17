@@ -13,8 +13,8 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/protobuf/proto"
 
-	spatial "go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // Every kinematics file checked in, SVA, DH and URDF alike.

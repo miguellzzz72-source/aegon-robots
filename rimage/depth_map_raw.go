@@ -19,12 +19,12 @@ import (
 // MagicNumIntVersionX is the magic number (as an int) for VERSIONX.
 const MagicNumIntVersionX = 6363110499870197078
 
-// MagicNumIntViamType is the magic number (as an int) for the custom Viam depth type.
-// magic number for ViamCustomType is uint64([]byte("DEPTHMAP")), Big Endian.
-const MagicNumIntViamType = 4919426490892632400
+// MagicNumIntAegonType is the magic number (as an int) for the custom Aegon robots depth type.
+// magic number for AegonCustomType is uint64([]byte("DEPTHMAP")), Big Endian.
+const MagicNumIntAegonType = 4919426490892632400
 
-// MagicNumIntViamTypeLittleEndian is "PAMHTPED" for the ReadDepthMap function which uses LittleEndian to read.
-const MagicNumIntViamTypeLittleEndian = 5782988369567958340
+// MagicNumIntAegonTypeLittleEndian is "PAMHTPED" for the ReadDepthMap function which uses LittleEndian to read.
+const MagicNumIntAegonTypeLittleEndian = 5782988369567958340
 
 func _readNext(r io.Reader) (int64, error) {
 	data := make([]byte, 8)
@@ -69,8 +69,8 @@ func ReadDepthMap(r io.Reader) (*DepthMap, error) {
 	switch firstBytes {
 	case MagicNumIntVersionX: // magic number for VERSIONX
 		return readDepthMapVersionX(r)
-	case MagicNumIntViamTypeLittleEndian: // magic number for ViamCustomType PAMHTPED (LittleEndian DEPTHMAP)
-		return readDepthMapViam(r)
+	case MagicNumIntAegonTypeLittleEndian: // magic number for AegonCustomType PAMHTPED (LittleEndian DEPTHMAP)
+		return readDepthMapAegon(r)
 	default:
 		return readDepthMapRaw(r, firstBytes)
 	}
@@ -91,21 +91,21 @@ func readDepthMapRaw(ff io.Reader, firstBytes int64) (*DepthMap, error) {
 	return setRawDepthMapValues(f, &dm)
 }
 
-func readDepthMapViam(ff io.Reader) (*DepthMap, error) {
+func readDepthMapAegon(ff io.Reader) (*DepthMap, error) {
 	f := bufio.NewReader(ff)
 	dm := &DepthMap{}
 	data := make([]byte, 8)
 
 	_, err := f.Read(data)
 	if err != nil {
-		return nil, errors.Wrapf(err, "could not read vnd.viam.dep width")
+		return nil, errors.Wrapf(err, "could not read vnd.aegon.dep width")
 	}
 	rawWidth := binary.BigEndian.Uint64(data)
 	dm.width = int(rawWidth)
 
 	_, err = f.Read(data)
 	if err != nil {
-		return nil, errors.Wrapf(err, "could not read vnd.viam.dep height")
+		return nil, errors.Wrapf(err, "could not read vnd.aegon.dep height")
 	}
 	rawHeight := binary.BigEndian.Uint64(data)
 	dm.height = int(rawHeight)
@@ -114,7 +114,7 @@ func readDepthMapViam(ff io.Reader) (*DepthMap, error) {
 	datSlice := make([]Depth, dm.height*dm.width)
 	err = binary.Read(f, binary.BigEndian, &datSlice)
 	if err != nil {
-		return nil, errors.Wrapf(err, "could not read vnd.viam.dep data slice")
+		return nil, errors.Wrapf(err, "could not read vnd.aegon.dep data slice")
 	}
 	dm.data = datSlice
 	return dm, nil
@@ -247,8 +247,8 @@ func WriteRawDepthMapToFile(dm image.Image, fn string) (err error) {
 		}()
 	}
 
-	if strings.HasSuffix(fn, ".vnd.viam.dep") {
-		_, err = WriteViamDepthMapTo(dm, out)
+	if strings.HasSuffix(fn, ".vnd.aegon.dep") {
+		_, err = WriteAegonDepthMapTo(dm, out)
 		if err != nil {
 			return err
 		}
@@ -311,9 +311,9 @@ func WriteRawDepthMapTo(img image.Image, out io.Writer) (int64, error) {
 	return totalN, nil
 }
 
-// WriteViamDepthMapTo writes depth map or gray16 image to the given writer as vnd.viam.dep bytes.
-// the Viam custom depth type writes 8 bytes of "magic number", 8 bytes of width, 8 bytes of height, and 2 bytes per pixel.
-func WriteViamDepthMapTo(img image.Image, out io.Writer) (int64, error) {
+// WriteAegonDepthMapTo writes depth map or gray16 image to the given writer as vnd.aegon.dep bytes.
+// the Aegon robots custom depth type writes 8 bytes of "magic number", 8 bytes of width, 8 bytes of height, and 2 bytes per pixel.
+func WriteAegonDepthMapTo(img image.Image, out io.Writer) (int64, error) {
 	if lazy, ok := img.(*LazyEncodedImage); ok {
 		err := lazy.DecodeImage()
 		if err != nil {
@@ -326,7 +326,7 @@ func WriteViamDepthMapTo(img image.Image, out io.Writer) (int64, error) {
 	width := img.Bounds().Dx()
 	height := img.Bounds().Dy()
 
-	binary.BigEndian.PutUint64(buf, uint64(MagicNumIntViamType))
+	binary.BigEndian.PutUint64(buf, uint64(MagicNumIntAegonType))
 	n, err := out.Write(buf)
 	totalN += int64(n)
 	if err != nil {
@@ -367,7 +367,7 @@ func WriteViamDepthMapTo(img image.Image, out io.Writer) (int64, error) {
 			}
 		}
 	default:
-		return totalN, errors.Errorf("cannot convert image type %T to image/vnd.viam.dep depth format", dm)
+		return totalN, errors.Errorf("cannot convert image type %T to image/vnd.aegon.dep depth format", dm)
 	}
 	return totalN, nil
 }

@@ -12,10 +12,10 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/testutils"
 
-	"go.viam.com/rdk/components/board"
-	fakeboard "go.viam.com/rdk/components/board/fake"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/board"
+	fakeboard "go.aegonrobots.com/rdk/components/board/fake"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 const minDistanceMoved = 2

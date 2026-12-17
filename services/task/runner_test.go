@@ -8,7 +8,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/services/task"
+	"go.aegonrobots.com/rdk/services/task"
 )
 
 func TestRunnerOneAtATime(t *testing.T) {

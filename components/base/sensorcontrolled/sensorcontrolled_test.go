@@ -13,15 +13,15 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/components/base"
-	"go.viam.com/rdk/components/movementsensor"
-	"go.viam.com/rdk/control"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
-	rdkutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/control"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
 const (

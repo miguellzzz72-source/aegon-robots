@@ -1,4 +1,4 @@
-//go:build !windows && !no_cgo && viam_rdk_cgo_have_cxx20_rt
+//go:build !windows && !no_cgo && aegon_rdk_cgo_have_cxx20_rt
 
 package streaming
 
@@ -9,8 +9,8 @@ import (
 	trajex "github.com/viam-modules/trajex/go"
 	"github.com/viam-modules/trajex/go/totg"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 // TimePath turns waypoints (all of the same length, in radians) into a smooth trajectory that starts

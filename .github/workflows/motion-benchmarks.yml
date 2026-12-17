@@ -12,13 +12,13 @@ on:
 
 env:
   # Empty unless both the user and key are set; Go treats an empty GOPROXY as unset and uses its default proxy.
-  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@viam.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
+  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@aegon.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
 
 jobs:
   motion_benchmarks:
     name:  Motion Benchmarks
     runs-on: ubuntu-large
-    container: ghcr.io/viamrobotics/rdk-devenv:amd64-cache
+    container: ghcr.io/aegonrobotics/rdk-devenv:amd64-cache
     timeout-minutes: 30
     env:
       BASELINE: ${{ github.event.pull_request.base.label }}
@@ -39,7 +39,7 @@ jobs:
     - name: Check out code in motion-testing repository
       uses: actions/checkout@v4
       with:
-        repository: viamrobotics/motion-testing
+        repository: aegonrobotics/motion-testing
         path: motion-testing
 
     - name: Change ownership to testbot
@@ -52,7 +52,7 @@ jobs:
         SHA: ${{ github.event.pull_request.base.sha }}
       run: |
         cd motion-testing
-        go mod edit -replace go.viam.com/rdk=${URL#"https://"}@$SHA
+        go mod edit -replace go.aegonrobots.com/rdk=${URL#"https://"}@$SHA
         sudo --preserve-env=GOPROXY -Hu testbot bash -lc "go mod tidy && go test ./... -run TestDefault --name=$BASELINE"
 
     - name: Run motion quality tests on PR branch
@@ -62,7 +62,7 @@ jobs:
         SHA: ${{ github.event.pull_request.head.sha }}
       run: |
         cd motion-testing
-        go mod edit -replace go.viam.com/rdk=${URL#"https://"}@$SHA
+        go mod edit -replace go.aegonrobots.com/rdk=${URL#"https://"}@$SHA
         sudo --preserve-env=GOPROXY -Hu testbot bash -lc "go mod tidy && go test ./... -run TestDefault --name=$MODIFIED"
 
     - name: Print results

@@ -5,7 +5,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 func TestNearestNeighbor(t *testing.T) {

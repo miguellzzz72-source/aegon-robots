@@ -17,7 +17,7 @@ import (
 	"github.com/pion/mediadevices/pkg/prop"
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // minResolutionDimension is set to 2 to ensure proper fitness distance calculation for resolution selection.

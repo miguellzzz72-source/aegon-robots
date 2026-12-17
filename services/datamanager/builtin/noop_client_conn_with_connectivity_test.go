@@ -8,7 +8,7 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/connectivity"
 
-	datasync "go.viam.com/rdk/services/datamanager/builtin/sync"
+	datasync "go.aegonrobots.com/rdk/services/datamanager/builtin/sync"
 )
 
 func NoOpClientConnReady(rpc.ClientConn) rpc.ClientConn {

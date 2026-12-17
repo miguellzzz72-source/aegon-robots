@@ -9,11 +9,11 @@ import (
 	"strconv"
 	"sync"
 
-	"go.viam.com/rdk/examples/customresources/apis/gizmoapi"
-	"go.viam.com/rdk/examples/customresources/apis/summationapi"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/utils/contextutils/metadata"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/summationapi"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/utils/contextutils/metadata"
 )
 
 // Model is the full model definition.
@@ -116,7 +116,7 @@ func (g *myActualGizmo) DoOne(ctx context.Context, arg1 string) (bool, error) {
 	return sum == n, nil
 }
 
-func allExpectedMetadataPresentTestHelper(md metadata.ViamMD) bool {
+func allExpectedMetadataPresentTestHelper(md metadata.AegonMD) bool {
 	numGood := 0
 	for k, v := range md {
 		switch {

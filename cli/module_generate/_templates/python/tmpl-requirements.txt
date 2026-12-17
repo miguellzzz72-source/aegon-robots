@@ -1,6 +1,6 @@
 {{ if eq .ResourceSubtype "mlmodel" }}
-viam-sdk[mlmodel]=={{ .SDKVersion }}
+aegon-sdk[mlmodel]=={{ .SDKVersion }}
 {{ else }}
-viam-sdk=={{ .SDKVersion }}
+aegon-sdk=={{ .SDKVersion }}
 {{ end }}
 typing-extensions

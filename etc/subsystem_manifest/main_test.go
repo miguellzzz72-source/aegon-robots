@@ -19,14 +19,14 @@ func TestSha256(t *testing.T) {
 }
 
 func TestArchConversion(t *testing.T) {
-	arch, err := osArchToViamPlatform("x86_64")
+	arch, err := osArchToAegonPlatform("x86_64")
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, arch, test.ShouldEqual, "linux/amd64")
 
-	arch, err = osArchToViamPlatform("aarch64")
+	arch, err = osArchToAegonPlatform("aarch64")
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, arch, test.ShouldEqual, "linux/arm64")
 
-	_, err = osArchToViamPlatform("invalid")
+	_, err = osArchToAegonPlatform("invalid")
 	test.That(t, err, test.ShouldNotBeNil)
 }

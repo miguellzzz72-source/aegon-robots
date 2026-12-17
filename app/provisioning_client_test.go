@@ -8,7 +8,7 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/grpc"
 
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 const (

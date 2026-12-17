@@ -13,7 +13,7 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/metadata"
 
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // DefaultMethodTimeout is the default context timeout for all inbound gRPC
@@ -129,7 +129,7 @@ func ResourceNameTaggingUnaryServerInterceptor(
 		parts := strings.SplitN(strings.TrimPrefix(info.FullMethod, "/"), "/", 2)
 		if len(parts) == 2 {
 			if name := resource.GetResourceNameFromRequest(parts[0], parts[1], req); name != "" {
-				span.SetAttributes(attribute.String("viam.resource.name", name))
+				span.SetAttributes(attribute.String("aegon.resource.name", name))
 			}
 		}
 	}

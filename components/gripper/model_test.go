@@ -6,9 +6,9 @@ import (
 	"github.com/golang/geo/r3"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/gripper"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/components/gripper"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // A model made from geometries alone has to come out as a typed model carrying them, since that

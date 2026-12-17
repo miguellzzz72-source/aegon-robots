@@ -1,7 +1,7 @@
 // Package navigation is the service that allows you to save places and navigate to them.
 // For more information, see the [navigation service docs].
 //
-// [navigation service docs]: https://docs.viam.com/reference/services/navigation/
+// [navigation service docs]: https://docs.aegonrobots.com/reference/services/navigation/
 package navigation
 
 import (
@@ -13,10 +13,10 @@ import (
 	servicepb "go.viam.com/api/service/navigation/v1"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 func init() {

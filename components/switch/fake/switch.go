@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"sync"
 
-	toggleswitch "go.viam.com/rdk/components/switch"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	toggleswitch "go.aegonrobots.com/rdk/components/switch"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 var model = resource.DefaultModelFamily.WithModel("fake")

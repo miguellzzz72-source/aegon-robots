@@ -10,12 +10,12 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/rpc"
 
-	"go.viam.com/rdk/components/board"
-	viamgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/components/board"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 var (
@@ -54,7 +54,7 @@ func TestFailingClient(t *testing.T) {
 	cancelCtx, cancel := context.WithCancel(context.Background())
 	cancel()
 
-	_, err := viamgrpc.Dial(cancelCtx, listener.Addr().String(), logger)
+	_, err := aegongrpc.Dial(cancelCtx, listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldNotBeNil)
 	test.That(t, err, test.ShouldBeError, context.Canceled)
 }
@@ -208,12 +208,12 @@ func TestWorkingClient(t *testing.T) {
 			extra map[string]interface{},
 		) error {
 			actualExtra = extra
-			return viamgrpc.UnimplementedError
+			return aegongrpc.UnimplementedError
 		}
 		err = client.SetPowerMode(context.Background(), boardpb.PowerMode_POWER_MODE_OFFLINE_DEEP, nil, expectedExtra)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, actualExtra, test.ShouldResemble, expectedExtra)
-		test.That(t, err, test.ShouldHaveSameTypeAs, viamgrpc.UnimplementedError)
+		test.That(t, err, test.ShouldHaveSameTypeAs, aegongrpc.UnimplementedError)
 
 		// Status - default empty status
 		statusResult, err := client.Status(context.Background())
@@ -235,7 +235,7 @@ func TestWorkingClient(t *testing.T) {
 
 	t.Run("New client from connection", func(t *testing.T) {
 		ctx := context.Background()
-		conn, err := viamgrpc.Dial(ctx, listener.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(ctx, listener.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := board.NewClientFromConn(ctx, conn, "", board.Named(testBoardName), logger)
 		test.That(t, err, test.ShouldBeNil)

@@ -19,14 +19,14 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/components/generic"
-	rgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	genericservice "go.viam.com/rdk/services/generic"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/testutils/robottestutils"
+	"go.aegonrobots.com/rdk/components/generic"
+	rgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	genericservice "go.aegonrobots.com/rdk/services/generic"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
 )
 
 type durationPoint struct {
@@ -66,10 +66,10 @@ func collectDurations(t *testing.T, reader *sdkmetric.ManualReader) map[duration
 }
 
 const (
-	robotService     = "viam.robot.v1.RobotService"
-	echoService      = "viam.component.testecho.v1.TestEchoService"
-	genericComponent = "viam.component.generic.v1.GenericService"
-	genericService   = "viam.service.generic.v1.GenericService"
+	robotService     = "aegon.robot.v1.RobotService"
+	echoService      = "aegon.component.testecho.v1.TestEchoService"
+	genericComponent = "aegon.component.generic.v1.GenericService"
+	genericService   = "aegon.service.generic.v1.GenericService"
 )
 
 func TestRequestDurationMetric(t *testing.T) {
@@ -161,8 +161,8 @@ func newTestRequestDuration(t *testing.T) (*requestDuration, *sdkmetric.ManualRe
 func TestRequestDurationSeparatesAmbiguousShortPaths(t *testing.T) {
 	d, reader := newTestRequestDuration(t)
 
-	component := extractViamAPI("/" + genericComponent + "/DoCommand")
-	service := extractViamAPI("/" + genericService + "/DoCommand")
+	component := extractAegonAPI("/" + genericComponent + "/DoCommand")
+	service := extractAegonAPI("/" + genericService + "/DoCommand")
 	test.That(t, component.shortPath, test.ShouldEqual, service.shortPath)
 
 	ctx := context.Background()
@@ -178,7 +178,7 @@ func TestRequestDurationSeparatesAmbiguousShortPaths(t *testing.T) {
 
 func TestRequestDurationDropsMissingResourceNames(t *testing.T) {
 	d, reader := newTestRequestDuration(t)
-	method := extractViamAPI("/" + genericComponent + "/DoCommand")
+	method := extractAegonAPI("/" + genericComponent + "/DoCommand")
 	name := resource.NewName(generic.API, "gone")
 	unavailable := resource.NewNotAvailableError(name, errors.New("still building"))
 

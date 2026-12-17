@@ -4,8 +4,8 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/generic"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/generic"
 )
 
 // GenericService is an injectable generic service.

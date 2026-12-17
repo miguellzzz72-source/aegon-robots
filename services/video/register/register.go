@@ -3,6 +3,6 @@ package register
 
 import (
 	// register video.
-	_ "go.viam.com/rdk/services/video"
-	_ "go.viam.com/rdk/services/video/fake"
+	_ "go.aegonrobots.com/rdk/services/video"
+	_ "go.aegonrobots.com/rdk/services/video/fake"
 )

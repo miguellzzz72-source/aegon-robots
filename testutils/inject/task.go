@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/task"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/task"
 )
 
 // Task is an injected task service for testing.

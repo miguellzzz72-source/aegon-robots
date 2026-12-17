@@ -8,7 +8,7 @@ import (
 	commonpb "go.viam.com/api/common/v1"
 	"google.golang.org/protobuf/types/known/anypb"
 
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 // NewGetWorldPoseCaptureFunc returns a CaptureFunc that records a component's world-space pose via the frame system.

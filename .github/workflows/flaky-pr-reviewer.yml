@@ -1,6 +1,6 @@
 name: Assign Netcode Reviewer for Flaky PRs
 
-# Requests a round-robin review from a member of the @viamrobotics/netcode
+# Requests a round-robin review from a member of the @aegonrobotics/netcode
 # team on flaky-test PRs opened from `claude/**` branches (e.g. the
 # claude-jira workflow). The team itself has no GitHub code-review-assignment
 # setting, so this workflow lists the team members (via a CI GitHub App token
@@ -19,7 +19,7 @@ jobs:
     # Only same-repo `claude/**` branches (never forks), so GITHUB_TOKEN has
     # write access and these PRs are inherently trusted.
     if: >-
-      github.repository_owner == 'viamrobotics' &&
+      github.repository_owner == 'aegonrobotics' &&
       startsWith(github.event.pull_request.head.ref, 'claude/')
     runs-on: ubuntu-latest
     permissions:

@@ -12,12 +12,12 @@ import (
 	"go.viam.com/utils"
 	"go.viam.com/utils/trace"
 
-	"go.viam.com/rdk/components/sensor"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot/packages"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/packages"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 // syncFailingPackageManager fails Sync on demand so tests can force reconfigure to abort
@@ -174,7 +174,7 @@ func TestConfigCacheMaintenanceBlocked(t *testing.T) {
 		test.That(t, *r.traceClients.Load(), test.ShouldHaveLength, 1)
 	})
 
-	t.Run("blocked maintenance config change still gates viam-server restarts", func(t *testing.T) {
+	t.Run("blocked maintenance config change still gates aegon-server restarts", func(t *testing.T) {
 		allowed.Store(true)
 		logger := logging.NewTestLogger(t)
 		r := setupLocalRobot(t, ctx, &config.Config{
@@ -188,7 +188,7 @@ func TestConfigCacheMaintenanceBlocked(t *testing.T) {
 			MaintenanceConfig: maintenanceCfg,
 			Components:        []resource.Config{maintSensor, otherSensor},
 		})
-		// RestartAllowed is inspected by viam-agent to see if viam-server can be updated.
+		// RestartAllowed is inspected by aegon-agent to see if aegon-server can be updated.
 		test.That(t, r.RestartAllowed(), test.ShouldBeFalse)
 		mStatus, err := r.MachineStatus(ctx)
 		test.That(t, err, test.ShouldBeNil)

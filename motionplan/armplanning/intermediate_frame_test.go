@@ -6,10 +6,10 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
-	frame "go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	frame "go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // TestPlanningWithIntermediateFrame tests that the motion planner can plan for a frame

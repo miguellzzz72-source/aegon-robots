@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 const (

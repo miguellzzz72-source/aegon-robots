@@ -3,5 +3,5 @@ package register
 
 import (
 	// for gantries.
-	_ "go.viam.com/rdk/components/gantry/fake"
+	_ "go.aegonrobots.com/rdk/components/gantry/fake"
 )

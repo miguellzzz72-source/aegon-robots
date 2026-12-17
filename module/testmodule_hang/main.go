@@ -9,8 +9,8 @@ import (
 	"os/signal"
 	"syscall"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/module"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/module"
 )
 
 func main() {

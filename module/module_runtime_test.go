@@ -16,12 +16,12 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/client"
-	"go.viam.com/rdk/robot/server"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/client"
+	"go.aegonrobots.com/rdk/robot/server"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestModularMain(t *testing.T) {

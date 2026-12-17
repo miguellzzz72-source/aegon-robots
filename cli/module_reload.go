@@ -18,10 +18,10 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	rdkConfig "go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	modulestatus "go.viam.com/rdk/module/status"
-	"go.viam.com/rdk/robot"
+	rdkConfig "go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	modulestatus "go.aegonrobots.com/rdk/module/status"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 const (
@@ -30,7 +30,7 @@ const (
 
 	moduleReloadPollingInterval = 2 * time.Second
 	moduleReloadPollingTimeout  = 5 * time.Minute
-	// Older viam-server versions apply reload configs but do not populate
+	// Older aegon-server versions apply reload configs but do not populate
 	// GetMachineStatus.modules (added in 1.1.0). If we see an empty modules
 	// list, wait this long for status to appear before treating the reload
 	// as complete. Do not require Config.LastUpdated: 1.0.x often leaves
@@ -38,14 +38,14 @@ const (
 	moduleReloadNoStatusGrace = 15 * time.Second
 )
 
-// moduleStatusVersionSupported is the first viam-server that fills GetMachineStatus.modules.
+// moduleStatusVersionSupported is the first aegon-server that fills GetMachineStatus.modules.
 var moduleStatusVersionSupported = semver.MustParse("1.1.0")
 
 // configureModule is the configuration step of module reloading. Returns (updated robotPart, needsRestart, error).
 // Mutates the passed part.RobotConfigJson.
 // Uses optimistic concurrency control with last_known_update to avoid overwriting concurrent changes.
 func configureModule(
-	ctx context.Context, cmd *cli.Command, vc *viamClient, manifest *ModuleManifest, part *apppb.RobotPart,
+	ctx context.Context, cmd *cli.Command, vc *aegonClient, manifest *ModuleManifest, part *apppb.RobotPart,
 	local, cloudReload bool, reloadUser, annotation string, reloadUnixTS int64, remoteDest string,
 ) (*apppb.RobotPart, bool, error) {
 	if manifest == nil {
@@ -124,7 +124,7 @@ func mutateModuleConfig(
 	case cloudReload:
 		// the machine runs the cloud-built package, so there is no reload_path to resolve
 	case local:
-		// This flag means that viam server is running on the same machine running the CLI
+		// This flag means that aegon server is running on the same machine running the CLI
 		// Does not indicate module type (registry vs local)
 		absEntrypoint, err = filepath.Abs(manifest.Entrypoint)
 		if err != nil {
@@ -133,7 +133,7 @@ func mutateModuleConfig(
 	case remoteDest != "":
 		absEntrypoint = remoteDest
 	default:
-		absEntrypoint = reloadingDestination(&manifest, legacyViamHomeDir)
+		absEntrypoint = reloadingDestination(&manifest, legacyAegonHomeDir)
 	}
 
 	args, err := getGlobalArgs(cmd)
@@ -190,7 +190,7 @@ func mutateModuleConfig(
 
 // addResourceFromModule adds a resource to the components or services array if missing.
 // Uses optimistic concurrency control with last_known_update to avoid overwriting concurrent changes.
-func (c *viamClient) addResourceFromModule(
+func (c *aegonClient) addResourceFromModule(
 	cmd *cli.Command, part *apppb.RobotPart, manifest *ModuleManifest, modelName, resourceName string,
 ) error {
 	var resolvedName string
@@ -349,7 +349,7 @@ func applyResourceToJSON(
 // Returns (wasAdded, error) where wasAdded indicates if the shell service was newly added.
 // Uses optimistic concurrency control with last_known_update to avoid overwriting concurrent changes.
 func addShellService(
-	ctx context.Context, cmd *cli.Command, vc *viamClient, logger logging.Logger, part *apppb.RobotPart, wait bool,
+	ctx context.Context, cmd *cli.Command, vc *aegonClient, logger logging.Logger, part *apppb.RobotPart, wait bool,
 ) (bool, error) {
 	args, err := getGlobalArgs(cmd)
 	if err != nil {
@@ -420,7 +420,7 @@ func appendShellServiceToJSON(cfgJSON string) (string, error) {
 // hasShellService checks if a part or any of its fragments (recursively) already has a shell
 // service configured. Field order is irrelevant for a presence check, so the config JSON is
 // decoded to a map for the recursive walk.
-func hasShellService(ctx context.Context, vc *viamClient, cfgJSON string) (bool, error) {
+func hasShellService(ctx context.Context, vc *aegonClient, cfgJSON string) (bool, error) {
 	var cfgMap map[string]any
 	if err := json.Unmarshal([]byte(cfgJSON), &cfgMap); err != nil {
 		return false, errors.Wrap(err, "parsing robot config")
@@ -437,7 +437,7 @@ func isShellService(resource map[string]any) bool {
 // findResourceInPartOrFragments returns true if predicate matches any resource in
 // the part config or any of its fragments (recursively). Fragments are stored as
 // refs ({"id": ...}) so their bodies must be fetched via GetFragment.
-func (c *viamClient) findResourceInPartOrFragments(
+func (c *aegonClient) findResourceInPartOrFragments(
 	ctx context.Context,
 	cfgMap map[string]any,
 	predicate func(resource map[string]any) bool,
@@ -484,7 +484,7 @@ func (c *viamClient) findResourceInPartOrFragments(
 // optimistic-concurrency-control conflict where a concurrent edit bumped last_known_update between
 // our fetch and our write. attempt must be safe to run twice: it re-derives the config from the
 // part it is given on each call.
-func (c *viamClient) updateWithOCCRetry(
+func (c *aegonClient) updateWithOCCRetry(
 	ctx context.Context, part *apppb.RobotPart, attempt func(*apppb.RobotPart) error,
 ) error {
 	if err := attempt(part); err == nil {
@@ -568,13 +568,13 @@ func reloadConfigApplied(status robot.MachineStatus, reloadTime time.Time) bool 
 }
 
 // machineOmitsModuleStatus reports GetMachineStatus responses with no module
-// entries. That is the shape returned by viam-server versions from before
+// entries. That is the shape returned by aegon-server versions from before
 // module status was added (1.1.0).
 func machineOmitsModuleStatus(status robot.MachineStatus) bool {
 	return len(status.Modules) == 0
 }
 
-// partReportsModuleStatus is false when UserSuppliedInfo names a viam-server
+// partReportsModuleStatus is false when UserSuppliedInfo names a aegon-server
 // older than 1.1.0. Unknown or unparseable versions return true so we still poll.
 func partReportsModuleStatus(part *apppb.RobotPart) bool {
 	if part == nil || part.UserSuppliedInfo == nil {
@@ -591,8 +591,8 @@ func partReportsModuleStatus(part *apppb.RobotPart) bool {
 	return !version.LessThan(moduleStatusVersionSupported)
 }
 
-const reloadWithoutModuleStatusMessage = "An upgrade to viam-server is recommended. " +
-	"The machine applied the reload config but does not report module status (viam-server older than 1.1.0); " +
+const reloadWithoutModuleStatusMessage = "An upgrade to aegon-server is recommended. " +
+	"The machine applied the reload config but does not report module status (aegon-server older than 1.1.0); " +
 	"Check the logs to ensure the module has downloaded and restarted."
 
 var errReloadWithoutModuleStatus = errors.New("module status not reported")
@@ -661,7 +661,7 @@ func moduleStatusStateLabel(status robot.MachineStatus, moduleName string) strin
 
 // waitForModuleReloadHook, when set, replaces waitForModuleReload. Used by tests.
 var waitForModuleReloadHook func(
-	c *viamClient,
+	c *aegonClient,
 	ctx context.Context,
 	cmd *cli.Command,
 	part *apppb.RobotPart,
@@ -672,7 +672,7 @@ var waitForModuleReloadHook func(
 
 // waitForModuleReload polls the machine until its config timestamp and module status reflect
 // the reload that was just pushed.
-func (c *viamClient) waitForModuleReload(
+func (c *aegonClient) waitForModuleReload(
 	ctx context.Context,
 	cmd *cli.Command,
 	part *apppb.RobotPart,

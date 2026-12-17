@@ -3,7 +3,7 @@ package armplanning
 import (
 	"math"
 
-	"go.viam.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/motionplan"
 )
 
 // NodeDistanceMetric is a function type used to compute nearest neighbors.

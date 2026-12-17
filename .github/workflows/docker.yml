@@ -9,8 +9,8 @@ on:
     - cron: '23 6 * * *' # Once a day at 06:23 UTC (1:23AM/EST, 2:23AM/EDT)
   workflow_dispatch:
 
-# To test workflow updates you need to work in a branch directly on viamrobotics/rdk
-# and tag your working branch instead of @main in any viamrobotics/rdk "uses" below.
+# To test workflow updates you need to work in a branch directly on aegonrobotics/rdk
+# and tag your working branch instead of @main in any aegonrobotics/rdk "uses" below.
 # Don't forget to tag back to @main before merge.
 
 jobs:
@@ -91,10 +91,10 @@ jobs:
       with:
         push: true
         pull: true
-        tags: 'ghcr.io/viamrobotics/${{ matrix.image }}:${{ matrix.tag }}-cache'
+        tags: 'ghcr.io/aegonrobotics/${{ matrix.image }}:${{ matrix.tag }}-cache'
         platforms: ${{ matrix.platform }}
         build-args: |
-          MAIN_TAG=ghcr.io/viamrobotics/${{ matrix.image }}
+          MAIN_TAG=ghcr.io/aegonrobotics/${{ matrix.image }}
           BASE_TAG=${{ matrix.tag }}
         file: ${{ matrix.file }}
 

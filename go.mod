@@ -1,4 +1,4 @@
-module go.viam.com/rdk
+module go.aegonrobots.com/rdk
 
 go 1.26.10
 

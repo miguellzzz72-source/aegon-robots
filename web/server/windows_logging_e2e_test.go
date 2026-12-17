@@ -19,25 +19,25 @@ import (
 	goutils "go.viam.com/utils"
 	"golang.org/x/sys/windows"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/etc/winlogproc"
-	"go.viam.com/rdk/logging"
-	rtestutils "go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/robottestutils"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/etc/winlogproc"
+	"go.aegonrobots.com/rdk/logging"
+	rtestutils "go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 const (
-	// runDuration is how long viam-server runs before the test sends
+	// runDuration is how long aegon-server runs before the test sends
 	// Ctrl+Break. Bump this to capture more log volume.
 	runDuration = 15 * time.Second
 
-	// shutdownGracePeriod caps how long the test waits for viam-server
+	// shutdownGracePeriod caps how long the test waits for aegon-server
 	// to exit after Ctrl+Break before force-killing.
 	shutdownGracePeriod = 15 * time.Second
 )
 
-// TestWindowsLoggingE2E builds viam-server, runs it for runDuration with
+// TestWindowsLoggingE2E builds aegon-server, runs it for runDuration with
 // both the classic EventLogger and the new ETW appender enabled, then
 // dumps each log stream to a separate file for manual comparison.
 // No content assertions — this test exists to produce the two files.
@@ -46,7 +46,7 @@ const (
 // shells out to `logman create trace -ets`, which is privileged. The
 // test skips otherwise.
 //
-// Artifacts (viam-server stdout, dump files, the .etl) land in a
+// Artifacts (aegon-server stdout, dump files, the .etl) land in a
 // persistent temp dir whose path is logged via t.Logf — inspect after
 // the test completes, delete the dir when done. Run with `go test -v`
 // to see the paths.
@@ -58,7 +58,7 @@ func TestWindowsLoggingE2E(t *testing.T) {
 	logger := logging.NewTestLogger(t)
 
 	// Persistent dir for all artifacts. Not cleaned up automatically.
-	e2eDir, err := os.MkdirTemp("", "viam-logging-e2e-")
+	e2eDir, err := os.MkdirTemp("", "aegon-logging-e2e-")
 	test.That(t, err, test.ShouldBeNil)
 	t.Logf("artifacts dir: %s", e2eDir)
 
@@ -71,9 +71,9 @@ func TestWindowsLoggingE2E(t *testing.T) {
 	cfgPath, err := robottestutils.MakeTempConfig(t, cfg, logger)
 	test.That(t, err, test.ShouldBeNil)
 
-	serverPath := rtestutils.BuildViamServer(t)
+	serverPath := rtestutils.BuildAegonServer(t)
 
-	stdoutPath := filepath.Join(e2eDir, "viam-server.stdout")
+	stdoutPath := filepath.Join(e2eDir, "aegon-server.stdout")
 	stdoutFile, err := os.Create(stdoutPath)
 	test.That(t, err, test.ShouldBeNil)
 	defer stdoutFile.Close()
@@ -82,7 +82,7 @@ func TestWindowsLoggingE2E(t *testing.T) {
 	// specific process via GenerateConsoleCtrlEvent. Without it, the
 	// event reaches every process sharing the test's console.
 	cmd := exec.Command(serverPath, "-config", cfgPath)
-	cmd.Env = append(os.Environ(), "VIAM_HOME="+e2eDir)
+	cmd.Env = append(os.Environ(), "AEGON_HOME="+e2eDir)
 	cmd.SysProcAttr = &syscall.SysProcAttr{
 		CreationFlags: windows.CREATE_NEW_PROCESS_GROUP,
 	}
@@ -92,10 +92,10 @@ func TestWindowsLoggingE2E(t *testing.T) {
 	startTime := time.Now()
 	test.That(t, cmd.Start(), test.ShouldBeNil)
 
-	t.Logf("viam-server pid=%d running for %s", cmd.Process.Pid, runDuration)
+	t.Logf("aegon-server pid=%d running for %s", cmd.Process.Pid, runDuration)
 	time.Sleep(runDuration)
 
-	// Ctrl+Break — viam-server's signal handler runs the deferred
+	// Ctrl+Break — aegon-server's signal handler runs the deferred
 	// etwCloser.Close in entrypoint.go, which stops the ETW session and
 	// flushes kernel buffers into the .etl file before exit.
 	if err := windows.GenerateConsoleCtrlEvent(windows.CTRL_BREAK_EVENT, uint32(cmd.Process.Pid)); err != nil {
@@ -106,9 +106,9 @@ func TestWindowsLoggingE2E(t *testing.T) {
 	go func() { done <- cmd.Wait() }()
 	select {
 	case waitErr := <-done:
-		t.Logf("viam-server exited: %v", waitErr)
+		t.Logf("aegon-server exited: %v", waitErr)
 	case <-time.After(shutdownGracePeriod):
-		t.Log("viam-server did not exit within grace period; killing")
+		t.Log("aegon-server did not exit within grace period; killing")
 		_ = cmd.Process.Kill()
 		<-done
 	}
@@ -120,8 +120,8 @@ func TestWindowsLoggingE2E(t *testing.T) {
 	_ = exec.Command("logman", "stop", logging.ServerETW.SessionName, "-ets").Run()
 
 	// Collect: flush + tracerpt + Get-EventLog + process, all in one
-	// call against the test's per-run VIAM_HOME. After is set to
-	// startTime so unrelated viam-server runs on this machine don't
+	// call against the test's per-run AEGON_HOME. After is set to
+	// startTime so unrelated aegon-server runs on this machine don't
 	// bleed into the eventlog dump.
 	collectDir, err := winlogproc.Collect(winlogproc.CollectOpts{
 		ETLDir: filepath.Join(e2eDir, "logs"),

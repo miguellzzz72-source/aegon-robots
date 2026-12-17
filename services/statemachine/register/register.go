@@ -3,6 +3,6 @@ package register
 
 import (
 	// register state machine.
-	_ "go.viam.com/rdk/services/statemachine"
-	_ "go.viam.com/rdk/services/statemachine/builtin"
+	_ "go.aegonrobots.com/rdk/services/statemachine"
+	_ "go.aegonrobots.com/rdk/services/statemachine/builtin"
 )

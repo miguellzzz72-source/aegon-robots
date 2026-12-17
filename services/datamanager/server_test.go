@@ -10,11 +10,11 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/protoutils"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/datamanager"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/datamanager"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func newServer(resourceMap map[resource.Name]datamanager.Service, logger logging.Logger) (pb.DataManagerServiceServer, error) {

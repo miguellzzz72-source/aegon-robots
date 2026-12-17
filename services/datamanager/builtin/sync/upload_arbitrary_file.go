@@ -16,8 +16,8 @@ import (
 	goutils "go.viam.com/utils"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // UploadChunkSize defines the size of the data included in each message of a FileUpload stream.
@@ -67,7 +67,7 @@ func uploadArbitraryFile(
 	// We need to seek to the start of the file as if we have tried to upload this file
 	// previously, the read offset of the file might not be at the beginning, which would
 	// result in partial data loss when uploading to the cloud.
-	// Fixes https://viam.atlassian.net/browse/DATA-3114
+	// Fixes https://aegon.atlassian.net/browse/DATA-3114
 	pos, err := f.Seek(0, io.SeekStart)
 	if err != nil {
 		return 0, "", errors.Wrap(err, "error trying to Seek to beginning of file")

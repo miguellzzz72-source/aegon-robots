@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/components/powersensor"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/powersensor"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // A PowerSensor reports information about voltage, current and power.

@@ -8,9 +8,9 @@ import (
 	"go.uber.org/multierr"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/components/input"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/input"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 var model = resource.DefaultModelFamily.WithModel("mux")

@@ -18,18 +18,18 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/components/base"
-	"go.viam.com/rdk/components/motor"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/examples/customresources/apis/gizmoapi"
-	"go.viam.com/rdk/examples/customresources/apis/summationapi"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/client"
-	"go.viam.com/rdk/services/navigation"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/robottestutils"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/motor"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/summationapi"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/client"
+	"go.aegonrobots.com/rdk/services/navigation"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // This test ends up being a great validation of the logical clock on resource graph node
@@ -361,7 +361,7 @@ func modifyCfg(t *testing.T, cfgIn string, logger logging.Logger) (string, int, 
 	if err != nil {
 		return "", 0, err
 	}
-	file, err := os.CreateTemp(t.TempDir(), "viam-test-config-*")
+	file, err := os.CreateTemp(t.TempDir(), "aegon-test-config-*")
 	if err != nil {
 		return "", 0, err
 	}

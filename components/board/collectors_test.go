@@ -13,12 +13,12 @@ import (
 	"google.golang.org/protobuf/types/known/anypb"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.viam.com/rdk/components/board"
-	"go.viam.com/rdk/data"
-	datatu "go.viam.com/rdk/data/testutils"
-	"go.viam.com/rdk/logging"
-	tu "go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/data"
+	datatu "go.aegonrobots.com/rdk/data/testutils"
+	"go.aegonrobots.com/rdk/logging"
+	tu "go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 const (

@@ -7,11 +7,11 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/components/motor"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/module"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/components/motor"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 var myModel = resource.NewModel("acme", "demo", "multiversionmodule")

@@ -9,7 +9,7 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/artifact"
 
-	"go.viam.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage"
 )
 
 func createTestImage() *image.Gray {

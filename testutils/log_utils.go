@@ -8,7 +8,7 @@ import (
 	"go.uber.org/zap/zaptest"
 	"go.uber.org/zap/zaptest/observer"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // NewInfoObservedTestLogger is a copy of NewObservedTestLogger with info level

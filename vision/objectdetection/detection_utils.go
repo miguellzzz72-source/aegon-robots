@@ -9,7 +9,7 @@ import (
 	"github.com/fogleman/gg"
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage"
 )
 
 // Overlay returns a color image with the bounding boxes overlaid on the original image.

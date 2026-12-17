@@ -12,8 +12,8 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/artifact"
 
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestParseCapsuleURDF(t *testing.T) {
@@ -436,7 +436,7 @@ func TestBranchingURDF(t *testing.T) {
 	// Without a frame to take the pose at, the branch point is a guess, and for an arm whose URDF
 	// adds a fixed frame off its base, as Universal Robots' does, it is the base, which never moves.
 	// Only a caller that can report the guess and take another frame makes it.
-	t.Run("viam-server's loaders refuse a branching URDF as before", func(t *testing.T) {
+	t.Run("aegon-server's loaders refuse a branching URDF as before", func(t *testing.T) {
 		_, err := ParseModelXMLFile(urdfPath, "g", nil)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err.Error(), test.ShouldContainSubstring, "need exactly one end effector")

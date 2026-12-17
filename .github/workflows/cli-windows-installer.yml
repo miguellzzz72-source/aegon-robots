@@ -21,7 +21,7 @@ on:
 
 env:
   # Empty unless both the user and key are set; Go treats an empty GOPROXY as unset and uses its default proxy.
-  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@viam.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
+  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@aegon.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
 
 jobs:
   build:
@@ -35,16 +35,16 @@ jobs:
       - uses: actions/checkout@v4
 
       - id: auth
-        if: github.repository == 'viamrobotics/rdk'
+        if: github.repository == 'aegonrobotics/rdk'
         uses: "google-github-actions/auth@v2"
         with:
           token_format: "access_token"
           project_id: "engineering-tools-310515"
-          workload_identity_provider: "projects/385154741571/locations/global/workloadIdentityPools/ev-signing-id/providers/github-repos-viam-and-labs"
+          workload_identity_provider: "projects/385154741571/locations/global/workloadIdentityPools/ev-signing-id/providers/github-repos-aegon-and-labs"
           service_account: "ev-code-signing@engineering-tools-310515.iam.gserviceaccount.com"
 
       - id: secrets
-        if: github.repository == 'viamrobotics/rdk'
+        if: github.repository == 'aegonrobotics/rdk'
         uses: "google-github-actions/get-secretmanager-secrets@v2"
         with:
           secrets: |-
@@ -58,13 +58,13 @@ jobs:
       # Prefer the windows binary built by the cli job in the same workflow run
       # (the common case when this workflow is invoked from stable.yml or main.yml).
       # If no artifact exists (e.g. standalone workflow_dispatch), fall back to
-      # compiling viam.exe from source.
-      - name: Download viam binary from cli build
+      # compiling aegon.exe from source.
+      - name: Download aegon binary from cli build
         id: download_binary
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          name: viam-cli-windows-amd64
+          name: aegon-cli-windows-amd64
           path: bin/windows-amd64
 
       - uses: actions/setup-go@v5
@@ -72,27 +72,27 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - uses: viamrobotics/rdk/.github/actions/go-cache@main
+      - uses: aegonrobotics/rdk/.github/actions/go-cache@main
         if: steps.download_binary.outcome != 'success'
 
-      - name: Build viam.exe (fallback when no artifact)
+      - name: Build aegon.exe (fallback when no artifact)
         if: steps.download_binary.outcome != 'success'
         shell: bash
         run: GOOS=windows GOARCH=amd64 make cli
 
-      - name: Stage viam.exe for installer
+      - name: Stage aegon.exe for installer
         shell: bash
         run: |
           mkdir -p cli/windows-installer/build
-          cp bin/windows-amd64/viam-cli cli/windows-installer/build/viam.exe
+          cp bin/windows-amd64/aegon-cli cli/windows-installer/build/aegon.exe
 
-      - name: Sign viam.exe
-        if: github.repository == 'viamrobotics/rdk'
+      - name: Sign aegon.exe
+        if: github.repository == 'aegonrobotics/rdk'
         shell: bash
         env:
           GCP_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
           SIGNING_CERT: ${{ steps.secrets.outputs.public_key }}
-        run: ./etc/sign-windows-binary.sh "Viam CLI" cli/windows-installer/build/viam.exe
+        run: ./etc/sign-windows-binary.sh "Aegon robots CLI" cli/windows-installer/build/aegon.exe
 
       - name: Compile installer
         uses: Minionguyjpro/Inno-Setup-Action@v1.2.7
@@ -101,17 +101,17 @@ jobs:
           options: /DMyAppVersion=${{ github.ref_name }}
 
       - name: Sign installer
-        if: github.repository == 'viamrobotics/rdk'
+        if: github.repository == 'aegonrobotics/rdk'
         shell: bash
         env:
           GCP_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
           SIGNING_CERT: ${{ steps.secrets.outputs.public_key }}
-        run: ./etc/sign-windows-binary.sh "Viam CLI Installer" cli/windows-installer/releases/viam-cli-windows-installer.exe
+        run: ./etc/sign-windows-binary.sh "Aegon robots CLI Installer" cli/windows-installer/releases/aegon-cli-windows-installer.exe
 
       - uses: actions/upload-artifact@v4
         with:
-          name: viam-cli-windows-installer
-          path: cli/windows-installer/releases/viam-cli-windows-installer.exe
+          name: aegon-cli-windows-installer
+          path: cli/windows-installer/releases/aegon-cli-windows-installer.exe
 
       - name: Authorize GCP Upload
         uses: google-github-actions/auth@v2
@@ -122,6 +122,6 @@ jobs:
         uses: google-github-actions/upload-cloud-storage@v0.10.4
         with:
           headers: "cache-control: no-cache"
-          path: cli/windows-installer/releases/viam-cli-windows-installer.exe
-          destination: packages.viam.com/apps/viam-cli/
+          path: cli/windows-installer/releases/aegon-cli-windows-installer.exe
+          destination: packages.aegonrobots.com/apps/aegon-cli/
           parent: false

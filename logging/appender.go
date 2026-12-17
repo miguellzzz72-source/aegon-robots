@@ -25,12 +25,12 @@ type ETWProvider struct {
 	SessionName string
 }
 
-// ServerETW is the ETW identity for viam-server. winlogproc and external
+// ServerETW is the ETW identity for aegon-server. winlogproc and external
 // tooling key off these values, so they must not change.
 var ServerETW = ETWProvider{
-	ProviderName: "viam-server",
+	ProviderName: "aegon-server",
 	ProviderGUID: "66AFF7FE-2451-47AA-A0E3-8E3D2E432B30",
-	SessionName:  "viam-server-trace",
+	SessionName:  "aegon-server-trace",
 }
 
 // Appender is an output for log entries. This is a subset of the `zapcore.Core` interface.
@@ -63,7 +63,7 @@ func NewWriterAppender(writer io.Writer) ConsoleAppender {
 }
 
 // NewFileAppender will create an Appender that writes output to a log file. Log rotation will be
-// enabled such that restarts of the viam-server with the same filename will move the old file out
+// enabled such that restarts of the aegon-server with the same filename will move the old file out
 // of the way. The `io.Closer` can be used to eventually close the opened log file.
 func NewFileAppender(filename string) (Appender, io.Closer) {
 	logger := &lumberjack.Logger{
@@ -116,7 +116,7 @@ func ZapcoreFieldsToJSON(fields []zapcore.Field) (result string, err error) {
 func (appender ConsoleAppender) Write(entry zapcore.Entry, fields []zapcore.Field) error {
 	const maxLength = 10
 	toPrint := make([]string, 0, maxLength)
-	// We use UTC such that logs from different `viam-server`s can have their logs compared without
+	// We use UTC such that logs from different `aegon-server`s can have their logs compared without
 	// needing them to be configured in the same timezone.
 	toPrint = append(toPrint, entry.Time.UTC().Format(DefaultTimeFormatStr))
 	toPrint = append(toPrint, strings.ToUpper(entry.Level.String()))

@@ -16,11 +16,11 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/grpc"
 
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestBuildLaunchConfig(t *testing.T) {
-	part := &apppb.RobotPart{Id: "part-id", Name: "main", Fqdn: "main.loc.viam.cloud"}
+	part := &apppb.RobotPart{Id: "part-id", Name: "main", Fqdn: "main.loc.aegonrobots.cloud"}
 	expiry := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)
 
 	t.Run("token", func(t *testing.T) {
@@ -28,7 +28,7 @@ func TestBuildLaunchConfig(t *testing.T) {
 		cfg, err := buildLaunchConfig(part, "mach", conf)
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, cfg.Version, test.ShouldEqual, 1)
-		test.That(t, cfg.Host, test.ShouldEqual, "main.loc.viam.cloud")
+		test.That(t, cfg.Host, test.ShouldEqual, "main.loc.aegonrobots.cloud")
 		test.That(t, cfg.PartID, test.ShouldEqual, "part-id")
 		test.That(t, cfg.PartName, test.ShouldEqual, "main")
 		test.That(t, cfg.MachineName, test.ShouldEqual, "mach")
@@ -37,7 +37,7 @@ func TestBuildLaunchConfig(t *testing.T) {
 		test.That(t, cfg.Credentials.AuthEntity, test.ShouldEqual, "")
 		test.That(t, cfg.ExpiresAt, test.ShouldEqual, "2030-01-02T03:04:05Z")
 		test.That(t, cfg.SignalingAddress, test.ShouldEqual, defaultBaseURL)
-		test.That(t, cfg.ServiceHost, test.ShouldEqual, "https://app.viam.com")
+		test.That(t, cfg.ServiceHost, test.ShouldEqual, "https://app.aegonrobots.com")
 	})
 
 	t.Run("api key", func(t *testing.T) {
@@ -51,11 +51,11 @@ func TestBuildLaunchConfig(t *testing.T) {
 	})
 
 	t.Run("staging base url", func(t *testing.T) {
-		conf := &Config{BaseURL: "https://app.viam.dev:443", Auth: &apiKey{}}
+		conf := &Config{BaseURL: "https://app.aegonrobots.dev:443", Auth: &apiKey{}}
 		cfg, err := buildLaunchConfig(part, "mach", conf)
 		test.That(t, err, test.ShouldBeNil)
-		test.That(t, cfg.SignalingAddress, test.ShouldEqual, "https://app.viam.dev:443")
-		test.That(t, cfg.ServiceHost, test.ShouldEqual, "https://app.viam.dev")
+		test.That(t, cfg.SignalingAddress, test.ShouldEqual, "https://app.aegonrobots.dev:443")
+		test.That(t, cfg.ServiceHost, test.ShouldEqual, "https://app.aegonrobots.dev")
 	})
 
 	t.Run("nil auth", func(t *testing.T) {
@@ -70,7 +70,7 @@ func TestResolveVisualizerBinary(t *testing.T) {
 	test.That(t, os.WriteFile(file, []byte("x"), 0o755), test.ShouldBeNil)
 	otherFile := filepath.Join(dir, "other")
 	test.That(t, os.WriteFile(otherFile, []byte("x"), 0o755), test.ShouldBeNil)
-	bundle := filepath.Join(dir, "Viam Visualizer.app")
+	bundle := filepath.Join(dir, "Aegon robots Visualizer.app")
 	test.That(t, os.Mkdir(bundle, 0o755), test.ShouldBeNil)
 
 	t.Run("flag over env", func(t *testing.T) {
@@ -90,7 +90,7 @@ func TestResolveVisualizerBinary(t *testing.T) {
 	t.Run("app bundle", func(t *testing.T) {
 		got, err := resolveVisualizerBinary(bundle, "", os.Stat)
 		test.That(t, err, test.ShouldBeNil)
-		test.That(t, got, test.ShouldEqual, filepath.Join(bundle, "Contents", "MacOS", "Viam Visualizer"))
+		test.That(t, got, test.ShouldEqual, filepath.Join(bundle, "Contents", "MacOS", "Aegon robots Visualizer"))
 	})
 	t.Run("missing", func(t *testing.T) {
 		missing := filepath.Join(dir, "nope")
@@ -147,7 +147,7 @@ func TestMachinesPartVisualizeAction(t *testing.T) {
 			opts ...grpc.CallOption,
 		) (*apppb.GetRobotPartResponse, error) {
 			return &apppb.GetRobotPartResponse{Part: &apppb.RobotPart{
-				Id: partID, Name: "main-part", Robot: "robot-id", Fqdn: "main.loc.viam.cloud",
+				Id: partID, Name: "main-part", Robot: "robot-id", Fqdn: "main.loc.aegonrobots.cloud",
 			}}, nil
 		},
 		GetRobotFunc: func(ctx context.Context, in *apppb.GetRobotRequest,

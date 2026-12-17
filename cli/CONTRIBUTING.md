@@ -1,6 +1,6 @@
 # Contributing
 
-Contributions to the Viam CLI are always welcome and appreciated! Every bit helps, and
+Contributions to the Aegon robots CLI are always welcome and appreciated! Every bit helps, and
 credit will always be given. 
 
 ## Types of Contributions
@@ -10,7 +10,7 @@ credit will always be given.
 If you are reporting a bug, please include:
 
 - Your operating system name and version.
-- Which version of the viam CLI you are using (viewable with command `viam version`)
+- Which version of the aegon CLI you are using (viewable with command `aegon version`)
 - Any details about your local setup that might be helpful in troubleshooting.
 - The observed behavior.
 - Detailed steps to reproduce the bug.
@@ -42,7 +42,7 @@ If you are proposing a feature:
 ## Get Started!
 
 Ready to contribute? You can follow the instructions in [README.md](README.md) to install and develop
-the viam CLI tool.
+the aegon CLI tool.
 
 ## Pull Request Guidelines
 

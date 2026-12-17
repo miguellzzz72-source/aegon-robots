@@ -9,17 +9,17 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/artifact"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/robot"
-	robotimpl "go.viam.com/rdk/robot/impl"
-	_ "go.viam.com/rdk/services/mlmodel/register"
-	"go.viam.com/rdk/services/vision"
-	_ "go.viam.com/rdk/services/vision/register"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/robot"
+	robotimpl "go.aegonrobots.com/rdk/robot/impl"
+	_ "go.aegonrobots.com/rdk/services/mlmodel/register"
+	"go.aegonrobots.com/rdk/services/vision"
+	_ "go.aegonrobots.com/rdk/services/vision/register"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 func writeTempConfig(cfg *config.Config) (string, error) {

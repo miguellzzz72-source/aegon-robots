@@ -1,7 +1,7 @@
 // Package datamanager contains a service type that can be used to capture data from a robot's components.
 // For more information, see the [data management service docs].
 //
-// [data management service docs]: https://docs.viam.com/data/overview/
+// [data management service docs]: https://docs.aegonrobots.com/data/overview/
 package datamanager
 
 import (
@@ -14,9 +14,9 @@ import (
 	datasyncpb "go.viam.com/api/app/datasync/v1"
 	servicepb "go.viam.com/api/service/datamanager/v1"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func init() {
@@ -46,8 +46,8 @@ func init() {
 //
 // For more information, see the [Sync method docs].
 //
-// [data management service docs]: https://docs.viam.com/reference/apis/services/data/
-// [Sync method docs]: https://docs.viam.com/reference/apis/services/data/#sync
+// [data management service docs]: https://docs.aegonrobots.com/reference/apis/services/data/
+// [Sync method docs]: https://docs.aegonrobots.com/reference/apis/services/data/#sync
 type Service interface {
 	resource.Resource
 	// Sync will sync data stored on the machine to the cloud.

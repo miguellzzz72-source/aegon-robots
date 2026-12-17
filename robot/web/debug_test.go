@@ -9,11 +9,11 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	weboptions "go.viam.com/rdk/robot/web/options"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/testutils/robottestutils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	weboptions "go.aegonrobots.com/rdk/robot/web/options"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
 )
 
 // TestDebugEndpointsGatedByWebProfile verifies that the /debug endpoints (pprof and the

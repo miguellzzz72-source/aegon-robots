@@ -11,12 +11,12 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/rpc"
 
-	viamgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	_ "go.viam.com/rdk/services/register"
-	"go.viam.com/rdk/services/worldstatestore"
-	"go.viam.com/rdk/testutils/inject"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	_ "go.aegonrobots.com/rdk/services/register"
+	"go.aegonrobots.com/rdk/services/worldstatestore"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestClient(t *testing.T) {
@@ -69,13 +69,13 @@ func TestClient(t *testing.T) {
 	t.Run("Failing client", func(t *testing.T) {
 		cancelCtx, cancel := context.WithCancel(context.Background())
 		cancel()
-		_, err = viamgrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
+		_, err = aegongrpc.Dial(cancelCtx, listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err.Error(), test.ShouldContainSubstring, "canceled")
 	})
 
 	t.Run("ListUUIDs", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := worldstatestore.NewClientFromConn(
 			context.Background(),
@@ -97,7 +97,7 @@ func TestClient(t *testing.T) {
 	})
 
 	t.Run("GetTransform", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := worldstatestore.NewClientFromConn(
 			context.Background(),
@@ -122,7 +122,7 @@ func TestClient(t *testing.T) {
 			return nil, nil
 		}
 
-		conn, err := viamgrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := worldstatestore.NewClientFromConn(
 			context.Background(),
@@ -142,7 +142,7 @@ func TestClient(t *testing.T) {
 	})
 
 	t.Run("StreamTransformChanges", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := worldstatestore.NewClientFromConn(
 			context.Background(),
@@ -167,7 +167,7 @@ func TestClient(t *testing.T) {
 	})
 
 	t.Run("DoCommand", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := worldstatestore.NewClientFromConn(
 			context.Background(),
@@ -188,7 +188,7 @@ func TestClient(t *testing.T) {
 	})
 
 	t.Run("Status", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := worldstatestore.NewClientFromConn(
 			context.Background(),
@@ -248,7 +248,7 @@ func TestClientFailures(t *testing.T) {
 	defer rpcServer.Stop()
 
 	t.Run("ListUUIDs with error", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := worldstatestore.NewClientFromConn(
 			context.Background(),
@@ -268,7 +268,7 @@ func TestClientFailures(t *testing.T) {
 	})
 
 	t.Run("GetTransform with error", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := worldstatestore.NewClientFromConn(
 			context.Background(),
@@ -288,7 +288,7 @@ func TestClientFailures(t *testing.T) {
 	})
 
 	t.Run("StreamTransformChanges with error", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := worldstatestore.NewClientFromConn(
 			context.Background(),

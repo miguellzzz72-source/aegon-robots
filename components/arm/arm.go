@@ -1,7 +1,7 @@
 // Package arm defines the arm that a robot uses to manipulate objects.
 // For more information, see the [arm component docs].
 //
-// [arm component docs]: https://docs.viam.com/reference/components/arm/
+// [arm component docs]: https://docs.aegonrobots.com/reference/components/arm/
 package arm
 
 import (
@@ -11,13 +11,13 @@ import (
 
 	pb "go.viam.com/api/component/arm/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/framesystem"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func init() {
@@ -122,12 +122,12 @@ func AsSub(r Arm) resource.Sub { return resource.AsSub(API, r) }
 //
 // For more information, see the [JointPositions method docs].
 //
-// [arm component docs]: https://docs.viam.com/reference/apis/components/arm/
-// [EndPosition method docs]: https://docs.viam.com/reference/apis/components/arm/#getendposition
-// [MoveToPosition method docs]: https://docs.viam.com/reference/apis/components/arm/#movetoposition
-// [MoveToJointPositions method docs]: https://docs.viam.com/reference/apis/components/arm/#movetojointpositions
-// [MoveThroughJointPositions method docs]: https://docs.viam.com/reference/apis/components/arm/#movethroughjointpositions
-// [JointPositions method docs]: https://docs.viam.com/reference/apis/components/arm/#getjointpositions
+// [arm component docs]: https://docs.aegonrobots.com/reference/apis/components/arm/
+// [EndPosition method docs]: https://docs.aegonrobots.com/reference/apis/components/arm/#getendposition
+// [MoveToPosition method docs]: https://docs.aegonrobots.com/reference/apis/components/arm/#movetoposition
+// [MoveToJointPositions method docs]: https://docs.aegonrobots.com/reference/apis/components/arm/#movetojointpositions
+// [MoveThroughJointPositions method docs]: https://docs.aegonrobots.com/reference/apis/components/arm/#movethroughjointpositions
+// [JointPositions method docs]: https://docs.aegonrobots.com/reference/apis/components/arm/#getjointpositions
 type Arm interface {
 	resource.Resource
 	resource.Shaped

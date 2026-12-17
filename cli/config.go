@@ -15,19 +15,19 @@ import (
 	"go.viam.com/utils"
 	"go.viam.com/utils/rpc"
 
-	appClient "go.viam.com/rdk/app"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/robot"
-	robotClient "go.viam.com/rdk/robot/client"
-	rutils "go.viam.com/rdk/utils"
+	appClient "go.aegonrobots.com/rdk/app"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/robot"
+	robotClient "go.aegonrobots.com/rdk/robot/client"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 func getCLIProfilesPath() string {
-	return filepath.Join(rutils.ViamDotDir, "cli_profiles.json")
+	return filepath.Join(rutils.AegonDotDir, "cli_profiles.json")
 }
 
 func getCLIProfilePath(profileName string) string {
-	return filepath.Join(rutils.ViamDotDir, fmt.Sprintf("%s_cached_cli_config.json", profileName))
+	return filepath.Join(rutils.AegonDotDir, fmt.Sprintf("%s_cached_cli_config.json", profileName))
 }
 
 func configFromCacheInner(configPath string) (_ *Config, err error) {
@@ -111,7 +111,7 @@ func storeConfigToCache(cfg *Config) error {
 	} else {
 		path = rutils.GetCLICachePath()
 	}
-	if err := os.MkdirAll(rutils.ViamDotDir, 0o700); err != nil {
+	if err := os.MkdirAll(rutils.AegonDotDir, 0o700); err != nil {
 		return err
 	}
 	md, err := json.MarshalIndent(cfg, "", "  ")
@@ -175,7 +175,7 @@ func (conf *Config) DialOptions() ([]rpc.DialOption, error) {
 // localAPIKeyDialOptions builds dial options that authenticate directly to a machine using the
 // given api-key. mDNS discovery is left enabled so the connection can go entirely over the local
 // network. The base URL is only parsed for transport (TLS) options and is never dialed, so its
-// reachability is not verified — this keeps the fully-offline path from touching app.viam.com.
+// reachability is not verified — this keeps the fully-offline path from touching app.aegonrobots.com.
 func localAPIKeyDialOptions(baseURL, keyID, key string, debug bool) ([]rpc.DialOption, error) {
 	if baseURL == "" {
 		baseURL = defaultBaseURL
@@ -192,7 +192,7 @@ func localAPIKeyDialOptions(baseURL, keyID, key string, debug bool) ([]rpc.DialO
 	return opts, nil
 }
 
-// ConnectToMachine connects to a Viam machine using the cached CLI token.
+// ConnectToMachine connects to a Aegon robots machine using the cached CLI token.
 func ConnectToMachine(ctx context.Context, hostname string, logger logging.Logger) (robot.Robot, error) {
 	if hostname == "" {
 		return nil, errors.New("hostname is required")
@@ -203,7 +203,7 @@ func ConnectToMachine(ctx context.Context, hostname string, logger logging.Logge
 		return nil, err
 	}
 
-	// Renew an expired `viam login` before dialing so callers get the same
+	// Renew an expired `aegon login` before dialing so callers get the same
 	// auto-refresh behavior as ordinary CLI commands; API keys are left as-is.
 	if err := c.ensureFreshToken(ctx, newCLIAuthFlow(io.Discard, true)); err != nil {
 		return nil, err
@@ -222,14 +222,14 @@ func ConnectToMachine(ctx context.Context, hostname string, logger logging.Logge
 	)
 }
 
-// ConnectToApp connects to the Viam app using the cached CLI token.
-func ConnectToApp(ctx context.Context, logger logging.Logger) (*appClient.ViamClient, error) {
+// ConnectToApp connects to the Aegon robots app using the cached CLI token.
+func ConnectToApp(ctx context.Context, logger logging.Logger) (*appClient.AegonClient, error) {
 	c, err := ConfigFromCache(nil)
 	if err != nil {
 		return nil, err
 	}
 
-	// Renew an expired `viam login` before dialing so callers get the same
+	// Renew an expired `aegon login` before dialing so callers get the same
 	// auto-refresh behavior as ordinary CLI commands; API keys are left as-is.
 	if err := c.ensureFreshToken(ctx, newCLIAuthFlow(io.Discard, true)); err != nil {
 		return nil, err
@@ -240,5 +240,5 @@ func ConnectToApp(ctx context.Context, logger logging.Logger) (*appClient.ViamCl
 		return nil, err
 	}
 
-	return appClient.CreateViamClientWithOptions(ctx, appClient.WithDialOptions(dopts...), logger)
+	return appClient.CreateAegonClientWithOptions(ctx, appClient.WithDialOptions(dopts...), logger)
 }

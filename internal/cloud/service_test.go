@@ -12,11 +12,11 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/internal/cloud"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/internal/cloud"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestNotCloudManaged(t *testing.T) {
@@ -214,11 +214,11 @@ func TestCloudManagedWithAuth(t *testing.T) {
 }
 
 func testCloudConnectionAuth(t *testing.T, logger logging.Logger, conf *config.Cloud, shouldAuth bool) {
-	// NewAppConn caches auth tokens under ViamDotDir; isolate it per subtest so tokens neither
+	// NewAppConn caches auth tokens under AegonDotDir; isolate it per subtest so tokens neither
 	// pollute the real home dir nor leak a cached token from one case into another.
-	origViamDotDir := utils.ViamDotDir
-	utils.ViamDotDir = t.TempDir()
-	defer func() { utils.ViamDotDir = origViamDotDir }()
+	origAegonDotDir := utils.AegonDotDir
+	utils.AegonDotDir = t.TempDir()
+	defer func() { utils.AegonDotDir = origAegonDotDir }()
 
 	cloudCreds := conf.GetCloudCredsDialOpt()
 	appConn, err := grpc.NewAppConn(context.Background(), conf.AppAddress, conf.ID, cloudCreds, logger)

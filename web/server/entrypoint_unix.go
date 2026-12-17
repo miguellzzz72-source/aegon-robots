@@ -3,8 +3,8 @@
 package server
 
 import (
-	"go.viam.com/rdk/gostream"
-	"go.viam.com/rdk/gostream/codec/x264"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/gostream/codec/x264"
 )
 
 func makeStreamConfig() gostream.StreamConfig {

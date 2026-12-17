@@ -6,9 +6,9 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/motion"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/motion"
 )
 
 // MotionService represents a fake instance of an motion

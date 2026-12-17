@@ -7,9 +7,9 @@ import (
 	"net/http"
 
 	"github.com/erh/vmodutils"
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 //go:embed dist/**

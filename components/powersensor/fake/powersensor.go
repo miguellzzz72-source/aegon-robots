@@ -5,9 +5,9 @@ import (
 	"context"
 	"fmt"
 
-	"go.viam.com/rdk/components/powersensor"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/powersensor"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 var model = resource.DefaultModelFamily.WithModel("fake")

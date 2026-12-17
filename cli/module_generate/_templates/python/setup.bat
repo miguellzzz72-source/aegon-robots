@@ -13,7 +13,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-REM remove -U if viam-sdk should not be upgraded whenever possible
+REM remove -U if aegon-sdk should not be upgraded whenever possible
 REM -qq suppresses extraneous output from pip
 echo Virtualenv found/created. Installing/upgrading Python packages...
 if not exist .installed (

@@ -15,10 +15,10 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	rUtils "go.viam.com/rdk/utils"
-	"go.viam.com/rdk/utils/diskusage"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	rUtils "go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils/diskusage"
 )
 
 // testTarPath points to a tarball that tests can use.
@@ -33,7 +33,7 @@ func TestReplaceDirErrorRealPin(t *testing.T) {
 		t.Skip("windows-only: only Windows locks a directory that is a live process's working directory")
 	}
 
-	dir := filepath.Join(t.TempDir(), "synthetic-viam_rustdesk-server_from_reload-0_0_0")
+	dir := filepath.Join(t.TempDir(), "synthetic-aegon_rustdesk-server_from_reload-0_0_0")
 	test.That(t, os.MkdirAll(dir, 0o755), test.ShouldBeNil)
 
 	// A child that idles for a while, holding dir as its working directory (the leaked-child shape).
@@ -164,7 +164,7 @@ func TestLocalManagerUtils(t *testing.T) {
 		}
 
 		t.Run("refuses when low and blocking enabled", func(t *testing.T) {
-			t.Setenv(rUtils.ViamEnableDiskSpaceBlockEnvVar, "true")
+			t.Setenv(rUtils.AegonEnableDiskSpaceBlockEnvVar, "true")
 			dest := filepath.Join(t.TempDir(), "guard-dest")
 			_, _, err := local.fileCopyHelper(context.Background(), src, dest)
 			test.That(t, err, test.ShouldNotBeNil)
@@ -195,7 +195,7 @@ func TestLocalManagerUtils(t *testing.T) {
 		}
 
 		t.Run("refuses when low and blocking enabled", func(t *testing.T) {
-			t.Setenv(rUtils.ViamEnableDiskSpaceBlockEnvVar, "true")
+			t.Setenv(rUtils.AegonEnableDiskSpaceBlockEnvVar, "true")
 			dest := t.TempDir()
 			err := unpackFile(context.Background(), logging.NewTestLogger(t), testTarPath, dest)
 			test.That(t, err, test.ShouldNotBeNil)
@@ -226,7 +226,7 @@ func TestLocalManagerUtils(t *testing.T) {
 				gotRequired = minBytes
 				return false, 5, nil
 			}
-			t.Setenv(rUtils.ViamEnableDiskSpaceBlockEnvVar, "true")
+			t.Setenv(rUtils.AegonEnableDiskSpaceBlockEnvVar, "true")
 
 			err := unpackFile(context.Background(), logging.NewTestLogger(t), tarPath, t.TempDir())
 			test.That(t, err, test.ShouldNotBeNil)

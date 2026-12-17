@@ -7,9 +7,9 @@ import (
 	"github.com/urfave/cli/v3"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/services/motion"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/services/motion"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 func prettyString(p spatialmath.Pose) string {
@@ -29,7 +29,7 @@ type motionPrintArgs struct {
 }
 
 func motionPrintConfigAction(ctx context.Context, cmd *cli.Command, args motionPrintArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -65,7 +65,7 @@ func motionPrintConfigAction(ctx context.Context, cmd *cli.Command, args motionP
 }
 
 func motionPrintStatusAction(ctx context.Context, cmd *cli.Command, args motionPrintArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -124,7 +124,7 @@ type motionGetPoseArgs struct {
 }
 
 func motionGetPoseAction(ctx context.Context, cmd *cli.Command, args motionGetPoseArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -176,7 +176,7 @@ type motionSetPoseArgs struct {
 }
 
 func motionSetPoseAction(ctx context.Context, cmd *cli.Command, args motionSetPoseArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}

@@ -21,7 +21,7 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	shelltestutils "go.viam.com/rdk/services/shell/testutils"
+	shelltestutils "go.aegonrobots.com/rdk/services/shell/testutils"
 )
 
 func TestShellRPCFileReadCopier(t *testing.T) {

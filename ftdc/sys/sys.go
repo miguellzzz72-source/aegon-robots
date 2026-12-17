@@ -4,7 +4,7 @@ package sys
 import (
 	"os"
 
-	"go.viam.com/rdk/ftdc"
+	"go.aegonrobots.com/rdk/ftdc"
 )
 
 type stats struct {

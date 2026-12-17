@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/components/motor"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/motor"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // Motor is an injected motor.

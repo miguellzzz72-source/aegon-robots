@@ -13,7 +13,7 @@ import (
 	"github.com/nfnt/resize"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 const (

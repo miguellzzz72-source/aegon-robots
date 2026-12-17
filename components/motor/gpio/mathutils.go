@@ -5,7 +5,7 @@ import (
 	"math"
 	"time"
 
-	"go.viam.com/rdk/components/encoder"
+	"go.aegonrobots.com/rdk/components/encoder"
 )
 
 func fixPowerPct(powerPct, max float64) float64 { //nolint: revive

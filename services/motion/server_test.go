@@ -15,16 +15,16 @@ import (
 	"go.viam.com/test"
 	vprotoutils "go.viam.com/utils/protoutils"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/motion"
-	"go.viam.com/rdk/services/vision"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/testutils"
-	injectmotion "go.viam.com/rdk/testutils/inject/motion"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/motion"
+	"go.aegonrobots.com/rdk/services/vision"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/testutils"
+	injectmotion "go.aegonrobots.com/rdk/testutils/inject/motion"
 )
 
 func newServer(resources map[resource.Name]motion.Service, logger logging.Logger) (pb.MotionServiceServer, error) {

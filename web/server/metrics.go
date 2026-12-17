@@ -14,8 +14,8 @@ import (
 	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
 	"go.opentelemetry.io/otel/sdk/resource"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // OTLP endpoint variables that enable metrics export, most specific first.
@@ -47,9 +47,9 @@ func setupMetricsExport(
 		return noop, err
 	}
 
-	attrs := []attribute.KeyValue{attribute.String("service.name", "viam-server")}
+	attrs := []attribute.KeyValue{attribute.String("service.name", "aegon-server")}
 	if cfg.Cloud != nil && cfg.Cloud.ID != "" {
-		attrs = append(attrs, attribute.String("viam.part.id", cfg.Cloud.ID))
+		attrs = append(attrs, attribute.String("aegon.part.id", cfg.Cloud.ID))
 	}
 	// WithFromEnv comes last so the environment overrides the defaults.
 	res, err := resource.New(ctx,
@@ -72,7 +72,7 @@ func setupMetricsExport(
 }
 
 // metricViews drops otelgrpc's rpc.server.duration, which duplicates
-// web.RequestDurationMetric for Viam APIs. Only Viam API requests have server latency recorded.
+// web.RequestDurationMetric for Aegon robots APIs. Only Aegon robots API requests have server latency recorded.
 func metricViews() []sdkmetric.View {
 	return []sdkmetric.View{
 		sdkmetric.NewView(

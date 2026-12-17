@@ -9,13 +9,13 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/rpc"
 
-	"go.viam.com/rdk/components/audioin"
-	viamgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/audioin"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 func setupAudioInService(t *testing.T, injectAudioIn *inject.AudioIn) (net.Listener, func()) {
@@ -51,7 +51,7 @@ func TestFailingAudioInClient(t *testing.T) {
 	cancelCtx, cancel := context.WithCancel(context.Background())
 	cancel()
 
-	_, err := viamgrpc.Dial(cancelCtx, listener.Addr().String(), logger)
+	_, err := aegongrpc.Dial(cancelCtx, listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldNotBeNil)
 	test.That(t, err, test.ShouldBeError, context.Canceled)
 }
@@ -167,7 +167,7 @@ func TestWorkingAudioInClient(t *testing.T) {
 
 	t.Run("New client from connection", func(t *testing.T) {
 		ctx := context.Background()
-		conn, err := viamgrpc.Dial(ctx, listener.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(ctx, listener.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := audioin.NewClientFromConn(ctx, conn, "", audioin.Named(testAudioInName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -185,7 +185,7 @@ func TestAudioInClientGetAudioError(t *testing.T) {
 	defer cleanup()
 
 	ctx := context.Background()
-	conn, err := viamgrpc.Dial(ctx, listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(ctx, listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer conn.Close()
 
@@ -212,7 +212,7 @@ func TestAudioInClientPropertiesError(t *testing.T) {
 	defer cleanup()
 
 	ctx := context.Background()
-	conn, err := viamgrpc.Dial(ctx, listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(ctx, listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer conn.Close()
 

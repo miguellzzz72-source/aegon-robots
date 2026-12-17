@@ -8,8 +8,8 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-// OnlyUseViamTCPSockets returns true if TCP sockets should be used in lieu of Unix sockets.
-func OnlyUseViamTCPSockets() (use bool, reason string) {
+// OnlyUseAegonTCPSockets returns true if TCP sockets should be used in lieu of Unix sockets.
+func OnlyUseAegonTCPSockets() (use bool, reason string) {
 	defaultUseTCPSockets := false
 
 	// Windows builds older than 17063 do not support Unix sockets.
@@ -20,11 +20,11 @@ func OnlyUseViamTCPSockets() (use bool, reason string) {
 		reason = fmt.Sprintf("Detected Windows build number <17063: %+v", v)
 		// could also return early here, but user may appreciate reason string with env var value.
 	}
-	envVal := os.Getenv(ViamTCPSocketsEnvVar)
+	envVal := os.Getenv(AegonTCPSocketsEnvVar)
 	if envVal == "" {
 		return defaultUseTCPSockets, reason
 	} else if slices.Contains(EnvTrueValues, envVal) {
-		return true, fmt.Sprintf("Env var %s=%s", ViamTCPSocketsEnvVar, envVal)
+		return true, fmt.Sprintf("Env var %s=%s", AegonTCPSocketsEnvVar, envVal)
 	}
 	// note: the control flow here means that any non-empty, non-truthy value is false.
 	// this allows you to override the detected default if needed.

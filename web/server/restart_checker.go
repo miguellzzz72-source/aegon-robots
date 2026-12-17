@@ -8,8 +8,8 @@ import (
 	apppb "go.viam.com/api/app/v1"
 	"go.viam.com/utils/rpc"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 const (

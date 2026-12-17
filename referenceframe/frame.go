@@ -15,8 +15,8 @@ import (
 	"github.com/pkg/errors"
 	pb "go.viam.com/api/component/arm/v1"
 
-	spatial "go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // OOBErrString is no longer used. But the constant continues to exist as other programs may be

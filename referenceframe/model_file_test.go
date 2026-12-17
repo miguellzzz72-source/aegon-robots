@@ -9,8 +9,8 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/protobuf/proto"
 
-	spatial "go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // The ur5e written as a kinematic model file describes the same arm as the SVA file it was

@@ -15,8 +15,8 @@ import (
 	"go.viam.com/utils"
 	"gonum.org/v1/gonum/mat"
 
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/rimage"
 )
 
 // ErrNoIntrinsics is when a camera does not have intrinsics parameters or other parameters.

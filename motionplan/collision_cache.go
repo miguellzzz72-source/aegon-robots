@@ -5,7 +5,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // CollisionCache holds planner-level temporal-coherence state for collision

@@ -10,23 +10,23 @@ cd $ROOT_DIR
 if [[ -z "$TEST_TARGET" ]] && [[ -n "${SKIP_ROBOT_IMPL}${SKIP_ARMPLANNING}${SKIP_MODULE}" ]]; then
 	TEST_TARGET=$(go list ./...)
 	if [[ -n "$SKIP_ROBOT_IMPL" ]]; then
-		echo "SKIP_ROBOT_IMPL set; excluding go.viam.com/rdk/robot/impl"
-		TEST_TARGET=$(echo "$TEST_TARGET" | grep -v '^go.viam.com/rdk/robot/impl$')
+		echo "SKIP_ROBOT_IMPL set; excluding go.aegonrobots.com/rdk/robot/impl"
+		TEST_TARGET=$(echo "$TEST_TARGET" | grep -v '^go.aegonrobots.com/rdk/robot/impl$')
 	fi
 	if [[ -n "$SKIP_ARMPLANNING" ]]; then
-		echo "SKIP_ARMPLANNING set; excluding go.viam.com/rdk/motionplan/armplanning"
-		TEST_TARGET=$(echo "$TEST_TARGET" | grep -v '^go.viam.com/rdk/motionplan/armplanning$')
+		echo "SKIP_ARMPLANNING set; excluding go.aegonrobots.com/rdk/motionplan/armplanning"
+		TEST_TARGET=$(echo "$TEST_TARGET" | grep -v '^go.aegonrobots.com/rdk/motionplan/armplanning$')
 	fi
 	if [[ -n "$SKIP_MODULE" ]]; then
 		echo "SKIP_MODULE set; excluding module, module/modmanager, and example module tests"
-		TEST_TARGET=$(echo "$TEST_TARGET" | grep -vE '^go\.viam\.com/rdk/(module|module/modmanager|examples/customresources/demos/.*/moduletest)$')
+		TEST_TARGET=$(echo "$TEST_TARGET" | grep -vE '^go\.aegon\.com/rdk/(module|module/modmanager|examples/customresources/demos/.*/moduletest)$')
 	fi
 fi
 TEST_TARGET=${TEST_TARGET:-./...}
 
 # GO_BUILD_TAGS_EXTRA (comma- or space-separated) appends extra build tags, the
 # same knob the Makefile uses for server builds. CI sets it to
-# viam_rdk_cgo_have_cxx20_rt so the trajex-backed arm-streaming code and its
+# aegon_rdk_cgo_have_cxx20_rt so the trajex-backed arm-streaming code and its
 # tagged tests compile and run on platforms whose toolchain supports it.
 GO_TAGS=no_skip
 if [[ -n "$GO_BUILD_TAGS_EXTRA" ]]; then

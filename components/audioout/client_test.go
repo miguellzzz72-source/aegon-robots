@@ -8,13 +8,13 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/rpc"
 
-	"go.viam.com/rdk/components/audioout"
-	viamgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/audioout"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 func setupAudioOutService(t *testing.T, injectAudioOut *inject.AudioOut) (net.Listener, func()) {
@@ -50,7 +50,7 @@ func TestFailingAudioOutClient(t *testing.T) {
 	cancelCtx, cancel := context.WithCancel(context.Background())
 	cancel()
 
-	_, err := viamgrpc.Dial(cancelCtx, listener.Addr().String(), logger)
+	_, err := aegongrpc.Dial(cancelCtx, listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldNotBeNil)
 	test.That(t, err, test.ShouldBeError, context.Canceled)
 }
@@ -166,7 +166,7 @@ func TestWorkingAudioOutClient(t *testing.T) {
 
 	t.Run("New client from connection", func(t *testing.T) {
 		ctx := context.Background()
-		conn, err := viamgrpc.Dial(ctx, listener.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(ctx, listener.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 		client, err := audioout.NewClientFromConn(ctx, conn, "", audioout.Named(testAudioOutName), logger)
 		test.That(t, err, test.ShouldBeNil)
@@ -184,7 +184,7 @@ func TestAudioOutClientPlayError(t *testing.T) {
 	defer cleanup()
 
 	ctx := context.Background()
-	conn, err := viamgrpc.Dial(ctx, listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(ctx, listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer conn.Close()
 
@@ -216,7 +216,7 @@ func TestAudioOutClientPlayStreamError(t *testing.T) {
 	defer cleanup()
 
 	ctx := context.Background()
-	conn, err := viamgrpc.Dial(ctx, listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(ctx, listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer conn.Close()
 
@@ -252,7 +252,7 @@ func TestAudioOutClientPropertiesError(t *testing.T) {
 	defer cleanup()
 
 	ctx := context.Background()
-	conn, err := viamgrpc.Dial(ctx, listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(ctx, listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer conn.Close()
 

@@ -1,0 +1,24 @@
+# aegon-cli deb template; `make deb-cli` substitutes DEB_ARCH and DEB_VERSION
+name: aegon-cli
+arch: ${DEB_ARCH} # amd64 | arm64
+platform: linux
+version: ${DEB_VERSION} # e.g. 0.108.0, no leading v
+section: utils
+priority: optional
+maintainer: Aegon robots Inc. <support@aegonrobots.com>
+vendor: Aegon robots Inc.
+homepage: https://www.aegonrobots.com
+license: AGPL-3.0-only
+description: |
+  Aegon robots CLI for managing machines, modules, and data on the Aegon robots platform.
+  Installs the command as 'aegon' (with a 'aegon-cli' symlink).
+contents:
+  - src: bin/linux-${DEB_ARCH}/aegon-cli
+    dst: /usr/bin/aegon
+    file_info:
+      mode: 0755
+  - src: /usr/bin/aegon
+    dst: /usr/bin/aegon-cli
+    type: symlink
+scripts:
+  postinstall: etc/packaging/nfpm/postinstall.sh

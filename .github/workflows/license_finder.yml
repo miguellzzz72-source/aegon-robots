@@ -9,7 +9,7 @@ on:
 
 env:
   # Empty unless both the user and key are set; Go treats an empty GOPROXY as unset and uses its default proxy.
-  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@viam.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
+  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@aegon.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
 
 jobs:
   license_finder:
@@ -46,7 +46,7 @@ jobs:
         cache: false
     # license_finder downloads every module but compiles almost nothing, and it
     # finishes before the host builds that share its build cache key.
-    - uses: viamrobotics/rdk/.github/actions/go-cache@main
+    - uses: aegonrobotics/rdk/.github/actions/go-cache@main
       with:
         save-build: 'false'
 

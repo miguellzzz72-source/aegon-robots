@@ -1,6 +1,6 @@
 //go:build linux
 
-// These tests will only run on Linux! Viam's automated build system on Github uses Linux, though,
+// These tests will only run on Linux! Aegon robots' automated build system on Github uses Linux, though,
 // so they should run on every PR. We made the tests Linux-only because this entire package is
 // Linux-only, and building non-Linux support solely for the test meant that the code tested might
 // not be the production code.
@@ -12,10 +12,10 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/board"
-	"go.viam.com/rdk/components/board/mcp3008helper"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/components/board/mcp3008helper"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 func TestGenericLinux(t *testing.T) {

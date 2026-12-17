@@ -9,10 +9,10 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/wrapperspb"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/vision/classification"
-	"go.viam.com/rdk/vision/objectdetection"
-	"go.viam.com/rdk/vision/viscapture"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/vision/classification"
+	"go.aegonrobots.com/rdk/vision/objectdetection"
+	"go.aegonrobots.com/rdk/vision/viscapture"
 )
 
 type method int64

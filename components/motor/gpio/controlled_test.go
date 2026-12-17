@@ -7,12 +7,12 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/testutils"
 
-	"go.viam.com/rdk/components/board"
-	"go.viam.com/rdk/components/encoder"
-	"go.viam.com/rdk/control"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/operation"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/components/encoder"
+	"go.aegonrobots.com/rdk/control"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 func TestEncodedMotorControls(t *testing.T) {

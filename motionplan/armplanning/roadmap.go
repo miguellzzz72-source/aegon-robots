@@ -18,10 +18,10 @@ import (
 
 	"github.com/golang/geo/r3"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // This file implements a lazy probabilistic roadmap: a reusable graph over the

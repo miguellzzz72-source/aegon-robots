@@ -10,12 +10,12 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	gripper "go.viam.com/rdk/components/gripper"
-	"go.viam.com/rdk/data"
-	datatu "go.viam.com/rdk/data/testutils"
-	"go.viam.com/rdk/logging"
-	tu "go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
+	gripper "go.aegonrobots.com/rdk/components/gripper"
+	"go.aegonrobots.com/rdk/data"
+	datatu "go.aegonrobots.com/rdk/data/testutils"
+	"go.aegonrobots.com/rdk/logging"
+	tu "go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 const (

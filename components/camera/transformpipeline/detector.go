@@ -8,14 +8,14 @@ import (
 
 	"go.viam.com/utils/trace"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/rimage/transform"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/services/vision"
-	"go.viam.com/rdk/utils"
-	"go.viam.com/rdk/vision/objectdetection"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/services/vision"
+	"go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/vision/objectdetection"
 )
 
 // detectorConfig is the attribute struct for detectors (their name as found in the vision service).

@@ -15,8 +15,8 @@ import (
 
 	pb "go.viam.com/api/service/chatmodel/v1"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func init() {

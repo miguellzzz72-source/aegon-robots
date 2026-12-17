@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/shell"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/shell"
 )
 
 // ShellService represents a fake instance of a shell service.

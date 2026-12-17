@@ -2,9 +2,9 @@ package main
 
 import (
 	"{{ .ModuleLowercase }}"
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/module"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 func main() {

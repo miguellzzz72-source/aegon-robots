@@ -14,7 +14,7 @@ TAG_VERSION?=$(shell ./etc/dev-version.sh | sed 's/^v//')
 # VERSION_SUFFIX (e.g. +focal) tags a build variant; appended only when a version exists.
 FULL_VERSION = $(TAG_VERSION)$(if $(TAG_VERSION),$(VERSION_SUFFIX))
 DATE_COMPILED?=$(shell date +'%Y-%m-%d')
-COMMON_LDFLAGS = -X 'go.viam.com/rdk/config.Version=${FULL_VERSION}' -X 'go.viam.com/rdk/config.GitRevision=${GIT_REVISION}' -X 'go.viam.com/rdk/config.DateCompiled=${DATE_COMPILED}'
+COMMON_LDFLAGS = -X 'go.aegonrobots.com/rdk/config.Version=${FULL_VERSION}' -X 'go.aegonrobots.com/rdk/config.GitRevision=${GIT_REVISION}' -X 'go.aegonrobots.com/rdk/config.DateCompiled=${DATE_COMPILED}'
 ifdef BUILD_DEBUG
 	GCFLAGS = -gcflags "-N -l"
 else
@@ -40,33 +40,33 @@ GO_FILES=$(shell find . -name "*.go")
 
 GOOS ?= $(shell go env GOOS)
 GOARCH ?= $(shell go env GOARCH)
-bin/$(GOOS)-$(GOARCH)/viam-cli: $(GO_FILES) Makefile go.mod go.sum
+bin/$(GOOS)-$(GOARCH)/aegon-cli: $(GO_FILES) Makefile go.mod go.sum
 	# no_cgo necessary here because of motionplan -> nlopt dependency.
-	# can be removed if you can run CGO_ENABLED=0 go build ./cli/viam on your local machine.
+	# can be removed if you can run CGO_ENABLED=0 go build ./cli/aegon on your local machine.
 	# CGO_ENABLED=0 is necessary after bedf954b to prevent go from sneakily doing a cgo build
-	CGO_ENABLED=0 go build $(GCFLAGS) $(LDFLAGS) -tags no_cgo -o $@ ./cli/viam
+	CGO_ENABLED=0 go build $(GCFLAGS) $(LDFLAGS) -tags no_cgo -o $@ ./cli/aegon
 
 .PHONY: cli
-cli: bin/$(GOOS)-$(GOARCH)/viam-cli
+cli: bin/$(GOOS)-$(GOARCH)/aegon-cli
 
 .PHONY: cli-ci
-cli-ci: bin/$(GOOS)-$(GOARCH)/viam-cli
+cli-ci: bin/$(GOOS)-$(GOARCH)/aegon-cli
 	if [ -n "$(CI_RELEASE)" ]; then \
 		mkdir -p bin/deploy-ci/; \
-		cp $< bin/deploy-ci/viam-cli-$(CI_RELEASE)-$(GOOS)-$(GOARCH)$(EXE_SUFFIX); \
+		cp $< bin/deploy-ci/aegon-cli-$(CI_RELEASE)-$(GOOS)-$(GOARCH)$(EXE_SUFFIX); \
 	fi
 
 NFPM_VERSION = v2.47.0
 GAR_PROJECT ?= static-file-server-310021
-GAR_REPO ?= viam
+GAR_REPO ?= aegon
 GAR_LOCATION ?= us
 
 # GOOS=linux GOARCH=amd64|arm64 make deb-cli; set TAG_VERSION on a dirty tree (nfpm rejects empty)
 .PHONY: deb-cli
-deb-cli: bin/linux-$(GOARCH)/viam-cli
+deb-cli: bin/linux-$(GOARCH)/aegon-cli
 	mkdir -p bin/deb
 	sed -e 's/$${DEB_ARCH}/$(GOARCH)/g' -e 's/$${DEB_VERSION}/$(TAG_VERSION)/g' \
-		etc/packaging/nfpm/viam-cli.yaml > bin/deb/.nfpm-$(GOARCH).yaml
+		etc/packaging/nfpm/aegon-cli.yaml > bin/deb/.nfpm-$(GOARCH).yaml
 	# GOTOOLCHAIN=auto: nfpm needs a newer Go than go.mod; CI's setup-go pins GOTOOLCHAIN=local
 	GOOS= GOARCH= GOTOOLCHAIN=auto go run github.com/goreleaser/nfpm/v2/cmd/nfpm@$(NFPM_VERSION) package \
 		--config bin/deb/.nfpm-$(GOARCH).yaml --packager deb --target bin/deb/
@@ -107,7 +107,7 @@ test-go-no-race: tool-install
 # CGO is only supported on amd64/arm64; elsewhere build pure-Go with the no_cgo tag.
 # GO_BUILD_TAGS_EXTRA (comma-separated) lets callers inject additional build tags that augment --
 # never replace -- the arch-derived tags below. The focal channel passes
-# viam_rdk_cgo_have_cxx20_rt to opt into the trajex-backed build; empty by default.
+# aegon_rdk_cgo_have_cxx20_rt to opt into the trajex-backed build; empty by default.
 GO_BUILD_TAGS_EXTRA ?=
 comma := ,
 empty :=
@@ -119,50 +119,50 @@ space := $(empty) $(empty)
 SERVER_TAG_WORDS := $(strip $(if $(filter amd64 arm64,$(GOARCH)),,no_cgo) $(subst $(comma),$(space),$(GO_BUILD_TAGS_EXTRA)))
 SERVER_GO_TAGS := $(if $(SERVER_TAG_WORDS),-tags $(subst $(space),$(comma),$(SERVER_TAG_WORDS)),)
 
-SERVER_TARGETS := $(BIN_OUTPUT_PATH)/viam-server $(BIN_OUTPUT_PATH)/viam-server-static
+SERVER_TARGETS := $(BIN_OUTPUT_PATH)/aegon-server $(BIN_OUTPUT_PATH)/aegon-server-static
 $(SERVER_TARGETS): CGO_ENABLED := $(if $(filter amd64 arm64,$(GOARCH)),1,0)
 $(SERVER_TARGETS): CGO_TAGS := $(SERVER_GO_TAGS)
 
-$(BIN_OUTPUT_PATH)/viam-server: $(GO_FILES) Makefile go.mod go.sum
+$(BIN_OUTPUT_PATH)/aegon-server: $(GO_FILES) Makefile go.mod go.sum
 	CGO_ENABLED=$(CGO_ENABLED) go build $(CGO_TAGS) $(GCFLAGS) $(LDFLAGS_WRAPPER) -o $@ ./web/cmd/server
 
 # NOTE: the `server` make target is referenced in file_utils.go
 .PHONY: server
-server: $(BIN_OUTPUT_PATH)/viam-server
+server: $(BIN_OUTPUT_PATH)/aegon-server
 
-$(BIN_OUTPUT_PATH)/viam-server-static: $(GO_FILES) Makefile go.mod go.sum
-	CGO_ENABLED=$(CGO_ENABLED) VIAM_STATIC_BUILD=1 GOFLAGS=$(GOFLAGS) go build $(CGO_TAGS) $(GCFLAGS) $(LDFLAGS_WRAPPER) -o $@ ./web/cmd/server
+$(BIN_OUTPUT_PATH)/aegon-server-static: $(GO_FILES) Makefile go.mod go.sum
+	CGO_ENABLED=$(CGO_ENABLED) AEGON_STATIC_BUILD=1 GOFLAGS=$(GOFLAGS) go build $(CGO_TAGS) $(GCFLAGS) $(LDFLAGS_WRAPPER) -o $@ ./web/cmd/server
 
 # NOTE: the `server-static` make target is referenced in file_utils.go
 .PHONY: server-static
-server-static: $(BIN_OUTPUT_PATH)/viam-server-static
+server-static: $(BIN_OUTPUT_PATH)/aegon-server-static
 
-bin/static/viam-server-$(GOARCH): $(GO_FILES) Makefile go.mod go.sum
+bin/static/aegon-server-$(GOARCH): $(GO_FILES) Makefile go.mod go.sum
 	mkdir -p $(dir $@)
 	CGO_ENABLED=0 go build -tags no_cgo $(GCFLAGS) $(LDFLAGS) -o $@ ./web/cmd/server
 
 .PHONY: full-static
-full-static: bin/static/viam-server-$(GOARCH)
+full-static: bin/static/aegon-server-$(GOARCH)
 
-# should be kept in sync with the windows build in the BuildViamServer helper in testutils/file_utils.go
+# should be kept in sync with the windows build in the BuildAegonServer helper in testutils/file_utils.go
 #
 # CGO_ENABLED=1 here
 # tags no_cgo is still passed so you can still gate specific cgo dependencies (graphviz, nlopt, x264 streaming, etc.)
 WINDOWS_LDFLAGS = -ldflags "$(COMMON_LDFLAGS) -extldflags=-static"
-bin/windows/viam-server-amd64.exe: $(GO_FILES) Makefile go.mod go.sum
+bin/windows/aegon-server-amd64.exe: $(GO_FILES) Makefile go.mod go.sum
 	mkdir -p $(dir $@)
 	GOOS=windows GOARCH=amd64 CGO_ENABLED=1 go build -tags no_cgo $(GCFLAGS) $(WINDOWS_LDFLAGS) -o $@ ./web/cmd/server
 
 .PHONY: windows
-windows: bin/windows/viam-server-amd64.exe
-	cd bin/windows && zip viam.zip viam-server-amd64.exe
+windows: bin/windows/aegon-server-amd64.exe
+	cd bin/windows && zip aegon.zip aegon-server-amd64.exe
 
-$(BIN_OUTPUT_PATH)/viam-server-static-compressed: $(BIN_OUTPUT_PATH)/viam-server-static
+$(BIN_OUTPUT_PATH)/aegon-server-static-compressed: $(BIN_OUTPUT_PATH)/aegon-server-static
 	cp $< $@
 	upx --best --lzma $@
 
 .PHONY: server-static-compressed
-server-static-compressed: $(BIN_OUTPUT_PATH)/viam-server-static-compressed
+server-static-compressed: $(BIN_OUTPUT_PATH)/aegon-server-static-compressed
 
 clean-all:
 	git clean -fxd
@@ -175,7 +175,7 @@ FFMPEG_ROOT ?= etc/FFmpeg
 $(FFMPEG_ROOT):
 	cd etc && git clone https://github.com/FFmpeg/FFmpeg.git --depth 1 --branch release/6.1
 
-# For ARM64 builds, use the image ghcr.io/viamrobotics/antique:arm64 for backward compatibility
+# For ARM64 builds, use the image ghcr.io/aegonrobotics/antique:arm64 for backward compatibility
 FFMPEG_PREFIX ?= $(shell realpath .)/gostream/ffmpeg/$(shell uname -s)-$(shell uname -m)
 # See compilation guide here https://trac.ffmpeg.org/wiki/CompilationGuide
 FFMPEG_OPTS = --disable-programs --disable-doc --disable-everything --prefix=$(FFMPEG_PREFIX) --disable-autodetect --disable-x86asm

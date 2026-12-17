@@ -5,9 +5,9 @@ import (
 
 	"gorgonia.org/tensor"
 
-	"go.viam.com/rdk/ml"
-	"go.viam.com/rdk/services/mlmodel"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/ml"
+	"go.aegonrobots.com/rdk/services/mlmodel"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func mockEffDetModel(name, labelLoc string) mlmodel.Service {

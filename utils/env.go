@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 const (
@@ -21,7 +21,7 @@ const (
 	// ResourceConfigurationTimeoutEnvVar is the environment variable that can
 	// be set to override DefaultResourceConfigurationTimeout as the duration
 	// that resources are allowed to (re)configure.
-	ResourceConfigurationTimeoutEnvVar = "VIAM_RESOURCE_CONFIGURATION_TIMEOUT"
+	ResourceConfigurationTimeoutEnvVar = "AEGON_RESOURCE_CONFIGURATION_TIMEOUT"
 
 	// DefaultModuleStartupTimeout is the default module startup timeout.
 	DefaultModuleStartupTimeout = 5 * time.Minute
@@ -29,7 +29,7 @@ const (
 	// ModuleStartupTimeoutEnvVar is the environment variable that can
 	// be set to override DefaultModuleStartupTimeout as the duration
 	// that modules are allowed to startup.
-	ModuleStartupTimeoutEnvVar = "VIAM_MODULE_STARTUP_TIMEOUT"
+	ModuleStartupTimeoutEnvVar = "AEGON_MODULE_STARTUP_TIMEOUT"
 
 	// DefaultConfigReadTimeout is the default config read timeout. If there
 	// is a cached config on the machine, a shorter default timeout will be used.
@@ -38,91 +38,91 @@ const (
 	// ConfigReadTimeoutEnvVar is the environment variable that can
 	// be set to override DefaultConfigReadTimeout as the duration
 	// for config read.
-	ConfigReadTimeoutEnvVar = "VIAM_CONFIG_READ_TIMEOUT"
+	ConfigReadTimeoutEnvVar = "AEGON_CONFIG_READ_TIMEOUT"
 
 	// AndroidFilesDir is hardcoded because golang inits before our android code can override HOME var.
-	AndroidFilesDir = "/data/user/0/com.viam.rdk.fgservice/cache"
+	AndroidFilesDir = "/data/user/0/com.aegonrobots.rdk.fgservice/cache"
 
-	// ViamEnvVarPrefix is the prefix for all Viam-related environment variables.
-	ViamEnvVarPrefix = "VIAM_"
+	// AegonEnvVarPrefix is the prefix for all Aegon robots-related environment variables.
+	AegonEnvVarPrefix = "AEGON_"
 
 	// APIKeyEnvVar is the environment variable which contains an API key that can be used for
-	// communications to app.viam.com.
+	// communications to app.aegonrobots.com.
 	//nolint:gosec
-	APIKeyEnvVar = "VIAM_API_KEY"
+	APIKeyEnvVar = "AEGON_API_KEY"
 
 	// APIKeyIDEnvVar is the environment variable which contains an API key ID that can be used for
-	// communications to app.viam.com.
+	// communications to app.aegonrobots.com.
 	//nolint:gosec
-	APIKeyIDEnvVar = "VIAM_API_KEY_ID"
+	APIKeyIDEnvVar = "AEGON_API_KEY_ID"
 
 	// MachineFQDNEnvVar is the environment variable that contains the fqdn of the machine.
-	MachineFQDNEnvVar = "VIAM_MACHINE_FQDN"
+	MachineFQDNEnvVar = "AEGON_MACHINE_FQDN"
 
 	// MachineIDEnvVar is the environment variable that contains the machine ID of the machine.
-	MachineIDEnvVar = "VIAM_MACHINE_ID"
+	MachineIDEnvVar = "AEGON_MACHINE_ID"
 
 	// MachinePartIDEnvVar is the environment variable that contains the machine part ID of the machine.
-	MachinePartIDEnvVar = "VIAM_MACHINE_PART_ID"
+	MachinePartIDEnvVar = "AEGON_MACHINE_PART_ID"
 
 	// LocationIDEnvVar is the environment variable that contains the location ID of the machine.
-	LocationIDEnvVar = "VIAM_LOCATION_ID"
+	LocationIDEnvVar = "AEGON_LOCATION_ID"
 
 	// PrimaryOrgIDEnvVar is the environment variable that contains the primary org ID of the machine.
-	PrimaryOrgIDEnvVar = "VIAM_PRIMARY_ORG_ID"
+	PrimaryOrgIDEnvVar = "AEGON_PRIMARY_ORG_ID"
 
-	// HomeEnvVar is the environment variable that contains the VIAM_HOME directory of the machine.
-	HomeEnvVar = "VIAM_HOME"
+	// HomeEnvVar is the environment variable that contains the AEGON_HOME directory of the machine.
+	HomeEnvVar = "AEGON_HOME"
 
-	// ViamResourceRequestsLimitEnvVar is the environment that controls the
+	// AegonResourceRequestsLimitEnvVar is the environment that controls the
 	// per-resource gRPC request limit. If it is unset or invalid the limit
 	// defaults to 100.
-	ViamResourceRequestsLimitEnvVar = "VIAM_RESOURCE_REQUESTS_LIMIT"
+	AegonResourceRequestsLimitEnvVar = "AEGON_RESOURCE_REQUESTS_LIMIT"
 
-	// ViamModuleTracingEnvVar is the environment variable that configures
-	// modules to record trace spans and send them to their parent viam-server
+	// AegonModuleTracingEnvVar is the environment variable that configures
+	// modules to record trace spans and send them to their parent aegon-server
 	// process. Any non-empty string other than "0" or "false" enables module
 	// tracing.
-	ViamModuleTracingEnvVar = "VIAM_MODULE_TRACING"
+	AegonModuleTracingEnvVar = "AEGON_MODULE_TRACING"
 
-	// ViamAgentHandlesNeedsRestartChecking is the environment variable that viam-agent will
-	// set before starting viam-server to indicate that agent is a new enough version to
-	// have its own background loop that runs NeedsRestart against app.viam.com to determine
+	// AegonAgentHandlesNeedsRestartChecking is the environment variable that aegon-agent will
+	// set before starting aegon-server to indicate that agent is a new enough version to
+	// have its own background loop that runs NeedsRestart against app.aegonrobots.com to determine
 	// if the system needs a restart. MUST be kept in line with the equivalent value in the
 	// agent repo.
 	//
 	// TODO(RSDK-12057): Remove sensitivity to this environment variable once we fully
-	// remove all NeedsRestart checking logic from viam-server.
-	ViamAgentHandlesNeedsRestartChecking = "VIAM_AGENT_HANDLES_NEEDS_RESTART_CHECKING"
+	// remove all NeedsRestart checking logic from aegon-server.
+	AegonAgentHandlesNeedsRestartChecking = "AEGON_AGENT_HANDLES_NEEDS_RESTART_CHECKING"
 
-	// ViamTCPSocketsEnvVar if set to a true-like value, indicates that TCP sockets should be used
+	// AegonTCPSocketsEnvVar if set to a true-like value, indicates that TCP sockets should be used
 	// in lieu of Unix sockets.
-	ViamTCPSocketsEnvVar = "VIAM_TCP_SOCKETS"
+	AegonTCPSocketsEnvVar = "AEGON_TCP_SOCKETS"
 
-	// ViamModuleAddress is used to pass the address a module should listen on to
+	// AegonModuleAddress is used to pass the address a module should listen on to
 	// the module process.
-	ViamModuleAddress = "VIAM_MODULE_ADDRESS"
+	AegonModuleAddress = "AEGON_MODULE_ADDRESS"
 
-	// ViamNoWindowsEventLoggerEnvVar if set will not write logs to the Windows Event Logger or Event Tracing for Windows (ETW).
-	ViamNoWindowsEventLoggerEnvVar = "VIAM_NO_WINDOWS_EVENT_LOGGER"
+	// AegonNoWindowsEventLoggerEnvVar if set will not write logs to the Windows Event Logger or Event Tracing for Windows (ETW).
+	AegonNoWindowsEventLoggerEnvVar = "AEGON_NO_WINDOWS_EVENT_LOGGER"
 
-	// ViamLogFileEnvVar if set will write logs to the specified file in addition to stdout (use -log-file cli arg to disable stdout).
-	ViamLogFileEnvVar = "VIAM_LOGFILE"
+	// AegonLogFileEnvVar if set will write logs to the specified file in addition to stdout (use -log-file cli arg to disable stdout).
+	AegonLogFileEnvVar = "AEGON_LOGFILE"
 
-	// ViamEnableDiskSpaceBlockEnvVar if set to a true-like value, makes viam-server refuse
+	// AegonEnableDiskSpaceBlockEnvVar if set to a true-like value, makes aegon-server refuse
 	// to download packages/modules when the target volume is low on free space. When unset
 	// (the default), low-space conditions are logged but the download proceeds (log-only).
-	ViamEnableDiskSpaceBlockEnvVar = "VIAM_ENABLE_DISK_SPACE_BLOCK"
+	AegonEnableDiskSpaceBlockEnvVar = "AEGON_ENABLE_DISK_SPACE_BLOCK"
 )
 
 // EnvTrueValues contains strings that we interpret as boolean true in env vars.
 var EnvTrueValues = []string{"true", "yes", "1", "TRUE", "YES"}
 
-// TCPRegex tests whether a module address is TCP (vs unix sockets). See also OnlyUseViamTCPSockets().
+// TCPRegex tests whether a module address is TCP (vs unix sockets). See also OnlyUseAegonTCPSockets().
 var TCPRegex = regexp.MustCompile(`:\d+$`)
 
-// ViamDotDir is the directory for Viam's cached files.
-var ViamDotDir = viamDotDir()
+// AegonDotDir is the directory for Aegon robots' cached files.
+var AegonDotDir = aegonDotDir()
 
 var windowsPathRegex = regexp.MustCompile(`^(\w:)?(.+)$`)
 
@@ -160,12 +160,12 @@ func timeoutHelper(defaultTimeout time.Duration, timeoutEnvVar string, logger lo
 	return defaultTimeout, true
 }
 
-// construct the .viam path from user's home directory, or $VIAM_HOME if available.
-func viamDotDir() string {
-	if viamHome := os.Getenv(HomeEnvVar); viamHome != "" {
-		return viamHome
+// construct the .aegon path from user's home directory, or $AEGON_HOME if available.
+func aegonDotDir() string {
+	if aegonHome := os.Getenv(HomeEnvVar); aegonHome != "" {
+		return aegonHome
 	}
-	return filepath.Join(PlatformHomeDir(), ".viam")
+	return filepath.Join(PlatformHomeDir(), ".aegon")
 }
 
 // PlatformHomeDir wraps Getenv("HOME"), except on android, where it returns the app cache directory.
@@ -195,7 +195,7 @@ func PlatformMkdirTemp(dir, pattern string) (string, error) {
 			// because we put socket paths in the temp dir, and because socket paths are
 			// posix paths (leading slash) for grpc-go reasons, we can't use the normal
 			// temp dir (which is on C:) when working directory is not on C:.
-			dir = filepath.Join(ViamDotDir, "tmp")
+			dir = filepath.Join(AegonDotDir, "tmp")
 			if err := os.MkdirAll(dir, 0o700); err != nil {
 				return "", err
 			}
@@ -204,12 +204,12 @@ func PlatformMkdirTemp(dir, pattern string) (string, error) {
 	return os.MkdirTemp(dir, pattern)
 }
 
-// LogViamEnvVariables logs the list of viam environment variables in [os.Environ] along with the env passed in.
+// LogAegonEnvVariables logs the list of aegon environment variables in [os.Environ] along with the env passed in.
 // The value of [APIKeyEnvVar] is masked whether it comes from [os.Environ] or envVars.
-func LogViamEnvVariables(msg string, envVars map[string]string, logger logging.Logger) {
+func LogAegonEnvVariables(msg string, envVars map[string]string, logger logging.Logger) {
 	var env []string
 	for _, v := range os.Environ() {
-		if !strings.HasPrefix(v, ViamEnvVarPrefix) {
+		if !strings.HasPrefix(v, AegonEnvVarPrefix) {
 			continue
 		}
 		key, val, _ := strings.Cut(v, "=")
@@ -224,7 +224,7 @@ func LogViamEnvVariables(msg string, envVars map[string]string, logger logging.L
 }
 
 func maskedEnvEntry(key, val string) string {
-	// Windows env var names are case-insensitive, so os.Getenv(APIKeyEnvVar) also reads VIAM_Api_Key.
+	// Windows env var names are case-insensitive, so os.Getenv(APIKeyEnvVar) also reads AEGON_Api_Key.
 	if strings.EqualFold(key, APIKeyEnvVar) {
 		val = "XXXXXXXXXX"
 	}

@@ -6,7 +6,7 @@ import (
 
 	"github.com/golang/geo/r3"
 
-	"go.viam.com/rdk/control"
+	"go.aegonrobots.com/rdk/control"
 )
 
 // SetVelocity commands a base to move at the requested linear and angular velocites.

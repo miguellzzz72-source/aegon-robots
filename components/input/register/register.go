@@ -3,9 +3,9 @@ package register
 
 import (
 	// for inputs.
-	_ "go.viam.com/rdk/components/input/fake"
-	_ "go.viam.com/rdk/components/input/gamepad"
-	_ "go.viam.com/rdk/components/input/gpio"
-	_ "go.viam.com/rdk/components/input/mux"
-	_ "go.viam.com/rdk/components/input/webgamepad"
+	_ "go.aegonrobots.com/rdk/components/input/fake"
+	_ "go.aegonrobots.com/rdk/components/input/gamepad"
+	_ "go.aegonrobots.com/rdk/components/input/gpio"
+	_ "go.aegonrobots.com/rdk/components/input/mux"
+	_ "go.aegonrobots.com/rdk/components/input/webgamepad"
 )

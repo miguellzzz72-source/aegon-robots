@@ -33,7 +33,7 @@ type GetSmartMachineStatusResponse struct {
 	Errors                     []string
 }
 
-// CloudConfig is the minimal config to create a /etc/viam.json, containing the smart machine's part ID and secret.
+// CloudConfig is the minimal config to create a /etc/aegon.json, containing the smart machine's part ID and secret.
 type CloudConfig struct {
 	ID         string
 	Secret     string

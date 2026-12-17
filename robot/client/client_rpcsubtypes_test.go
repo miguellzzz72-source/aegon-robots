@@ -11,11 +11,11 @@ import (
 	gotestutils "go.viam.com/utils/testutils"
 	"google.golang.org/grpc"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/server"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/server"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 // TestWithoutRPCSubtypes covers RSDK-14364: a client that only uses compiled-in APIs can

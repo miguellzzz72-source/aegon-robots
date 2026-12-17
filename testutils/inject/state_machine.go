@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/statemachine"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/statemachine"
 )
 
 // StateMachine is an injected state machine service for testing.

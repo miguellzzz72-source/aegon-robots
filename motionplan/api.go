@@ -3,9 +3,9 @@ package motionplan
 import (
 	"context"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // MotionPlanner is maybe a future interface for internal go motion planners.

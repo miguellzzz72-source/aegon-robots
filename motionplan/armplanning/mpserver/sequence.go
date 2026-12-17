@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/motionplan/armplanning"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan/armplanning"
 )
 
 // sequenceTmpl renders a directory of plan files as an ordered list with a little detail on each,

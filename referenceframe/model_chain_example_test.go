@@ -5,9 +5,9 @@ import (
 
 	"github.com/golang/geo/r3"
 
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 //nolint:forbidigo // an example test prints what godoc shows as its output

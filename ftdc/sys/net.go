@@ -1,7 +1,7 @@
 package sys
 
 import (
-	"go.viam.com/rdk/ftdc"
+	"go.aegonrobots.com/rdk/ftdc"
 )
 
 type netDevLine struct {

@@ -7,8 +7,8 @@ import (
 
 	servicepb "go.viam.com/api/service/video/v1"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {

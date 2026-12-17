@@ -11,13 +11,13 @@ import (
 	datasyncpb "go.viam.com/api/app/datasync/v1"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/movementsensor"
-	"go.viam.com/rdk/data"
-	datatu "go.viam.com/rdk/data/testutils"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/spatialmath"
-	tu "go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/data"
+	datatu "go.aegonrobots.com/rdk/data/testutils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/spatialmath"
+	tu "go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 const (

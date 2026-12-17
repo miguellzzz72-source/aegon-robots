@@ -13,12 +13,12 @@ import (
 
 // ProxyCallerMetadataKey is the outgoing metadata key that labels a direct-proxy call with the
 // identity of the caller it is made on behalf of, as "<USER_TYPE>/<ID>" (e.g. "api-key-id/<id>").
-const ProxyCallerMetadataKey = "viam-proxy-caller"
+const ProxyCallerMetadataKey = "aegon-proxy-caller"
 
-// MaxProxyCallerChain is the most viam-proxy-caller values a call may carry.
+// MaxProxyCallerChain is the most aegon-proxy-caller values a call may carry.
 const MaxProxyCallerChain = 8
 
-// ProxyCallerLabel returns the viam-proxy-caller value for id, using the same user types as
+// ProxyCallerLabel returns the aegon-proxy-caller value for id, using the same user types as
 // user_permissions. It returns "" for an unauthenticated identity, which is never labeled.
 func ProxyCallerLabel(id Identity) string {
 	if !id.Authenticated() {
@@ -37,7 +37,7 @@ type directProxyTarget struct {
 // DirectProxyCall records that a request directly addresses a remote's resource, and on whose
 // behalf.
 type DirectProxyCall struct {
-	// upstream is the viam-proxy-caller chain the request arrived with.
+	// upstream is the aegon-proxy-caller chain the request arrived with.
 	upstream []string
 	target   atomic.Pointer[directProxyTarget]
 }

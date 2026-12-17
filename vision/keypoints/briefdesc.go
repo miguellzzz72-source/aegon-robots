@@ -9,8 +9,8 @@ import (
 
 	uts "go.viam.com/utils"
 
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // SamplingType stores 0 if a sampling of image points for BRIEF is uniform, 1 if gaussian.

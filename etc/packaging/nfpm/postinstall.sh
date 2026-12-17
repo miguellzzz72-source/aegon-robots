@@ -1,2 +1,2 @@
 #!/bin/sh
-echo "viam-cli installed the 'viam' command. Run 'viam' to get started."
+echo "aegon-cli installed the 'aegon' command. Run 'aegon' to get started."

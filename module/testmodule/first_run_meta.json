@@ -2,7 +2,7 @@
   "module_id": "acme:testmodule",
   "visibility": "public",
   "url": "",
-  "description": "Viam Test Module",
+  "description": "Aegon robots Test Module",
   "models": [
     {
       "api": "rdk:component:generic",

@@ -8,7 +8,7 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 func (l *Loop) newPID(config BlockConfig, logger logging.Logger) (Block, error) {

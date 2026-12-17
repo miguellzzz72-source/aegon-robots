@@ -8,11 +8,11 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/components/gantry"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/components/gantry"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // errAttrCfgPopulation is the returned error if the Config's fields are fully populated.

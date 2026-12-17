@@ -1,15 +1,15 @@
 // Package generic defines an abstract generic service and DoCommand() method.
 // For more information, see the [generic service docs].
 //
-// [generic service docs]: https://docs.viam.com/reference/apis/services/generic/
+// [generic service docs]: https://docs.aegonrobots.com/reference/apis/services/generic/
 package generic
 
 import (
 	pb "go.viam.com/api/service/generic/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {

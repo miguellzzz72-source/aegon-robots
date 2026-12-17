@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.25 FATAL_ERROR)
 
-project(viam-cpp-module-gen
+project(aegon-cpp-module-gen
     VERSION 0.0.1
     LANGUAGES C CXX
 )
@@ -70,9 +70,9 @@ endif()
 message(STATUS "Clang include ${CLANG_INCLUDE_DIRS}")
 
 add_library(generator SHARED
-    src/viam/generator/compilation_db.cpp
-    src/viam/generator/compiler_info.cpp
-    src/viam/generator/generator.cpp
+    src/aegon/generator/compilation_db.cpp
+    src/aegon/generator/compiler_info.cpp
+    src/aegon/generator/generator.cpp
 )
 
 target_include_directories(generator
@@ -106,7 +106,7 @@ target_compile_features(generator PUBLIC cxx_std_17)
 target_compile_options(generator PUBLIC "-fno-rtti")
 
 add_executable(cl_gen
-    src/viam/generator/main.cpp
+    src/aegon/generator/main.cpp
 )
 
 target_link_libraries(cl_gen PRIVATE generator)

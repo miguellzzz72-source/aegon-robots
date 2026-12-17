@@ -11,7 +11,7 @@ import (
 	webrtcpb "go.viam.com/utils/proto/rpc/webrtc/v1"
 	"google.golang.org/protobuf/proto"
 
-	"go.viam.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/protoutils"
 )
 
 type countingWriter struct {

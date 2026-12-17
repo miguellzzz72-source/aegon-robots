@@ -3,7 +3,7 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/components/board/genericlinux/buses"
+	"go.aegonrobots.com/rdk/components/board/genericlinux/buses"
 )
 
 // I2C is an injected I2C.

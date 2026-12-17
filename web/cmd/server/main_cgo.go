@@ -3,5 +3,5 @@
 package main
 
 import (
-	_ "go.viam.com/rdk/services/motion/builtin" // this is special
+	_ "go.aegonrobots.com/rdk/services/motion/builtin" // this is special
 )

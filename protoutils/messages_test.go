@@ -9,7 +9,7 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/protobuf/types/known/wrapperspb"
 
-	"go.viam.com/rdk/cloud"
+	"go.aegonrobots.com/rdk/cloud"
 )
 
 func TestMetadataFromProto(t *testing.T) {

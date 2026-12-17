@@ -10,7 +10,7 @@ import (
 	"golang.org/x/exp/maps"
 	googlegrpc "google.golang.org/grpc"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // ReconfigurableClientConn allows for the underlying client connections to be swapped under the

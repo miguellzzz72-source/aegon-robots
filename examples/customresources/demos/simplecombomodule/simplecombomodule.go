@@ -10,11 +10,11 @@ package main
 import (
 	"context"
 
-	"go.viam.com/rdk/components/button"
-	"go.viam.com/rdk/components/sensor"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/module"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/button"
+	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // Model is registered under every API it serves via RegisterMultiAPI.

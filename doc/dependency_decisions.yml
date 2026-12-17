@@ -191,7 +191,7 @@
     :versions: []
     :when: 2022-08-30 16:24:26.855308650 Z
 - - :license
-  - "@viamrobotics/rpc"
+  - "@aegonrobotics/rpc"
   - MIT
   - :who:
     :why: 'TODO(RSDK-583): why is license finder unable to detect this license automatically?'

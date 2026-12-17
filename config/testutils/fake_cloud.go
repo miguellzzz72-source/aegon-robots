@@ -16,14 +16,14 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/logging"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 // FakeCredentialPayLoad the hardcoded payload for all devices.
 const FakeCredentialPayLoad = "some-secret"
 
-// FakeCloudServer fake implementation of the Viam Cloud RobotService.
+// FakeCloudServer fake implementation of the Aegon robots Cloud RobotService.
 type FakeCloudServer struct {
 	pb.UnimplementedRobotServiceServer
 
@@ -45,7 +45,7 @@ type configAndCerts struct {
 	certs *pb.CertificateResponse
 }
 
-// NewFakeCloudServer creates and starts a new grpc server for the Viam Cloud.
+// NewFakeCloudServer creates and starts a new grpc server for the Aegon robots Cloud.
 func NewFakeCloudServer(t *testing.T, ctx context.Context, logger logging.Logger) (*FakeCloudServer, func()) {
 	t.Helper()
 

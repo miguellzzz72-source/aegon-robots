@@ -7,14 +7,14 @@ import (
 	"runtime"
 	"strings"
 
-	"go.viam.com/rdk/components/sensor"
-	"go.viam.com/rdk/internal/cloud"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/robot/framesystem"
-	"go.viam.com/rdk/services/datamanager/builtin/capture"
-	"go.viam.com/rdk/services/datamanager/builtin/shared"
-	datasync "go.viam.com/rdk/services/datamanager/builtin/sync"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/internal/cloud"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	"go.aegonrobots.com/rdk/services/datamanager/builtin/capture"
+	"go.aegonrobots.com/rdk/services/datamanager/builtin/shared"
+	datasync "go.aegonrobots.com/rdk/services/datamanager/builtin/sync"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // Sync defaults.
@@ -105,7 +105,7 @@ func (c *Config) Validate(path string) ([]string, []string, error) {
 }
 
 func (c *Config) getCaptureDir(logger logging.Logger) string {
-	captureDir := shared.ViamCaptureDotDir
+	captureDir := shared.AegonCaptureDotDir
 	if c.CaptureDir != "" {
 		captureDir = c.CaptureDir
 		if strings.HasPrefix(captureDir, "~") {

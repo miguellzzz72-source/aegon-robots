@@ -9,10 +9,10 @@ import (
 	pb "go.viam.com/api/service/slam/v1"
 	"go.viam.com/utils/trace"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // serviceServer implements the SLAMService from the slam proto.

@@ -3,9 +3,9 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/ml"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/mlmodel"
+	"go.aegonrobots.com/rdk/ml"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/mlmodel"
 )
 
 // MLModelService represents a fake instance of an MLModel service.

@@ -8,12 +8,12 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/rpc"
 
-	viamgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/shell"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/shell"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 var testSvcName1 = shell.Named("shell1")
@@ -42,7 +42,7 @@ func TestClient(t *testing.T) {
 
 	// working client
 	t.Run("shell client", func(t *testing.T) {
-		conn, err := viamgrpc.Dial(context.Background(), listener1.Addr().String(), logger)
+		conn, err := aegongrpc.Dial(context.Background(), listener1.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeNil)
 
 		client, err := shell.NewClientFromConn(context.Background(), conn, "", testSvcName1, logger)

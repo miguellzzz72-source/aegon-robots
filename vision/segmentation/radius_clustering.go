@@ -7,12 +7,12 @@ import (
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/components/camera"
-	pc "go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
-	"go.viam.com/rdk/vision"
+	"go.aegonrobots.com/rdk/components/camera"
+	pc "go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/vision"
 )
 
 // RadiusClusteringConfig specifies the necessary parameters to apply the

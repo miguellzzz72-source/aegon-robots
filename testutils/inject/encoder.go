@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/components/encoder"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/encoder"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // Encoder is an injected encoder.

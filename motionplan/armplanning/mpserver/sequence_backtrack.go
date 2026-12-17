@@ -6,9 +6,9 @@ import (
 	"math"
 	"slices"
 
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/motionplan/armplanning"
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/motionplan/armplanning"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 // sequenceRejectionTolerance is the per-joint distance within which the planner drops a solution

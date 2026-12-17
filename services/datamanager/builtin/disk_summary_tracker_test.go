@@ -10,9 +10,9 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/logging"
-	datasync "go.viam.com/rdk/services/datamanager/builtin/sync"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/logging"
+	datasync "go.aegonrobots.com/rdk/services/datamanager/builtin/sync"
 )
 
 func alwaysSync(_ context.Context) bool { return true }

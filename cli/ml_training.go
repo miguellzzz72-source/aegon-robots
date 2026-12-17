@@ -23,7 +23,7 @@ import (
 	v1 "go.viam.com/api/app/v1"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 const (
@@ -64,7 +64,7 @@ func MLSubmitCustomTrainingJob(ctx context.Context, cmd *cli.Command, args mlSub
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID to submit a custom ML training job")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -102,7 +102,7 @@ func MLSubmitCustomTrainingJobWithUpload(ctx context.Context, cmd *cli.Command, 
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID to submit a custom training job with upload")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -165,7 +165,7 @@ type prettyPrintContainer struct {
 
 // MLListContainers is the corresponding action for 'train containers'.
 func MLListContainers(ctx context.Context, cmd *cli.Command, args mlListContainersArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -213,13 +213,13 @@ type registerContainersArgs struct {
 // RegisterContainer is the corresponding action for 'train containers register'.
 func RegisterContainer(ctx context.Context, cmd *cli.Command, args registerContainersArgs) error {
 	if args.OrgID == "" {
-		return errors.New("must provide an organization ID via --org-id or set one with 'viam defaults set-org'")
+		return errors.New("must provide an organization ID via --org-id or set one with 'aegon defaults set-org'")
 	}
 	if args.Description == "" {
 		return errors.New("must provide a description")
 	}
 
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -249,7 +249,7 @@ func MLDeleteContainer(ctx context.Context, cmd *cli.Command, args mlDeleteConta
 	if args.ID == "" {
 		return errors.New("must provide the ID of the container to delete")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -266,7 +266,7 @@ func MLDeleteContainer(ctx context.Context, cmd *cli.Command, args mlDeleteConta
 
 // MLSubmitTrainingJob is the corresponding action for 'train submit'.
 func MLSubmitTrainingJob(ctx context.Context, cmd *cli.Command, args mlSubmitTrainingJobArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -282,7 +282,7 @@ func MLSubmitTrainingJob(ctx context.Context, cmd *cli.Command, args mlSubmitTra
 }
 
 // mlSubmitTrainingJob trains on data with the specified filter.
-func (c *viamClient) mlSubmitTrainingJob(datasetID, orgID, modelName, modelVersion, modelType, modelFramework string,
+func (c *aegonClient) mlSubmitTrainingJob(datasetID, orgID, modelName, modelVersion, modelType, modelFramework string,
 	labels []string,
 ) (string, error) {
 	if modelVersion == "" {
@@ -290,18 +290,18 @@ func (c *viamClient) mlSubmitTrainingJob(datasetID, orgID, modelName, modelVersi
 	}
 	modelTypeEnum, ok := mltrainingpb.ModelType_value["MODEL_TYPE_"+strings.ToUpper(modelType)]
 	if !ok || modelTypeEnum == int32(mltrainingpb.ModelType_MODEL_TYPE_UNSPECIFIED) {
-		return "", errors.Errorf("%s must be a valid ModelType, got %s. See `viam train submit --help` for supported options",
+		return "", errors.Errorf("%s must be a valid ModelType, got %s. See `aegon train submit --help` for supported options",
 			trainFlagModelType, modelType)
 	}
 	modelFrameworkEnum, ok := mltrainingpb.ModelFramework_value["MODEL_FRAMEWORK_"+strings.ToUpper(modelFramework)]
 	if !ok || modelFrameworkEnum == int32(mltrainingpb.ModelFramework_MODEL_FRAMEWORK_UNSPECIFIED) {
-		return "", errors.Errorf("%s must be a valid ModelFramework, got %s. See `viam train submit --help` for supported options",
+		return "", errors.Errorf("%s must be a valid ModelFramework, got %s. See `aegon train submit --help` for supported options",
 			trainFlagModelFramework, modelFramework)
 	}
 	// Registry selects modular resources to deploy with a model. Managed training stays on tflite and tensorflow.
 	if mltrainingpb.ModelFramework(modelFrameworkEnum) == mltrainingpb.ModelFramework_MODEL_FRAMEWORK_REGISTRY {
 		return "", errors.Errorf(
-			"managed training does not support %s %q. See `viam train submit --help` for supported options",
+			"managed training does not support %s %q. See `aegon train submit --help` for supported options",
 			trainFlagModelFramework, modelFramework,
 		)
 	}
@@ -320,7 +320,7 @@ func (c *viamClient) mlSubmitTrainingJob(datasetID, orgID, modelName, modelVersi
 }
 
 // mlSubmitCustomTrainingJob trains on data with the specified dataset and registry item.
-func (c *viamClient) mlSubmitCustomTrainingJob(datasetID, registryItemID, registryItemVersion, orgID, modelName,
+func (c *aegonClient) mlSubmitCustomTrainingJob(datasetID, registryItemID, registryItemVersion, orgID, modelName,
 	modelVersion, containerID string, args []string,
 ) (string, error) {
 	splitName := strings.Split(registryItemID, ":")
@@ -368,7 +368,7 @@ type dataGetTrainingJobArgs struct {
 
 // DataGetTrainingJob is the corresponding action for 'data train get'.
 func DataGetTrainingJob(ctx context.Context, cmd *cli.Command, args dataGetTrainingJobArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -381,7 +381,7 @@ func DataGetTrainingJob(ctx context.Context, cmd *cli.Command, args dataGetTrain
 }
 
 // dataGetTrainingJob gets a training job with the given ID.
-func (c *viamClient) dataGetTrainingJob(trainingJobID string) (*mltrainingpb.TrainingJobMetadata, error) {
+func (c *aegonClient) dataGetTrainingJob(trainingJobID string) (*mltrainingpb.TrainingJobMetadata, error) {
 	resp, err := c.mlTrainingClient.GetTrainingJob(context.Background(), &mltrainingpb.GetTrainingJobRequest{Id: trainingJobID})
 	if err != nil {
 		return nil, err
@@ -395,7 +395,7 @@ type mlGetTrainingJobLogsArgs struct {
 
 // MLGetTrainingJobLogs is the corresponding action for 'data train logs'.
 func MLGetTrainingJobLogs(ctx context.Context, cmd *cli.Command, args mlGetTrainingJobLogsArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -414,7 +414,7 @@ func MLGetTrainingJobLogs(ctx context.Context, cmd *cli.Command, args mlGetTrain
 }
 
 // mlGetTrainingJobLogs gets the training job logs with the given ID.
-func (c *viamClient) mlGetTrainingJobLogs(trainingJobID string) ([]*mltrainingpb.TrainingJobLogEntry, error) {
+func (c *aegonClient) mlGetTrainingJobLogs(trainingJobID string) ([]*mltrainingpb.TrainingJobLogEntry, error) {
 	var allLogs []*mltrainingpb.TrainingJobLogEntry
 	var page string
 
@@ -441,7 +441,7 @@ type dataCancelTrainingJobArgs struct {
 
 // DataCancelTrainingJob is the corresponding action for 'data train cancel'.
 func DataCancelTrainingJob(ctx context.Context, cmd *cli.Command, args dataCancelTrainingJobArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -454,7 +454,7 @@ func DataCancelTrainingJob(ctx context.Context, cmd *cli.Command, args dataCance
 }
 
 // dataCancelTrainingJob cancels a training job with the given ID.
-func (c *viamClient) dataCancelTrainingJob(trainingJobID string) error {
+func (c *aegonClient) dataCancelTrainingJob(trainingJobID string) error {
 	if _, err := c.mlTrainingClient.CancelTrainingJob(
 		context.Background(), &mltrainingpb.CancelTrainingJobRequest{Id: trainingJobID},
 	); err != nil {
@@ -473,7 +473,7 @@ func DataListTrainingJobs(ctx context.Context, cmd *cli.Command, args dataListTr
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID to list training jobs")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -488,13 +488,13 @@ func DataListTrainingJobs(ctx context.Context, cmd *cli.Command, args dataListTr
 }
 
 // dataListTrainingJobs lists training jobs for the given org.
-func (c *viamClient) dataListTrainingJobs(orgID, status string) ([]*mltrainingpb.TrainingJobMetadata, error) {
+func (c *aegonClient) dataListTrainingJobs(orgID, status string) ([]*mltrainingpb.TrainingJobMetadata, error) {
 	if status == "" {
 		status = "unspecified"
 	}
 	statusEnum, ok := mltrainingpb.TrainingStatus_value[trainingStatusPrefix+strings.ToUpper(status)]
 	if !ok {
-		return nil, errors.Errorf("%s must be a valid TrainingStatus, got %s. See `viam train list --help` for supported options",
+		return nil, errors.Errorf("%s must be a valid TrainingStatus, got %s. See `aegon train list --help` for supported options",
 			trainFlagJobStatus, status)
 	}
 
@@ -542,7 +542,7 @@ func MLTrainingUploadAction(ctx context.Context, cmd *cli.Command, args mlTraini
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID to upload an ML training package")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -566,7 +566,7 @@ func MLTrainingUploadAction(ctx context.Context, cmd *cli.Command, args mlTraini
 	return nil
 }
 
-func (c *viamClient) uploadTrainingScript(
+func (c *aegonClient) uploadTrainingScript(
 	ctx context.Context, draft bool, modelType, framework, url, orgID, name, version, path, visibility string,
 	moduleResources []string,
 ) (
@@ -609,7 +609,7 @@ func MLTrainingUpdateAction(ctx context.Context, cmd *cli.Command, args mlTraini
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID to update an ML training package")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -630,7 +630,7 @@ func MLTrainingUpdateAction(ctx context.Context, cmd *cli.Command, args mlTraini
 	return nil
 }
 
-func (c *viamClient) updateTrainingScript(
+func (c *aegonClient) updateTrainingScript(
 	ctx context.Context, orgID, name, visibility, description, url, framework string, moduleResources []string,
 ) error {
 	// Get registry item
@@ -883,7 +883,7 @@ func MLTrainingScriptTestLocalAction(ctx context.Context, cmd *cli.Command, args
 		return errors.Errorf("--%s must not be empty", trainFlagContainerID)
 	}
 
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -970,7 +970,7 @@ func createTrainingScript(customArgs []string, datasetFileRelative string) (stri
 		return "", err
 	}
 
-	tmpScript, err := os.CreateTemp("", "viam-training-*.sh")
+	tmpScript, err := os.CreateTemp("", "aegon-training-*.sh")
 	if err != nil {
 		return "", errors.Wrap(err, "failed to create temporary script file")
 	}
@@ -1153,7 +1153,7 @@ func isValidArgumentKey(key string) bool {
 }
 
 // getContainerImageURI resolves a container ID to its image URI.
-func getContainerImageURI(ctx context.Context, c *viamClient, containerID string) (string, error) {
+func getContainerImageURI(ctx context.Context, c *aegonClient, containerID string) (string, error) {
 	res, err := c.mlTrainingClient.GetContainer(ctx, &mltrainingpb.GetContainerRequest{Id: containerID})
 	if err != nil {
 		return "", errors.Wrapf(err, "failed to get container %s", containerID)

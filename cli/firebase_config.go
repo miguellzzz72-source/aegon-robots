@@ -21,7 +21,7 @@ type setFirebaseConfigArgs struct {
 
 // SetFirebaseConfigAction uploads a Firebase config JSON for a specific app ID.
 func SetFirebaseConfigAction(ctx context.Context, cmd *cli.Command, args setFirebaseConfigArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -50,7 +50,7 @@ type readFirebaseConfigArgs struct {
 // ReadFirebaseConfigAction reads Firebase config metadata for an organization.
 // For security, only the organization and app ID are displayed, not the config JSON.
 func ReadFirebaseConfigAction(ctx context.Context, cmd *cli.Command, args readFirebaseConfigArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -74,7 +74,7 @@ type deleteFirebaseConfigArgs struct {
 
 // DeleteFirebaseConfigAction deletes a Firebase config JSON for a specific app ID.
 func DeleteFirebaseConfigAction(ctx context.Context, cmd *cli.Command, args deleteFirebaseConfigArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}

@@ -5,7 +5,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/components/board"
 )
 
 func TestValidatePWMDutyCycle(t *testing.T) {

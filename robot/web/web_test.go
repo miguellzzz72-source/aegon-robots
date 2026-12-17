@@ -41,24 +41,24 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/config"
-	gizmopb "go.viam.com/rdk/examples/customresources/apis/proto/api/component/gizmo/v1"
-	"go.viam.com/rdk/gostream"
-	"go.viam.com/rdk/gostream/codec/x264"
-	rgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	rclient "go.viam.com/rdk/robot/client"
-	"go.viam.com/rdk/robot/framesystem"
-	weboptions "go.viam.com/rdk/robot/web/options"
-	genericservice "go.viam.com/rdk/services/generic"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/testutils/robottestutils"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/config"
+	gizmopb "go.aegonrobots.com/rdk/examples/customresources/apis/proto/api/component/gizmo/v1"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/gostream/codec/x264"
+	rgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	rclient "go.aegonrobots.com/rdk/robot/client"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	weboptions "go.aegonrobots.com/rdk/robot/web/options"
+	genericservice "go.aegonrobots.com/rdk/services/generic"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 const arm1String = "arm1"
@@ -1424,7 +1424,7 @@ func TestPerRequestFTDC(t *testing.T) {
 	test.That(t, stats, test.ShouldContainKey, "arm1.ArmService/GetEndPosition.dataSentBytes")
 	test.That(t, stats["arm1.ArmService/GetEndPosition.dataSentBytes"], test.ShouldBeGreaterThan, 0)
 	test.That(t, stats, test.ShouldContainKey, "arm1.ArmService/GetEndPosition.errorCnt")
-	test.That(t, stats, test.ShouldContainKey, "arm1.viam.component.arm.v1.ArmService.inFlightRequests")
+	test.That(t, stats, test.ShouldContainKey, "arm1.aegon.component.arm.v1.ArmService.inFlightRequests")
 
 	// Get a handle on the inject arm resource.
 	injectArmRes, err := injectRobot.ResourceByName(arm.Named(arm1String))
@@ -1482,12 +1482,12 @@ func testResourceLimitsAndFTDC(
 	ctx, injectRobot := setupRobotCtx(t, opt)
 	defer injectRobot.Close(ctx)
 
-	originalRequestLimit := os.Getenv(rutils.ViamResourceRequestsLimitEnvVar)
+	originalRequestLimit := os.Getenv(rutils.AegonResourceRequestsLimitEnvVar)
 	//nolint: usetesting
-	os.Setenv(rutils.ViamResourceRequestsLimitEnvVar, "1")
+	os.Setenv(rutils.AegonResourceRequestsLimitEnvVar, "1")
 	t.Cleanup(func() {
 		//nolint: usetesting
-		os.Setenv(rutils.ViamResourceRequestsLimitEnvVar, originalRequestLimit)
+		os.Setenv(rutils.AegonResourceRequestsLimitEnvVar, originalRequestLimit)
 	})
 
 	svc := New(injectRobot, logger)
@@ -1532,7 +1532,7 @@ func testResourceLimitsAndFTDC(
 		test.That(t, err.Error(), test.ShouldEndWith,
 			fmt.Sprintf(
 				"exceeded the shared concurrent-request limit of 1 on resource %v. This limit is shared "+
-					"across all clients/modules (your client has 1 in-flight requests). Check the viam-server "+
+					"across all clients/modules (your client has 1 in-flight requests). Check the aegon-server "+
 					`logs for 'Request limit exceeded' to find the offending client. See %v for troubleshooting steps`,
 				keyPrefix,
 				ReqLimitExceededURL,
@@ -1608,8 +1608,8 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 	t.Run("arm resource", func(t *testing.T) {
 		testResourceLimitsAndFTDC(
 			t,
-			"arm1.viam.component.arm.v1.ArmService",
-			"/viam.component.arm.v1.ArmService/GetEndPosition",
+			"arm1.aegon.component.arm.v1.ArmService",
+			"/aegon.component.arm.v1.ArmService/GetEndPosition",
 			func(onEnter, wait func()) setupRobotOption {
 				return withArmEndPosition(func(ctx context.Context, extra map[string]interface{}) (spatialmath.Pose, error) {
 					onEnter()
@@ -1638,8 +1638,8 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 	t.Run("robot service", func(t *testing.T) {
 		testResourceLimitsAndFTDC(
 			t,
-			"viam.robot.v1.RobotService",
-			"/viam.robot.v1.RobotService/GetMachineStatus",
+			"aegon.robot.v1.RobotService",
+			"/aegon.robot.v1.RobotService/GetMachineStatus",
 			func(onEnter, wait func()) setupRobotOption {
 				return withMachineStatus(func(ctx context.Context) (robot.MachineStatus, error) {
 					onEnter()
@@ -1664,11 +1664,11 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 		)
 	})
 	t.Run("robot service method excluded from RC isn't counted or blocking", func(t *testing.T) {
-		inFlightLimitCheckExcluded["/viam.robot.v1.RobotService/GetMachineStatus"] = struct{}{}
+		inFlightLimitCheckExcluded["/aegon.robot.v1.RobotService/GetMachineStatus"] = struct{}{}
 		testResourceLimitsAndFTDC(
 			t,
-			"viam.robot.v1.RobotService",
-			"/viam.robot.v1.RobotService/GetMachineStatus",
+			"aegon.robot.v1.RobotService",
+			"/aegon.robot.v1.RobotService/GetMachineStatus",
 			func(onEnter, wait func()) setupRobotOption {
 				return withMachineStatus(func(ctx context.Context) (robot.MachineStatus, error) {
 					onEnter()
@@ -1691,7 +1691,7 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 				}
 			}, 0,
 		)
-		delete(inFlightLimitCheckExcluded, "/viam.robot.v1.RobotService/GetMachineStatus")
+		delete(inFlightLimitCheckExcluded, "/aegon.robot.v1.RobotService/GetMachineStatus")
 	})
 	t.Run("request counter map pruning", func(t *testing.T) {
 		// Primarily a regression test for RSDK-12896. Ensures that a client that has
@@ -1701,12 +1701,12 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 		logger, logs := logging.NewObservedTestLogger(t)
 
 		// Lower resource requests limit for test.
-		originalRequestLimit := os.Getenv(rutils.ViamResourceRequestsLimitEnvVar)
+		originalRequestLimit := os.Getenv(rutils.AegonResourceRequestsLimitEnvVar)
 		//nolint: usetesting
-		os.Setenv(rutils.ViamResourceRequestsLimitEnvVar, "1")
+		os.Setenv(rutils.AegonResourceRequestsLimitEnvVar, "1")
 		t.Cleanup(func() {
 			//nolint: usetesting
-			os.Setenv(rutils.ViamResourceRequestsLimitEnvVar, originalRequestLimit)
+			os.Setenv(rutils.AegonResourceRequestsLimitEnvVar, originalRequestLimit)
 		})
 
 		// Create and start web service of injected robot.
@@ -1782,9 +1782,9 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 		test.That(t, status.Convert(err).Code(), test.ShouldEqual, codes.ResourceExhausted)
 		test.That(t, err.Error(), test.ShouldEndWith,
 			fmt.Sprintf(
-				"exceeded the shared concurrent-request limit of 1 on resource arm1.viam.component.arm.v1.ArmService. "+
+				"exceeded the shared concurrent-request limit of 1 on resource arm1.aegon.component.arm.v1.ArmService. "+
 					"This limit is shared across all clients/modules (your client has 1 in-flight requests). Check "+
-					`the viam-server logs for 'Request limit exceeded' to find the offending client. See %v for troubleshooting steps`,
+					`the aegon-server logs for 'Request limit exceeded' to find the offending client. See %v for troubleshooting steps`,
 				ReqLimitExceededURL,
 			),
 		)
@@ -1821,7 +1821,7 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 		logger, logs := logging.NewObservedTestLogger(t)
 
 		// Lower resource requests limit for test.
-		t.Setenv(rutils.ViamResourceRequestsLimitEnvVar, "1")
+		t.Setenv(rutils.AegonResourceRequestsLimitEnvVar, "1")
 
 		// Create and start web service of injected robot.
 		callBlocking := make(chan struct{})
@@ -1906,8 +1906,8 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 		test.That(t, err, test.ShouldBeNil)
 
 		// The method and resource should be present in the log.
-		test.That(t, fields["method"], test.ShouldEqual, "/viam.component.arm.v1.ArmService/GetEndPosition")
-		test.That(t, fields["resource"], test.ShouldEqual, "arm1.viam.component.arm.v1.ArmService")
+		test.That(t, fields["method"], test.ShouldEqual, "/aegon.component.arm.v1.ArmService/GetEndPosition")
+		test.That(t, fields["resource"], test.ShouldEqual, "arm1.aegon.component.arm.v1.ArmService")
 		// The offending client should be referred to as "already_disconnected".
 		offendingClientInformation := fields["offending_client_information"]
 		offendingClientInformationString, ok := offendingClientInformation.(string)
@@ -1928,7 +1928,7 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 			inFlightRequests := otherClientInformationM["inflight_requests"]
 			inFlightRequestsM, ok := inFlightRequests.(map[string]any)
 			test.That(t, ok, test.ShouldBeTrue)
-			test.That(t, inFlightRequestsM["arm1.viam.component.arm.v1.ArmService"], test.ShouldEqual, 1)
+			test.That(t, inFlightRequestsM["arm1.aegon.component.arm.v1.ArmService"], test.ShouldEqual, 1)
 			rejectedRequests := otherClientInformationM["rejected_requests"]
 			rejectedRequestsM, ok := rejectedRequests.(map[string]any)
 			test.That(t, ok, test.ShouldBeTrue)

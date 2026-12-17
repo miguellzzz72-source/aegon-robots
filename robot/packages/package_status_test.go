@@ -9,7 +9,7 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/config"
+	"go.aegonrobots.com/rdk/config"
 )
 
 func TestPackageStatusProtoRoundTrip(t *testing.T) {

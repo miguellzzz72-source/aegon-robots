@@ -7,12 +7,12 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	pc "go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/rimage/transform"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	pc "go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 var (

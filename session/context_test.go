@@ -11,9 +11,9 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/grpc"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/session"
-	"go.viam.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/session"
+	"go.aegonrobots.com/rdk/testutils"
 )
 
 func TestToFromContext(t *testing.T) {

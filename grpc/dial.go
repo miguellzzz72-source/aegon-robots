@@ -8,8 +8,8 @@ import (
 
 	"go.viam.com/utils/rpc"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/utils/contextutils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/utils/contextutils"
 )
 
 // defaultDialTimeout is the default timeout for dialing a robot.
@@ -44,12 +44,12 @@ func Dial(ctx context.Context, address string, logger logging.Logger, opts ...rp
 // prefer SRV lookup instead.
 func InferSignalingServerAddress(address string) (string, bool, bool) {
 	switch {
-	case strings.HasSuffix(address, ".viam.cloud"):
-		return "app.viam.com:443", true, true
-	case strings.HasSuffix(address, ".robot.viaminternal"):
-		return "app.viaminternal:8089", true, true
-	case strings.HasSuffix(address, ".viamstg.cloud"):
-		return "app.viam.dev:443", true, true
+	case strings.HasSuffix(address, ".aegonrobots.cloud"):
+		return "app.aegonrobots.com:443", true, true
+	case strings.HasSuffix(address, ".robot.aegoninternal"):
+		return "app.aegoninternal:8089", true, true
+	case strings.HasSuffix(address, ".aegonstg.cloud"):
+		return "app.aegonrobots.dev:443", true, true
 	}
 	return "", false, false
 }

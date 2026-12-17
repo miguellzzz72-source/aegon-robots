@@ -21,8 +21,8 @@ import (
 	"go.viam.com/utils"
 	"go.viam.com/utils/artifact"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/pointcloud"
 )
 
 //go:embed test_helper.html
@@ -163,7 +163,7 @@ type MultipleImageTestDebuggerProcessor interface {
 	) error
 }
 
-const debugTestEnvVar = "VIAM_DEBUG"
+const debugTestEnvVar = "AEGON_DEBUG"
 
 func checkSkipDebugTest(t *testing.T) {
 	t.Helper()

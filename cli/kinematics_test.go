@@ -10,7 +10,7 @@ import (
 	"github.com/urfave/cli/v3"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 const convertTestURDF = `<robot name="tester">

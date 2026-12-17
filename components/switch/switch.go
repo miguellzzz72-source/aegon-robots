@@ -6,9 +6,9 @@ import (
 
 	pb "go.viam.com/api/component/switch/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {
@@ -69,10 +69,10 @@ func AsSub(r Switch) resource.Sub { return resource.AsSub(API, r) }
 //
 // For more information, see the [GetNumberOfPositions method docs].
 //
-// [Switch component docs]: https://docs.viam.com/reference/apis/components/switch/
-// [SetPosition method docs]: https://docs.viam.com/reference/apis/components/switch/#setposition
-// [GetPosition method docs]: https://docs.viam.com/reference/apis/components/switch/#getposition
-// [GetNumberOfPositions method docs]: https://docs.viam.com/reference/apis/components/switch/#getnumberofpositions
+// [Switch component docs]: https://docs.aegonrobots.com/reference/apis/components/switch/
+// [SetPosition method docs]: https://docs.aegonrobots.com/reference/apis/components/switch/#setposition
+// [GetPosition method docs]: https://docs.aegonrobots.com/reference/apis/components/switch/#getposition
+// [GetNumberOfPositions method docs]: https://docs.aegonrobots.com/reference/apis/components/switch/#getnumberofpositions
 type Switch interface {
 	resource.Resource
 

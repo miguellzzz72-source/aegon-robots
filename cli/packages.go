@@ -53,7 +53,7 @@ type packageExportArgs struct {
 
 // PackageExportAction is the corresponding action for 'package export'.
 func PackageExportAction(ctx context.Context, cmd *cli.Command, args packageExportArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -83,7 +83,7 @@ func convertPackageTypeToProto(packageType string) (*packagespb.PackageType, err
 	return &packageTypeProto, nil
 }
 
-func (c *viamClient) getPackageDownloadURL(ctx context.Context, orgID, name, version, packageType string) (string, error) {
+func (c *aegonClient) getPackageDownloadURL(ctx context.Context, orgID, name, version, packageType string) (string, error) {
 	if orgID == "" || name == "" {
 		if orgID != "" || name != "" {
 			return "", fmt.Errorf("if either of %s or %s is missing, both must be missing", generalFlagOrgID, generalFlagName)
@@ -115,7 +115,7 @@ func (c *viamClient) getPackageDownloadURL(ctx context.Context, orgID, name, ver
 	return resp.GetPackage().GetUrl(), nil
 }
 
-func (c *viamClient) packageExportAction(ctx context.Context, orgID, name, version, packageType, destination string) error {
+func (c *aegonClient) packageExportAction(ctx context.Context, orgID, name, version, packageType, destination string) error {
 	packageURL, err := c.getPackageDownloadURL(ctx, orgID, name, version, packageType)
 	if err != nil {
 		return err
@@ -194,7 +194,7 @@ func PackageUploadAction(ctx context.Context, cmd *cli.Command, args packageUplo
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID to upload a package")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -225,7 +225,7 @@ func PackageUploadAction(ctx context.Context, cmd *cli.Command, args packageUplo
 	return nil
 }
 
-func (c *viamClient) uploadPackage(
+func (c *aegonClient) uploadPackage(
 	ctx context.Context,
 	orgID, name, version, packageType, tarballPath string,
 	metadataStruct *structpb.Struct,

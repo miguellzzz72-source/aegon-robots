@@ -13,7 +13,7 @@ jobs:
   motion-tests-extended:
     name:  Motion Extended Tests
     runs-on: ubuntu-16-core
-    container: ghcr.io/viamrobotics/rdk-devenv:amd64-cache
+    container: ghcr.io/aegonrobotics/rdk-devenv:amd64-cache
     if: ${{ !inputs.skip }}
     timeout-minutes: 30
     steps:
@@ -29,7 +29,7 @@ jobs:
     - name: Check out code in motion-testing repository
       uses: actions/checkout@v4
       with:
-        repository: viamrobotics/motion-testing
+        repository: aegonrobotics/motion-testing
         path: motion-testing
 
     - name: Change ownership to testbot
@@ -43,5 +43,5 @@ jobs:
       run: |
         echo "Skipping actual running of extended motion tests until RSDK-10651 has been resolved"
         # cd motion-testing
-        # go mod edit -replace go.viam.com/rdk=${URL#"https://"}@$SHA
+        # go mod edit -replace go.aegonrobots.com/rdk=${URL#"https://"}@$SHA
         # sudo -Hu testbot bash -lc "go mod tidy && go test ./... -v -run TestMotionExtended"

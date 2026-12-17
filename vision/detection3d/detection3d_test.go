@@ -8,12 +8,12 @@ import (
 	"github.com/golang/geo/r3"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/vision"
-	"go.viam.com/rdk/vision/detection3d"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/vision"
+	"go.aegonrobots.com/rdk/vision/detection3d"
 )
 
 func TestFromSegmenter(t *testing.T) {

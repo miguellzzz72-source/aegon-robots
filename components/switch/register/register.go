@@ -3,5 +3,5 @@ package register
 
 import (
 	// for switches.
-	_ "go.viam.com/rdk/components/switch/fake"
+	_ "go.aegonrobots.com/rdk/components/switch/fake"
 )

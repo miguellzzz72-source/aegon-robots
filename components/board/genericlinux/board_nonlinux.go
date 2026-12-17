@@ -9,9 +9,9 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/components/board"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // RegisterBoard would register a sysfs based board of the given model. However, this one never

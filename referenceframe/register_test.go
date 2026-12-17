@@ -6,7 +6,7 @@ import (
 	pb "go.viam.com/api/component/arm/v1"
 	"go.viam.com/test"
 
-	spatial "go.viam.com/rdk/spatialmath"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
 )
 
 type trivialFrame struct{}

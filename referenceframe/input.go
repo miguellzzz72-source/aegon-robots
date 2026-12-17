@@ -9,7 +9,7 @@ import (
 	pb "go.viam.com/api/component/arm/v1"
 	"gonum.org/v1/gonum/floats"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // Input represents the input to a mutable frame, e.g. a joint angle or a gantry position.

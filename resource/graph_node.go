@@ -7,8 +7,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"go.viam.com/rdk/ftdc"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/ftdc"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 //go:generate stringer -type NodeState -trimprefix NodeState

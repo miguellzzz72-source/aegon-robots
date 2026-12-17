@@ -21,20 +21,20 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/client"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/robottestutils"
-	"go.viam.com/rdk/testutils/robottestutils/serverutils"
-	"go.viam.com/rdk/utils"
-	"go.viam.com/rdk/web/server"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/client"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
+	"go.aegonrobots.com/rdk/testutils/robottestutils/serverutils"
+	"go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/web/server"
 )
 
-// cgoBuiltinsExcluded reports whether the built viam-server drops cgo-only
+// cgoBuiltinsExcluded reports whether the built aegon-server drops cgo-only
 // builtins. cgo is only enabled on amd64/arm64. Windows builds never get the
 // full set.
 func cgoBuiltinsExcluded() bool {
@@ -176,7 +176,7 @@ func isExpectedShutdownError(err error, testLogger logging.Logger) bool {
 
 // Tests that machine state properly reports initializing or running.
 func TestMachineState(t *testing.T) {
-	// NOTE: not parallel — this test redirects the global utils.ViamDotDir, which would race
+	// NOTE: not parallel — this test redirects the global utils.AegonDotDir, which would race
 	// with other parallel tests that construct robots.
 	logger := logging.NewTestLogger(t)
 	ctx, cancel := context.WithCancel(context.Background())
@@ -185,20 +185,20 @@ func TestMachineState(t *testing.T) {
 
 	// Create a fake package directory and set it up to be identical to the expected file tree of
 	// the local package manager: a single file `foo` in a `fake-module` directory. The local
-	// package manager stores packages under <viam home>/packages-local, and the server (started
-	// via RunServer below) uses the global utils.ViamDotDir as its home dir, so redirect that to
+	// package manager stores packages under <aegon home>/packages-local, and the server (started
+	// via RunServer below) uses the global utils.AegonDotDir as its home dir, so redirect that to
 	// this temp dir to point it here.
 	//
 	// Use a short temp dir (not t.TempDir, whose Windows path is long) because redirecting
-	// ViamDotDir also relocates the module socket dir on Windows, and the unix socket path has a
+	// AegonDotDir also relocates the module socket dir on Windows, and the unix socket path has a
 	// 103-char OS limit (see module.CreateSocketAddress).
 	//nolint: usetesting
 	tempDir, err := os.MkdirTemp("", "vds")
 	test.That(t, err, test.ShouldBeNil)
 	t.Cleanup(func() { goutils.UncheckedError(os.RemoveAll(tempDir)) })
-	origViamDotDir := utils.ViamDotDir
-	utils.ViamDotDir = tempDir
-	t.Cleanup(func() { utils.ViamDotDir = origViamDotDir })
+	origAegonDotDir := utils.AegonDotDir
+	utils.AegonDotDir = tempDir
+	t.Cleanup(func() { utils.AegonDotDir = origAegonDotDir })
 	fakePackagePath := filepath.Join(tempDir, fmt.Sprint("packages", config.LocalPackagesSuffix))
 	fakeModuleDataPath := filepath.Join(fakePackagePath, "data", "fake-module")
 	err = os.MkdirAll(fakeModuleDataPath, 0o777) // should create all dirs along path
@@ -259,7 +259,7 @@ func TestMachineState(t *testing.T) {
 		tempConfigFileName, err := robottestutils.MakeTempConfig(t, cfg, logger)
 		test.That(t, err, test.ShouldBeNil)
 
-		args := []string{"viam-server", "-config", tempConfigFileName}
+		args := []string{"aegon-server", "-config", tempConfigFileName}
 		test.That(t, server.RunServer(ctx, args, logger), test.ShouldBeNil)
 	}()
 
@@ -321,7 +321,7 @@ func TestMachineStateNoResources(t *testing.T) {
 		tempConfigFileName, err := robottestutils.MakeTempConfig(t, cfg, logger)
 		test.That(t, err, test.ShouldBeNil)
 
-		args := []string{"viam-server", "-config", tempConfigFileName}
+		args := []string{"aegon-server", "-config", tempConfigFileName}
 		test.That(t, server.RunServer(ctx, args, logger), test.ShouldBeNil)
 	}()
 
@@ -488,7 +488,7 @@ func TestTunnelE2E(t *testing.T) {
 }
 
 // This is a regression test for RSDK-13456, which fixes a bug
-// where viam-server would not enable debug logging on startup if
+// where aegon-server would not enable debug logging on startup if
 // debug: true was present in the config, but the config was file-based
 func TestDebugLogAppliesAtStartup(t *testing.T) {
 	logger := logging.NewTestLogger(t)
@@ -532,7 +532,7 @@ func TestDebugLogAppliesAtStartup(t *testing.T) {
 	go func() {
 		defer wg.Done()
 
-		args := []string{"viam-server", "-config", cfgFileName}
+		args := []string{"aegon-server", "-config", cfgFileName}
 		test.That(t, server.RunServer(ctx, args, logger), test.ShouldBeNil)
 	}()
 

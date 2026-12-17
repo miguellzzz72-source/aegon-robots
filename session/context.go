@@ -9,7 +9,7 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 var (
@@ -22,11 +22,11 @@ var (
 
 const (
 	// IDMetadataKey is the gRPC metadata key to use when transmitting session information.
-	IDMetadataKey = "viam-sid"
+	IDMetadataKey = "aegon-sid"
 
 	// SafetyMonitoredResourceMetadataKey is the gRPC metadata key to use when transmitting
 	// safety monitored resource names in a response.
-	SafetyMonitoredResourceMetadataKey = "viam-smrn"
+	SafetyMonitoredResourceMetadataKey = "aegon-smrn"
 )
 
 type ctxKey int

@@ -6,8 +6,8 @@ import (
 	"slices"
 	"strings"
 
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 const cutoffPercent = 10.0

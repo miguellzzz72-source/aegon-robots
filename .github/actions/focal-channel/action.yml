@@ -7,7 +7,7 @@ inputs:
     default: ''
 outputs:
   channel:
-    description: viam-server channel name
+    description: aegon-server channel name
     value: ${{ steps.meta.outputs.channel }}
   publish:
     description: whether to publish this build

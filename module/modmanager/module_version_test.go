@@ -8,13 +8,13 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/testutils"
 
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	modmanageroptions "go.viam.com/rdk/module/modmanager/options"
-	modulestatus "go.viam.com/rdk/module/status"
-	"go.viam.com/rdk/resource"
-	rtestutils "go.viam.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	modmanageroptions "go.aegonrobots.com/rdk/module/modmanager/options"
+	modulestatus "go.aegonrobots.com/rdk/module/status"
+	"go.aegonrobots.com/rdk/resource"
+	rtestutils "go.aegonrobots.com/rdk/testutils"
 )
 
 func statusFor(t *testing.T, mgr *Manager, name string) modulestatus.Status {
@@ -74,7 +74,7 @@ func TestModuleStatusVersion(t *testing.T) {
 	test.That(t, s.State, test.ShouldEqual, modulestatus.ModuleStateReady)
 	test.That(t, s.Version, test.ShouldEqual, "1.1.0")
 
-	t.Setenv("VIAM_TESTMODULE_PANIC", "1")
+	t.Setenv("AEGON_TESTMODULE_PANIC", "1")
 	modCfg.PackageVersion = "1.2.0"
 	_, err = mgr.Reconfigure(ctx, modCfg)
 	test.That(t, err, test.ShouldNotBeNil)

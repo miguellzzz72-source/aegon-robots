@@ -8,13 +8,13 @@ import (
 	"time"
 
 	"github.com/pkg/errors"
-	viamutils "go.viam.com/utils"
+	aegonutils "go.viam.com/utils"
 
-	"go.viam.com/rdk/components/board"
-	"go.viam.com/rdk/components/servo"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/operation"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/components/servo"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 const (
@@ -307,7 +307,7 @@ func (s *servoGPIO) findPWMResolution(ctx context.Context) error {
 		if err != nil {
 			return errors.Wrap(err, "couldn't search for PWM resolution")
 		}
-		if !viamutils.SelectContextOrWait(ctx, 3*time.Millisecond) {
+		if !aegonutils.SelectContextOrWait(ctx, 3*time.Millisecond) {
 			return errors.New("context canceled while looking for servo's PWM resolution")
 		}
 		realPct, err := s.pin.PWM(ctx, nil)

@@ -5,7 +5,7 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // NewNotFoundError is used when a resource is not found.

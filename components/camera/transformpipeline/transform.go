@@ -6,9 +6,9 @@ import (
 
 	"github.com/invopop/jsonschema"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // transformType is the list of allowed transforms that can be used in the pipeline.

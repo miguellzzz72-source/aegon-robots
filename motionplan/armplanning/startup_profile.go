@@ -7,7 +7,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 //go:embed data/wine-adjust.json

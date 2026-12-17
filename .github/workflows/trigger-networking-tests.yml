@@ -35,7 +35,7 @@ jobs:
             curl -f -X POST \
             -H "Authorization: token ${{ secrets.REPO_READ_TOKEN }}" \
             -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/viamrobotics/sdk-integration-tests/dispatches \
+            https://api.github.com/repos/aegonrobotics/sdk-integration-tests/dispatches \
             -d '{
               "event_type": "new_rc_branch",
               "client_payload": {

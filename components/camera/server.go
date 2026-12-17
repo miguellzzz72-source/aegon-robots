@@ -9,13 +9,13 @@ import (
 	pb "go.viam.com/api/component/camera/v1"
 	"go.viam.com/utils/trace"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot/framesystem"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // serviceServer implements the CameraService from camera.proto.
@@ -101,7 +101,7 @@ func (s *serviceServer) GetPointCloud(
 	// If the camera resource is a client, make the call directly so that we're not doing extra working
 	// encoding/decoding the response.
 	if camClient, ok := camera.(*client); ok {
-		// If the camera has a prefix on this viam-server but not the remote, we need to take it out before
+		// If the camera has a prefix on this aegon-server but not the remote, we need to take it out before
 		// forwarding the request.
 		req.Name = camera.Name().Name
 		return camClient.client.GetPointCloud(ctx, req)

@@ -1,8 +1,8 @@
 package armplanning
 
 import (
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 // PlanRequestWithWorldState is a deprecated struct that stores all the data necessary to make a

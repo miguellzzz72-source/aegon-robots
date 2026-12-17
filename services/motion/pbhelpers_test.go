@@ -5,7 +5,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/motionplan"
 )
 
 func TestMoveReqToProtoRejectsFrozenFrameConstraint(t *testing.T) {

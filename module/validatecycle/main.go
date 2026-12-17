@@ -10,10 +10,10 @@ import (
 
 	goutils "go.viam.com/utils"
 
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/module"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 var model = resource.NewModel("rdk", "test", "validatecycle")

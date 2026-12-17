@@ -3,8 +3,8 @@ package packages
 import (
 	"context"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 type noopManager struct {

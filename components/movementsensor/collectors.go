@@ -8,8 +8,8 @@ import (
 	pb "go.viam.com/api/component/movementsensor/v1"
 	"google.golang.org/protobuf/types/known/anypb"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 type method int64

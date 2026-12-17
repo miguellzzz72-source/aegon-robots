@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://viam.com/module.schema.json",
+  "$id": "https://aegonrobots.com/module.schema.json",
   "title": "Manifest",
   "type": "object",
   "properties": {
@@ -41,7 +41,7 @@
     },
     "applications": {
       "type": ["array", "null"],
-      "description": "The Viam applications provided by this module.",
+      "description": "The Aegon robots applications provided by this module.",
       "items": {
         "$ref": "#/$defs/application"
       }

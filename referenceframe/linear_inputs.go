@@ -5,7 +5,7 @@ import (
 	"iter"
 	"strings"
 
-	spatial "go.viam.com/rdk/spatialmath"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
 )
 
 // LinearInputsSchema describes the order of frame names and their degrees of freedom in a set of

@@ -15,8 +15,8 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	tu "go.viam.com/rdk/testutils"
-	rutils "go.viam.com/rdk/utils"
+	tu "go.aegonrobots.com/rdk/testutils"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 func TestNewBinaryCaptureResult(t *testing.T) {

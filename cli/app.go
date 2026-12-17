@@ -14,7 +14,7 @@ import (
 	"github.com/samber/lo"
 	"github.com/urfave/cli/v3"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // CLI flags.
@@ -245,8 +245,8 @@ var commonOtlpFlags = []cli.Flag{
 
 var commonPathFlags = []cli.Flag{
 	&cli.StringFlag{
-		Name:  "viam-home-dir",
-		Usage: "location of the target machine's VIAM_HOME directory",
+		Name:  "aegon-home-dir",
+		Usage: "location of the target machine's AEGON_HOME directory",
 	},
 }
 
@@ -471,11 +471,11 @@ func mustBePositiveUint(flagName string) func(uint) error {
 }
 
 // createUsageText is a helper for formatting UsageTexts. The created UsageText
-// contains "viam", the command, requiredFlags, "[other options]" if unrequiredOptions
+// contains "aegon", the command, requiredFlags, "[other options]" if unrequiredOptions
 // is true, "<command> [command options]" if subcommand is true, and all passed-in
 // arguments in that order.
 func createUsageText(command string, requiredFlags []string, unrequiredOptions, subcommand bool, arguments ...string) string {
-	formatted := []string{"viam", "[global options]", command}
+	formatted := []string{"aegon", "[global options]", command}
 	for _, flag := range requiredFlags {
 		formatted = append(formatted, fmt.Sprintf("--%s=<%s>", flag, flag))
 	}
@@ -500,10 +500,10 @@ func formatAcceptedValues(description string, values ...string) string {
 }
 
 var app = &cli.Command{
-	Name:                  "viam",
-	Usage:                 "interact with your Viam machines",
+	Name:                  "aegon",
+	Usage:                 "interact with your Aegon robots machines",
 	Before:                refreshSkillsBefore,
-	UsageText:             "viam [global options] <command> [command options]",
+	UsageText:             "aegon [global options] <command> [command options]",
 	EnableShellCompletion: true,
 	HideHelpCommand:       true,
 	Flags: []cli.Flag{
@@ -594,12 +594,12 @@ var app = &cli.Command{
 		},
 		{
 			Name:      "traces",
-			Usage:     "work with viam-server traces",
+			Usage:     "work with aegon-server traces",
 			UsageText: createUsageText("traces", nil, false, true),
 			Commands: []*cli.Command{
 				{
 					Name:      "import-local",
-					Usage:     "import traces from a local viam server trace file to an OTLP endpoint.",
+					Usage:     "import traces from a local aegon server trace file to an OTLP endpoint.",
 					UsageText: createUsageText("traces import-local", nil, true, false, "<path>"),
 					ArgsUsage: "<traces file>",
 					Flags:     commonOtlpFlags,
@@ -612,7 +612,7 @@ In order to use the import-remote command, the machine must have a valid shell t
 Organization and location are required flags if using name (rather than ID) for the part.
 Note: There is no progress meter while copying is in progress.
 `,
-					Usage:     "import traces from a remote viam machine to an OTLP endpoint.",
+					Usage:     "import traces from a remote aegon machine to an OTLP endpoint.",
 					UsageText: createUsageText("traces import-remote", []string{generalFlagPart}, true, false),
 					Flags: lo.Flatten([][]cli.Flag{
 						commonOtlpFlags,
@@ -630,7 +630,7 @@ Note: There is no progress meter while copying is in progress.
 				},
 				{
 					Name:      "print-remote",
-					Usage:     "print traces from a remote viam machine to the console",
+					Usage:     "print traces from a remote aegon machine to the console",
 					UsageText: createUsageText("traces print-remote", []string{generalFlagPart}, true, false),
 					Description: `
 In order to use the print-remote command, the machine must have a valid shell type service.
@@ -645,7 +645,7 @@ Note: There is no progress meter while copying is in progress.
 				},
 				{
 					Name:      "get-remote",
-					Usage:     "download traces from a viam machine and save them to disk",
+					Usage:     "download traces from a aegon machine and save them to disk",
 					UsageText: createUsageText("traces get-remote", []string{generalFlagPart}, true, false, "[target]"),
 					ArgsUsage: "[target]",
 					Description: `
@@ -666,8 +666,8 @@ Note: There is no progress meter while copying is in progress.
 			Name: "login",
 			// NOTE(benjirewis): maintain `auth` as an alias for backward compatibility.
 			Aliases:         []string{"auth"},
-			Usage:           "login to app.viam.com",
-			UsageText:       "viam [global options] login [options] [command] [command options]",
+			Usage:           "login to app.aegonrobots.com",
+			UsageText:       "aegon [global options] login [options] [command] [command options]",
 			HideHelpCommand: true,
 			Flags: []cli.Flag{
 				&cli.BoolFlag{
@@ -1129,7 +1129,7 @@ Note: There is no progress meter while copying is in progress.
 								&cli.StringFlag{
 									Name:        generalFlagOrgID,
 									Usage:       "the org to create an api key for",
-									DefaultText: "the default org set with `viam defaults set-org`",
+									DefaultText: "the default org set with `aegon defaults set-org`",
 								},
 								&cli.StringFlag{
 									Name:        generalFlagName,
@@ -1217,13 +1217,13 @@ Note: There is no progress meter while copying is in progress.
 					Name:  "list",
 					Usage: "list locations for the current user",
 					// use custom usage text to show default organization flag usage even if it isn't required
-					UsageText: "viam [global options] locations list [--organization=<organization>] [--format=<text|json>]",
+					UsageText: "aegon [global options] locations list [--organization=<organization>] [--format=<text|json>]",
 					Flags: []cli.Flag{
 						&AliasStringFlag{
 							cli.StringFlag{
 								Name:        generalFlagOrganization,
 								Aliases:     []string{generalFlagAliasOrg, generalFlagOrgID, generalFlagAliasOrgName},
-								DefaultText: "the org set by `viam defaults set-org` if it exists, else the first one alphabetically",
+								DefaultText: "the org set by `aegon defaults set-org` if it exists, else the first one alphabetically",
 							},
 						},
 						outputFormatFlag(),
@@ -1243,7 +1243,7 @@ Note: There is no progress meter while copying is in progress.
 								&cli.StringFlag{
 									Name:        generalFlagLocationID,
 									Usage:       "id of the location to create an api-key for",
-									DefaultText: "the default location set with `viam defaults set-location`",
+									DefaultText: "the default location set with `aegon defaults set-location`",
 								},
 								&cli.StringFlag{
 									Name:  generalFlagName,
@@ -1355,7 +1355,7 @@ Note: There is no progress meter while copying is in progress.
 			Commands: []*cli.Command{
 				{
 					Name:            "export",
-					Usage:           "download data from Viam cloud",
+					Usage:           "download data from Aegon robots cloud",
 					UsageText:       createUsageText("data export", nil, false, true),
 					HideHelpCommand: true,
 					Commands: []*cli.Command{
@@ -1478,7 +1478,7 @@ Note: There is no progress meter while copying is in progress.
 				},
 				{
 					Name:            "query",
-					Usage:           "query data from Viam cloud",
+					Usage:           "query data from Aegon robots cloud",
 					UsageText:       createUsageText("data query", nil, false, true),
 					HideHelpCommand: true,
 					Commands: []*cli.Command{
@@ -1587,13 +1587,13 @@ Note: There is no progress meter while copying is in progress.
 				},
 				{
 					Name:            "delete",
-					Usage:           "delete data from Viam cloud",
+					Usage:           "delete data from Aegon robots cloud",
 					UsageText:       createUsageText("data delete", nil, false, true),
 					HideHelpCommand: true,
 					Commands: []*cli.Command{
 						{
 							Name:      "binary",
-							Usage:     "delete binary data from Viam cloud",
+							Usage:     "delete binary data from Aegon robots cloud",
 							UsageText: createUsageText("data delete binary", []string{dataFlagOrgIDs, generalFlagStart, generalFlagEnd}, true, false),
 							Flags: []cli.Flag{
 								&cli.StringSliceFlag{
@@ -1663,7 +1663,7 @@ Note: There is no progress meter while copying is in progress.
 						},
 						{
 							Name:      "tabular",
-							Usage:     "delete tabular data from Viam cloud",
+							Usage:     "delete tabular data from Aegon robots cloud",
 							UsageText: createUsageText("data delete tabular", []string{generalFlagOrgID, dataFlagDeleteTabularDataOlderThanDays}, false, false),
 							Flags: []cli.Flag{
 								&cli.StringFlag{
@@ -1789,7 +1789,7 @@ Note: There is no progress meter while copying is in progress.
 					Commands: []*cli.Command{
 						{
 							Name:      "configure",
-							Usage:     "configures a database user for the Viam org's MongoDB Atlas Data Federation instance",
+							Usage:     "configures a database user for the Aegon robots org's MongoDB Atlas Data Federation instance",
 							UsageText: createUsageText("data database configure", []string{generalFlagOrgID, dataFlagDatabasePassword}, false, false),
 							Flags: []cli.Flag{
 								&cli.StringFlag{
@@ -2013,7 +2013,7 @@ Note: There is no progress meter while copying is in progress.
 				{
 					Name:  "list",
 					Usage: "list dataset information from specified IDs or for an org ID",
-					UsageText: fmt.Sprintf("viam [global options] dataset list [--%s=<%s> | --%s=<%s>]",
+					UsageText: fmt.Sprintf("aegon [global options] dataset list [--%s=<%s> | --%s=<%s>]",
 						datasetFlagDatasetIDs, datasetFlagDatasetIDs, generalFlagOrgID, generalFlagOrgID),
 					Description: "In order to list datasets, an org ID or a list of dataset IDs is required",
 					Flags: []cli.Flag{
@@ -2449,7 +2449,7 @@ Note: There is no progress meter while copying is in progress.
 								&cli.StringFlag{
 									Name:        generalFlagOrgID,
 									Usage:       "organization ID that will own the container",
-									DefaultText: "the default org set with `viam defaults set-org`",
+									DefaultText: "the default org set with `aegon defaults set-org`",
 								},
 								&cli.StringFlag{
 									Name:     mlRegisterContainersImageURI,
@@ -2481,12 +2481,12 @@ Note: There is no progress meter while copying is in progress.
 				},
 				{
 					Name:      "submit",
-					Usage:     "submits training job on data in Viam cloud",
+					Usage:     "submits training job on data in Aegon robots cloud",
 					UsageText: createUsageText("train submit", nil, false, true),
 					Commands: []*cli.Command{
 						{
 							Name:  "managed",
-							Usage: "submits training job on data in Viam cloud with a Viam-managed training script",
+							Usage: "submits training job on data in Aegon robots cloud with a Aegon robots-managed training script",
 							UsageText: createUsageText("train submit managed",
 								[]string{datasetFlagDatasetID, trainFlagModelOrgID, generalFlagModelName, trainFlagModelType, trainFlagModelLabels},
 								true, false,
@@ -2538,13 +2538,13 @@ Note: There is no progress meter while copying is in progress.
 						},
 						{
 							Name:            "custom",
-							Usage:           "submits custom training job on data in Viam cloud",
+							Usage:           "submits custom training job on data in Aegon robots cloud",
 							UsageText:       createUsageText("train submit custom", nil, false, true),
 							HideHelpCommand: true,
 							Commands: []*cli.Command{
 								{
 									Name:  "from-registry",
-									Usage: "submits custom training job with an existing training script in the registry on data in Viam cloud",
+									Usage: "submits custom training job with an existing training script in the registry on data in Aegon robots cloud",
 									UsageText: createUsageText("train submit custom from-registry",
 										[]string{
 											datasetFlagDatasetID, generalFlagOrgID,
@@ -2597,7 +2597,7 @@ Note: There is no progress meter while copying is in progress.
 								},
 								{
 									Name:  "with-upload",
-									Usage: "submits custom training job with an upload training script on data in Viam cloud",
+									Usage: "submits custom training job with an upload training script on data in Aegon robots cloud",
 									UsageText: createUsageText("train submit custom with-upload",
 										[]string{
 											generalFlagOrgID, datasetFlagDatasetID,
@@ -2681,7 +2681,7 @@ Note: There is no progress meter while copying is in progress.
 				},
 				{
 					Name:      "get",
-					Usage:     "gets training job from Viam cloud based on training job ID",
+					Usage:     "gets training job from Aegon robots cloud based on training job ID",
 					UsageText: createUsageText("train get", []string{trainFlagJobID}, false, false),
 					Flags: []cli.Flag{
 						&cli.StringFlag{
@@ -2694,7 +2694,7 @@ Note: There is no progress meter while copying is in progress.
 				},
 				{
 					Name:      "logs",
-					Usage:     "gets training job logs from Viam cloud based on training job ID",
+					Usage:     "gets training job logs from Aegon robots cloud based on training job ID",
 					UsageText: createUsageText("train logs", []string{trainFlagJobID}, false, false),
 					Flags: []cli.Flag{
 						&cli.StringFlag{
@@ -2707,7 +2707,7 @@ Note: There is no progress meter while copying is in progress.
 				},
 				{
 					Name:      "cancel",
-					Usage:     "cancels training job in Viam cloud based on training job ID",
+					Usage:     "cancels training job in Aegon robots cloud based on training job ID",
 					UsageText: createUsageText("train cancel", []string{trainFlagJobID}, false, false),
 					Flags: []cli.Flag{
 						&cli.StringFlag{
@@ -2720,7 +2720,7 @@ Note: There is no progress meter while copying is in progress.
 				},
 				{
 					Name:      "list",
-					Usage:     "list training jobs in Viam cloud based on organization ID",
+					Usage:     "list training jobs in Aegon robots cloud based on organization ID",
 					UsageText: createUsageText("train list", []string{generalFlagOrgID}, true, false),
 					Flags: []cli.Flag{
 						&cli.StringFlag{
@@ -3325,7 +3325,7 @@ Note: There is no progress meter while copying is in progress.
 								},
 								&cli.StringFlag{
 									Name:     generalFlagMethod,
-									Usage:    "method name (e.g., 'DoCommand') or full service method (e.g., 'viam.component.camera.v1.CameraService.DoCommand')",
+									Usage:    "method name (e.g., 'DoCommand') or full service method (e.g., 'aegon.component.camera.v1.CameraService.DoCommand')",
 									Required: false, // should be required but set as false to ensure backwards capability
 								},
 								&cli.StringFlag{
@@ -3354,14 +3354,14 @@ With --config, pass a single JSON object (inline JSON or path to a JSON file) wi
   log_configuration (optional)  e.g. {"level":"debug"}. Level must be one of: debug, info, warn, error
 
 Example (interactive prompt):
-  viam machines part add-job --part=<part-id>
+  aegon machines part add-job --part=<part-id>
 
 Example with inline JSON:
-  viam machines part add-job --part=<part-id> \
+  aegon machines part add-job --part=<part-id> \
     --config '{"name":"my-job","schedule":"1h","resource":"my-sensor","method":"GetReadings"}'
 
 Example with a JSON file:
-  viam machines part add-job --part=<part-id> --config ./job.json`,
+  aegon machines part add-job --part=<part-id> --config ./job.json`,
 							UsageText: createUsageText("machines part add-job", []string{generalFlagPart, generalFlagConfig}, true, false),
 							Flags: append(commonPartFlags, &cli.StringFlag{
 								Name:     generalFlagConfig,
@@ -3378,10 +3378,10 @@ object (inline or a path to a JSON file) with the fields to change. Only the fie
 be updated; all other fields remain unchanged. The job name cannot be changed.
 
 Example changing the schedule:
-  viam machines part update-job --part=<part-id> --name=my-job --config '{"schedule":"30m"}'
+  aegon machines part update-job --part=<part-id> --name=my-job --config '{"schedule":"30m"}'
 
 Example changing multiple fields:
-  viam machines part update-job --part=<part-id> --name=my-job \
+  aegon machines part update-job --part=<part-id> --name=my-job \
     --config '{"schedule":"0 0 * * *","method":"DoCommand","command":{"action":"reset"}}'`,
 							UsageText: createUsageText(
 								"machines part update-job",
@@ -3407,7 +3407,7 @@ Example changing multiple fields:
 							Description: `Delete an existing job by name.
 
 Example:
-  viam machines part delete-job --part=<part-id> --name=my-job`,
+  aegon machines part delete-job --part=<part-id> --name=my-job`,
 							UsageText: createUsageText("machines part delete-job", []string{generalFlagPart, generalFlagName}, true, false),
 							Flags: append(commonPartFlags, &cli.StringFlag{
 								Name:     generalFlagName,
@@ -3463,22 +3463,22 @@ location are required flags if using name (rather than ID) for the part.
 Note: There is no progress meter while copying is in progress.
 
 Copy a single file to the machine with a new name:
-'viam machine part cp --organization "org" --location "location" --machine "m1" --part "m1-main" my_file machine:/home/user/my-new-file'
+'aegon machine part cp --organization "org" --location "location" --machine "m1" --part "m1-main" my_file machine:/home/user/my-new-file'
 
 Recursively copy a directory to the machine with the same name:
-'viam machine part cp --part "m1-main" -r my_dir machine:/home/user/'
+'aegon machine part cp --part "m1-main" -r my_dir machine:/home/user/'
 
 Copy multiple files to the machine with recursion and keep original permissions and metadata:
-'viam machine part cp --part "m1-main" -r -p my_dir my_file machine:/home/user/some/existing/dir/'
+'aegon machine part cp --part "m1-main" -r -p my_dir my_file machine:/home/user/some/existing/dir/'
 
 Copy a single file from the machine to a local destination with the same name:
-'viam machine part cp --part "m1-main" machine:my_file ~/Downloads/'
+'aegon machine part cp --part "m1-main" machine:my_file ~/Downloads/'
 
 Recursively copy a directory from the machine to a local destination with the same name:
-'viam machine part cp --part "m1-main" -r machine:my_dir ~/Downloads/'
+'aegon machine part cp --part "m1-main" -r machine:my_dir ~/Downloads/'
 
 Copy multiple files from the machine to a local destination with recursion and keep original permissions and metadata:
-'viam machine part cp --part "m1-main" -r -p machine:my_dir machine:my_file ~/some/existing/dir/'
+'aegon machine part cp --part "m1-main" -r -p machine:my_dir machine:my_file ~/some/existing/dir/'
 `,
 							UsageText: createUsageText(
 								"machines part cp",
@@ -3532,7 +3532,7 @@ Note: There is no progress meter while copying is in progress.
 							Usage: "tunnel connections to the specified port on a machine part",
 							Description: `Tunnel connections from a local port to a destination port on a machine part.
 
-By default the tunnel resolves the machine and authenticates through app.viam.com. To tunnel
+By default the tunnel resolves the machine and authenticates through app.aegonrobots.com. To tunnel
 directly (useful in situations with unreliable internet), provide all three of --` + generalFlagAddress + `, --` + generalFlagKeyID + `,
 and --` + loginFlagKey + `.`,
 							UsageText: createUsageText("machines part tunnel", []string{
@@ -3565,26 +3565,26 @@ and --` + loginFlagKey + `.`,
 						{
 							Name:    "visualize",
 							Aliases: []string{"viz"},
-							Usage:   "open the Viam Visualizer desktop app connected to a machine part",
+							Usage:   "open the Aegon robots Visualizer desktop app connected to a machine part",
 							Description: `
 Resolves the part, writes a launch file with your CLI credentials, and starts the installed
-Viam Visualizer. The app is found through --app-path, then VIAM_VISUALIZER_PATH, then the CLI's own
-cache in ~/.viam/visualizer, which is filled from the latest GitHub release on first use. Ctrl+C
+Aegon robots Visualizer. The app is found through --app-path, then AEGON_VISUALIZER_PATH, then the CLI's own
+cache in ~/.aegon/visualizer, which is filled from the latest GitHub release on first use. Ctrl+C
 closes it.
 `,
 							UsageText: createUsageText("machines part visualize", []string{generalFlagPart}, true, false),
 							Flags: append(commonPartFlags, []cli.Flag{
 								&cli.StringFlag{
 									Name:  visualizeFlagAppPath,
-									Usage: "path to the Viam Visualizer app bundle or binary (overrides VIAM_VISUALIZER_PATH)",
+									Usage: "path to the Aegon robots Visualizer app bundle or binary (overrides AEGON_VISUALIZER_PATH)",
 								},
 								&cli.StringFlag{
 									Name:  visualizeFlagAppVersion,
-									Usage: "Viam Visualizer release to install and launch (e.g. 2.8.2); default is the latest",
+									Usage: "Aegon robots Visualizer release to install and launch (e.g. 2.8.2); default is the latest",
 								},
 								&cli.BoolFlag{
 									Name:  visualizeFlagUpdate,
-									Usage: "check for a newer Viam Visualizer release and install it before launching",
+									Usage: "check for a newer Aegon robots Visualizer release and install it before launching",
 								},
 							}...),
 							Action: createActionCommandWithT[visualizeArgs](machinesPartVisualizeAction),
@@ -3768,10 +3768,10 @@ Example trigger for conditional_logs_ingested:
 
 Examples:
   # Enable a single resource
-  viam resource enable --part UUID --resource-name my-sensor
+  aegon resource enable --part UUID --resource-name my-sensor
 
   # Enable multiple resources at once
-  viam resource enable --part UUID --resource-name my-sensor --resource-name arm-1`,
+  aegon resource enable --part UUID --resource-name my-sensor --resource-name arm-1`,
 					Flags: append(commonPartFlags,
 						&AliasStringSliceFlag{
 							cli.StringSliceFlag{
@@ -3793,10 +3793,10 @@ Disabled resources will not start on the machine.
 
 Examples:
   # Disable a single resource
-  viam resource disable --part UUID --resource-name my-sensor
+  aegon resource disable --part UUID --resource-name my-sensor
 
   # Disable multiple resources at once
-  viam resource disable --part UUID --resource-name my-sensor --resource-name arm-1`,
+  aegon resource disable --part UUID --resource-name my-sensor --resource-name arm-1`,
 					Flags: append(commonPartFlags,
 						&AliasStringSliceFlag{
 							cli.StringSliceFlag{
@@ -3819,15 +3819,15 @@ An empty json will delete all attributes.
 
 Examples:
   # Set an attribute
-  viam resource update --part UUID \
+  aegon resource update --part UUID \
     --resource-name my-sensor --config '{"pin": "38"}'
 
   # Update from a JSON file
-  viam resource update --part UUID \
+  aegon resource update --part UUID \
     --resource-name my-sensor --config /path/to/updates.json
 
   # Delete an attribute by passing an empty value
-  viam resource update --part UUID \
+  aegon resource update --part UUID \
     --resource-name my-sensor --config '{"pin": ""}'`,
 					Flags: append(commonPartFlags,
 						&AliasStringFlag{
@@ -3987,14 +3987,14 @@ Examples:
 		},
 		{
 			Name:            "module",
-			Usage:           "manage your modules in Viam's registry",
+			Usage:           "manage your modules in Aegon robots' registry",
 			UsageText:       createUsageText("module", nil, false, true),
 			HideHelpCommand: true,
 			Commands: []*cli.Command{
 				{
 					Name: "local-app-testing",
-					Usage: "test your viam application locally. This will stand up a local proxy at http://localhost:8012 to simulate " +
-						"the Viam app server. If testing a single-machine app you MUST provide the machine-id parameter, " +
+					Usage: "test your aegon application locally. This will stand up a local proxy at http://localhost:8012 to simulate " +
+						"the Aegon robots app server. If testing a single-machine app you MUST provide the machine-id parameter, " +
 						"omit it to test a multi-machine app.",
 					UsageText: createUsageText("module local-app-testing",
 						[]string{"app-url", "machine-id"}, false, false),
@@ -4006,8 +4006,8 @@ Examples:
 						},
 						&cli.StringFlag{
 							Name: "machine-id",
-							Usage: "for single-machine Viam apps: machine ID of the machine you want to test with, you can get it at " +
-								"https://app.viam.com/fleet/machines",
+							Usage: "for single-machine Aegon robots apps: machine ID of the machine you want to test with, you can get it at " +
+								"https://app.aegonrobots.com/fleet/machines",
 							Required: false,
 						},
 					},
@@ -4015,16 +4015,16 @@ Examples:
 				},
 				{
 					Name:  "create",
-					Usage: "create & register a module on app.viam.com",
-					Description: `Creates a module in app.viam.com to simplify code deployment.
-Ex: 'viam module create --name my-great-module --org-id <my org id>'
+					Usage: "create & register a module on app.aegonrobots.com",
+					Description: `Creates a module in app.aegonrobots.com to simplify code deployment.
+Ex: 'aegon module create --name my-great-module --org-id <my org id>'
 Will create the module and a corresponding meta.json file in the current directory.
 
-If your org has set a namespace in app.viam.com then your module name will be 'my-namespace:my-great-module' and
+If your org has set a namespace in app.aegonrobots.com then your module name will be 'my-namespace:my-great-module' and
 you won't have to pass a namespace or org-id in future commands. Otherwise there will be no namespace
 and you will have to provide the org-id to future cli commands. You cannot make your module public until you claim a namespace.
 
-After creation, use 'viam module update' to push your new module to app.viam.com.`,
+After creation, use 'aegon module update' to push your new module to app.aegonrobots.com.`,
 					UsageText: createUsageText("module create", []string{generalFlagName}, true, false),
 					Flags: []cli.Flag{
 						&cli.StringFlag{
@@ -4051,7 +4051,7 @@ After creation, use 'viam module update' to push your new module to app.viam.com
 					Name:      "add-app",
 					Usage:     "generate a new web app and add it to an existing Go module",
 					UsageText: createUsageText("module add-app", nil, false, false),
-					Description: `Adds a web application to a Go module created with 'viam module generate'.
+					Description: `Adds a web application to a Go module created with 'aegon module generate'.
 Run this command from within the module directory.`,
 					Flags: []cli.Flag{
 						&cli.StringFlag{
@@ -4074,13 +4074,13 @@ Run this command from within the module directory.`,
 					Name:      "add-model",
 					Usage:     "generate a new model and add it to an existing module",
 					UsageText: createUsageText("module add-model", nil, false, false),
-					Description: `Adds a new resource model to a module created with 'viam module generate'.
+					Description: `Adds a new resource model to a module created with 'aegon module generate'.
 Run this command from within the module directory.`,
 					Flags: []cli.Flag{
 						&cli.StringFlag{
 							Name: generalFlagResourceSubtype,
 							Usage: "resource subtype for the new model, for example arm, camera, or motion. see " +
-								"https://docs.viam.com/reference/glossary/#term-subtype for more details",
+								"https://docs.aegonrobots.com/reference/glossary/#term-subtype for more details",
 						},
 						&cli.StringFlag{
 							Name:  generalFlagModelName,
@@ -4124,7 +4124,7 @@ Run this command from within the module directory.`,
 						&cli.StringFlag{
 							Name: generalFlagResourceSubtype,
 							Usage: "(module only) resource subtype to use in module, for example arm, camera, or motion. see " +
-								"https://docs.viam.com/reference/glossary/#term-subtype for more details",
+								"https://docs.aegonrobots.com/reference/glossary/#term-subtype for more details",
 						},
 						// This is unnecessary and creates a gotcha for users. Kept here
 						// because it's technically breaking to remove it, but it's hidden
@@ -4140,7 +4140,7 @@ Run this command from within the module directory.`,
 						},
 						&cli.BoolFlag{
 							Name:  moduleFlagRegister,
-							Usage: "register module with Viam to associate with your organization",
+							Usage: "register module with Aegon robots to associate with your organization",
 						},
 						&cli.BoolFlag{
 							Name:   generalFlagDryRun,
@@ -4173,7 +4173,7 @@ Run this command from within the module directory.`,
 				},
 				{
 					Name:      "update",
-					Usage:     "update a module's metadata on app.viam.com",
+					Usage:     "update a module's metadata on app.aegonrobots.com",
 					UsageText: createUsageText("module update", nil, false, false),
 					Flags: []cli.Flag{
 						&cli.StringFlag{
@@ -4225,11 +4225,11 @@ Run this command from within the module directory.`,
 					Usage: "upload a new version of your module",
 					Description: `Upload an archive containing your module's file(s) for a specified platform
 Example uploading a single file:
-viam module upload --version "0.1.0" --platform "linux/amd64" --upload "./bin/my-module"
+aegon module upload --version "0.1.0" --platform "linux/amd64" --upload "./bin/my-module"
 (this example requires the entrypoint in the meta.json to be "./bin/my-module")
 
 Example uploading a whole directory:
-viam module upload --version "0.1.0" --platform "linux/amd64" --upload "./bin"
+aegon module upload --version "0.1.0" --platform "linux/amd64" --upload "./bin"
 (this example requires the entrypoint in the meta.json to be inside the bin directory like "./bin/[your path here]")
                       `,
 					UsageText: createUsageText("module upload", []string{generalFlagVersion, moduleFlagPlatform, moduleFlagUpload}, true, false),
@@ -4306,7 +4306,7 @@ Example:
     "setup": "./setup.sh",                  // optional - command to install your build dependencies
     "build": "make module.tar.gz",          // command that will build your module
     "path" : "module.tar.gz",               // optional - path to your built module
-                                            // (passed to the 'viam module upload' command)
+                                            // (passed to the 'aegon module upload' command)
     "arch" : ["linux/amd64", "linux/arm64"] // architectures to build for
   }
 }
@@ -4339,8 +4339,8 @@ the cloud builder, without requiring a git push. The --ref and --token flags are
 ignored in this mode; use --path to point at the source directory to upload.
 
 Example:
-viam module build start --version 0.5.0
-viam module build start --version 0.5.0 --from-source --platforms linux/amd64,linux/arm64 --wait
+aegon module build start --version 0.5.0
+aegon module build start --version 0.5.0 --from-source --platforms linux/amd64,linux/arm64 --wait
 
 When using --from-source, .gitignore is honored when packaging the source directory.`,
 							UsageText: createUsageText("module build start", []string{generalFlagVersion}, true, false),
@@ -4388,7 +4388,7 @@ When using --from-source, .gitignore is honored when packaging the source direct
 								},
 								&cli.StringFlag{
 									Name:  moduleBuildFlagBuilder,
-									Usage: formatAcceptedValues("target build service", "default", "viam-cloudbuild-test"),
+									Usage: formatAcceptedValues("target build service", "default", "aegon-cloudbuild-test"),
 									Value: "default",
 								},
 								&cli.BoolFlag{
@@ -4462,7 +4462,7 @@ When using --from-source, .gitignore is honored when packaging the source direct
 							Usage:     "link a GitHub repository to your module",
 							UsageText: createUsageText("module build link-repo", nil, true, false),
 							Description: `
-This command connects a Viam module to a GitHub repository so that repo actions can trigger builds and releases of your module.
+This command connects a Aegon robots module to a GitHub repository so that repo actions can trigger builds and releases of your module.
 
 This won't work unless you have an existing installation of our GitHub app on your GitHub org. (Details to follow).`,
 							// TODO(APP-3604): unhide when this is shipped externally
@@ -4470,7 +4470,7 @@ This won't work unless you have an existing installation of our GitHub app on yo
 							Flags: []cli.Flag{
 								&cli.StringFlag{
 									Name:  moduleBuildFlagOAuthLink,
-									Usage: "ID of the oauth link between your GitHub org and Viam. Only required if you have more than one link",
+									Usage: "ID of the oauth link between your GitHub org and Aegon robots. Only required if you have more than one link",
 								},
 								&cli.StringFlag{
 									Name:        moduleFlagPath,
@@ -4479,7 +4479,7 @@ This won't work unless you have an existing installation of our GitHub app on yo
 								},
 								&cli.StringFlag{
 									Name:  moduleBuildFlagRepo,
-									Usage: "your github repository in account/repository form (e.g. viamrobotics/rdk, not github.com/viamrobotics/rdk)",
+									Usage: "your github repository in account/repository form (e.g. aegonrobotics/rdk, not github.com/aegonrobotics/rdk)",
 								},
 							},
 							Action: createActionCommandWithT[moduleBuildLinkRepoArgs](ModuleBuildLinkRepoAction),
@@ -4494,7 +4494,7 @@ This won't work unless you have an existing installation of our GitHub app on yo
 						&cli.StringFlag{
 							Name:        generalFlagPartID,
 							Usage:       "part ID of machine. get from 'Live/Offline' dropdown in the web app",
-							DefaultText: "/etc/viam.json",
+							DefaultText: "/etc/aegon.json",
 						},
 						&cli.StringFlag{
 							Name:  moduleFlagPath,
@@ -4507,12 +4507,12 @@ This won't work unless you have an existing installation of our GitHub app on yo
 						},
 						&cli.StringFlag{
 							Name:  generalFlagID,
-							Usage: "ID of module to restart, for example viam:wifi-sensor. pass at most one of --name, --id",
+							Usage: "ID of module to restart, for example aegon:wifi-sensor. pass at most one of --name, --id",
 						},
 						&cli.StringFlag{
 							Name:      moduleBuildFlagCloudConfig,
-							Usage:     "provide the location of the viam.json file, used to look up the part ID using the machine ID. Alternative to --part-id.",
-							Value:     "/etc/viam.json",
+							Usage:     "provide the location of the aegon.json file, used to look up the part ID using the machine ID. Alternative to --part-id.",
+							Value:     "/etc/aegon.json",
 							TakesFile: true,
 						},
 					},
@@ -4526,29 +4526,29 @@ This won't work unless you have an existing installation of our GitHub app on yo
 
 	# A full reload command. This will build your module, send the tarball to the machine with given part ID,
 	# and configure or restart it.
-	viam module reload-local --part-id UUID
+	aegon module reload-local --part-id UUID
 
 	# Reload from an already-built module, without performing a new local build.
-	viam module reload-local --no-build
+	aegon module reload-local --no-build
 
-	# Run viam module reload on a mac and use the downloaded viam.json file instead of --part-id
-	viam module reload-local --cloud-config ~/Downloads/viam-mac-main.json
+	# Run aegon module reload on a mac and use the downloaded aegon.json file instead of --part-id
+	aegon module reload-local --cloud-config ~/Downloads/aegon-mac-main.json
 
 	# Specify a component/service model (and optionally a name) to add to the config along with
 	# the module (the API is automatically looked up from meta.json)
 	# By default, no resources are added when a module is reloaded
-	viam module reload-local --model-name acme:module-name:mybase --resource-name my-resource
+	aegon module reload-local --model-name acme:module-name:mybase --resource-name my-resource
 
 	# Build and configure a module running on your local machine without shipping a tarball.
-	viam module reload-local --local
+	aegon module reload-local --local
 
 	# Upload an already-built tarball without requiring build.path in meta.json.
-	viam module reload-local --file module.tar.gz --part-id UUID`,
+	aegon module reload-local --file module.tar.gz --part-id UUID`,
 					Flags: []cli.Flag{
 						&cli.StringFlag{
 							Name:        generalFlagPartID,
 							Usage:       "part ID of machine. get from 'Live/Offline' dropdown in the web app",
-							DefaultText: "The part ID present in the cloud credentials at /etc/viam.json",
+							DefaultText: "The part ID present in the cloud credentials at /etc/aegon.json",
 						},
 						&cli.StringFlag{
 							Name:  moduleFlagPath,
@@ -4574,13 +4574,13 @@ This won't work unless you have an existing installation of our GitHub app on yo
 						},
 						&cli.StringFlag{
 							Name:        moduleFlagHomeDir,
-							Usage:       "remote machine home directory under which <home>/.viam is used as the module destination",
-							DefaultText: "the machine is asked for its VIAM_HOME",
+							Usage:       "remote machine home directory under which <home>/.aegon is used as the module destination",
+							DefaultText: "the machine is asked for its AEGON_HOME",
 						},
 						&cli.StringFlag{
 							Name:      moduleBuildFlagCloudConfig,
-							Usage:     "provide the location of the viam.json file, used to look up the part ID using the machine ID. Alternative to --part-id.",
-							Value:     "/etc/viam.json",
+							Usage:     "provide the location of the aegon.json file, used to look up the part ID using the machine ID. Alternative to --part-id.",
+							Value:     "/etc/aegon.json",
 							TakesFile: true,
 						},
 						&cli.StringFlag{
@@ -4609,23 +4609,23 @@ This won't work unless you have an existing installation of our GitHub app on yo
 
 	# A full reload command. This will build your module in the cloud, and the machine will
 	# download the package directly.
-	viam module reload --part-id UUID
+	aegon module reload --part-id UUID
 
-	# Run viam module reload on a mac and use the downloaded viam.json file instead of --part-id
-	viam module reload --cloud-config ~/Downloads/viam-mac-main.json
+	# Run aegon module reload on a mac and use the downloaded aegon.json file instead of --part-id
+	aegon module reload --cloud-config ~/Downloads/aegon-mac-main.json
 
 	# Specify a component/service model (and optionally a name) to add to the config along with
 	# the module (the API is automatically looked up from meta.json)
 	# By default, no resources are added when a module is reloaded
-	viam module reload --model-name acme:module-name:mybase --resource-name my-resource
+	aegon module reload --model-name acme:module-name:mybase --resource-name my-resource
 
 	# Trigger a reload build of a module located in a different directory than the current workdir
-	viam module reload --module-name part-id UUID --path /path/to/module/dir/`,
+	aegon module reload --module-name part-id UUID --path /path/to/module/dir/`,
 					Flags: []cli.Flag{
 						&cli.StringFlag{
 							Name:        generalFlagPartID,
 							Usage:       "part ID of machine. get from 'Live/Offline' dropdown in the web app",
-							DefaultText: "The part ID present in the cloud credentials at /etc/viam.json",
+							DefaultText: "The part ID present in the cloud credentials at /etc/aegon.json",
 						},
 						&cli.StringFlag{
 							Name:  moduleFlagPath,
@@ -4634,8 +4634,8 @@ This won't work unless you have an existing installation of our GitHub app on yo
 						},
 						&cli.StringFlag{
 							Name:      moduleBuildFlagCloudConfig,
-							Usage:     "provide the location of the viam.json file, used to look up the part ID using the machine ID. Alternative to --part-id.",
-							Value:     "/etc/viam.json",
+							Usage:     "provide the location of the aegon.json file, used to look up the part ID using the machine ID. Alternative to --part-id.",
+							Value:     "/etc/aegon.json",
 							TakesFile: true,
 						},
 						&cli.StringFlag{
@@ -4665,7 +4665,7 @@ This won't work unless you have an existing installation of our GitHub app on yo
 						},
 						&cli.StringFlag{
 							Name:  moduleBuildFlagBuilder,
-							Usage: formatAcceptedValues("target build service", "default", "viam-cloudbuild-test"),
+							Usage: formatAcceptedValues("target build service", "default", "aegon-cloudbuild-test"),
 							Value: "default",
 						},
 					},
@@ -4732,7 +4732,7 @@ This won't work unless you have an existing installation of our GitHub app on yo
 			Commands: []*cli.Command{
 				{
 					Name:      "export",
-					Usage:     "download a package from Viam cloud",
+					Usage:     "download a package from Aegon robots cloud",
 					UsageText: createUsageText("packages export", []string{generalFlagType}, false, false),
 					Flags: []cli.Flag{
 						&cli.StringFlag{
@@ -4766,7 +4766,7 @@ This won't work unless you have an existing installation of our GitHub app on yo
 				},
 				{
 					Name:  "upload",
-					Usage: "upload a package to Viam cloud",
+					Usage: "upload a package to Aegon robots cloud",
 					UsageText: createUsageText("packages upload",
 						[]string{generalFlagPath, generalFlagOrgID, generalFlagName, generalFlagVersion, generalFlagType},
 						false, false),
@@ -4935,7 +4935,7 @@ REQUIREMENTS:
 
 DATASET ORGANIZATION:
   The dataset root should be organized so that image paths in dataset.jsonl are relative to it.
-  If downloaded with the 'viam dataset export' command, this will happen automatically.
+  If downloaded with the 'aegon dataset export' command, this will happen automatically.
   For example:
     dataset_root/
       ├── dataset.jsonl         (contains paths like "data/images/cat.jpg")
@@ -4948,13 +4948,13 @@ NOTES:
   - Ensure Docker Desktop has sufficient resources allocated (memory, CPU)
   - The container's working directory will be set to the dataset root, so relative paths resolve correctly
   - Model output will be saved to the specified output directory on your host machine
-  - If using Windows, ensure the dataset file path is in Linux format by passing --force-linux-path to the 'viam dataset export' command
+  - If using Windows, ensure the dataset file path is in Linux format by passing --force-linux-path to the 'aegon dataset export' command
 `,
 					Flags: []cli.Flag{
 						&cli.StringFlag{
 							Name: trainFlagDatasetRoot,
 							Usage: "path to the dataset root directory (where dataset.jsonl and image files are located)." +
-								" This is where you ran the 'viam dataset export' command from. The container will be mounted to this directory",
+								" This is where you ran the 'aegon dataset export' command from. The container will be mounted to this directory",
 							Required: true,
 						},
 						&cli.StringFlag{
@@ -5040,28 +5040,28 @@ NOTES:
 		},
 		{
 			Name:            "skills",
-			Usage:           "install the Viam skill for AI coding agents",
+			Usage:           "install the Aegon robots skill for AI coding agents",
 			UsageText:       createUsageText("skills", nil, false, true),
 			HideHelpCommand: true,
 			Commands: []*cli.Command{
 				{
 					Name:  "install",
-					Usage: "install the Viam skill, which teaches AI coding agents how to use Viam and the viam CLI",
+					Usage: "install the Aegon robots skill, which teaches AI coding agents how to use Aegon robots and the aegon CLI",
 					Description: `Writes the skill to the skills folder of each agent found in your home directory:
-~/.claude/skills/using-viam (Claude Code) and ~/.agents/skills/using-viam (agents that read the shared folder:
+~/.claude/skills/using-aegon (Claude Code) and ~/.agents/skills/using-aegon (agents that read the shared folder:
 Codex, Gemini CLI, Copilot CLI and Cursor). ~/.agents/skills is used when ~/.agents or any of ~/.codex, ~/.gemini,
 ~/.copilot or ~/.cursor exists, and is created if missing.
 An earlier copy in those folders is replaced. Later CLI versions refresh the installed copies.
 
 Examples:
-  viam skills install
+  aegon skills install
   # install into another agent's skills folder, or a project's
-  viam skills install --dir=./.claude/skills`,
+  aegon skills install --dir=./.claude/skills`,
 					UsageText: createUsageText("skills install", nil, true, false),
 					Flags: []cli.Flag{
 						&cli.StringFlag{
 							Name:      skillsFlagDir,
-							Usage:     "skills folder to install into instead of the detected agents' folders; the skill goes in <dir>/using-viam",
+							Usage:     "skills folder to install into instead of the detected agents' folders; the skill goes in <dir>/using-aegon",
 							TakesFile: true,
 						},
 					},

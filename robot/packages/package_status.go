@@ -8,7 +8,7 @@ import (
 	robotpb "go.viam.com/api/robot/v1"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/config"
+	"go.aegonrobots.com/rdk/config"
 )
 
 // PackageState represents the lifecycle state of a package.

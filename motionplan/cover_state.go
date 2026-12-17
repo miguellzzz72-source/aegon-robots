@@ -6,8 +6,8 @@ import (
 
 	"github.com/golang/geo/r3"
 
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // The cover table lets the collision constraints evaluate most states without

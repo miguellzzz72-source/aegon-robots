@@ -1,11 +1,11 @@
-#include <viam/generator/generator.hpp>
+#include <aegon/generator/generator.hpp>
 
 #include <clang/Tooling/CommonOptionsParser.h>
 #include <llvm/Support/CommandLine.h>
 
 #include <iostream>
 
-using namespace viam::gen;
+using namespace aegon::gen;
 
 namespace cl = llvm::cl;
 

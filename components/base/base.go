@@ -1,7 +1,7 @@
 // Package base defines the base that a robot uses to move around.
 // For more information, see the [base component docs].
 //
-// [base component docs]: https://docs.viam.com/reference/components/base/
+// [base component docs]: https://docs.aegonrobots.com/reference/components/base/
 package base
 
 import (
@@ -10,9 +10,9 @@ import (
 	"github.com/golang/geo/r3"
 	pb "go.viam.com/api/component/base/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {
@@ -118,12 +118,12 @@ func AsSub(r Base) resource.Sub { return resource.AsSub(API, r) }
 //
 // For more information, see the [Properties method docs].
 //
-// [base component docs]: https://docs.viam.com/reference/apis/components/base/
-// [Properties method docs]: https://docs.viam.com/reference/apis/components/base/#getproperties
-// [SetVelocity method docs]: https://docs.viam.com/reference/apis/components/base/#setvelocity
-// [SetPower method docs]: https://docs.viam.com/reference/apis/components/base/#setpower
-// [Spin method docs]: https://docs.viam.com/reference/apis/components/base/#spin
-// [MoveStraight method docs]: https://docs.viam.com/reference/apis/components/base/#movestraight
+// [base component docs]: https://docs.aegonrobots.com/reference/apis/components/base/
+// [Properties method docs]: https://docs.aegonrobots.com/reference/apis/components/base/#getproperties
+// [SetVelocity method docs]: https://docs.aegonrobots.com/reference/apis/components/base/#setvelocity
+// [SetPower method docs]: https://docs.aegonrobots.com/reference/apis/components/base/#setpower
+// [Spin method docs]: https://docs.aegonrobots.com/reference/apis/components/base/#spin
+// [MoveStraight method docs]: https://docs.aegonrobots.com/reference/apis/components/base/#movestraight
 type Base interface {
 	resource.Resource
 	resource.Actuator

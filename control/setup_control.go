@@ -9,8 +9,8 @@ import (
 	"go.uber.org/multierr"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/logging"
-	rdkutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
 // BlockNameEndpoint, BlockNameConstant, and BlockNameTrapezoidal

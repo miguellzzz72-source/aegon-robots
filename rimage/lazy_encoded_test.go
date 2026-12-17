@@ -9,7 +9,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestLazyEncodedImage(t *testing.T) {

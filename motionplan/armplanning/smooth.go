@@ -8,8 +8,8 @@ import (
 
 	"go.viam.com/utils/trace"
 
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 func simpleSmoothStep(ctx context.Context, psc *PlanSegmentContext, steps []*referenceframe.LinearInputs, step int,

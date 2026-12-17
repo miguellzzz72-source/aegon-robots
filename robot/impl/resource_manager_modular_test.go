@@ -9,14 +9,14 @@ import (
 	"github.com/pkg/errors"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/motor"
-	"go.viam.com/rdk/components/motor/fake"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/module/modmanager"
-	"go.viam.com/rdk/resource"
-	rtestutils "go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/motor"
+	"go.aegonrobots.com/rdk/components/motor/fake"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/module/modmanager"
+	"go.aegonrobots.com/rdk/resource"
+	rtestutils "go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func nodeNotFoundErr(name resource.Name) error {

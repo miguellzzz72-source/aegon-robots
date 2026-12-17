@@ -12,8 +12,8 @@ import (
 	"github.com/urfave/cli/v3"
 	commonpb "go.viam.com/api/common/v1"
 
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 const (

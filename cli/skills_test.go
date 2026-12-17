@@ -39,7 +39,7 @@ func newSkillsTestCommand(input string) (*cli.Command, *bytes.Buffer) {
 func TestEmbeddedSkillIsValid(t *testing.T) {
 	b, err := embeddedSkills.ReadFile(embeddedSkillRoot + "/SKILL.md")
 	test.That(t, err, test.ShouldBeNil)
-	test.That(t, string(b), test.ShouldStartWith, "---\nname: "+viamSkillName+"\n")
+	test.That(t, string(b), test.ShouldStartWith, "---\nname: "+aegonSkillName+"\n")
 	test.That(t, string(b), test.ShouldNotContainSubstring, "TODO")
 }
 
@@ -71,13 +71,13 @@ func TestDetectSkillsDirs(t *testing.T) {
 
 func TestInstallSkillReplacesEarlierCopy(t *testing.T) {
 	skillsDir := t.TempDir()
-	stale := filepath.Join(skillsDir, viamSkillName, "references", "removed.md")
+	stale := filepath.Join(skillsDir, aegonSkillName, "references", "removed.md")
 	test.That(t, os.MkdirAll(filepath.Dir(stale), 0o750), test.ShouldBeNil)
 	test.That(t, os.WriteFile(stale, []byte("old"), 0o600), test.ShouldBeNil)
 
 	dest, err := installSkill(skillsDir)
 	test.That(t, err, test.ShouldBeNil)
-	test.That(t, dest, test.ShouldEqual, filepath.Join(skillsDir, viamSkillName))
+	test.That(t, dest, test.ShouldEqual, filepath.Join(skillsDir, aegonSkillName))
 
 	want, err := embeddedSkills.ReadFile(embeddedSkillRoot + "/SKILL.md")
 	test.That(t, err, test.ShouldBeNil)
@@ -116,7 +116,7 @@ func TestInstallSkillKeepsOldCopyWhenRestoreFails(t *testing.T) {
 	test.That(t, err, test.ShouldNotBeNil)
 	test.That(t, err.Error(), test.ShouldContainSubstring, "the earlier copy is kept at")
 
-	kept, err := filepath.Glob(filepath.Join(skillsDir, ".using-viam-*", viamSkillName, "SKILL.md"))
+	kept, err := filepath.Glob(filepath.Join(skillsDir, ".using-aegon-*", aegonSkillName, "SKILL.md"))
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, kept, test.ShouldHaveLength, 1)
 }
@@ -127,10 +127,10 @@ func TestSkillsInstallAction(t *testing.T) {
 		cmd, out := newSkillsTestCommand("")
 		test.That(t, SkillsInstallAction(context.Background(), cmd, skillsInstallArgs{}), test.ShouldBeNil)
 		for _, agent := range []string{".claude", ".agents"} {
-			dest := filepath.Join(home, agent, "skills", viamSkillName)
+			dest := filepath.Join(home, agent, "skills", aegonSkillName)
 			_, err := os.Stat(filepath.Join(dest, "SKILL.md"))
 			test.That(t, err, test.ShouldBeNil)
-			test.That(t, out.String(), test.ShouldContainSubstring, "Installed the Viam skill to "+dest)
+			test.That(t, out.String(), test.ShouldContainSubstring, "Installed the Aegon robots skill to "+dest)
 		}
 		state, err := readSkillsState()
 		test.That(t, err, test.ShouldBeNil)
@@ -143,7 +143,7 @@ func TestSkillsInstallAction(t *testing.T) {
 		dir := t.TempDir()
 		cmd, _ := newSkillsTestCommand("")
 		test.That(t, SkillsInstallAction(context.Background(), cmd, skillsInstallArgs{Dir: dir}), test.ShouldBeNil)
-		_, err := os.Stat(filepath.Join(dir, viamSkillName, "SKILL.md"))
+		_, err := os.Stat(filepath.Join(dir, aegonSkillName, "SKILL.md"))
 		test.That(t, err, test.ShouldBeNil)
 	})
 
@@ -156,14 +156,14 @@ func TestSkillsInstallAction(t *testing.T) {
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, state.Prompted, test.ShouldBeTrue)
 		test.That(t, state.Installed, test.ShouldHaveLength, 1)
-		test.That(t, state.Installed[0].Dir, test.ShouldEqual, filepath.Join(home, ".claude", "skills", viamSkillName))
+		test.That(t, state.Installed[0].Dir, test.ShouldEqual, filepath.Join(home, ".claude", "skills", aegonSkillName))
 	})
 
 	t.Run("creates the shared folder for an agent that reads it", func(t *testing.T) {
 		home := useFakeSkillsHome(t, ".codex")
 		cmd, _ := newSkillsTestCommand("")
 		test.That(t, SkillsInstallAction(context.Background(), cmd, skillsInstallArgs{}), test.ShouldBeNil)
-		_, err := os.Stat(filepath.Join(home, ".agents", "skills", viamSkillName, "SKILL.md"))
+		_, err := os.Stat(filepath.Join(home, ".agents", "skills", aegonSkillName, "SKILL.md"))
 		test.That(t, err, test.ShouldBeNil)
 	})
 
@@ -182,8 +182,8 @@ func TestOfferSkillInstall(t *testing.T) {
 		skillPromptInteractive = func() bool { return true }
 		cmd, out := newSkillsTestCommand("y\n")
 		offerSkillInstall(cmd)
-		test.That(t, out.String(), test.ShouldContainSubstring, "Install the Viam skill")
-		_, err := os.Stat(filepath.Join(home, ".claude", "skills", viamSkillName, "SKILL.md"))
+		test.That(t, out.String(), test.ShouldContainSubstring, "Install the Aegon robots skill")
+		_, err := os.Stat(filepath.Join(home, ".claude", "skills", aegonSkillName, "SKILL.md"))
 		test.That(t, err, test.ShouldBeNil)
 
 		cmd, out = newSkillsTestCommand("y\n")
@@ -196,7 +196,7 @@ func TestOfferSkillInstall(t *testing.T) {
 		skillPromptInteractive = func() bool { return true }
 		cmd, out := newSkillsTestCommand("n\n")
 		offerSkillInstall(cmd)
-		test.That(t, out.String(), test.ShouldContainSubstring, "viam skills install")
+		test.That(t, out.String(), test.ShouldContainSubstring, "aegon skills install")
 		_, err := os.Stat(filepath.Join(home, ".claude", "skills"))
 		test.That(t, os.IsNotExist(err), test.ShouldBeTrue)
 
@@ -230,8 +230,8 @@ func TestRefreshInstalledSkills(t *testing.T) {
 	cmd, _ := newSkillsTestCommand("")
 	test.That(t, SkillsInstallAction(context.Background(), cmd, skillsInstallArgs{}), test.ShouldBeNil)
 
-	claudeSkill := filepath.Join(home, ".claude", "skills", viamSkillName)
-	agentsSkill := filepath.Join(home, ".agents", "skills", viamSkillName)
+	claudeSkill := filepath.Join(home, ".claude", "skills", aegonSkillName)
+	agentsSkill := filepath.Join(home, ".agents", "skills", aegonSkillName)
 	test.That(t, os.WriteFile(filepath.Join(claudeSkill, "SKILL.md"), []byte("old"), 0o600), test.ShouldBeNil)
 	test.That(t, os.RemoveAll(agentsSkill), test.ShouldBeNil)
 	state, err := readSkillsState()

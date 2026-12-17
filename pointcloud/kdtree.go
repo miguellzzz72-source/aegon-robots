@@ -6,7 +6,7 @@ import (
 	"github.com/golang/geo/r3"
 	"gonum.org/v1/gonum/spatial/kdtree"
 
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // KDTreeType for kd tree.

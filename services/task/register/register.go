@@ -3,6 +3,6 @@ package register
 
 import (
 	// register task.
-	_ "go.viam.com/rdk/services/task"
-	_ "go.viam.com/rdk/services/task/fake"
+	_ "go.aegonrobots.com/rdk/services/task"
+	_ "go.aegonrobots.com/rdk/services/task/fake"
 )

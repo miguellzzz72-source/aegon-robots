@@ -1,6 +1,6 @@
 name: Focal Static Build
 
-# Builds, boots, and (per release_type) publishes a viam-server-focal channel
+# Builds, boots, and (per release_type) publishes a aegon-server-focal channel
 # on the rdk-focal image. Called by pullrequest-trusted.yml for labeled PRs
 # (release_type: pr -> focal-pr-<number>); schedule and default dispatch validate only.
 # No concurrency block: github.ref is the base ref for every PR here, so a
@@ -33,7 +33,7 @@ permissions:
 
 env:
   # Empty unless both the user and key are set; Go treats an empty GOPROXY as unset and uses its default proxy.
-  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@viam.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
+  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@aegon.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
 
 jobs:
   focal-static:
@@ -43,11 +43,11 @@ jobs:
       matrix:
         include:
           - arch: ubuntu-large
-            image: ghcr.io/viamrobotics/rdk-focal:amd64-cache
+            image: ghcr.io/aegonrobotics/rdk-focal:amd64-cache
             platform: linux/amd64
             uname_m: x86_64
           - arch: ubuntu-large-arm
-            image: ghcr.io/viamrobotics/rdk-focal:arm64-cache
+            image: ghcr.io/aegonrobotics/rdk-focal:arm64-cache
             platform: linux/arm64
             uname_m: aarch64
     runs-on: ${{ matrix.arch }}
@@ -88,7 +88,7 @@ jobs:
       with:
         go-version-file: go.mod
         cache: false
-    - uses: viamrobotics/rdk/.github/actions/go-cache@main
+    - uses: aegonrobotics/rdk/.github/actions/go-cache@main
 
     - name: Resolve channel
       id: meta
@@ -96,15 +96,15 @@ jobs:
       with:
         release-type: ${{ inputs.release_type }}
 
-    - name: Build viam-server-${{ steps.meta.outputs.channel }}
+    - name: Build aegon-server-${{ steps.meta.outputs.channel }}
       run: |
-        make BUILD_CHANNEL=${{ steps.meta.outputs.channel }} UNAME_M=${{ matrix.uname_m }} VERSION_SUFFIX=+focal GO_BUILD_TAGS_EXTRA=viam_rdk_cgo_have_cxx20_rt static-release
+        make BUILD_CHANNEL=${{ steps.meta.outputs.channel }} UNAME_M=${{ matrix.uname_m }} VERSION_SUFFIX=+focal GO_BUILD_TAGS_EXTRA=aegon_rdk_cgo_have_cxx20_rt static-release
 
     - name: Boot smoke test
       shell: bash
       run: |
         set -euo pipefail
-        bin=$(find etc/packaging/static/deploy -type f -name "viam-server-*" | head -1)
+        bin=$(find etc/packaging/static/deploy -type f -name "aegon-server-*" | head -1)
         port=$((30000 + RANDOM))
         echo "{\"network\":{\"bind_address\":\"localhost:${port}\"}}" > /tmp/smoke.json
         "$bin" -config /tmp/smoke.json &
@@ -168,7 +168,7 @@ jobs:
           -e BUILD_CHANNEL='${{ steps.meta.outputs.channel }}' \
           -e GOPROXY \
           -v "$(pwd)":/rdk \
-          ghcr.io/viamrobotics/rdk-focal:armhf-cache \
+          ghcr.io/aegonrobotics/rdk-focal:armhf-cache \
           bash /rdk/etc/focal-armhf-build.sh
 
     - name: Publish ${{ steps.meta.outputs.channel }} channel

@@ -7,10 +7,10 @@ import (
 
 	"go.uber.org/multierr"
 
-	"go.viam.com/rdk/components/board"
-	"go.viam.com/rdk/components/board/genericlinux/buses"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/components/board/genericlinux/buses"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // MCP3008AnalogReader implements a board.AnalogReader using an MCP3008 ADC via SPI.

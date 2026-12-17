@@ -3,7 +3,7 @@ package register
 
 import (
 	// for motors.
-	_ "go.viam.com/rdk/components/motor/fake"
-	_ "go.viam.com/rdk/components/motor/gpio"
-	_ "go.viam.com/rdk/components/motor/gpiostepper"
+	_ "go.aegonrobots.com/rdk/components/motor/fake"
+	_ "go.aegonrobots.com/rdk/components/motor/gpio"
+	_ "go.aegonrobots.com/rdk/components/motor/gpiostepper"
 )

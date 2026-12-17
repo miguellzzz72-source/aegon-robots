@@ -9,8 +9,8 @@ import (
 	commonpb "go.viam.com/api/common/v1"
 	"google.golang.org/protobuf/proto"
 
-	spatial "go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // ModelToProto converts a model into the KinematicModel message. The message carries the limits

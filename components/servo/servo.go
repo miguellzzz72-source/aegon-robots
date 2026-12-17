@@ -1,7 +1,7 @@
 // Package servo supports “RC” or “hobby” servo motors.
 // For more information, see the [servo component docs].
 //
-// [servo component docs]: https://docs.viam.com/reference/components/servo/
+// [servo component docs]: https://docs.aegonrobots.com/reference/components/servo/
 package servo
 
 import (
@@ -9,9 +9,9 @@ import (
 
 	pb "go.viam.com/api/component/servo/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {
@@ -67,9 +67,9 @@ var API = resource.APINamespaceRDK.WithComponentType(SubtypeName)
 //
 // For more information, see the [Position method docs].
 //
-// [servo component docs]: https://docs.viam.com/reference/apis/components/servo/
-// [Move method docs]: https://docs.viam.com/reference/apis/components/servo/#move
-// [Position method docs]: https://docs.viam.com/reference/apis/components/servo/#getposition
+// [servo component docs]: https://docs.aegonrobots.com/reference/apis/components/servo/
+// [Move method docs]: https://docs.aegonrobots.com/reference/apis/components/servo/#move
+// [Position method docs]: https://docs.aegonrobots.com/reference/apis/components/servo/#getposition
 type Servo interface {
 	resource.Resource
 	resource.Actuator

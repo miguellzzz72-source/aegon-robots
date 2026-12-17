@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // SlowLogger starts a goroutine that logs every few seconds as long as the context has not timed out or was not cancelled.

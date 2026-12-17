@@ -8,13 +8,13 @@ import (
 
 	commonpb "go.viam.com/api/common/v1"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/motionplan/armplanning"
-	"go.viam.com/rdk/operation"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan/armplanning"
+	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // Config is used for converting config attributes.

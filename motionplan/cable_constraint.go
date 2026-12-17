@@ -7,8 +7,8 @@ import (
 
 	pb "go.viam.com/api/component/arm/v1"
 
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // ErrCableConstraintViolated tags every cable-twist failure so callers can tell

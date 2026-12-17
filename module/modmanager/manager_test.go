@@ -25,23 +25,23 @@ import (
 	"go.viam.com/utils"
 	"go.viam.com/utils/testutils"
 
-	"go.viam.com/rdk/components/base"
-	"go.viam.com/rdk/components/camera"
-	fakeCamera "go.viam.com/rdk/components/camera/fake"
-	"go.viam.com/rdk/components/camera/rtppassthrough"
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/components/motor"
-	"go.viam.com/rdk/components/movementsensor"
-	"go.viam.com/rdk/config"
-	gizmoapi "go.viam.com/rdk/examples/customresources/apis/gizmoapi"
-	"go.viam.com/rdk/ftdc"
-	"go.viam.com/rdk/logging"
-	modlib "go.viam.com/rdk/module"
-	modmanageroptions "go.viam.com/rdk/module/modmanager/options"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot/web"
-	rtestutils "go.viam.com/rdk/testutils"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/camera"
+	fakeCamera "go.aegonrobots.com/rdk/components/camera/fake"
+	"go.aegonrobots.com/rdk/components/camera/rtppassthrough"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/components/motor"
+	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/config"
+	gizmoapi "go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
+	"go.aegonrobots.com/rdk/ftdc"
+	"go.aegonrobots.com/rdk/logging"
+	modlib "go.aegonrobots.com/rdk/module"
+	modmanageroptions "go.aegonrobots.com/rdk/module/modmanager/options"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/web"
+	rtestutils "go.aegonrobots.com/rdk/testutils"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 func setupSocketWithRobot(t *testing.T) string {
@@ -49,7 +49,7 @@ func setupSocketWithRobot(t *testing.T) string {
 
 	var socketAddress string
 	var err error
-	if use, _ := rutils.OnlyUseViamTCPSockets(); use {
+	if use, _ := rutils.OnlyUseAegonTCPSockets(); use {
 		socketAddress = "127.0.0.1:" + strconv.Itoa(web.TCPParentPort)
 	} else {
 		socketAddress, err = modlib.CreateSocketAddress(t.TempDir(), "parent")
@@ -57,7 +57,7 @@ func setupSocketWithRobot(t *testing.T) string {
 	}
 
 	server := rtestutils.MakeRobotForModuleLogging(t, socketAddress)
-	if use, _ := rutils.OnlyUseViamTCPSockets(); use {
+	if use, _ := rutils.OnlyUseAegonTCPSockets(); use {
 		return server.InternalAddr().String()
 	}
 	return socketAddress
@@ -119,16 +119,16 @@ func TestCrashShortCircuit(t *testing.T) {
 
 			if mode == "tcp" {
 				//nolint: usetesting
-				os.Setenv("VIAM_TCP_SOCKETS", "yes")
-				t.Cleanup(func() { os.Unsetenv("VIAM_TCP_SOCKETS") })
+				os.Setenv("AEGON_TCP_SOCKETS", "yes")
+				t.Cleanup(func() { os.Unsetenv("AEGON_TCP_SOCKETS") })
 			}
 
 			parentAddr := setupSocketWithRobot(t)
 
-			viamHomeTemp := t.TempDir()
+			aegonHomeTemp := t.TempDir()
 			mgr := setupModManager(t, ctx, parentAddr, logger, modmanageroptions.Options{
 				UntrustedEnv:            false,
-				ViamHomeDir:             viamHomeTemp,
+				AegonHomeDir:             aegonHomeTemp,
 				HandleOrphanedResources: func(_ context.Context, _ []resource.Name) {},
 			})
 
@@ -146,8 +146,8 @@ func TestCrashShortCircuit(t *testing.T) {
 				// exits with err from checkReady (short circuit after detecting module crashed)
 				//
 				// If this flakes with "exited too quickly" or with an Unimplemented "unknown service
-				// viam.module.v1.ModuleService" error, the likely cause is another process taking the
-				// module's port. viam-server picks a free port and releases it before the module
+				// aegon.module.v1.ModuleService" error, the likely cause is another process taking the
+				// module's port. aegon-server picks a free port and releases it before the module
 				// binds it, so a gRPC server started in that gap (e.g. by a test in another package)
 				// can end up on it. The module then fails to bind (it logs "testmodule_crash: failed
 				// to listen") or the ready request is answered by that other server.
@@ -170,8 +170,8 @@ func TestModManagerFunctions(t *testing.T) {
 
 			if mode == "tcp" {
 				//nolint: usetesting
-				os.Setenv("VIAM_TCP_SOCKETS", "yes")
-				t.Cleanup(func() { os.Unsetenv("VIAM_TCP_SOCKETS") })
+				os.Setenv("AEGON_TCP_SOCKETS", "yes")
+				t.Cleanup(func() { os.Unsetenv("AEGON_TCP_SOCKETS") })
 			}
 
 			myCounterModel := resource.NewModel("acme", "demo", "mycounter")
@@ -187,8 +187,8 @@ func TestModManagerFunctions(t *testing.T) {
 			parentAddr := setupSocketWithRobot(t)
 
 			t.Log("test Helpers")
-			viamHomeTemp := t.TempDir()
-			mgr := setupModManager(t, ctx, parentAddr, logger, modmanageroptions.Options{UntrustedEnv: false, ViamHomeDir: viamHomeTemp})
+			aegonHomeTemp := t.TempDir()
+			mgr := setupModManager(t, ctx, parentAddr, logger, modmanageroptions.Options{UntrustedEnv: false, AegonHomeDir: aegonHomeTemp})
 
 			mod := &module{
 				cfg: config.Module{
@@ -202,7 +202,7 @@ func TestModManagerFunctions(t *testing.T) {
 				logger:  logger,
 			}
 
-			err = mod.startProcess(ctx, parentAddr, nil, viamHomeTemp, filepath.Join(viamHomeTemp, "packages"))
+			err = mod.startProcess(ctx, parentAddr, nil, aegonHomeTemp, filepath.Join(aegonHomeTemp, "packages"))
 			test.That(t, err, test.ShouldBeNil)
 
 			err = mod.dial()
@@ -223,30 +223,30 @@ func TestModManagerFunctions(t *testing.T) {
 
 			test.That(t, mod.process.Stop(), test.ShouldBeNil)
 
-			modEnv := mod.getFullEnvironment(viamHomeTemp, filepath.Join(viamHomeTemp, "packages"))
-			test.That(t, modEnv[rutils.HomeEnvVar], test.ShouldEqual, viamHomeTemp)
-			test.That(t, modEnv["VIAM_MODULE_DATA"], test.ShouldEqual, "module-data-dir")
-			test.That(t, modEnv["VIAM_MODULE_ID"], test.ShouldEqual, "new:york")
+			modEnv := mod.getFullEnvironment(aegonHomeTemp, filepath.Join(aegonHomeTemp, "packages"))
+			test.That(t, modEnv[rutils.HomeEnvVar], test.ShouldEqual, aegonHomeTemp)
+			test.That(t, modEnv["AEGON_MODULE_DATA"], test.ShouldEqual, "module-data-dir")
+			test.That(t, modEnv["AEGON_MODULE_ID"], test.ShouldEqual, "new:york")
 			test.That(t, modEnv["SMART"], test.ShouldEqual, "MACHINES")
 
-			// Test that VIAM_MODULE_ID is unset and VIAM_MODULE_ROOT is set correctly for local modules
+			// Test that AEGON_MODULE_ID is unset and AEGON_MODULE_ROOT is set correctly for local modules
 			mod.cfg.Type = config.ModuleTypeLocal
-			modEnv = mod.getFullEnvironment(viamHomeTemp, filepath.Join(viamHomeTemp, "packages"))
-			_, ok = modEnv["VIAM_MODULE_ID"]
+			modEnv = mod.getFullEnvironment(aegonHomeTemp, filepath.Join(aegonHomeTemp, "packages"))
+			_, ok = modEnv["AEGON_MODULE_ID"]
 			test.That(t, ok, test.ShouldBeFalse)
-			test.That(t, modEnv["VIAM_MODULE_ROOT"], test.ShouldNotBeEmpty)
+			test.That(t, modEnv["AEGON_MODULE_ROOT"], test.ShouldNotBeEmpty)
 
 			originalPath := mod.cfg.ExePath
 			mod.cfg.ExePath = filepath.Join(originalPath, "fake.tar.gz")
-			modEnv = mod.getFullEnvironment(viamHomeTemp, filepath.Join(viamHomeTemp, "packages"))
-			test.That(t, strings.Contains(modEnv["VIAM_MODULE_ROOT"], filepath.Join(viamHomeTemp, "packages-local")), test.ShouldBeTrue)
+			modEnv = mod.getFullEnvironment(aegonHomeTemp, filepath.Join(aegonHomeTemp, "packages"))
+			test.That(t, strings.Contains(modEnv["AEGON_MODULE_ROOT"], filepath.Join(aegonHomeTemp, "packages-local")), test.ShouldBeTrue)
 			mod.cfg.ExePath = originalPath
 
 			// Make a copy of addr and client to test that connections are properly remade
 			oldAddr := mod.addr
 			oldClient := mod.client
 
-			err = mod.startProcess(ctx, parentAddr, nil, viamHomeTemp, filepath.Join(viamHomeTemp, "packages"))
+			err = mod.startProcess(ctx, parentAddr, nil, aegonHomeTemp, filepath.Join(aegonHomeTemp, "packages"))
 			test.That(t, err, test.ShouldBeNil)
 			err = mod.dial()
 			test.That(t, err, test.ShouldBeNil)
@@ -424,20 +424,20 @@ func TestModManagerFunctions(t *testing.T) {
 			test.That(t, err, test.ShouldEqual, errModularResourcesDisabled)
 
 			t.Log("test empty dir for CleanModuleDataDirectory")
-			mgr = setupModManager(t, ctx, parentAddr, logger, modmanageroptions.Options{UntrustedEnv: false, ViamHomeDir: ""})
+			mgr = setupModManager(t, ctx, parentAddr, logger, modmanageroptions.Options{UntrustedEnv: false, AegonHomeDir: ""})
 			err = mgr.CleanModuleDataDirectory(nil)
 			test.That(t, fmt.Sprint(err), test.ShouldContainSubstring, "cannot clean a root level module data directory")
 
 			t.Log("test CleanModuleDataDirectory")
-			viamHomeTemp = t.TempDir()
+			aegonHomeTemp = t.TempDir()
 			robotCloudID := "a-b-c-d"
-			expectedDataDir := filepath.Join(viamHomeTemp, parentModuleDataFolderName, robotCloudID)
+			expectedDataDir := filepath.Join(aegonHomeTemp, parentModuleDataFolderName, robotCloudID)
 			mgr = setupModManager(
 				t,
 				ctx,
 				parentAddr,
 				logger,
-				modmanageroptions.Options{UntrustedEnv: false, ViamHomeDir: viamHomeTemp, RobotCloudID: robotCloudID},
+				modmanageroptions.Options{UntrustedEnv: false, AegonHomeDir: aegonHomeTemp, RobotCloudID: robotCloudID},
 			)
 			// check that premature clean is okay
 			err = mgr.CleanModuleDataDirectory(nil)
@@ -521,7 +521,7 @@ func TestModManagerKill(t *testing.T) {
 // A restart that fails after spawning must stop the new process, not the one already running.
 func TestFailedRestartStopsNewProcess(t *testing.T) {
 	// TCP mode so the failed process's address is still dialable if it leaks.
-	t.Setenv("VIAM_TCP_SOCKETS", "yes")
+	t.Setenv("AEGON_TCP_SOCKETS", "yes")
 	ctx := context.Background()
 	logger := logging.NewTestLogger(t)
 	parentAddr := setupSocketWithRobot(t)
@@ -1100,7 +1100,7 @@ func TestModuleMisc(t *testing.T) {
 		Type:    config.ModuleTypeLocal,
 	}
 
-	testViamHomeDir := t.TempDir()
+	testAegonHomeDir := t.TempDir()
 	// Add a component that uses the module
 	myHelperModel := resource.NewModel("rdk", "test", "helper")
 	rNameMyHelper := generic.Named("myhelper")
@@ -1114,7 +1114,7 @@ func TestModuleMisc(t *testing.T) {
 		logger, logs := logging.NewObservedTestLogger(t)
 		mgr := setupModManager(t, ctx, parentAddr, logger, modmanageroptions.Options{
 			UntrustedEnv: false,
-			ViamHomeDir:  testViamHomeDir,
+			AegonHomeDir:  testAegonHomeDir,
 		})
 		// Test that cleaning the data directory before it has been created does not produce log messages
 		err := mgr.CleanModuleDataDirectory(nil)
@@ -1160,21 +1160,21 @@ func TestModuleMisc(t *testing.T) {
 		err = mgr.CleanModuleDataDirectory(nil)
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, logs.FilterMessageSnippet("Removing module data").Len(), test.ShouldEqual, 1)
-		_, err = os.Stat(filepath.Join(testViamHomeDir, "module-data", "local"))
+		_, err = os.Stat(filepath.Join(testAegonHomeDir, "module-data", "local"))
 		test.That(t, fmt.Sprint(err), test.ShouldContainSubstring, "no such file or directory")
 	})
 	t.Run("data directory survives failed reconfigure", func(t *testing.T) {
 		logger := logging.NewTestLogger(t)
-		viamHomeDir := t.TempDir()
+		aegonHomeDir := t.TempDir()
 		mgr := setupModManager(t, ctx, parentAddr, logger, modmanageroptions.Options{
 			UntrustedEnv: false,
-			ViamHomeDir:  viamHomeDir,
+			AegonHomeDir:  aegonHomeDir,
 			RobotCloudID: "a-b-c-d",
 		})
 		modCfg := modCfg
 		test.That(t, mgr.Add(ctx, modCfg), test.ShouldBeNil)
 
-		robotDataDir := filepath.Join(viamHomeDir, parentModuleDataFolderName, "a-b-c-d")
+		robotDataDir := filepath.Join(aegonHomeDir, parentModuleDataFolderName, "a-b-c-d")
 		dataFile := filepath.Join(robotDataDir, modCfg.Name, "state.json")
 		test.That(t, os.WriteFile(dataFile, []byte("state"), 0o600), test.ShouldBeNil)
 		litterDir := filepath.Join(robotDataDir, "litter")
@@ -1198,14 +1198,14 @@ func TestModuleMisc(t *testing.T) {
 		logger := logging.NewTestLogger(t)
 		mgr := setupModManager(t, ctx, parentAddr, logger, modmanageroptions.Options{
 			UntrustedEnv: false,
-			ViamHomeDir:  testViamHomeDir,
+			AegonHomeDir:  testAegonHomeDir,
 		})
 
-		// Add the module with a user-specified VIAM_MODULE_ROOT
+		// Add the module with a user-specified AEGON_MODULE_ROOT
 		modCfg := config.Module{
 			Name:        "test-module",
 			ExePath:     modPath,
-			Environment: map[string]string{"VIAM_MODULE_ROOT": "/"},
+			Environment: map[string]string{"AEGON_MODULE_ROOT": "/"},
 			Type:        config.ModuleTypeLocal,
 		}
 		err := mgr.Add(ctx, modCfg)
@@ -1233,7 +1233,7 @@ func TestModuleMisc(t *testing.T) {
 		logger := logging.NewTestLogger(t)
 		mgr := setupModManager(t, ctx, parentAddr, logger, modmanageroptions.Options{
 			UntrustedEnv: false,
-			ViamHomeDir:  testViamHomeDir,
+			AegonHomeDir:  testAegonHomeDir,
 		})
 		// Add the module
 		err := mgr.Add(ctx, modCfg)
@@ -1260,11 +1260,11 @@ func TestModuleMisc(t *testing.T) {
 		test.That(t, modWorkingDirectory, test.ShouldEndWith, filepath.Dir(modPath))
 	})
 
-	t.Run("only viam namespace is allowed in untrusted environment", func(t *testing.T) {
+	t.Run("only aegon namespace is allowed in untrusted environment", func(t *testing.T) {
 		logger := logging.NewTestLogger(t)
 		mgr := setupModManager(t, ctx, parentAddr, logger, modmanageroptions.Options{
 			UntrustedEnv: true,
-			ViamHomeDir:  testViamHomeDir,
+			AegonHomeDir:  testAegonHomeDir,
 		})
 		// confirm that nothing is added when all modules are not in the allowedList
 		err := mgr.Add(ctx, modCfg)
@@ -1274,14 +1274,14 @@ func TestModuleMisc(t *testing.T) {
 			Name:     "test-module",
 			ExePath:  modPath,
 			Type:     config.ModuleTypeLocal,
-			ModuleID: "viam:raspberry-pi",
+			ModuleID: "aegon:raspberry-pi",
 		}
 
 		allowedCfg2 := config.Module{
 			Name:     "test-module-2",
 			ExePath:  modPath,
 			Type:     config.ModuleTypeLocal,
-			ModuleID: "viam:tflite_cpu",
+			ModuleID: "aegon:tflite_cpu",
 		}
 
 		// this currently logs and does not return an error
@@ -1291,7 +1291,7 @@ func TestModuleMisc(t *testing.T) {
 		// confirm only the raspberry-pi and tflite_cpu modules were added
 		test.That(t, len(mgr.Configs()), test.ShouldEqual, 2)
 		for _, conf := range mgr.Configs() {
-			test.That(t, conf.ModuleID, test.ShouldContainSubstring, "viam")
+			test.That(t, conf.ModuleID, test.ShouldContainSubstring, "aegon")
 			test.That(t, conf.ModuleID, test.ShouldNotContainSubstring, "testmodule")
 		}
 	})
@@ -1691,7 +1691,7 @@ func TestAddStreamMaxTrackErr(t *testing.T) {
 }
 
 func TestBadModuleFailsFast(t *testing.T) {
-	t.Setenv("VIAM_TESTMODULE_PANIC", "1")
+	t.Setenv("AEGON_TESTMODULE_PANIC", "1")
 	logger := logging.NewTestLogger(t)
 
 	modCfgs := []config.Module{
@@ -1826,7 +1826,7 @@ func TestFirstRun(t *testing.T) {
 		}
 		mgr := setupModManager(t, ctx, parentAddr, logger, opts)
 
-		t.Setenv("VIAM_TEST_FAIL_RUN_FIRST", "1")
+		t.Setenv("AEGON_TEST_FAIL_RUN_FIRST", "1")
 
 		err := mgr.FirstRun(ctx, modCfg)
 		test.That(t, err, test.ShouldNotBeNil)
@@ -2058,7 +2058,7 @@ func TestHangModuleSIGQUIT(t *testing.T) {
 // camera, movement_sensor, and the custom gizmo API.
 func TestModularCompositeRemoveClearsAllState(t *testing.T) {
 	// Use TCP sockets so the long test name does not overflow the Unix-socket path limit.
-	t.Setenv(rutils.ViamTCPSocketsEnvVar, "true")
+	t.Setenv(rutils.AegonTCPSocketsEnvVar, "true")
 	ctx := context.Background()
 	logger := logging.NewTestLogger(t)
 	parentAddr := setupSocketWithRobot(t)

@@ -1,5 +1,5 @@
-// Package esp32 exists for the sole purpose of exposing the esp32 as a micro-rdk configuration in app.viam.com
-// The ESP32 is supported by the micro-rdk only (https://github.com/viamrobotics/micro-rdk)
+// Package esp32 exists for the sole purpose of exposing the esp32 as a micro-rdk configuration in app.aegonrobots.com
+// The ESP32 is supported by the micro-rdk only (https://github.com/aegonrobotics/micro-rdk)
 package esp32
 
 import (
@@ -7,15 +7,15 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/components/board"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 var (
 	espModel       = resource.DefaultModelFamily.WithModel("esp32")
 	errUnsupported = errors.New("The ESP32 board is not supported in the RDK. " +
-		"Please use with the micro-rdk (https://github.com/viamrobotics/micro-rdk).")
+		"Please use with the micro-rdk (https://github.com/aegonrobotics/micro-rdk).")
 )
 
 type digitalInterruptConfig struct {
@@ -36,7 +36,7 @@ type i2CConfig struct {
 	Timeout  int    `json:"timeout_ns,omitempty"`
 }
 
-// Config mirrors the config structure in (https://github.com/viamrobotics/micro-rdk/blob/main/micro-rdk/src/esp32/board.rs).
+// Config mirrors the config structure in (https://github.com/aegonrobotics/micro-rdk/blob/main/micro-rdk/src/esp32/board.rs).
 type Config struct {
 	Pins              []int                    `json:"pins,omitempty"`
 	DigitalInterrupts []digitalInterruptConfig `json:"digital_interrupts,omitempty"`

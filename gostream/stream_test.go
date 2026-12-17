@@ -10,8 +10,8 @@ import (
 	"go.viam.com/test"
 	"golang.org/x/time/rate"
 
-	"go.viam.com/rdk/gostream/codec"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/gostream/codec"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 func init() {

@@ -13,7 +13,7 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestParseSequenceResources(t *testing.T) {
@@ -109,7 +109,7 @@ func TestDataSequenceCreate(t *testing.T) {
 	})
 
 	t.Run("missing end is an error", func(t *testing.T) {
-		ac := &viamClient{dataClient: &inject.DataServiceClient{}}
+		ac := &aegonClient{dataClient: &inject.DataServiceClient{}}
 		err := ac.createSequence(context.Background(), dataSequenceCreateArgs{
 			PartID:    "part-1",
 			Resources: []string{"cam:ReadImage"},
@@ -123,7 +123,7 @@ func TestDataSequenceCreate(t *testing.T) {
 		{"start equal to end is an error", "2026-10-01T00:00:00Z", "2026-10-01T00:00:00Z"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			ac := &viamClient{dataClient: &inject.DataServiceClient{}}
+			ac := &aegonClient{dataClient: &inject.DataServiceClient{}}
 			err := ac.createSequence(context.Background(), dataSequenceCreateArgs{
 				PartID:    "part-1",
 				Resources: []string{"cam:ReadImage"},

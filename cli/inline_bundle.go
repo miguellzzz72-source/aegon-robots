@@ -21,8 +21,8 @@ import (
 	"go.viam.com/utils"
 	"golang.org/x/tools/imports"
 
-	"go.viam.com/rdk/cli/module_generate/modulegen"
-	gen "go.viam.com/rdk/cli/module_generate/scripts"
+	"go.aegonrobots.com/rdk/cli/module_generate/modulegen"
+	gen "go.aegonrobots.com/rdk/cli/module_generate/scripts"
 )
 
 // Sentinel names passed through the generator, then rewritten to ${inline_...}
@@ -132,7 +132,7 @@ func writeLanguageBundle(dir string, bundle languageBundle) error {
 }
 
 func findSDKRoot(start string) (string, error) {
-	if env := strings.TrimSpace(os.Getenv("VIAM_INLINE_SDK_ROOT")); env != "" {
+	if env := strings.TrimSpace(os.Getenv("AEGON_INLINE_SDK_ROOT")); env != "" {
 		return env, nil
 	}
 	dir, err := filepath.Abs(start)
@@ -167,7 +167,7 @@ var exactCheckoutTag = func(ctx context.Context, dir string) (string, bool) {
 	return tag, true
 }
 
-// lookupModuleDir downloads go.viam.com/rdk at version and returns its module
+// lookupModuleDir downloads go.aegonrobots.com/rdk at version and returns its module
 // cache directory. Tests replace it.
 var lookupModuleDir = downloadRDKModule
 
@@ -196,12 +196,12 @@ func downloadRDKModule(ctx context.Context, version string) (string, error) {
 	}
 	defer utils.UncheckedErrorFunc(func() error { return os.RemoveAll(dir) })
 	// The download runs in its own module. Running it inside this repo would
-	// treat go.viam.com/rdk as the main module and refuse the version query.
+	// treat go.aegonrobots.com/rdk as the main module and refuse the version query.
 	goMod := "module inlinepin\n\ngo 1.25\n"
 	if err := os.WriteFile(filepath.Join(dir, "go.mod"), []byte(goMod), 0o644); err != nil { //nolint:gosec
 		return "", err
 	}
-	cmd := exec.CommandContext(ctx, "go", "mod", "download", "-json", "go.viam.com/rdk@"+version) //nolint:gosec
+	cmd := exec.CommandContext(ctx, "go", "mod", "download", "-json", "go.aegonrobots.com/rdk@"+version) //nolint:gosec
 	cmd.Dir = dir
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
@@ -211,7 +211,7 @@ func downloadRDKModule(ctx context.Context, version string) (string, error) {
 		if detail == "" {
 			detail = strings.TrimSpace(string(out))
 		}
-		return "", errors.Wrapf(err, "go mod download go.viam.com/rdk@%s: %s", version, detail)
+		return "", errors.Wrapf(err, "go mod download go.aegonrobots.com/rdk@%s: %s", version, detail)
 	}
 	return moduleDirFromDownload(out, version)
 }
@@ -231,18 +231,18 @@ func moduleDirFromDownload(out []byte, version string) (string, error) {
 			}
 			return "", errors.Wrap(err, "cannot read go mod download output")
 		}
-		if info.Path != "go.viam.com/rdk" || info.Version != version {
+		if info.Path != "go.aegonrobots.com/rdk" || info.Version != version {
 			continue
 		}
 		if info.Error != "" {
 			return "", errors.New(info.Error)
 		}
 		if info.Dir == "" {
-			return "", errors.Errorf("go mod download go.viam.com/rdk@%s returned no directory", version)
+			return "", errors.Errorf("go mod download go.aegonrobots.com/rdk@%s returned no directory", version)
 		}
 		return info.Dir, nil
 	}
-	return "", errors.Errorf("go mod download did not return go.viam.com/rdk@%s", version)
+	return "", errors.Errorf("go mod download did not return go.aegonrobots.com/rdk@%s", version)
 }
 
 func resolveGoVersion(ctx context.Context) (string, error) {
@@ -264,14 +264,14 @@ func resolveGoVersion(ctx context.Context) (string, error) {
 }
 
 func resolvePythonVersion(ctx context.Context) (string, error) {
-	if version := strings.TrimSpace(os.Getenv("VIAM_INLINE_PYTHON_VERSION")); version != "" {
+	if version := strings.TrimSpace(os.Getenv("AEGON_INLINE_PYTHON_VERSION")); version != "" {
 		return strings.TrimPrefix(version, "v"), nil
 	}
 	return latestPythonSDKVersion(ctx)
 }
 
 func latestPythonSDKVersion(ctx context.Context) (string, error) {
-	url := "https://api.github.com/repos/viamrobotics/viam-python-sdk/releases"
+	url := "https://api.github.com/repos/aegonrobotics/aegon-python-sdk/releases"
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
 		return "", err
@@ -427,7 +427,7 @@ func fillGoIdentity(section stubSection, module modulegen.ModuleInputs) stubSect
 }
 
 func goMainImport(module modulegen.ModuleInputs) string {
-	return fmt.Sprintf("\t%s \"go.viam.com/rdk/%ss/%s\"",
+	return fmt.Sprintf("\t%s \"go.aegonrobots.com/rdk/%ss/%s\"",
 		module.ResourceSubtypeAlias, module.ResourceType, module.ResourceSubtype)
 }
 
@@ -647,7 +647,7 @@ func importPaths(sections map[string]stubSection) []string {
 			seen[importPath] = struct{}{}
 			paths = append(paths, importPath)
 		}
-		apiImport := fmt.Sprintf("go.viam.com/rdk/%ss/%s", section.ResourceType, section.ResourceSubtype)
+		apiImport := fmt.Sprintf("go.aegonrobots.com/rdk/%ss/%s", section.ResourceType, section.ResourceSubtype)
 		if _, ok := seen[apiImport]; !ok {
 			seen[apiImport] = struct{}{}
 			paths = append(paths, apiImport)
@@ -676,11 +676,11 @@ func pinGoModule(ctx context.Context, goVersion string, paths []string) (string,
 	}
 	// A real module path. ${inline_module_name_lower} is not a path go get can fetch.
 	// replaceModuleLine writes that placeholder onto the catalog copy after tidy.
-	goMod := fmt.Sprintf("module inlinemodule\n\ngo 1.25\n\nrequire go.viam.com/rdk %s\n", goVersion)
+	goMod := fmt.Sprintf("module inlinemodule\n\ngo 1.25\n\nrequire go.aegonrobots.com/rdk %s\n", goVersion)
 	if err := os.WriteFile(filepath.Join(dir, "go.mod"), []byte(goMod), 0o644); err != nil { //nolint:gosec
 		return "", "", err
 	}
-	if err := runCommand(ctx, dir, "go", "get", "go.viam.com/rdk@"+goVersion); err != nil {
+	if err := runCommand(ctx, dir, "go", "get", "go.aegonrobots.com/rdk@"+goVersion); err != nil {
 		return "", "", err
 	}
 	if err := runCommand(ctx, dir, "go", "mod", "tidy"); err != nil {
@@ -694,13 +694,13 @@ func pinGoModule(ctx context.Context, goVersion string, paths []string) (string,
 	if err != nil {
 		return "", "", err
 	}
-	if !goModRequires(string(modBytes), "go.viam.com/rdk", goVersion) {
-		resolved := requiredVersion(string(modBytes), "go.viam.com/rdk")
+	if !goModRequires(string(modBytes), "go.aegonrobots.com/rdk", goVersion) {
+		resolved := requiredVersion(string(modBytes), "go.aegonrobots.com/rdk")
 		if resolved == "" {
 			resolved = "no version"
 		}
 		return "", "", errors.Errorf(
-			"go mod tidy resolved go.viam.com/rdk %s instead of %s; the stubs import a package that %s does not contain",
+			"go mod tidy resolved go.aegonrobots.com/rdk %s instead of %s; the stubs import a package that %s does not contain",
 			resolved, goVersion, goVersion,
 		)
 	}
@@ -935,7 +935,7 @@ func renderPythonSlots(ctx context.Context, pythonCmd, version string, modules [
 	}
 	cmd := exec.CommandContext(ctx, pythonCmd, scriptPath, "--bundle", version) //nolint:gosec
 	cmd.Stdin = bytes.NewReader(payload)
-	cmd.Env = append(os.Environ(), "VIAM_PYTHON_SDK_VERSION="+version)
+	cmd.Env = append(os.Environ(), "AEGON_PYTHON_SDK_VERSION="+version)
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
 	out, err := cmd.Output()

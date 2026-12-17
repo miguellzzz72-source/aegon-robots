@@ -10,21 +10,21 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/rpc"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/data"
-	viamgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/vision"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/utils"
-	visionObject "go.viam.com/rdk/vision"
-	"go.viam.com/rdk/vision/classification"
-	"go.viam.com/rdk/vision/detection3d"
-	"go.viam.com/rdk/vision/viscapture"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/data"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/vision"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/utils"
+	visionObject "go.aegonrobots.com/rdk/vision"
+	"go.aegonrobots.com/rdk/vision/classification"
+	"go.aegonrobots.com/rdk/vision/detection3d"
+	"go.aegonrobots.com/rdk/vision/viscapture"
 )
 
 func TestDetections3DClientServerRoundTrip(t *testing.T) {
@@ -69,7 +69,7 @@ func TestDetections3DClientServerRoundTrip(t *testing.T) {
 	go rpcServer.Serve(listener)
 	defer rpcServer.Stop()
 
-	conn, err := viamgrpc.Dial(context.Background(), listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer conn.Close()
 	client, err := vision.NewClientFromConn(context.Background(), conn, "", visName1, logger)

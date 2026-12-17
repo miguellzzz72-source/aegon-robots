@@ -68,7 +68,7 @@ func formatSequenceTimestamp(ts *timestamppb.Timestamp) string {
 	return ts.AsTime().Format(time.RFC3339Nano)
 }
 
-func (c *viamClient) printSequence(seq *datapb.Sequence) {
+func (c *aegonClient) printSequence(seq *datapb.Sequence) {
 	w := c.c.Root().Writer
 	printf(w, "ID: %s", seq.GetId())
 	printf(w, "\tPart ID: %s", seq.GetPartId())
@@ -91,14 +91,14 @@ type dataSequenceCreateArgs struct {
 
 // DataSequenceCreateAction is the corresponding action for 'data sequence create'.
 func DataSequenceCreateAction(ctx context.Context, cmd *cli.Command, args dataSequenceCreateArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return client.createSequence(ctx, args)
 }
 
-func (c *viamClient) createSequence(ctx context.Context, args dataSequenceCreateArgs) error {
+func (c *aegonClient) createSequence(ctx context.Context, args dataSequenceCreateArgs) error {
 	resources, err := parseSequenceResources(args.Resources)
 	if err != nil {
 		return err
@@ -138,14 +138,14 @@ type dataSequenceGetArgs struct {
 
 // DataSequenceGetAction is the corresponding action for 'data sequence get'.
 func DataSequenceGetAction(ctx context.Context, cmd *cli.Command, args dataSequenceGetArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return client.getSequence(ctx, args.SequenceID)
 }
 
-func (c *viamClient) getSequence(ctx context.Context, sequenceID string) error {
+func (c *aegonClient) getSequence(ctx context.Context, sequenceID string) error {
 	resp, err := c.dataClient.GetSequence(ctx, &datapb.GetSequenceRequest{Id: sequenceID})
 	if err != nil {
 		return errors.Wrap(err, serverErrorMessage)
@@ -164,7 +164,7 @@ type dataSequenceUpdateArgs struct {
 
 // DataSequenceUpdateAction is the corresponding action for 'data sequence update'.
 func DataSequenceUpdateAction(ctx context.Context, cmd *cli.Command, args dataSequenceUpdateArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -173,7 +173,7 @@ func DataSequenceUpdateAction(ctx context.Context, cmd *cli.Command, args dataSe
 
 // updateSequence only sends fields whose flags were explicitly passed, so unset flags leave
 // the stored values untouched rather than clearing them.
-func (c *viamClient) updateSequence(ctx context.Context, args dataSequenceUpdateArgs) error {
+func (c *aegonClient) updateSequence(ctx context.Context, args dataSequenceUpdateArgs) error {
 	req := &datapb.UpdateSequenceRequest{Id: args.SequenceID}
 	var paths []string
 
@@ -230,7 +230,7 @@ type dataSequenceDeleteArgs struct {
 
 // DataSequenceDeleteAction is the corresponding action for 'data sequence delete'.
 func DataSequenceDeleteAction(ctx context.Context, cmd *cli.Command, args dataSequenceDeleteArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -239,7 +239,7 @@ func DataSequenceDeleteAction(ctx context.Context, cmd *cli.Command, args dataSe
 
 // deleteSequences attempts every ID even after a failure so one bad ID doesn't leave the rest
 // undeleted; failures are returned together.
-func (c *viamClient) deleteSequences(ctx context.Context, sequenceIDs []string) error {
+func (c *aegonClient) deleteSequences(ctx context.Context, sequenceIDs []string) error {
 	var errs error
 	var failed []string
 	for _, id := range sequenceIDs {
@@ -264,14 +264,14 @@ type datasetSequenceArgs struct {
 
 // DatasetSequenceAddAction is the corresponding action for 'dataset sequence add'.
 func DatasetSequenceAddAction(ctx context.Context, cmd *cli.Command, args datasetSequenceArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return client.addSequencesToDataset(ctx, args.DatasetID, args.SequenceIDs)
 }
 
-func (c *viamClient) addSequencesToDataset(ctx context.Context, datasetID string, sequenceIDs []string) error {
+func (c *aegonClient) addSequencesToDataset(ctx context.Context, datasetID string, sequenceIDs []string) error {
 	if _, err := c.dataClient.AddSequencesToDataset(ctx, &datapb.AddSequencesToDatasetRequest{
 		DatasetId:   datasetID,
 		SequenceIds: sequenceIDs,
@@ -284,14 +284,14 @@ func (c *viamClient) addSequencesToDataset(ctx context.Context, datasetID string
 
 // DatasetSequenceRemoveAction is the corresponding action for 'dataset sequence remove'.
 func DatasetSequenceRemoveAction(ctx context.Context, cmd *cli.Command, args datasetSequenceArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return client.removeSequencesFromDataset(ctx, args.DatasetID, args.SequenceIDs)
 }
 
-func (c *viamClient) removeSequencesFromDataset(ctx context.Context, datasetID string, sequenceIDs []string) error {
+func (c *aegonClient) removeSequencesFromDataset(ctx context.Context, datasetID string, sequenceIDs []string) error {
 	if _, err := c.dataClient.RemoveSequencesFromDataset(ctx, &datapb.RemoveSequencesFromDatasetRequest{
 		DatasetId:   datasetID,
 		SequenceIds: sequenceIDs,

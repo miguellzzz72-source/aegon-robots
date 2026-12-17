@@ -10,8 +10,8 @@ import (
 	"os"
 	"os/signal"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/testutils/vcamera"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/testutils/vcamera"
 )
 
 func main() {

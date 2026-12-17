@@ -4,10 +4,10 @@ package main
 import (
 	"context"
 
-	"go.viam.com/rdk/examples/customresources/apis/gizmoapi"
-	"go.viam.com/rdk/examples/customresources/apis/summationapi"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/robot/client"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/summationapi"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/robot/client"
 )
 
 func main() {

@@ -6,9 +6,9 @@ import (
 	"github.com/golang/geo/r3"
 	"go.viam.com/test"
 
-	pc "go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/vision"
+	pc "go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/vision"
 )
 
 func createPointClouds(t *testing.T) *Segments {

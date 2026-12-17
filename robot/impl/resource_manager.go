@@ -20,20 +20,20 @@ import (
 	"go.viam.com/utils/rpc"
 	"golang.org/x/sync/errgroup"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/ftdc"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/module/modmanager"
-	modmanageroptions "go.viam.com/rdk/module/modmanager/options"
-	modulestatus "go.viam.com/rdk/module/status"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/client"
-	"go.viam.com/rdk/robot/web"
-	"go.viam.com/rdk/services/shell"
-	rutils "go.viam.com/rdk/utils"
-	"go.viam.com/rdk/utils/contextutils"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/ftdc"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/module/modmanager"
+	modmanageroptions "go.aegonrobots.com/rdk/module/modmanager/options"
+	modulestatus "go.aegonrobots.com/rdk/module/status"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/client"
+	"go.aegonrobots.com/rdk/robot/web"
+	"go.aegonrobots.com/rdk/services/shell"
+	rutils "go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils/contextutils"
 )
 
 func init() {
@@ -156,7 +156,7 @@ func (manager *resourceManager) startModuleManager(
 	parentAddrs config.ParentSockAddrs,
 	handleOrphanedResources func(context.Context, []resource.Name),
 	untrustedEnv bool,
-	viamHomeDir string,
+	aegonHomeDir string,
 	robotCloudID string,
 	logger logging.Logger,
 	packagesDir string,
@@ -165,7 +165,7 @@ func (manager *resourceManager) startModuleManager(
 	mmOpts := modmanageroptions.Options{
 		UntrustedEnv:            untrustedEnv,
 		HandleOrphanedResources: handleOrphanedResources,
-		ViamHomeDir:             viamHomeDir,
+		AegonHomeDir:             aegonHomeDir,
 		RobotCloudID:            robotCloudID,
 		PackagesDir:             packagesDir,
 		FTDC:                    manager.opts.ftdc,
@@ -615,7 +615,7 @@ func (manager *resourceManager) AllNonCollidingResourceNames() []resource.Name {
 
 // ResourceNames returns the names of all resources in the manager, excluding the following types of resources:
 // - Resources that represent entire remote machines.
-// - Resources that are considered internal to viam-server that cannot be removed via configuration.
+// - Resources that are considered internal to aegon-server that cannot be removed via configuration.
 // - Resources that are remote and have the same full name as another resource (name collision).
 // Remotes resources' Name field will be automatically prefixed.
 func (manager *resourceManager) ResourceNames() []resource.Name {
@@ -632,7 +632,7 @@ func (manager *resourceManager) ResourceNames() []resource.Name {
 
 // reachableResourceNames returns the names of all resources in the manager, excluding the following types of resources:
 // - Resources that represent entire remote machines.
-// - Resources that are considered internal to viam-server that cannot be removed via configuration.
+// - Resources that are considered internal to aegon-server that cannot be removed via configuration.
 // - Remote resources that are currently unreachable.
 // - Remote resources that have the same full name as another resource (name collision).
 // Remotes resources' Name field will be automatically prefixed.
@@ -1749,7 +1749,7 @@ func (manager *resourceManager) updateResources(
 	}
 
 	if len(conf.Added.Processes) > 0 || len(conf.Modified.Processes) > 0 {
-		manager.logger.CErrorw(ctx, "Processes have been deprecated and are no longer supported in viam-server versions v0.74.0+. "+
+		manager.logger.CErrorw(ctx, "Processes have been deprecated and are no longer supported in aegon-server versions v0.74.0+. "+
 			"The processes config of this machine part has been ignored.")
 	}
 

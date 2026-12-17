@@ -1,6 +1,6 @@
 // package main prints a disk summary of the builtin data manager's capture directory
 // or additional sync paths
-// It exists purely as a convenience utilty for viam developers & solutions engineers.
+// It exists purely as a convenience utilty for aegon developers & solutions engineers.
 // Delete it if it becomes onerous to maintain.
 package main
 
@@ -10,8 +10,8 @@ import (
 	"os"
 	"strings"
 
-	"go.viam.com/rdk/services/datamanager/builtin"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/services/datamanager/builtin"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 func main() {

@@ -9,14 +9,14 @@ on:
     branches: [ main ]
     types: [ labeled ]
 
-# To test workflow updates you need to work in a branch directly on viamrobotics/rdk
-# and tag your working branch instead of @main in any viamrobotics/rdk "uses" below.
+# To test workflow updates you need to work in a branch directly on aegonrobotics/rdk
+# and tag your working branch instead of @main in any aegonrobotics/rdk "uses" below.
 # Don't forget to tag back to @main before merge.
 
 jobs:
   test:
     if: github.event.label.name == 'safe to test'
-    uses: viamrobotics/rdk/.github/workflows/test.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/test.yml@main
     secrets:
       MONGODB_TEST_OUTPUT_URI: ${{ secrets.MONGODB_TEST_OUTPUT_URI }}
       DOCKER_PUBLIC_READONLY_PAT: ${{ secrets.DOCKER_PUBLIC_READONLY_PAT }}
@@ -29,7 +29,7 @@ jobs:
       always() && !cancelled() && contains(github.event.pull_request.labels.*.name, 'safe to test') &&
       !contains(github.event.pull_request.labels.*.name, 'static-ignore-tests') &&
       contains(github.event.pull_request.labels.*.name, 'static-build') && needs.test.result == 'success'
-    uses: viamrobotics/rdk/.github/workflows/staticbuild-build.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/staticbuild-build.yml@main
     with:
       release_type: 'pr'
     secrets:
@@ -40,14 +40,14 @@ jobs:
     if: |
        always() && !cancelled() && contains(github.event.pull_request.labels.*.name, 'safe to test') &&
        contains(github.event.pull_request.labels.*.name, 'static-ignore-tests')
-    uses: viamrobotics/rdk/.github/workflows/staticbuild-build.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/staticbuild-build.yml@main
     with:
       release_type: 'pr'
     secrets:
       GCP_CREDENTIALS: ${{ secrets.GCP_CREDENTIALS }}
       ARTIFACTORY_GOLANG_KEY: ${{ secrets.ARTIFACTORY_GOLANG_KEY }}
 
-  # Mirrors the dev-release comment flow in viamrobotics/agent: post (and keep
+  # Mirrors the dev-release comment flow in aegonrobotics/agent: post (and keep
   # updating in place) a sticky PR comment linking to the static binaries built
   # above. Lives in this dispatcher (not staticbuild-build.yml) so PR_TOKEN and
   # the PR context stay scoped to PR builds -- the reusable build workflows are
@@ -69,10 +69,10 @@ jobs:
           message: |
             ### Built Static Binaries for pr-${{ github.event.pull_request.number }}
 
-            - arm64: https://storage.googleapis.com/packages.viam.com/apps/viam-server/viam-server-pr-${{ github.event.pull_request.number }}-aarch64
-            - x86_64: https://storage.googleapis.com/packages.viam.com/apps/viam-server/viam-server-pr-${{ github.event.pull_request.number }}-x86_64
-            - windows x86_64: https://storage.googleapis.com/packages.viam.com/apps/viam-server/viam-server-pr-${{ github.event.pull_request.number }}-windows-x86_64
-            - macOS arm64: https://storage.googleapis.com/packages.viam.com/apps/viam-server/viam-server-pr-${{ github.event.pull_request.number }}-darwin-aarch64
+            - arm64: https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/aegon-server-pr-${{ github.event.pull_request.number }}-aarch64
+            - x86_64: https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/aegon-server-pr-${{ github.event.pull_request.number }}-x86_64
+            - windows x86_64: https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/aegon-server-pr-${{ github.event.pull_request.number }}-windows-x86_64
+            - macOS arm64: https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-server/aegon-server-pr-${{ github.event.pull_request.number }}-darwin-aarch64
 
   # This lets people add a "focal-build" tag to publish a focal-pr-<number> channel
   focal:
@@ -80,7 +80,7 @@ jobs:
     if: |
       always() && !cancelled() && contains(github.event.pull_request.labels.*.name, 'safe to test') &&
       contains(github.event.pull_request.labels.*.name, 'focal-build') && needs.test.result == 'success'
-    uses: viamrobotics/rdk/.github/workflows/focal-build.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/focal-build.yml@main
     with:
       release_type: 'pr'
     secrets:
@@ -89,7 +89,7 @@ jobs:
 
   droid:
     needs: test
-    uses: viamrobotics/rdk/.github/workflows/droid.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/droid.yml@main
     with:
       release_type: 'pr'
     secrets:
@@ -98,13 +98,13 @@ jobs:
 
   license_finder:
     if: github.event.label.name == 'safe to test'
-    uses: viamrobotics/rdk/.github/workflows/license_finder.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/license_finder.yml@main
     secrets:
       ARTIFACTORY_GOLANG_KEY: ${{ secrets.ARTIFACTORY_GOLANG_KEY }}
 
   cli:
     if: github.event.label.name == 'safe to test'
-    uses: viamrobotics/rdk/.github/workflows/cli.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/cli.yml@main
     with:
       release_type: pr
     secrets:

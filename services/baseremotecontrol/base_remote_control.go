@@ -1,16 +1,16 @@
 // Package baseremotecontrol implements a remote control for a base.
 // For more information, see the [base remote control service docs].
 //
-// [base remote control service docs]: https://docs.viam.com/reference/services/base-rc/
+// [base remote control service docs]: https://docs.aegonrobots.com/reference/services/base-rc/
 package baseremotecontrol
 
 import (
 	"context"
 
-	"go.viam.com/rdk/components/input"
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
+	"go.aegonrobots.com/rdk/components/input"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 // SubtypeName is the name of the type of service.
@@ -66,9 +66,9 @@ func init() {
 //
 // For more information, see the [ControllerInputs method docs].
 //
-// [base remote control service docs]: https://docs.viam.com/reference/apis/services/base-rc/
-// [Close method docs]: https://docs.viam.com/reference/apis/services/base-rc/#close
-// [ControllerInputs method docs]: https://docs.viam.com/reference/apis/services/base-rc/#controllerinputs
+// [base remote control service docs]: https://docs.aegonrobots.com/reference/apis/services/base-rc/
+// [Close method docs]: https://docs.aegonrobots.com/reference/apis/services/base-rc/#close
+// [ControllerInputs method docs]: https://docs.aegonrobots.com/reference/apis/services/base-rc/#controllerinputs
 type Service interface {
 	resource.Resource
 	// Close out of all remote control related systems.

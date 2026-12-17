@@ -7,55 +7,55 @@ export PATH := $(HOME)/.local/share/mise/shims:$(HOME)/.local/bin:$(PATH)
 
 PRERELEASE_PATH := $(if $(findstring -dev,$(BUILD_CHANNEL)),"prerelease/","")
 
-static-release: $(BIN_OUTPUT_PATH)/viam-server-static-compressed
+static-release: $(BIN_OUTPUT_PATH)/aegon-server-static-compressed
 	rm -rf etc/packaging/static/deploy/
 	mkdir -p etc/packaging/static/deploy/
-	cp $^ etc/packaging/static/deploy/viam-server-${BUILD_CHANNEL}-${UNAME_M}
+	cp $^ etc/packaging/static/deploy/aegon-server-${BUILD_CHANNEL}-${UNAME_M}
 	if [ "${RELEASE_TYPE}" = "stable" ] || [ "${RELEASE_TYPE}" = "latest" ]; then \
-		cp $^ etc/packaging/static/deploy/viam-server-${RELEASE_TYPE}-${UNAME_M}; \
+		cp $^ etc/packaging/static/deploy/aegon-server-${RELEASE_TYPE}-${UNAME_M}; \
 	fi
 	rm -rf etc/packaging/static/manifest/
 	mkdir -p etc/packaging/static/manifest/
 	go run etc/subsystem_manifest/main.go \
-		--binary-path etc/packaging/static/deploy/viam-server-${BUILD_CHANNEL}-${UNAME_M} \
-		--upload-path "packages.viam.com/apps/viam-server/${PRERELEASE_PATH}viam-server-${BUILD_CHANNEL}-${UNAME_M}" \
+		--binary-path etc/packaging/static/deploy/aegon-server-${BUILD_CHANNEL}-${UNAME_M} \
+		--upload-path "packages.aegonrobots.com/apps/aegon-server/${PRERELEASE_PATH}aegon-server-${BUILD_CHANNEL}-${UNAME_M}" \
 		--version ${BUILD_CHANNEL} \
 		--arch ${UNAME_M} \
-		--output-path etc/packaging/static/manifest/viam-server-${BUILD_CHANNEL}-${UNAME_M}.json
+		--output-path etc/packaging/static/manifest/aegon-server-${BUILD_CHANNEL}-${UNAME_M}.json
 
 static-release-win:
-	rm -f bin/static/viam-server-windows.exe
-	GOOS=windows GOARCH=amd64 CGO_ENABLED=1 go build -tags no_cgo $(WINDOWS_LDFLAGS) -o bin/static/viam-server-windows.exe ./web/cmd/server
-	upx --best --lzma bin/static/viam-server-windows.exe
-	test -z "$(SIGN_CMD)" || $(SIGN_CMD) bin/static/viam-server-windows.exe
+	rm -f bin/static/aegon-server-windows.exe
+	GOOS=windows GOARCH=amd64 CGO_ENABLED=1 go build -tags no_cgo $(WINDOWS_LDFLAGS) -o bin/static/aegon-server-windows.exe ./web/cmd/server
+	upx --best --lzma bin/static/aegon-server-windows.exe
+	test -z "$(SIGN_CMD)" || $(SIGN_CMD) bin/static/aegon-server-windows.exe
 
 	rm -rf etc/packaging/static/deploy/
 	mkdir -p etc/packaging/static/deploy/
-	cp bin/static/viam-server-windows.exe etc/packaging/static/deploy/viam-server-${BUILD_CHANNEL}-windows-${UNAME_M}
+	cp bin/static/aegon-server-windows.exe etc/packaging/static/deploy/aegon-server-${BUILD_CHANNEL}-windows-${UNAME_M}
 	# note: the stable/latest file still has a .exe extension because we expect this to be a known URL that people download + want to have usable.
 	if [ "${RELEASE_TYPE}" = "stable" ] || [ "${RELEASE_TYPE}" = "latest" ]; then \
-		cp bin/static/viam-server-windows.exe etc/packaging/static/deploy/viam-server-${RELEASE_TYPE}-windows-${UNAME_M}.exe; \
+		cp bin/static/aegon-server-windows.exe etc/packaging/static/deploy/aegon-server-${RELEASE_TYPE}-windows-${UNAME_M}.exe; \
 	fi
 
 	rm -rf etc/packaging/static/manifest/
 	mkdir -p etc/packaging/static/manifest/
 	go run ./etc/subsystem_manifest \
-		--binary-path bin/static/viam-server-windows.exe \
-		--upload-path packages.viam.com/apps/viam-server/${PRERELEASE_PATH}viam-server-${BUILD_CHANNEL}-windows-${UNAME_M} \
+		--binary-path bin/static/aegon-server-windows.exe \
+		--upload-path packages.aegonrobots.com/apps/aegon-server/${PRERELEASE_PATH}aegon-server-${BUILD_CHANNEL}-windows-${UNAME_M} \
 		--version ${BUILD_CHANNEL} \
 		--arch ${UNAME_M} \
-		--output-path etc/packaging/static/manifest/viam-server-${BUILD_CHANNEL}-windows-${UNAME_M}.json
+		--output-path etc/packaging/static/manifest/aegon-server-${BUILD_CHANNEL}-windows-${UNAME_M}.json
 
 static-release-macos:
 	# HACK: rename all *.dylib dynamic libraries installed via Homebrew for nlopt-static and
-	# x264. We want to _statically_ link in these libraries to avoid viam-server users on
+	# x264. We want to _statically_ link in these libraries to avoid aegon-server users on
 	# MacOS having to `brew install` the libraries just to run the binary. Renaming the
 	# *.dylib files here should force clang/ld to select the .a files that will be present
 	# in the same directories.
 	for f in $(shell brew --prefix nlopt-static)/lib/*.dylib; do mv "$$f" "$$f.bak"; done
 	for f in $(shell brew --prefix x264)/lib/*.dylib; do mv "$$f" "$$f.bak"; done
 
-	# Now build viam-server as we normally would with `make server`.
+	# Now build aegon-server as we normally would with `make server`.
 	make server
 
 	# Restore brew files to their previous state.
@@ -64,15 +64,15 @@ static-release-macos:
 
 	rm -rf etc/packaging/static/deploy/
 	mkdir -p etc/packaging/static/deploy/
-	cp bin/Darwin-arm64/viam-server etc/packaging/static/deploy/viam-server-${BUILD_CHANNEL}-darwin-aarch64
+	cp bin/Darwin-arm64/aegon-server etc/packaging/static/deploy/aegon-server-${BUILD_CHANNEL}-darwin-aarch64
 	if [ "${RELEASE_TYPE}" = "stable" ] || [ "${RELEASE_TYPE}" = "latest" ]; then \
-		cp bin/Darwin-arm64/viam-server etc/packaging/static/deploy/viam-server-${RELEASE_TYPE}-darwin-aarch64; \
+		cp bin/Darwin-arm64/aegon-server etc/packaging/static/deploy/aegon-server-${RELEASE_TYPE}-darwin-aarch64; \
 	fi
 	rm -rf etc/packaging/static/manifest/
 	mkdir -p etc/packaging/static/manifest/
 	go run etc/subsystem_manifest/main.go \
-		--binary-path etc/packaging/static/deploy/viam-server-${BUILD_CHANNEL}-darwin-aarch64 \
-		--upload-path "packages.viam.com/apps/viam-server/${PRERELEASE_PATH}viam-server-${BUILD_CHANNEL}-darwin-aarch64" \
+		--binary-path etc/packaging/static/deploy/aegon-server-${BUILD_CHANNEL}-darwin-aarch64 \
+		--upload-path "packages.aegonrobots.com/apps/aegon-server/${PRERELEASE_PATH}aegon-server-${BUILD_CHANNEL}-darwin-aarch64" \
 		--version ${BUILD_CHANNEL} \
 		--arch aarch64 \
-		--output-path etc/packaging/static/manifest/viam-server-${BUILD_CHANNEL}-darwin-aarch64.json
+		--output-path etc/packaging/static/manifest/aegon-server-${BUILD_CHANNEL}-darwin-aarch64.json

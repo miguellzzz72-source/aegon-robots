@@ -12,10 +12,10 @@ import (
 	"go.uber.org/multierr"
 	"golang.org/x/exp/maps"
 
-	"go.viam.com/rdk/components/movementsensor"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 const errStrAccuracy = "_accuracy_err"

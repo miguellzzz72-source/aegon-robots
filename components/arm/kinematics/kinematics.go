@@ -7,7 +7,7 @@ import (
 	_ "embed"
 	"fmt"
 
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 // The arm models that can be emulated, as spelled in the `arm-model` config attribute.

@@ -7,12 +7,12 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/rpc"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/testutils"
 )
 
 // test helper that creates an in-process robot from the given config.
@@ -34,8 +34,8 @@ func setupLocalRobot(
 	}
 
 	// Default to a temporary home directory so that it doesn't collide with the user's/other
-	// tests' viam home directory. Listed first so a caller-supplied WithViamHomeDir wins.
-	rOpts := []Option{WithViamHomeDir(t.TempDir())}
+	// tests' aegon home directory. Listed first so a caller-supplied WithAegonHomeDir wins.
+	rOpts := []Option{WithAegonHomeDir(t.TempDir())}
 	rOpts = append(rOpts, opts...)
 	r, err := New(ctx, cfg, conn, logger.Sublogger("rdk"), rOpts...)
 	test.That(t, err, test.ShouldBeNil)

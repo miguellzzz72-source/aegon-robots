@@ -24,8 +24,8 @@ import (
 	"go.viam.com/utils/rpc"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 var errPackageMissng = errors.New("package missing")

@@ -12,7 +12,7 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 const (

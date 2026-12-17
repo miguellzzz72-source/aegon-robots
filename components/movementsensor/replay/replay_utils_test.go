@@ -18,15 +18,15 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/components/movementsensor"
-	viamgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/internal/cloud"
-	cloudinject "go.viam.com/rdk/internal/testutils/inject"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/components/movementsensor"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/internal/cloud"
+	cloudinject "go.aegonrobots.com/rdk/internal/testutils/inject"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 const (
@@ -208,7 +208,7 @@ func createMockCloudDependencies(ctx context.Context, t *testing.T, logger loggi
 
 	go rpcServer.Serve(listener)
 
-	conn, err := viamgrpc.Dial(ctx, listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(ctx, listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	t.Cleanup(func() {
 		utils.UncheckedErrorFunc(conn.Close)

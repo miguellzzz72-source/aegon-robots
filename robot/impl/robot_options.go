@@ -1,7 +1,7 @@
 package robotimpl
 
 import (
-	"go.viam.com/rdk/robot/web"
+	"go.aegonrobots.com/rdk/robot/web"
 )
 
 // options configures a Robot.
@@ -9,8 +9,8 @@ type options struct {
 	// webOptions are used to initially configure the web service.
 	webOptions []web.Option
 
-	// viamHomeDir is used to configure the Viam home directory.
-	viamHomeDir string
+	// aegonHomeDir is used to configure the Aegon robots home directory.
+	aegonHomeDir string
 
 	// revealSensitiveConfigDiffs will display config diffs - which may contain secret
 	// information - in log statements
@@ -72,10 +72,10 @@ func WithRevealSensitiveConfigDiffs() Option {
 	})
 }
 
-// WithViamHomeDir returns a Option which sets the Viam home directory.
-func WithViamHomeDir(homeDir string) Option {
+// WithAegonHomeDir returns a Option which sets the Aegon robots home directory.
+func WithAegonHomeDir(homeDir string) Option {
 	return newFuncOption(func(o *options) {
-		o.viamHomeDir = homeDir
+		o.aegonHomeDir = homeDir
 	})
 }
 

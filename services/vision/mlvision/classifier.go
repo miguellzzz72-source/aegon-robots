@@ -9,10 +9,10 @@ import (
 	"github.com/pkg/errors"
 	"gorgonia.org/tensor"
 
-	"go.viam.com/rdk/ml"
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/services/mlmodel"
-	"go.viam.com/rdk/vision/classification"
+	"go.aegonrobots.com/rdk/ml"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/services/mlmodel"
+	"go.aegonrobots.com/rdk/vision/classification"
 )
 
 const (

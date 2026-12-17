@@ -10,7 +10,7 @@ import (
 	pb "go.viam.com/api/robot/v1"
 	"go.viam.com/utils/rpc"
 
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // A Session allows a client to express that it is actively connected and

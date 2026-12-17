@@ -7,12 +7,12 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/vision/classification"
-	"go.viam.com/rdk/vision/segmentation"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/vision/classification"
+	"go.aegonrobots.com/rdk/vision/segmentation"
 )
 
 // Detection is one perceived object, described as a tree of transforms.

@@ -5,8 +5,8 @@ import (
 	"os"
 	"time"
 
-	"go.viam.com/rdk/app"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/app"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // QueryTabularDataOptions provides additional input for QueryTabularDataForResource.
@@ -31,11 +31,11 @@ func (r *ResourceDataConsumer) setDataClient(ctx context.Context) error {
 		return nil
 	}
 
-	viamClient, err := app.CreateViamClientFromEnvVars(ctx, nil, nil)
+	aegonClient, err := app.CreateAegonClientFromEnvVars(ctx, nil, nil)
 	if err != nil {
 		return err
 	}
-	r.dataClient = viamClient.DataClient()
+	r.dataClient = aegonClient.DataClient()
 	return nil
 }
 

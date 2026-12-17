@@ -21,11 +21,11 @@ import (
 	"go.viam.com/utils/rpc"
 	"google.golang.org/grpc"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/robot/client"
-	shelltestutils "go.viam.com/rdk/services/shell/testutils"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/robot/client"
+	shelltestutils "go.aegonrobots.com/rdk/services/shell/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestLoginAction(t *testing.T) {
@@ -299,7 +299,7 @@ func TestConfigMarshalling(t *testing.T) {
 			Auth: &token{
 				AccessToken: "secret-token",
 				User: userData{
-					Email:   "tipsy@viam.com",
+					Email:   "tipsy@aegonrobots.com",
 					Subject: "MAIV",
 				},
 			},
@@ -314,13 +314,13 @@ func TestConfigMarshalling(t *testing.T) {
 		auth, ok := newConf.Auth.(*token)
 		test.That(t, ok, test.ShouldBeTrue)
 		test.That(t, auth.AccessToken, test.ShouldEqual, "secret-token")
-		test.That(t, auth.User.Email, test.ShouldEqual, "tipsy@viam.com")
+		test.That(t, auth.User.Email, test.ShouldEqual, "tipsy@aegonrobots.com")
 		test.That(t, auth.User.Subject, test.ShouldEqual, "MAIV")
 	})
 
 	t.Run("api-key config", func(t *testing.T) {
 		conf := Config{
-			BaseURL: "https://docs.viam.com:443",
+			BaseURL: "https://docs.aegonrobots.com:443",
 			Auth: &apiKey{
 				KeyID:     "42",
 				KeyCrypto: "secret",
@@ -332,7 +332,7 @@ func TestConfigMarshalling(t *testing.T) {
 		var newConf Config
 		test.That(t, newConf.tryUnmarshallWithToken(bytes), test.ShouldBeError)
 		test.That(t, newConf.tryUnmarshallWithAPIKey(bytes), test.ShouldBeNil)
-		test.That(t, newConf.BaseURL, test.ShouldEqual, "https://docs.viam.com:443")
+		test.That(t, newConf.BaseURL, test.ShouldEqual, "https://docs.aegonrobots.com:443")
 		auth, ok := newConf.Auth.(*apiKey)
 		test.That(t, ok, test.ShouldBeTrue)
 		test.That(t, auth.KeyID, test.ShouldEqual, "42")
@@ -381,15 +381,15 @@ func useTempCLICache(t *testing.T) {
 	t.Helper()
 	// Use os.MkdirTemp with a short prefix rather than t.TempDir() so that the resulting path
 	// does not embed the (potentially long) test name. On Windows, PlatformMkdirTemp may build
-	// the module socket dir as <ViamDotDir>/tmp/viam-module-*, and the sum must stay under the
+	// the module socket dir as <AegonDotDir>/tmp/aegon-module-*, and the sum must stay under the
 	// 103-character socket-path limit.
 	//nolint:usetesting
 	dir, err := os.MkdirTemp("", "vcc-*")
 	test.That(t, err, test.ShouldBeNil)
-	origViamDotDir := utils.ViamDotDir
-	utils.ViamDotDir = dir
+	origAegonDotDir := utils.AegonDotDir
+	utils.AegonDotDir = dir
 	t.Cleanup(func() {
-		utils.ViamDotDir = origViamDotDir
+		utils.AegonDotDir = origAegonDotDir
 		_ = os.RemoveAll(dir)
 	})
 }

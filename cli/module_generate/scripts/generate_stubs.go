@@ -22,7 +22,7 @@ import (
 	"go.viam.com/utils"
 	"golang.org/x/tools/go/ast/astutil"
 
-	"go.viam.com/rdk/cli/module_generate/modulegen"
+	"go.aegonrobots.com/rdk/cli/module_generate/modulegen"
 )
 
 //go:embed tmpl-module
@@ -36,7 +36,7 @@ var LocalSDKRoot string
 
 // CreateGetClientCodeRequest creates a request to get the client code of the specified resource type.
 var CreateGetClientCodeRequest = func(module modulegen.ModuleInputs) (*http.Request, error) {
-	url := fmt.Sprintf("https://raw.githubusercontent.com/viamrobotics/rdk/refs/tags/v%s/%ss/%s/client.go",
+	url := fmt.Sprintf("https://raw.githubusercontent.com/aegonrobotics/rdk/refs/tags/v%s/%ss/%s/client.go",
 		module.SDKVersion, module.ResourceType, module.ResourceSubtype)
 	req, err := http.NewRequestWithContext(context.Background(), http.MethodGet, url, nil)
 	if err != nil {
@@ -46,12 +46,12 @@ var CreateGetClientCodeRequest = func(module modulegen.ModuleInputs) (*http.Requ
 }
 
 func cppSDKBaseURL(version string) string {
-	return fmt.Sprintf("https://raw.githubusercontent.com/viamrobotics/viam-cpp-sdk/refs/tags/releases/v%s", version)
+	return fmt.Sprintf("https://raw.githubusercontent.com/aegonrobotics/aegon-cpp-sdk/refs/tags/releases/v%s", version)
 }
 
 // We upload the conan.lock as a release artifact but it does not exist in the repo itself, so we need a different URL
 func cppSDKReleaseURL(version string) string {
-	return fmt.Sprintf("https://github.com/viamrobotics/viam-cpp-sdk/releases/download/releases/v%s", version)
+	return fmt.Sprintf("https://github.com/aegonrobotics/aegon-cpp-sdk/releases/download/releases/v%s", version)
 }
 
 // FetchRawTemplate fetches the content at url and returns it as a string.
@@ -132,7 +132,7 @@ var CreateGetResourceCodeRequest = func(module modulegen.ModuleInputs, usesnake 
 	if usesnake {
 		subtype = module.ResourceSubtypeSnake
 	}
-	url := fmt.Sprintf("https://raw.githubusercontent.com/viamrobotics/rdk/refs/tags/v%s/%ss/%s/%s.go",
+	url := fmt.Sprintf("https://raw.githubusercontent.com/aegonrobotics/rdk/refs/tags/v%s/%ss/%s/%s.go",
 		module.SDKVersion, module.ResourceType, module.ResourceSubtype, subtype)
 	req, err := http.NewRequestWithContext(context.Background(), http.MethodGet, url, nil)
 	if err != nil {
@@ -283,7 +283,7 @@ func setGoModuleTemplate(
 	for _, imp := range node.Imports {
 		path := imp.Path.Value
 		// check for the specific import path and set the alias
-		if path == `"go.viam.com/rdk/vision"` {
+		if path == `"go.aegonrobots.com/rdk/vision"` {
 			imp.Name = &ast.Ident{Name: "vis"}
 		}
 		if imp.Name != nil {

@@ -4,9 +4,9 @@ import (
 	"math"
 	"slices"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 // searchHeadroom is the multiplier applied to raw joint sensitivity ratios when computing

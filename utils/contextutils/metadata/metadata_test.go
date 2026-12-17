@@ -10,16 +10,16 @@ import (
 	grpcmetadata "google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/examples/customresources/apis/gizmoapi"
-	"go.viam.com/rdk/examples/customresources/apis/summationapi"
-	"go.viam.com/rdk/examples/customresources/models/mygizmosummer"
-	"go.viam.com/rdk/examples/customresources/models/mysum"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	robotimpl "go.viam.com/rdk/robot/impl"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/utils/contextutils/metadata"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/summationapi"
+	"go.aegonrobots.com/rdk/examples/customresources/models/mygizmosummer"
+	"go.aegonrobots.com/rdk/examples/customresources/models/mysum"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	robotimpl "go.aegonrobots.com/rdk/robot/impl"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/utils/contextutils/metadata"
 )
 
 // TestMetadataAcrossTwoModules tests that arbitrary user metadata correctly flows in both

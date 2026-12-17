@@ -19,12 +19,12 @@ import (
 	"go.viam.com/utils/pexec"
 	"go.viam.com/utils/testutils"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/robot/client"
-	weboptions "go.viam.com/rdk/robot/web/options"
-	rtestutils "go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/robot/client"
+	weboptions "go.aegonrobots.com/rdk/robot/web/options"
+	rtestutils "go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // MDNSAvailable reports whether mDNS (multicast DNS) can be relied on in this test process.
@@ -94,12 +94,12 @@ func MakeTempConfig(t *testing.T, cfg *config.Config, logger logging.Logger) (st
 	return file.Name(), file.Close()
 }
 
-// ServerProcessCfg is an opaque type used to configure the viam server
+// ServerProcessCfg is an opaque type used to configure the aegon server
 // started by [ServerAsSeparateProcess]. Use the opts arg to that function to
 // customize the server process's behavior.
 type ServerProcessCfg struct {
 	processConfig pexec.ProcessConfig
-	viamHome      string
+	aegonHome      string
 }
 
 // ServerProcessOption can be used to modify the behavior of ServerAsSeparateProcess.
@@ -112,26 +112,26 @@ func WithoutRestart() ServerProcessOption {
 	}
 }
 
-// WithViamHome sets the path that will be used as the viam home directory. A
+// WithAegonHome sets the path that will be used as the aegon home directory. A
 // temporary directory that is automatically removed at the end of the test is
 // used by default.
-func WithViamHome(path string) ServerProcessOption {
+func WithAegonHome(path string) ServerProcessOption {
 	return func(pc *ServerProcessCfg) {
-		pc.viamHome = path
+		pc.aegonHome = path
 	}
 }
 
-// ServerAsSeparateProcess builds the viam server and returns an unstarted ManagedProcess for
+// ServerAsSeparateProcess builds the aegon server and returns an unstarted ManagedProcess for
 // the built binary.
 func ServerAsSeparateProcess(t *testing.T, cfgFileName string, logger logging.Logger, opts ...ServerProcessOption) pexec.ManagedProcess {
-	serverPath := rtestutils.BuildViamServer(t)
+	serverPath := rtestutils.BuildAegonServer(t)
 
 	cfg := ServerProcessCfg{}
 	for _, o := range opts {
 		o(&cfg)
 	}
 
-	testTempHome := cfg.viamHome
+	testTempHome := cfg.aegonHome
 	if testTempHome == "" {
 		if runtime.GOOS == "windows" {
 			// these end up very long in CI for windows, overriding to avoid 103-char limit.
@@ -139,12 +139,12 @@ func ServerAsSeparateProcess(t *testing.T, cfgFileName string, logger logging.Lo
 			err := os.MkdirAll(shortTmp, 0o700)
 			test.That(t, err, test.ShouldBeNil)
 			//nolint: usetesting
-			testTempHome, err = os.MkdirTemp(shortTmp, "viam-test-*")
+			testTempHome, err = os.MkdirTemp(shortTmp, "aegon-test-*")
 			test.That(t, err, test.ShouldBeNil)
 			t.Cleanup(func() { os.RemoveAll(testTempHome) }) //nolint:errcheck
 		} else {
 			// use a temporary home directory so that it doesn't collide with
-			// the user's/other tests' viam home directory
+			// the user's/other tests' aegon home directory
 			testTempHome = t.TempDir()
 		}
 	}
@@ -167,7 +167,7 @@ func ServerAsSeparateProcess(t *testing.T, cfgFileName string, logger logging.Lo
 	return server
 }
 
-// StopServerProcess stops a viam-server subprocess started by [ServerAsSeparateProcess] and
+// StopServerProcess stops a aegon-server subprocess started by [ServerAsSeparateProcess] and
 // asserts that it shut down cleanly.
 //
 // Prefer this to asserting on [pexec.ManagedProcess.Stop] directly. If the server has not been

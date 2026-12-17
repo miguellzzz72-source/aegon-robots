@@ -11,16 +11,16 @@ import (
 	"github.com/golang/geo/r3"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/testutils/robottestutils"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
-// Regression test for https://github.com/viamrobotics/rdk/issues/6627, adapted from #6628: a fake xArm6 whose tool points a
+// Regression test for https://github.com/aegonrobotics/rdk/issues/6627, adapted from #6628: a fake xArm6 whose tool points a
 // fraction of a degree off straight down, read and commanded over gRPC. The truth is the server's own frame system, which never
 // goes through an orientation vector. The 2 degree cases are controls outside the pole radius.
 func TestNearVerticalArmPosesOverAPI(t *testing.T) {

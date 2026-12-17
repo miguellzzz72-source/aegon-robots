@@ -5,7 +5,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/config"
+	"go.aegonrobots.com/rdk/config"
 )
 
 func TestProcessConfigPropagatesDebugToModules(t *testing.T) {

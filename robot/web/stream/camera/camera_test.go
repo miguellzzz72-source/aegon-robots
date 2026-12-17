@@ -10,14 +10,14 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/gostream"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/rimage"
-	camerautils "go.viam.com/rdk/robot/web/stream/camera"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rimage"
+	camerautils "go.aegonrobots.com/rdk/robot/web/stream/camera"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestFormatStringToMimeType(t *testing.T) {
@@ -35,14 +35,14 @@ func TestFormatStringToMimeType(t *testing.T) {
 			createImage: func() image.Image {
 				return image.NewRGBA(testRect)
 			},
-			expectedFormat: "vnd.viam.rgba",
+			expectedFormat: "vnd.aegon.rgba",
 		},
 		{
 			mimeType: utils.MimeTypeRawDepth,
 			createImage: func() image.Image {
 				return image.NewGray16(testRect)
 			},
-			expectedFormat: "vnd.viam.dep",
+			expectedFormat: "vnd.aegon.dep",
 		},
 		{
 			mimeType: utils.MimeTypeJPEG,
@@ -309,7 +309,7 @@ func TestVideoSourceFromCameraFalsyVideoProps(t *testing.T) {
 
 	// VideoSourceFromCamera should not fail even with a malformed camera,
 	// since we no longer call GetImage during the conversion.
-	// See: https://viam.atlassian.net/browse/RSDK-12744
+	// See: https://aegon.atlassian.net/browse/RSDK-12744
 	//
 	// Instead, it should return a VideoSource with empty video props.
 	vs, err := camerautils.VideoSourceFromCamera(context.Background(), cam)

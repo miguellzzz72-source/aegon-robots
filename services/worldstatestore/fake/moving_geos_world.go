@@ -9,7 +9,7 @@ import (
 	pb "go.viam.com/api/service/worldstatestore/v1"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.viam.com/rdk/services/worldstatestore"
+	"go.aegonrobots.com/rdk/services/worldstatestore"
 )
 
 // MovingGeosWorld is the moving geos world.

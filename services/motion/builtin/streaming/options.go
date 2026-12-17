@@ -7,8 +7,8 @@ import (
 	"math"
 	"time"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/services/motion"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/services/motion"
 )
 
 const (

@@ -17,13 +17,13 @@ import (
 	"go.viam.com/utils/pexec"
 	"go.viam.com/utils/testutils"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 	// TODO(RSDK-7884): change everything that depends on this import to a mock.
-	_ "go.viam.com/rdk/services/datamanager/builtin"
-	rdktestutils "go.viam.com/rdk/testutils"
-	rutils "go.viam.com/rdk/utils"
+	_ "go.aegonrobots.com/rdk/services/datamanager/builtin"
+	rdktestutils "go.aegonrobots.com/rdk/testutils"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 var (

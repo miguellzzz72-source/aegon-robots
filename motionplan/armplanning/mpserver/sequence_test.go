@@ -11,10 +11,10 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/motionplan/armplanning"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan/armplanning"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // useTempPlanRoot points the server at a scratch plan root holding a directory named "seq" with

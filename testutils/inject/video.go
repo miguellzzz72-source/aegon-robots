@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/video"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/video"
 )
 
 // Video is an injected video service for testing.

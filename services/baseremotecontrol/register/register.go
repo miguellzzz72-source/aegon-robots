@@ -3,5 +3,5 @@ package register
 
 import (
 	// for baseremotecontrol models.
-	_ "go.viam.com/rdk/services/baseremotecontrol/builtin"
+	_ "go.aegonrobots.com/rdk/services/baseremotecontrol/builtin"
 )

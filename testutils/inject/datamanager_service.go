@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/datamanager"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/datamanager"
 )
 
 // DataManagerService represents a fake instance of an data manager

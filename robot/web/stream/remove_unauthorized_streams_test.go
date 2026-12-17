@@ -6,9 +6,9 @@ import (
 	"github.com/viamrobotics/webrtc/v3"
 	"go.viam.com/test"
 
-	rdkgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/robot/web/stream/state"
+	rdkgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/robot/web/stream/state"
 )
 
 // TestRemoveUnauthorizedStreams verifies the video-stream side of a user_permissions

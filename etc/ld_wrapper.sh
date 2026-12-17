@@ -16,7 +16,7 @@ if [[ `uname -m` =~ armv[6,7]l ]]; then
 fi
 
 # exec early if we're not actually filtering anything
-if [[ -z "${VIAM_STATIC_BUILD}" ]]; then
+if [[ -z "${AEGON_STATIC_BUILD}" ]]; then
 	exec "$REAL_LD" "${ARGS[@]}"
 fi
 

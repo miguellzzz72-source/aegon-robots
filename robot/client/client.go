@@ -40,25 +40,25 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/cloud"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	modulestatus "go.viam.com/rdk/module/status"
-	"go.viam.com/rdk/operation"
-	"go.viam.com/rdk/pointcloud"
-	rprotoutils "go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/framesystem"
-	"go.viam.com/rdk/robot/packages"
-	"go.viam.com/rdk/session"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/tunnel"
-	"go.viam.com/rdk/utils/contextutils"
-	viammetadata "go.viam.com/rdk/utils/contextutils/metadata"
-	nc "go.viam.com/rdk/web/networkcheck"
+	"go.aegonrobots.com/rdk/cloud"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	modulestatus "go.aegonrobots.com/rdk/module/status"
+	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/pointcloud"
+	rprotoutils "go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	"go.aegonrobots.com/rdk/robot/packages"
+	"go.aegonrobots.com/rdk/session"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/tunnel"
+	"go.aegonrobots.com/rdk/utils/contextutils"
+	aegonmetadata "go.aegonrobots.com/rdk/utils/contextutils/metadata"
+	nc "go.aegonrobots.com/rdk/web/networkcheck"
 )
 
 var (
@@ -101,7 +101,7 @@ type RobotClient struct {
 	dialOptions []rpc.DialOption
 
 	// resourceRPCAPIs is guarded behind an atomic pointer instead of mu. This is because
-	// safety-monitoring logic in viam-server needs to access this field for remote clients
+	// safety-monitoring logic in aegon-server needs to access this field for remote clients
 	// on every incoming gRPC request. We do not want to wait for background work like
 	// Refresh (which holds mu) to complete before accessing this field. The field is
 	// unlikely to change during the lifetime of a client, so getting an outdated value here
@@ -400,8 +400,8 @@ func New(ctx context.Context, address string, clientLogger logging.ZapCompatible
 		// sending traces across the network
 		rpc.WithDialStatsHandler(otelStatsHandler),
 		// arbitrary client-to-server metadata
-		rpc.WithUnaryClientInterceptor(viammetadata.ViamClientToServerMetadataUnaryClientInterceptor),
-		rpc.WithStreamClientInterceptor(viammetadata.ViamClientToServerMetadataStreamClientInterceptor),
+		rpc.WithUnaryClientInterceptor(aegonmetadata.AegonClientToServerMetadataUnaryClientInterceptor),
+		rpc.WithStreamClientInterceptor(aegonmetadata.AegonClientToServerMetadataStreamClientInterceptor),
 	)
 
 	if rOpts.forwardCaller {
@@ -412,7 +412,7 @@ func New(ctx context.Context, address string, clientLogger logging.ZapCompatible
 	}
 
 	// If we're a client running as part of a module, we annotate our requests with our module
-	// name. That way the receiver (e.g: viam-server) can execute logic based on where a request
+	// name. That way the receiver (e.g: aegon-server) can execute logic based on where a request
 	// came from. Such as knowing what WebRTC connection to add a video track to.
 	if rOpts.modName != "" {
 		inter := &grpc.ModInterceptors{ModName: rOpts.modName}
@@ -480,7 +480,7 @@ func New(ctx context.Context, address string, clientLogger logging.ZapCompatible
 		totalTime := 0.0
 		for range latencyPingNum {
 			startTime := time.Now()
-			// GetOperations is used because app.viam.com's "Control" tab measures latency this way.
+			// GetOperations is used because app.aegonrobots.com's "Control" tab measures latency this way.
 			_, err := rc.client.GetOperations(ctx, &pb.GetOperationsRequest{})
 			if err != nil {
 				rc.Logger().CDebug(ctx, fmt.Sprintf("gRPC request failed with error: %e during latency checks", err))
@@ -686,8 +686,8 @@ func (rc *RobotClient) connectWithLock(ctx context.Context) error {
 			// Signaling was not reachable at all, so the client itself is likely offline. Say so
 			// rather than returning a chain of timeouts.
 			case errors.Is(err, context.DeadlineExceeded) && dialUnreachableErr(grpcErr):
-				const connTimeoutURL = "https://docs.viam.com/monitor/common-errors/#conn-time-out"
-				return fmt.Errorf("failed to connect to machine within time limit. check network connection, whether the viam-server is running, " +
+				const connTimeoutURL = "https://docs.aegonrobots.com/monitor/common-errors/#conn-time-out"
+				return fmt.Errorf("failed to connect to machine within time limit. check network connection, whether the aegon-server is running, " +
 					"and try again. see " + connTimeoutURL + " for troubleshooting steps")
 			default:
 				err = multierr.Combine(err, grpcErr)
@@ -1127,7 +1127,7 @@ func (rc *RobotClient) updateResources(ctx context.Context) error {
 	return rc.updateResourceClients(ctx)
 }
 
-// fetchMachineState returns the remote's current machine state. A remote running a viam-server too
+// fetchMachineState returns the remote's current machine state. A remote running a aegon-server too
 // old to implement GetMachineStatus is reported as running, so the parent robot removes its absent
 // resources as it would for any running remote. Any other failure is reported as unknown, which the
 // parent treats conservatively (it defers removing the remote's absent resources until the state is
@@ -1316,8 +1316,8 @@ func (rc *RobotClient) GetPose(
 // TransformPose will transform the pose of the requested poseInFrame to the desired frame in the robot's frame system.
 //
 //	  import (
-//		  "go.viam.com/rdk/referenceframe"
-//		  "go.viam.com/rdk/spatialmath"
+//		  "go.aegonrobots.com/rdk/referenceframe"
+//		  "go.aegonrobots.com/rdk/spatialmath"
 //	  )
 //
 //	  baseOrigin := referenceframe.NewPoseInFrame("test-base", spatialmath.NewZeroPose())
@@ -1379,7 +1379,7 @@ func (rc *RobotClient) TransformPointCloud(ctx context.Context, srcpc pointcloud
 // CurrentInputs returns a map of the current inputs for each component of a machine's frame system
 // and a map of statuses indicating which of the machine's components may be actuated through input values.
 // Diverges from server-side impl at robot/framesystem/framesystem.go CurrentInputs.
-// See https://viam.atlassian.net/browse/RSDK-14393.
+// See https://aegon.atlassian.net/browse/RSDK-14393.
 func (rc *RobotClient) CurrentInputs(ctx context.Context) (referenceframe.FrameSystemInputs, error) {
 	input := make(referenceframe.FrameSystemInputs)
 	for _, name := range rc.ResourceNames() {
@@ -1670,7 +1670,7 @@ func (rc *RobotClient) Version(ctx context.Context) (robot.VersionResponse, erro
 	return mVersion, nil
 }
 
-// SendTraces sends OTLP spans to be recorded by viam server. It should only be
+// SendTraces sends OTLP spans to be recorded by aegon server. It should only be
 // called from modules.
 func (rc *RobotClient) SendTraces(ctx context.Context, spans []*otlpv1.ResourceSpans) error {
 	req := &pb.SendTracesRequest{ResourceSpans: spans}
@@ -1825,15 +1825,15 @@ func (rc *RobotClient) getClientConn() rpc.ClientConn {
 	return rc.sharedConn
 }
 
-type viamClientInfoKeyType int
+type aegonClientInfoKeyType int
 
-const viamClientInfoKeyID = viamClientInfoKeyType(iota)
+const aegonClientInfoKeyID = aegonClientInfoKeyType(iota)
 
-// GetViamClientInfo returns the client info (("", false) if not set or non-string) for
+// GetAegonClientInfo returns the client info (("", false) if not set or non-string) for
 // the request. The client info will look like
 // "[type-of-sdk];[sdk-version];[api-version]".
-func GetViamClientInfo(ctx context.Context) (string, bool) {
-	valI := ctx.Value(viamClientInfoKeyID)
+func GetAegonClientInfo(ctx context.Context) (string, bool) {
+	valI := ctx.Value(aegonClientInfoKeyID)
 	if val, ok := valI.(string); ok {
 		return val, true
 	}
@@ -1841,15 +1841,15 @@ func GetViamClientInfo(ctx context.Context) (string, bool) {
 	return "", false
 }
 
-const viamClientInfoMetadataKey = "viam_client"
+const aegonClientInfoMetadataKey = "aegon_client"
 
-// ViamClientInfoUnaryServerInterceptor examines the incoming metadata for the
-// "viam_client" key and, if found, attaches its associated value to the context so that
+// AegonClientInfoUnaryServerInterceptor examines the incoming metadata for the
+// "aegon_client" key and, if found, attaches its associated value to the context so that
 // the value may accessed by the `handler` (and any function/method it calls) if needed.
 // The value associated with this key should be the one set by all SDKs by client
 // interceptors like the ones below, and will be in the form
 // "[type-of-sdk];[sdk-version];[api-version]".
-func ViamClientInfoUnaryServerInterceptor(
+func AegonClientInfoUnaryServerInterceptor(
 	ctx context.Context,
 	req interface{},
 	info *googlegrpc.UnaryServerInfo,
@@ -1860,10 +1860,10 @@ func ViamClientInfoUnaryServerInterceptor(
 		return handler(ctx, req)
 	}
 
-	values := meta.Get(viamClientInfoMetadataKey)
+	values := meta.Get(aegonClientInfoMetadataKey)
 	if len(values) == 1 {
-		ctx = context.WithValue(ctx, viamClientInfoKeyID, values[0])
-		ctx = metadata.AppendToOutgoingContext(ctx, viamClientInfoMetadataKey, values[0])
+		ctx = context.WithValue(ctx, aegonClientInfoKeyID, values[0])
+		ctx = metadata.AppendToOutgoingContext(ctx, aegonClientInfoMetadataKey, values[0])
 	}
 
 	return handler(ctx, req)
@@ -1880,7 +1880,7 @@ func unaryClientInterceptor() googlegrpc.UnaryClientInterceptor {
 	) error {
 		md := robot.Version
 		stringMd := fmt.Sprintf("go;%s;%s", md.Version, md.APIVersion)
-		ctx = metadata.AppendToOutgoingContext(ctx, viamClientInfoMetadataKey, stringMd)
+		ctx = metadata.AppendToOutgoingContext(ctx, aegonClientInfoMetadataKey, stringMd)
 		return invoker(ctx, method, req, reply, cc, opts...)
 	}
 }
@@ -1896,7 +1896,7 @@ func streamClientInterceptor() googlegrpc.StreamClientInterceptor {
 	) (cs googlegrpc.ClientStream, err error) {
 		md := robot.Version
 		stringMd := fmt.Sprintf("go;%s;%s", md.Version, md.APIVersion)
-		ctx = metadata.AppendToOutgoingContext(ctx, viamClientInfoMetadataKey, stringMd)
+		ctx = metadata.AppendToOutgoingContext(ctx, aegonClientInfoMetadataKey, stringMd)
 		return streamer(ctx, desc, cc, method, opts...)
 	}
 }

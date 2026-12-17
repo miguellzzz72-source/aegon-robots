@@ -5,9 +5,9 @@ import (
 	"context"
 	"sync"
 
-	"go.viam.com/rdk/components/input"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/input"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // NOTE: Component NAME (in config file) must be set to "WebGamepad" exactly

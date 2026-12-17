@@ -8,17 +8,17 @@ import (
 
 	"go.viam.com/utils/trace"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/slam"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/slam"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 var model = resource.DefaultModelFamily.WithModel("fake")
 
-const datasetDirectory = "slam/example_cartographer_outputs/viam-office-02-22-3"
+const datasetDirectory = "slam/example_cartographer_outputs/aegon-office-02-22-3"
 
 func init() {
 	resource.RegisterService(

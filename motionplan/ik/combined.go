@@ -9,8 +9,8 @@ import (
 	"go.uber.org/multierr"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 // CombinedIK defines the fields necessary to run a combined solver.

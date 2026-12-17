@@ -12,17 +12,17 @@ import (
 	"go.viam.com/utils/artifact"
 	"go.viam.com/utils/protoutils"
 
-	"go.viam.com/rdk/components/camera"
-	_ "go.viam.com/rdk/components/camera/register"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/services/vision"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/utils"
-	visionpkg "go.viam.com/rdk/vision"
-	"go.viam.com/rdk/vision/objectdetection"
-	"go.viam.com/rdk/vision/viscapture"
+	"go.aegonrobots.com/rdk/components/camera"
+	_ "go.aegonrobots.com/rdk/components/camera/register"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/services/vision"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/utils"
+	visionpkg "go.aegonrobots.com/rdk/vision"
+	"go.aegonrobots.com/rdk/vision/objectdetection"
+	"go.aegonrobots.com/rdk/vision/viscapture"
 )
 
 func newServer(m map[resource.Name]vision.Service, logger logging.Logger) (pb.VisionServiceServer, error) {

@@ -1,7 +1,7 @@
 package navigation
 
 import (
-	"go.viam.com/rdk/data"
+	"go.aegonrobots.com/rdk/data"
 )
 
 type method int64

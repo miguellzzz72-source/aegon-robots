@@ -5,7 +5,7 @@ import (
 
 	"github.com/golang/geo/r3"
 
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 func init() {

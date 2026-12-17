@@ -14,13 +14,13 @@ import (
 	geo "github.com/kellydunn/golang-geo"
 	goutils "go.viam.com/utils"
 
-	"go.viam.com/rdk/components/base"
-	"go.viam.com/rdk/components/motor"
-	"go.viam.com/rdk/components/movementsensor"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/motor"
+	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // Model is the name of the wheeled odometry model of a movementsensor component.

@@ -5,11 +5,11 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/encoder"
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/components/encoder"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestFromRobot(t *testing.T) {

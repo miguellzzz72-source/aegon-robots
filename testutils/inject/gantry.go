@@ -5,11 +5,11 @@ import (
 
 	commonpb "go.viam.com/api/common/v1"
 
-	"go.viam.com/rdk/components/gantry"
-	rdkgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/components/gantry"
+	rdkgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // Gantry is an injected gantry.

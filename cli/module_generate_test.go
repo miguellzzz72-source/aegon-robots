@@ -23,10 +23,10 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/grpc"
 
-	"go.viam.com/rdk/cli/module_generate/modulegen"
-	modgen "go.viam.com/rdk/cli/module_generate/scripts"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/cli/module_generate/modulegen"
+	modgen "go.aegonrobots.com/rdk/cli/module_generate/scripts"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestAddModel(t *testing.T) {
@@ -34,7 +34,7 @@ func TestAddModel(t *testing.T) {
 	// t.Chdir, which mutates the process-wide CWD. Marking a subtest
 	// non-parallel only serializes it against its siblings; if this parent ran
 	// in parallel with TestAddApp (which also chdirs), their CWD mutations would
-	// race, breaking relative-path lookups (meta.json, .viam-gen-info) and, on
+	// race, breaking relative-path lookups (meta.json, .aegon-gen-info) and, on
 	// Windows, breaking t.TempDir() cleanup ("the process cannot access the file
 	// because it is being used by another process"). Keeping the parent
 	// sequential serializes all CWD-mutating tests against each other; t.Chdir
@@ -71,25 +71,25 @@ func TestAddModel(t *testing.T) {
 	gArgs, _ := getGlobalArgs(cCtx)
 	globalArgs := *gArgs
 
-	t.Run("readViamGenInfo succeeds with valid file", func(t *testing.T) {
+	t.Run("readAegonGenInfo succeeds with valid file", func(t *testing.T) {
 		t.Parallel()
 		dir := t.TempDir()
 		data, err := json.Marshal(baseModule)
 		test.That(t, err, test.ShouldBeNil)
-		test.That(t, os.WriteFile(filepath.Join(dir, ".viam-gen-info"), data, 0o600), test.ShouldBeNil)
+		test.That(t, os.WriteFile(filepath.Join(dir, ".aegon-gen-info"), data, 0o600), test.ShouldBeNil)
 
-		info, err := readViamGenInfo(dir)
+		info, err := readAegonGenInfo(dir)
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, info.ModuleName, test.ShouldEqual, baseModule.ModuleName)
 		test.That(t, info.Language, test.ShouldEqual, baseModule.Language)
 		test.That(t, info.Namespace, test.ShouldEqual, baseModule.Namespace)
 	})
 
-	t.Run("readViamGenInfo errors when file is missing", func(t *testing.T) {
+	t.Run("readAegonGenInfo errors when file is missing", func(t *testing.T) {
 		t.Parallel()
-		_, err := readViamGenInfo(t.TempDir())
+		_, err := readAegonGenInfo(t.TempDir())
 		test.That(t, err, test.ShouldNotBeNil)
-		test.That(t, err.Error(), test.ShouldContainSubstring, ".viam-gen-info not found")
+		test.That(t, err.Error(), test.ShouldContainSubstring, ".aegon-gen-info not found")
 	})
 
 	t.Run("addPythonModelImport inserts before if __name__", func(t *testing.T) {
@@ -97,7 +97,7 @@ func TestAddModel(t *testing.T) {
 		dir := t.TempDir()
 		mainPy := filepath.Join(dir, "main.py")
 		original := "import asyncio\n" +
-			"from viam.module.module import Module\n" +
+			"from aegon.module.module import Module\n" +
 			"from models.first import First as FirstModel\n\n\n" +
 			"if __name__ == '__main__':\n" +
 			"    asyncio.run(Module.run_from_registry())\n"
@@ -137,7 +137,7 @@ func TestAddModel(t *testing.T) {
 		manifestPath := filepath.Join(dir, defaultManifestFilename)
 
 		initial := ModuleManifest{
-			Schema:     "https://dl.viam.dev/module.schema.json",
+			Schema:     "https://dl.aegonrobots.dev/module.schema.json",
 			ModuleID:   "my-org:my-module",
 			Visibility: moduleVisibilityPrivate,
 		}
@@ -161,7 +161,7 @@ func TestAddModel(t *testing.T) {
 
 		markdownLink := "existing.md"
 		initial := ModuleManifest{
-			Schema:   "https://dl.viam.dev/module.schema.json",
+			Schema:   "https://dl.aegonrobots.dev/module.schema.json",
 			ModuleID: "my-org:my-module",
 			Models: []ModuleComponent{
 				{API: "rdk:component:camera", Model: "my-org:my-module:existing-model", MarkdownLink: &markdownLink},
@@ -252,9 +252,9 @@ func TestAddModel(t *testing.T) {
 
 import (
 	"mymodule"
-	"go.viam.com/rdk/module"
-	"go.viam.com/rdk/resource"
-	arm "go.viam.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/resource"
+	arm "go.aegonrobots.com/rdk/components/arm"
 )
 
 func main() {
@@ -279,7 +279,7 @@ func main() {
 		// New APIModel entry must be present.
 		test.That(t, content, test.ShouldContainSubstring, `resource.APIModel{API: board.API, Model: mymodule.MyBoard}`)
 		// New subtype import must be present.
-		test.That(t, content, test.ShouldContainSubstring, `board "go.viam.com/rdk/components/board"`)
+		test.That(t, content, test.ShouldContainSubstring, `board "go.aegonrobots.com/rdk/components/board"`)
 		// Original model must still be registered.
 		test.That(t, content, test.ShouldContainSubstring, `resource.APIModel{arm.API, mymodule.MyModel}`)
 	})
@@ -292,9 +292,9 @@ func main() {
 
 import (
 	"mymodule"
-	"go.viam.com/rdk/module"
-	"go.viam.com/rdk/resource"
-	arm "go.viam.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/resource"
+	arm "go.aegonrobots.com/rdk/components/arm"
 )
 
 func main() {
@@ -318,7 +318,7 @@ func main() {
 
 		test.That(t, content, test.ShouldContainSubstring, `resource.APIModel{API: arm.API, Model: mymodule.MySecondArm}`)
 		// Import must appear exactly once.
-		test.That(t, strings.Count(content, `"go.viam.com/rdk/components/arm"`), test.ShouldEqual, 1)
+		test.That(t, strings.Count(content, `"go.aegonrobots.com/rdk/components/arm"`), test.ShouldEqual, 1)
 	})
 
 	t.Run("addCppModelToMainCpp inserts include, registration, and push_back", func(t *testing.T) {
@@ -331,22 +331,22 @@ func main() {
 		// - C++ namespace qualifiers use .ModuleSnake (not .ModuleName)
 		mainCppContent := `#include "my_model.hpp"
 
-#include <viam/sdk/registry/registry.hpp>
+#include <aegon/sdk/registry/registry.hpp>
 
 int main(int argc, char** argv) try {
-    viam::sdk::Instance inst;
-    viam::sdk::Model model("my-org", "my-module", "my-model");
+    aegon::sdk::Instance inst;
+    aegon::sdk::Model model("my-org", "my-module", "my-model");
 
-    auto mr = std::make_shared<viam::sdk::ModelRegistration>(
-        viam::sdk::API::get<viam::sdk::Arm>(),
+    auto mr = std::make_shared<aegon::sdk::ModelRegistration>(
+        aegon::sdk::API::get<aegon::sdk::Arm>(),
         model,
-        [](viam::sdk::Dependencies deps, viam::sdk::ResourceConfig cfg) {
+        [](aegon::sdk::Dependencies deps, aegon::sdk::ResourceConfig cfg) {
             return std::make_unique<my_module::MyModel>(deps, cfg);
         },
         &my_module::MyModel::validate);
 
-    std::vector<std::shared_ptr<viam::sdk::ModelRegistration>> mrs = {mr};
-    auto my_mod = std::make_shared<viam::sdk::ModuleService>(argc, argv, mrs);
+    std::vector<std::shared_ptr<aegon::sdk::ModelRegistration>> mrs = {mr};
+    auto my_mod = std::make_shared<aegon::sdk::ModuleService>(argc, argv, mrs);
     my_mod->serve();
     return EXIT_SUCCESS;
 } catch (...) {}
@@ -387,7 +387,7 @@ int main(int argc, char** argv) try {
 
 		cmakeContent := `cmake_minimum_required(VERSION 3.25 FATAL_ERROR)
 project(my-module LANGUAGES CXX)
-find_package(viam-cpp-sdk CONFIG REQUIRED COMPONENTS viamsdk)
+find_package(aegon-cpp-sdk CONFIG REQUIRED COMPONENTS aegonsdk)
 
 add_executable(my-module
     main.cpp
@@ -395,7 +395,7 @@ add_executable(my-module
 )
 
 target_include_directories(my-module PUBLIC src)
-target_link_libraries(my-module viam-cpp-sdk::viamsdk)
+target_link_libraries(my-module aegon-cpp-sdk::aegonsdk)
 
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/meta.json" _META_JSON)
 `
@@ -426,14 +426,14 @@ file(READ "${CMAKE_CURRENT_SOURCE_DIR}/meta.json" _META_JSON)
 		dir := t.TempDir()
 		t.Chdir(dir)
 
-		// Write .viam-gen-info so the action can read module context
+		// Write .aegon-gen-info so the action can read module context
 		data, err := json.Marshal(baseModule)
 		test.That(t, err, test.ShouldBeNil)
-		test.That(t, os.WriteFile(".viam-gen-info", data, 0o600), test.ShouldBeNil)
+		test.That(t, os.WriteFile(".aegon-gen-info", data, 0o600), test.ShouldBeNil)
 
 		// Write a stub meta.json
 		manifest := ModuleManifest{
-			Schema:   "https://dl.viam.dev/module.schema.json",
+			Schema:   "https://dl.aegonrobots.dev/module.schema.json",
 			ModuleID: "my-org:my-module",
 		}
 		test.That(t, writeManifest(defaultManifestFilename, manifest), test.ShouldBeNil)
@@ -544,13 +544,13 @@ func TestGenerateModuleAction(t *testing.T) {
 
 		err := renderCommonFiles(cCtx, testModule, globalArgs)
 		test.That(t, err, test.ShouldBeNil)
-		_, err = os.Stat(filepath.Join(modulePath, ".viam-gen-info"))
+		_, err = os.Stat(filepath.Join(modulePath, ".aegon-gen-info"))
 		test.That(t, err, test.ShouldBeNil)
 
-		viamGenInfo, err := os.Open(filepath.Join(modulePath, ".viam-gen-info"))
+		aegonGenInfo, err := os.Open(filepath.Join(modulePath, ".aegon-gen-info"))
 		test.That(t, err, test.ShouldBeNil)
-		defer viamGenInfo.Close()
-		bytes, err := io.ReadAll(viamGenInfo)
+		defer aegonGenInfo.Close()
+		bytes, err := io.ReadAll(aegonGenInfo)
 		test.That(t, err, test.ShouldBeNil)
 		var module modulegen.ModuleInputs
 		err = json.Unmarshal(bytes, &module)
@@ -878,7 +878,7 @@ func TestCreatePythonVenv(t *testing.T) {
 		// A non-existent interpreter fails deterministically; the retries are exhausted
 		// and a non-nil error is returned.
 		venvDir := filepath.Join(t.TempDir(), ".venv")
-		err := createPythonVenv("viam-nonexistent-python-interpreter", venvDir)
+		err := createPythonVenv("aegon-nonexistent-python-interpreter", venvDir)
 		test.That(t, err, test.ShouldNotBeNil)
 		_, statErr := os.Stat(venvDir)
 		test.That(t, os.IsNotExist(statErr), test.ShouldBeTrue)
@@ -934,9 +934,9 @@ func TestAddApp(t *testing.T) {
 
 import (
 	"mymodule"
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/module"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 func main() {
@@ -955,7 +955,7 @@ func main() {
 		result, err := os.ReadFile(mainGoPath)
 		test.That(t, err, test.ShouldBeNil)
 		content := string(result)
-		test.That(t, content, test.ShouldContainSubstring, "go.viam.com/rdk/components/generic")
+		test.That(t, content, test.ShouldContainSubstring, "go.aegonrobots.com/rdk/components/generic")
 		test.That(t, content, test.ShouldContainSubstring, "resource.APIModel{API: generic.API, Model: mymodule.Model}")
 		// original registration must still be present
 		test.That(t, content, test.ShouldContainSubstring, "resource.APIModel{API: arm.API, Model: mymodule.MyModel}")
@@ -969,9 +969,9 @@ func main() {
 
 import (
 	"mymodule"
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/module"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 func main() {
@@ -986,7 +986,7 @@ func main() {
 		result, err := os.ReadFile(mainGoPath)
 		test.That(t, err, test.ShouldBeNil)
 		// import should appear exactly once
-		test.That(t, strings.Count(string(result), "go.viam.com/rdk/components/generic"), test.ShouldEqual, 1)
+		test.That(t, strings.Count(string(result), "go.aegonrobots.com/rdk/components/generic"), test.ShouldEqual, 1)
 	})
 
 	t.Run("addAppToManifest appends app and webapp model", func(t *testing.T) {
@@ -994,7 +994,7 @@ func main() {
 		dir := t.TempDir()
 		manifestPath := filepath.Join(dir, "meta.json")
 		manifest := ModuleManifest{
-			Schema:   "https://dl.viam.dev/module.schema.json",
+			Schema:   "https://dl.aegonrobots.dev/module.schema.json",
 			ModuleID: "my-org:my-module",
 			Models: []ModuleComponent{
 				{API: "rdk:component:arm", Model: "my-org:my-module:my-model"},
@@ -1029,7 +1029,7 @@ func main() {
 		dir := t.TempDir()
 		manifestPath := filepath.Join(dir, "meta.json")
 		manifest := ModuleManifest{
-			Schema:   "https://dl.viam.dev/module.schema.json",
+			Schema:   "https://dl.aegonrobots.dev/module.schema.json",
 			ModuleID: "my-org:my-module",
 			Models: []ModuleComponent{
 				{API: "rdk:component:generic", Model: "my-org:my-module:webapp"},
@@ -1099,10 +1099,10 @@ func main() {
 
 		data, err := json.Marshal(baseGenInfo)
 		test.That(t, err, test.ShouldBeNil)
-		test.That(t, os.WriteFile(".viam-gen-info", data, 0o600), test.ShouldBeNil)
+		test.That(t, os.WriteFile(".aegon-gen-info", data, 0o600), test.ShouldBeNil)
 
 		manifest := ModuleManifest{
-			Schema:   "https://dl.viam.dev/module.schema.json",
+			Schema:   "https://dl.aegonrobots.dev/module.schema.json",
 			ModuleID: "my-org:my-module",
 		}
 		test.That(t, writeManifest(defaultManifestFilename, manifest), test.ShouldBeNil)
@@ -1127,11 +1127,11 @@ func main() {
 		}
 		data, err := json.Marshal(pythonInfo)
 		test.That(t, err, test.ShouldBeNil)
-		test.That(t, os.WriteFile(filepath.Join(dir, ".viam-gen-info"), data, 0o600), test.ShouldBeNil)
+		test.That(t, os.WriteFile(filepath.Join(dir, ".aegon-gen-info"), data, 0o600), test.ShouldBeNil)
 
-		// Temporarily point CWD so readViamGenInfo(".")  resolves correctly.
-		// We can't use t.Chdir here (parallel), so call readViamGenInfo directly.
-		info, err := readViamGenInfo(dir)
+		// Temporarily point CWD so readAegonGenInfo(".")  resolves correctly.
+		// We can't use t.Chdir here (parallel), so call readAegonGenInfo directly.
+		info, err := readAegonGenInfo(dir)
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, info.Language, test.ShouldEqual, "python")
 
@@ -1150,10 +1150,10 @@ func main() {
 
 		data, err := json.Marshal(baseGenInfo)
 		test.That(t, err, test.ShouldBeNil)
-		test.That(t, os.WriteFile(".viam-gen-info", data, 0o600), test.ShouldBeNil)
+		test.That(t, os.WriteFile(".aegon-gen-info", data, 0o600), test.ShouldBeNil)
 
 		manifest := ModuleManifest{
-			Schema:   "https://dl.viam.dev/module.schema.json",
+			Schema:   "https://dl.aegonrobots.dev/module.schema.json",
 			ModuleID: "my-org:my-module",
 			Apps:     []AppComponent{{Name: "my-app", Type: "single_machine", Entrypoint: "dist/index.html"}},
 		}
@@ -1258,7 +1258,7 @@ func TestTransientGoFetchFailure(t *testing.T) {
 		},
 		{
 			name:     "compile error is not transient",
-			output:   "# go.viam.com/rdk/grpc\n./auth_identity.go:69:21: entity.AuthMetadata undefined\n",
+			output:   "# go.aegonrobots.com/rdk/grpc\n./auth_identity.go:69:21: entity.AuthMetadata undefined\n",
 			expected: false,
 		},
 		{

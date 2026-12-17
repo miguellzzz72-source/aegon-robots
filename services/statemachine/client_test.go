@@ -10,13 +10,13 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/rpc"
 
-	viamgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/statemachine"
-	"go.viam.com/rdk/services/task"
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/statemachine"
+	"go.aegonrobots.com/rdk/services/task"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 const testName = "sm1"
@@ -44,11 +44,11 @@ func TestClient(t *testing.T) {
 	t.Run("failing client", func(t *testing.T) {
 		cancelCtx, cancel := context.WithCancel(context.Background())
 		cancel()
-		_, err := viamgrpc.Dial(cancelCtx, listener.Addr().String(), logger)
+		_, err := aegongrpc.Dial(cancelCtx, listener.Addr().String(), logger)
 		test.That(t, err, test.ShouldBeError, context.Canceled)
 	})
 
-	conn, err := viamgrpc.Dial(context.Background(), listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(context.Background(), listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	client, err := statemachine.NewClientFromConn(context.Background(), conn, "", statemachine.Named(testName), logger)
 	test.That(t, err, test.ShouldBeNil)

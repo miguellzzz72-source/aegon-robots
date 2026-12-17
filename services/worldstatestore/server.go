@@ -10,9 +10,9 @@ import (
 	"go.viam.com/utils/trace"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 type serviceServer struct {

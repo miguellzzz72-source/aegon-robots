@@ -1,4 +1,4 @@
-// Package parser provides a CLI tool for viewing `.ftdc` files emitted by the `viam-server`.
+// Package parser provides a CLI tool for viewing `.ftdc` files emitted by the `aegon-server`.
 package parser
 
 import (
@@ -20,8 +20,8 @@ import (
 	"github.com/iancoleman/orderedmap"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/ftdc"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/ftdc"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // graphInfo points to an OS file containing the data points for a single graph. We also record the
@@ -368,7 +368,7 @@ type ratioMetric struct {
 
 // ratioMetricToFields is a global variable identifying the metric names that are to be graphed as
 // some ratio. The two members (`Numerator` and `Denominator`) refer to the suffix* of a metric
-// name. For example, `UserCPUSecs` will appear under `proc.viam-server.UserCPUSecs` as well as
+// name. For example, `UserCPUSecs` will appear under `proc.aegon-server.UserCPUSecs` as well as
 // `proc.modules.<foo>.UserCPUSecs`. If the `Denominator` is the empty string, the
 // `ratioReading.Time` value will be used.
 //
@@ -934,7 +934,7 @@ func LaunchREPL(ftdcFilepath string) {
 	if err != nil {
 		NolintPrintln("Error getting ftdc data from path:", ftdcFilepath, "Err:", err)
 		NolintPrintln(`Expected an FTDC filename or a directory. E.g: go run main.go
-		<path-to>/viam-server.ftdc or a directory with .ftdc files`)
+		<path-to>/aegon-server.ftdc or a directory with .ftdc files`)
 		return
 	}
 

@@ -1,6 +1,6 @@
 import asyncio
 
-from viam.module.module import Module
+from aegon.module.module import Module
 
 from models.{{ .ModelSnake }} import {{ .ModelPascal }} as {{ .ModelPascal }}Model  # noqa: F401
 

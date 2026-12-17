@@ -7,8 +7,8 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // TestTrajectoryPointProtoRoundTrip exercises the converters against a real all-revolute arm model

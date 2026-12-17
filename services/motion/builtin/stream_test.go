@@ -1,4 +1,4 @@
-//go:build !windows && !no_cgo && viam_rdk_cgo_have_cxx20_rt
+//go:build !windows && !no_cgo && aegon_rdk_cgo_have_cxx20_rt
 
 package builtin
 
@@ -14,13 +14,13 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/motion"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/utils/contextutils/metadata"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/motion"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/utils/contextutils/metadata"
 )
 
 // newStreamTestService builds a minimal builtIn wired to a single injected arm

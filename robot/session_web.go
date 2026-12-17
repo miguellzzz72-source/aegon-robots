@@ -17,9 +17,9 @@ import (
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/reflect/protoregistry"
 
-	"go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/session"
+	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/session"
 )
 
 func (m *SessionManager) safetyMonitoredTypeAndMethod(method string) (*resource.RPCAPI, *desc.MethodDescriptor, bool) {
@@ -49,7 +49,7 @@ func isSafetyHeartbeatMonitored(descriptor *protoreflect.MethodDescriptor) bool 
 
 // IsSafetyHeartbeatMonitored looks for an RPC method's safety_heartbeat_monitored option and returns its value, or false if unspecified.
 func IsSafetyHeartbeatMonitored(method string) bool {
-	// reformat "/viam.component.base.v1.BaseService/MoveStraight" -> "viam.component.base.v1.BaseService.MoveStraight"
+	// reformat "/aegon.component.base.v1.BaseService/MoveStraight" -> "aegon.component.base.v1.BaseService.MoveStraight"
 	method = strings.TrimPrefix(method, "/")
 	method = strings.ReplaceAll(method, "/", ".")
 	// err is NotFound if not present. We just need to return false in this case.

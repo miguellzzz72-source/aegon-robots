@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"go.viam.com/rdk/data"
-	datasync "go.viam.com/rdk/services/datamanager/builtin/sync"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/data"
+	datasync "go.aegonrobots.com/rdk/services/datamanager/builtin/sync"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // DirSummary represents a summary of the files in that directory including file counts,
@@ -43,7 +43,7 @@ type DataTimeRange struct {
 }
 
 // DiskSummary summarizes the provided sync path and all sub directories.
-// The rootPath can either be the viam capture dir which data capture collectors
+// The rootPath can either be the aegon capture dir which data capture collectors
 // write to or an additional sync path that contains arbitrary files.
 // It will return a slice of DirSummary structs.
 // Directories with no filesare ignored.

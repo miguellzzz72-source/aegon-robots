@@ -13,7 +13,7 @@ server-android:
 		CC=$(shell realpath $(NDK_ROOT)/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android30-clang) \
 		go build -v \
 		-tags no_cgo \
-		-o bin/viam-server-$(BUILD_CHANNEL)-android-aarch64 \
+		-o bin/aegon-server-$(BUILD_CHANNEL)-android-aarch64 \
 		./web/cmd/server
 
 UNAME = $(shell uname)

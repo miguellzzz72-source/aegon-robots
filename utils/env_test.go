@@ -6,16 +6,16 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
-func TestLogViamEnvVariablesMasksAPIKey(t *testing.T) {
+func TestLogAegonEnvVariablesMasksAPIKey(t *testing.T) {
 	t.Setenv(APIKeyEnvVar, "process-env-secret")
-	t.Setenv("VIAM_Api_Key", "mixed-case-secret")
+	t.Setenv("AEGON_Api_Key", "mixed-case-secret")
 	t.Setenv(APIKeyIDEnvVar, "key-id")
 	logger, logs := logging.NewObservedTestLogger(t)
 
-	LogViamEnvVariables("env", map[string]string{
+	LogAegonEnvVariables("env", map[string]string{
 		APIKeyEnvVar:        "map-secret",
 		MachinePartIDEnvVar: "part-1",
 	}, logger)

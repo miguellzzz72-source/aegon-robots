@@ -9,8 +9,8 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/rimage/transform"
 )
 
 var logger = logging.NewLogger("depth_to_color")

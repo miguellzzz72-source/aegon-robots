@@ -2,7 +2,7 @@
 package wheeled
 
 /*
-   The Viam wheeled package implements a wheeled robot base with differential drive control. The base must have an equal
+   The Aegon robots wheeled package implements a wheeled robot base with differential drive control. The base must have an equal
    number of motors on its left and right sides. The base's width and wheel circumference dimensions are required to
    compute wheel speeds to move the base straight distances or spin to headings at the desired input speeds. A spin slip
    factor acts as a multiplier to adjust power delivery to the wheels when each side of the base is undergoing unequal
@@ -13,7 +13,7 @@ package wheeled
    Adding a movementsensor that supports Orientation provides feedback to a Spin command to correct the heading. As of
    June 2023, this feature is experimental.
 
-   Configuring a base with a frame will create a kinematic base that can be used by Viam's motion service to plan paths
+   Configuring a base with a frame will create a kinematic base that can be used by Aegon robots' motion service to plan paths
    when a SLAM service is also present. As of June 2023 This feature is experimental.
    Example Config:
    {
@@ -41,13 +41,13 @@ import (
 	"github.com/pkg/errors"
 	"go.uber.org/multierr"
 
-	"go.viam.com/rdk/components/base"
-	"go.viam.com/rdk/components/motor"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/operation"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
-	rdkutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/motor"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
+	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
 // Model is the name of the wheeled model of a base component.

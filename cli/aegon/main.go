@@ -5,7 +5,7 @@ import (
 	"context"
 	"os"
 
-	"go.viam.com/rdk/cli"
+	"go.aegonrobots.com/rdk/cli"
 )
 
 func main() {

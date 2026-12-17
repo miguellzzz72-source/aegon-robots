@@ -5,7 +5,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/arm"
 )
 
 func TestDataCaptureConfig(t *testing.T) {

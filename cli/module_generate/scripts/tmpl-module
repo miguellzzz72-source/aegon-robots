@@ -2,7 +2,7 @@ package {{.Module.ModuleLowercase}}
 
 import (
 {{if .CaptureSlots}}/*inline-slot:imports*/
-{{end}}	{{.Module.ResourceSubtypeAlias}} "go.viam.com/rdk/{{ .Module.ResourceType }}s/{{ .Module.ResourceSubtype}}"
+{{end}}	{{.Module.ResourceSubtypeAlias}} "go.aegonrobots.com/rdk/{{ .Module.ResourceType }}s/{{ .Module.ResourceSubtype}}"
 {{.Imports}}{{if .CaptureSlots}}
 /*inline-slot:imports-end*/{{end}}
 {{if .CaptureSlots}}	// inline-example:imports

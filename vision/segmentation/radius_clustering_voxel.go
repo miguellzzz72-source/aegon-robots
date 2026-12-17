@@ -8,10 +8,10 @@ import (
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/components/camera"
-	pc "go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/utils"
-	"go.viam.com/rdk/vision"
+	"go.aegonrobots.com/rdk/components/camera"
+	pc "go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/vision"
 )
 
 // RadiusClusteringVoxelConfig specifies the necessary parameters for 3D object finding.

@@ -18,7 +18,7 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/grpc"
 
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestFilenameForDownload(t *testing.T) {
@@ -33,14 +33,14 @@ func TestFilenameForDownload(t *testing.T) {
 	inFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "dir/whatever.txt"})
 	test.That(t, inFolder, test.ShouldEqual, "dir/whatever.txt")
 
-	inViamCaptureFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "/.viam/capture/2024-01-30Twhatever.jpg"})
-	test.That(t, inViamCaptureFolder, test.ShouldEqual, "2024-01-30Twhatever.jpg")
+	inAegonCaptureFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "/.aegon/capture/2024-01-30Twhatever.jpg"})
+	test.That(t, inAegonCaptureFolder, test.ShouldEqual, "2024-01-30Twhatever.jpg")
 
-	nestedViamCaptureFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "Users/hi/.viam/capture/2024-01-30Twhatever.jpg"})
-	test.That(t, nestedViamCaptureFolder, test.ShouldEqual, "2024-01-30Twhatever.jpg")
+	nestedAegonCaptureFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "Users/hi/.aegon/capture/2024-01-30Twhatever.jpg"})
+	test.That(t, nestedAegonCaptureFolder, test.ShouldEqual, "2024-01-30Twhatever.jpg")
 
-	nestedDirViamCaptureFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "Users/hi/.viam/capture/dir/2024-01-30Twhatever.jpg"})
-	test.That(t, nestedDirViamCaptureFolder, test.ShouldEqual, "dir/2024-01-30Twhatever.jpg")
+	nestedDirAegonCaptureFolder := filenameForDownload(&datapb.BinaryMetadata{FileName: "Users/hi/.aegon/capture/dir/2024-01-30Twhatever.jpg"})
+	test.That(t, nestedDirAegonCaptureFolder, test.ShouldEqual, "dir/2024-01-30Twhatever.jpg")
 
 	gzAtRoot := filenameForDownload(&datapb.BinaryMetadata{FileName: "whatever.gz"})
 	test.That(t, gzAtRoot, test.ShouldEqual, expectedUTC+"_whatever")

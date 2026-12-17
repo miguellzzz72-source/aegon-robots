@@ -12,7 +12,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/cli/module_generate/modulegen"
+	"go.aegonrobots.com/rdk/cli/module_generate/modulegen"
 )
 
 func TestGenerateStubs(t *testing.T) {

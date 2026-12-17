@@ -8,11 +8,11 @@ import (
 	"slices"
 )
 
-// OnlyUseViamTCPSockets returns true if TCP sockets should be used in lieu of Unix sockets.
-func OnlyUseViamTCPSockets() (use bool, reason string) {
-	envVal := os.Getenv(ViamTCPSocketsEnvVar)
+// OnlyUseAegonTCPSockets returns true if TCP sockets should be used in lieu of Unix sockets.
+func OnlyUseAegonTCPSockets() (use bool, reason string) {
+	envVal := os.Getenv(AegonTCPSocketsEnvVar)
 	if slices.Contains(EnvTrueValues, envVal) {
-		return true, fmt.Sprintf("Env var %s=%s", ViamTCPSocketsEnvVar, envVal)
+		return true, fmt.Sprintf("Env var %s=%s", AegonTCPSocketsEnvVar, envVal)
 	}
 	return false, ""
 }

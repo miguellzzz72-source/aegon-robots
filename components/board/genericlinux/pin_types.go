@@ -6,7 +6,7 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // GPIOBoardMapping represents a GPIO pin's location locally within a GPIO chip

@@ -215,7 +215,7 @@ func (imp *impl) Sublogger(subname string) Logger {
 		time.Now(),
 	}
 
-	// If there are multiple callers racing to create the same logger name (e.g: `viam.networking`),
+	// If there are multiple callers racing to create the same logger name (e.g: `aegon.networking`),
 	// all callers will create a `Sublogger`, but only one will "win" the race. All "losers" will
 	// get the same instance that's guaranteed to be in the registry.
 	//
@@ -280,7 +280,7 @@ func (imp *impl) WithFields(args ...interface{}) Logger {
 
 func (imp *impl) AsZap() *zap.SugaredLogger {
 	// When downconverting to a SugaredLogger, copy those that implement the `zapcore.Core`
-	// interface. This includes the net logger for viam servers and the observed logs for tests.
+	// interface. This includes the net logger for aegon servers and the observed logs for tests.
 	var copiedCores []zapcore.Core
 
 	// When we find a `testAppender`, copy the underlying `testing.TB` object and construct a
@@ -332,7 +332,7 @@ func (imp *impl) shouldLog(logLevel Level) bool {
 
 func (imp *impl) Write(entry *LogEntry) {
 	if imp.registry.DeduplicateLogs.Load() && !imp.neverDeduplicate &&
-		// If the logger is at DEBUG level, or viam-server is run with "debug": true or
+		// If the logger is at DEBUG level, or aegon-server is run with "debug": true or
 		// `-debug`, never deduplicate. If a user asks for debug logs, they likely want to see
 		// all logs.
 		imp.level.Get() != DEBUG && GlobalLogLevel.Level() != zapcore.DebugLevel {

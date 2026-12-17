@@ -3,7 +3,7 @@ package framesystem
 import (
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // DependencyNotFoundError returns an error if the given dependency name could not be found when building the framesystem.

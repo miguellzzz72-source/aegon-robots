@@ -17,9 +17,9 @@ import (
 	"github.com/viamrobotics/evdev"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/components/input"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/input"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 const defaultMapping = "Microsoft X-Box 360 pad"

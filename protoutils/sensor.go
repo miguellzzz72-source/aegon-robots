@@ -8,7 +8,7 @@ import (
 	geo "github.com/kellydunn/golang-geo"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 const (

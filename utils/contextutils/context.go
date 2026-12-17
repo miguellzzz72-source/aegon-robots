@@ -13,23 +13,23 @@ import (
 	"google.golang.org/grpc"
 	grpcmetadata "google.golang.org/grpc/metadata"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 type contextKey string
 
 const (
 	// MetadataContextKey is the key used to access metadata from a context with metadata.
-	MetadataContextKey = contextKey("viam-metadata")
+	MetadataContextKey = contextKey("aegon-metadata")
 
 	// TimeRequestedMetadataKey is optional metadata in the gRPC response header that correlates
 	// to the time right before the point cloud was captured.
-	TimeRequestedMetadataKey = "viam-time-requested"
+	TimeRequestedMetadataKey = "aegon-time-requested"
 
 	// TimeReceivedMetadataKey is optional metadata in the gRPC response header that correlates
 	// to the time right after the point cloud was captured.
-	TimeReceivedMetadataKey = "viam-time-received"
+	TimeReceivedMetadataKey = "aegon-time-received"
 
 	// Timeout values to use when reading a config either from App behind a proxy, or from App with a local (cached) file.
 	// The timeout is far shorter when a cached config exists because the machine can always fall back to the cached config.
@@ -109,7 +109,7 @@ func GetTimeoutCtx(ctx context.Context, shouldReadFromCache bool, id string, log
 	// if cached config exists
 	cachedConfigExists := false
 	cloudCacheFilepath := fmt.Sprintf("cached_cloud_config_%s.json", id)
-	if _, err := os.Stat(filepath.Join(utils.ViamDotDir, cloudCacheFilepath)); err == nil {
+	if _, err := os.Stat(filepath.Join(utils.AegonDotDir, cloudCacheFilepath)); err == nil {
 		cachedConfigExists = true
 	}
 	if shouldReadFromCache && cachedConfigExists {

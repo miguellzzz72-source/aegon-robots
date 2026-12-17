@@ -8,7 +8,7 @@ import (
 
 	"go.viam.com/utils/rpc"
 
-	"go.viam.com/rdk/config"
+	"go.aegonrobots.com/rdk/config"
 )
 
 // Options are used for configuring the web server.
@@ -18,7 +18,7 @@ type Options struct {
 	// can leak internal details about the robot.
 	Pprof bool
 
-	// StaticHost is a url to use for static assets, like app.viam.com
+	// StaticHost is a url to use for static assets, like app.aegonrobots.com
 	StaticHost string
 
 	// SignalingAddress is where to listen to WebRTC call offers at.

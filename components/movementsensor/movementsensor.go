@@ -1,7 +1,7 @@
 // Package movementsensor defines the interfaces of a MovementSensor.
 // For more information, see the [movement sensor component docs].
 //
-// [movement sensor component docs]: https://docs.viam.com/reference/components/movement-sensor/
+// [movement sensor component docs]: https://docs.aegonrobots.com/reference/components/movement-sensor/
 package movementsensor
 
 import (
@@ -13,10 +13,10 @@ import (
 	geo "github.com/kellydunn/golang-geo"
 	pb "go.viam.com/api/component/movementsensor/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 func init() {
@@ -149,15 +149,15 @@ func AsSub(ms MovementSensor) resource.Sub { return resource.AsSub(API, ms) }
 //
 // For more information, see the [Accuracy method docs].
 //
-// [movement sensor component docs]: https://docs.viam.com/reference/apis/components/movement-sensor/
-// [Position method docs]: https://docs.viam.com/reference/apis/components/movement-sensor/#getposition
-// [LinearVelocity method docs]: https://docs.viam.com/reference/apis/components/movement-sensor/#getlinearvelocity
-// [AngularVelocity method docs]: https://docs.viam.com/reference/apis/components/movement-sensor/#getangularvelocity
-// [LinearAcceleration method docs]: https://docs.viam.com/reference/apis/components/movement-sensor/#getlinearacceleration
-// [CompassHeading method docs]: https://docs.viam.com/reference/apis/components/movement-sensor/#getcompassheading
-// [Orientation method docs]: https://docs.viam.com/reference/apis/components/movement-sensor/#getorientation
-// [Properties method docs]: https://docs.viam.com/reference/apis/components/movement-sensor/#getproperties
-// [Accuracy method docs]: https://docs.viam.com/reference/apis/components/movement-sensor/#getaccuracy
+// [movement sensor component docs]: https://docs.aegonrobots.com/reference/apis/components/movement-sensor/
+// [Position method docs]: https://docs.aegonrobots.com/reference/apis/components/movement-sensor/#getposition
+// [LinearVelocity method docs]: https://docs.aegonrobots.com/reference/apis/components/movement-sensor/#getlinearvelocity
+// [AngularVelocity method docs]: https://docs.aegonrobots.com/reference/apis/components/movement-sensor/#getangularvelocity
+// [LinearAcceleration method docs]: https://docs.aegonrobots.com/reference/apis/components/movement-sensor/#getlinearacceleration
+// [CompassHeading method docs]: https://docs.aegonrobots.com/reference/apis/components/movement-sensor/#getcompassheading
+// [Orientation method docs]: https://docs.aegonrobots.com/reference/apis/components/movement-sensor/#getorientation
+// [Properties method docs]: https://docs.aegonrobots.com/reference/apis/components/movement-sensor/#getproperties
+// [Accuracy method docs]: https://docs.aegonrobots.com/reference/apis/components/movement-sensor/#getaccuracy
 type MovementSensor interface {
 	resource.Sensor
 	resource.Resource

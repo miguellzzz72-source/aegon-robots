@@ -7,8 +7,8 @@ import (
 	"sort"
 	"sync"
 
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/robot/framesystem"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/robot/framesystem"
 )
 
 const (

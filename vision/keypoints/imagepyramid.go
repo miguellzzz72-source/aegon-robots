@@ -6,7 +6,7 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // ImagePyramid contains a slice of an image and its downscaled images as well as

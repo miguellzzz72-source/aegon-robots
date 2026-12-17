@@ -6,7 +6,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // Two test APIs plus a third the composite does not serve. testcam sorts before testsens,

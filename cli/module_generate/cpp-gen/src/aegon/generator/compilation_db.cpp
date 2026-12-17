@@ -1,6 +1,6 @@
-#include <viam/generator/compilation_db.hpp>
+#include <aegon/generator/compilation_db.hpp>
 
-namespace viam::gen {
+namespace aegon::gen {
 
 GeneratorCompDB::GeneratorCompDB(
     const clang::tooling::CompilationDatabase& orig,
@@ -61,4 +61,4 @@ std::vector<clang::tooling::CompileCommand> GeneratorCompDB::getCompileCommands(
     return {*it};
 }
 
-}  // namespace viam::gen
+}  // namespace aegon::gen

@@ -12,7 +12,7 @@ package rtppassthrough
 
 // One callback function is created & executed per RTP packet per subscribed client with the nuance that:
 // (at time of writing) gostream is handling multiplexing from 1 track (a camera video feed) to N web
-// browser peer connections interested in that track: https://github.com/viamrobotics/rdk/blob/main/gostream/webrtc_track.go#L126
+// browser peer connections interested in that track: https://github.com/aegonrobotics/rdk/blob/main/gostream/webrtc_track.go#L126
 // As a result, at time of writing, a *Buffer only ever has a single publisher and a single subscriber.
 
 // NOTE: At time of writing github.com/bluenviron/gortsplib/v4/pkg/ringbuffer is not a ringbuffer (despite the name).

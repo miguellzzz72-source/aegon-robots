@@ -7,9 +7,9 @@ import (
 
 	"github.com/viam-labs/motion-tools/draw"
 
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // Red and blue are reserved for path shadows and goal poses, so no scene object uses them.

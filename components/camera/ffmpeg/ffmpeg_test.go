@@ -8,8 +8,8 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/artifact"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 func TestFFMPEGCamera(t *testing.T) {

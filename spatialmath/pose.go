@@ -14,7 +14,7 @@ import (
 	"gonum.org/v1/gonum/num/dualquat"
 	"gonum.org/v1/gonum/num/quat"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // defaultDistanceEpsilon represents the acceptable discrepancy between two floats
@@ -186,7 +186,7 @@ func PoseAlmostEqualEps(a, b Pose, epsilon float64) bool {
 }
 
 // PoseAlmostCoincident will return a bool describing whether 2 poses approximately are at the same 3D coordinate location.
-// This uses the same epsilon as the default value for the Viam IK solver.
+// This uses the same epsilon as the default value for the Aegon robots IK solver.
 func PoseAlmostCoincident(a, b Pose) bool {
 	return PoseAlmostCoincidentEps(a, b, defaultDistanceEpsilon)
 }

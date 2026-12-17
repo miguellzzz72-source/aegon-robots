@@ -6,7 +6,7 @@ import (
 
 	pb "go.viam.com/api/service/worldstatestore/v1"
 
-	"go.viam.com/rdk/services/worldstatestore"
+	"go.aegonrobots.com/rdk/services/worldstatestore"
 )
 
 // subscriber is the store's end of one open change stream. Its members are protected by the

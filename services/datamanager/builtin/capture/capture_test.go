@@ -5,8 +5,8 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/services/datamanager"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/services/datamanager"
 )
 
 func TestTargetDir(t *testing.T) {

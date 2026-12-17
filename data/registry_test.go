@@ -5,7 +5,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 var dummyCollectorConstructor = func(i interface{}, params CollectorParams) (Collector, error) {

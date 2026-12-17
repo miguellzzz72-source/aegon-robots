@@ -28,10 +28,10 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/durationpb"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	rutils "go.viam.com/rdk/utils"
-	"go.viam.com/rdk/utils/contextutils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	rutils "go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils/contextutils"
 )
 
 // RDK versioning variables which are replaced by LD flags.
@@ -42,13 +42,13 @@ var (
 )
 
 const (
-	// PackagesDirName is where packages go underneath viamDotDir.
+	// PackagesDirName is where packages go underneath aegonDotDir.
 	PackagesDirName = "packages"
 	// LocalPackagesSuffix is used by the local package manager.
 	LocalPackagesSuffix = "-local"
 )
 
-// processStartedAt: when this viam-server process started; package vars initialize
+// processStartedAt: when this aegon-server process started; package vars initialize
 // before main runs. Uptime is measured from its monotonic reading
 var processStartedAt = time.Now()
 
@@ -91,7 +91,7 @@ func getAgentInfo(logger logging.Logger, fillAgentInfo AgentInfoFunc) (*apppb.Ag
 		GitRevision:      GitRevision,
 		Platform:         &platform,
 		PlatformTags:     readExtendedPlatformTags(logger, true),
-		ViamServerUptime: durationpb.New(time.Since(processStartedAt)),
+		AegonServerUptime: durationpb.New(time.Since(processStartedAt)),
 	}
 	if fillAgentInfo != nil {
 		fillAgentInfo(info)
@@ -99,14 +99,14 @@ func getAgentInfo(logger logging.Logger, fillAgentInfo AgentInfoFunc) (*apppb.Ag
 	return info, nil
 }
 
-// DefaultPackagesDir is the directory used to store packages locally: ~/.viam/packages.
-// It is read fresh from [rutils.ViamDotDir] on each call so tests can redirect it.
+// DefaultPackagesDir is the directory used to store packages locally: ~/.aegon/packages.
+// It is read fresh from [rutils.AegonDotDir] on each call so tests can redirect it.
 func DefaultPackagesDir() string {
-	return filepath.Join(rutils.ViamDotDir, PackagesDirName)
+	return filepath.Join(rutils.AegonDotDir, PackagesDirName)
 }
 
 func getCloudCacheFilePath(id string) string {
-	return filepath.Join(rutils.ViamDotDir, fmt.Sprintf("cached_cloud_config_%s.json", id))
+	return filepath.Join(rutils.AegonDotDir, fmt.Sprintf("cached_cloud_config_%s.json", id))
 }
 
 func readFromCache(id string) (*Config, error) {
@@ -380,7 +380,7 @@ func readFromCloud(
 	return res.processed, nil
 }
 
-// tlsConfig is the TLS cert data securing the server the viam-server spins up. It comes from a
+// tlsConfig is the TLS cert data securing the server the aegon-server spins up. It comes from a
 // different endpoint than the config itself, so every cloud read has to decide where to source it.
 // Whether a cert is needed at all is keyed off Cloud.SignalingInsecure; see the note there.
 type tlsConfig struct {
@@ -578,7 +578,7 @@ func additionalModuleEnvVars(cloud *Cloud, auth AuthConfig, tracing TracingConfi
 		env[rutils.APIKeyEnvVar] = apiKeys[keyIDs[0]]
 	}
 	if tracing.IsEnabled() {
-		env[rutils.ViamModuleTracingEnvVar] = "1"
+		env[rutils.AegonModuleTracingEnvVar] = "1"
 	}
 	return env
 }

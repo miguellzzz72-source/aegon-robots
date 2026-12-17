@@ -8,8 +8,8 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 // distanceTo is a cost whose minimum over limits is how far target lies outside them, squared.

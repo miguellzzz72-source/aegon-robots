@@ -85,7 +85,7 @@ func newFuncRobotClientOption(f func(*robotClientOpts)) *funcRobotClientOption {
 }
 
 // WithModName attaches a unary interceptor that attaches the module name for each outgoing gRPC
-// request. Should only be used in Viam module library code.
+// request. Should only be used in Aegon robots module library code.
 func WithModName(modName string) RobotClientOption {
 	return newFuncRobotClientOption(func(o *robotClientOpts) {
 		o.modName = modName
@@ -178,7 +178,7 @@ func WithNetworkStats() RobotClientOption {
 // needed to call a resource depends on them, since createClient builds clients from the
 // compiled-in registry.
 //
-// ResourceRPCAPIs then returns nil, so this must not be used by viam-server connecting to a
+// ResourceRPCAPIs then returns nil, so this must not be used by aegon-server connecting to a
 // remote, nor by modules: both invoke APIs that are not compiled in and need the
 // descriptors. It suits clients that only use compiled-in APIs, such as the CLI.
 func WithoutRPCSubtypes() RobotClientOption {

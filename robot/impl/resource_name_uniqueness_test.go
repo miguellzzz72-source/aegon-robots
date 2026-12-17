@@ -12,17 +12,17 @@ import (
 	"go.viam.com/utils/rpc"
 	"go.viam.com/utils/testutils"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/components/movementsensor"
-	"go.viam.com/rdk/components/sensor"
-	"go.viam.com/rdk/config"
-	rgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	rdktestutils "go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/testutils/robottestutils"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/config"
+	rgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	rdktestutils "go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestFullResourceNameCollision(t *testing.T) {

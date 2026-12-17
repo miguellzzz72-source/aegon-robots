@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/components/input"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/input"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // InputController is an injected InputController.

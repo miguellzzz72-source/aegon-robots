@@ -26,25 +26,25 @@ import (
 	goutils "go.viam.com/utils"
 	"google.golang.org/grpc"
 
-	"go.viam.com/rdk/components/sensor"
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/internal/cloud"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/framesystem"
-	"go.viam.com/rdk/services/datamanager"
-	"go.viam.com/rdk/services/datamanager/builtin/capture"
-	"go.viam.com/rdk/services/datamanager/builtin/shared"
-	datasync "go.viam.com/rdk/services/datamanager/builtin/sync"
-	"go.viam.com/rdk/services/slam"
-	"go.viam.com/rdk/services/vision"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/internal/cloud"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	"go.aegonrobots.com/rdk/services/datamanager"
+	"go.aegonrobots.com/rdk/services/datamanager/builtin/capture"
+	"go.aegonrobots.com/rdk/services/datamanager/builtin/shared"
+	datasync "go.aegonrobots.com/rdk/services/datamanager/builtin/sync"
+	"go.aegonrobots.com/rdk/services/slam"
+	"go.aegonrobots.com/rdk/services/vision"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 var (
-	// ErrCaptureDirectoryConfigurationDisabled happens when the viam-server is run with
-	// `-untrusted-env` and the capture directory is not `~/.viam/capture`.
+	// ErrCaptureDirectoryConfigurationDisabled happens when the aegon-server is run with
+	// `-untrusted-env` and the capture directory is not `~/.aegon/capture`.
 	ErrCaptureDirectoryConfigurationDisabled = errors.New("changing the capture directory is prohibited in this environment")
 	// This clock only exists for tests.
 	// At time of writing only a single test depends on it.
@@ -201,7 +201,7 @@ func (b *builtIn) BuiltInReconfigure(ctx context.Context, deps resource.Dependen
 		return err
 	}
 
-	if !utils.IsTrustedEnvironment(ctx) && c.CaptureDir != "" && c.CaptureDir != shared.ViamCaptureDotDir {
+	if !utils.IsTrustedEnvironment(ctx) && c.CaptureDir != "" && c.CaptureDir != shared.AegonCaptureDotDir {
 		// see comment above this error definition for when this happens
 		return ErrCaptureDirectoryConfigurationDisabled
 	}
@@ -234,7 +234,7 @@ func (b *builtIn) BuiltInReconfigure(ctx context.Context, deps resource.Dependen
 		frameSystem = svc
 	}
 
-	// Rename orphaned .prog files left behind by a previous viam-server process
+	// Rename orphaned .prog files left behind by a previous aegon-server process
 	// (crash, power loss, kill) to .capture so sync uploads them. Runs async so
 	// a large capture directory does not stall Reconfigure; the mtime guard
 	// makes this safe — any .prog file written after process start belongs to a

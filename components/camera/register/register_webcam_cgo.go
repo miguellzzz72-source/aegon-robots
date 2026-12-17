@@ -6,5 +6,5 @@ package register
 
 import (
 	// for cameras.
-	_ "go.viam.com/rdk/components/camera/videosource"
+	_ "go.aegonrobots.com/rdk/components/camera/videosource"
 )

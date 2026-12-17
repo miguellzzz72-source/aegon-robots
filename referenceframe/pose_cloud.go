@@ -5,7 +5,7 @@ import (
 
 	commonpb "go.viam.com/api/common/v1"
 
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // PoseCloud can express leeway in individual dimensions with respect to a goal pose. Combined,

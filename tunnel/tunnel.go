@@ -10,7 +10,7 @@ import (
 	"net"
 	"strings"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // Both the reader-sender and receiver-writer loops can end with errors from `Send` or

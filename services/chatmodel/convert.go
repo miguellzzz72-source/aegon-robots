@@ -7,7 +7,7 @@ import (
 	pb "go.viam.com/api/service/chatmodel/v1"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 var roleToProto = map[Role]pb.Role{

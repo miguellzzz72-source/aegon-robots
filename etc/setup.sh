@@ -18,9 +18,9 @@ do_piOS(){
 	# Backports repo
 	echo "deb http://deb.debian.org/debian $(grep VERSION_CODENAME /etc/os-release | cut -d= -f2)-backports main" > /etc/apt/sources.list.d/backports.list
 
-	# Viam repo
-	curl -s https://us-apt.pkg.dev/doc/repo-signing-key.gpg | gpg --yes --dearmor -o /usr/share/keyrings/viam-google.gpg
-	echo "deb [signed-by=/usr/share/keyrings/viam-google.gpg] https://us-apt.pkg.dev/projects/static-file-server-310021 $(grep VERSION_CODENAME /etc/os-release | cut -d= -f2) main" > /etc/apt/sources.list.d/viam-google.list
+	# Aegon robots repo
+	curl -s https://us-apt.pkg.dev/doc/repo-signing-key.gpg | gpg --yes --dearmor -o /usr/share/keyrings/aegon-google.gpg
+	echo "deb [signed-by=/usr/share/keyrings/aegon-google.gpg] https://us-apt.pkg.dev/projects/static-file-server-310021 $(grep VERSION_CODENAME /etc/os-release | cut -d= -f2) main" > /etc/apt/sources.list.d/aegon-google.list
 
 	# Install most things
 	apt-get update && apt-get install -y build-essential libnlopt-dev libx264-dev
@@ -67,7 +67,7 @@ do_linux(){
 		exit 1
 	fi
 
-	cat > ~/.viamdevrc <<-EOS
+	cat > ~/.aegondevrc <<-EOS
 	eval "\$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 	export LIBRARY_PATH=/home/linuxbrew/.linuxbrew/lib
 	export LD_LIBRARY_PATH=/home/linuxbrew/.linuxbrew/lib
@@ -87,14 +87,14 @@ do_darwin(){
 	fi
 
 	if [ "$(uname -m)" == "arm64" ]; then
-		cat > ~/.viamdevrc <<-EOS
+		cat > ~/.aegondevrc <<-EOS
 		eval "\$(/opt/homebrew/bin/brew shellenv)"
 		export LIBRARY_PATH=/opt/homebrew/lib
 		export CGO_LDFLAGS=-L/opt/homebrew/lib
 		export CGO_CFLAGS=-I/opt/homebrew/include
 		EOS
 	else # assuming x86_64, but untested
-		cat > ~/.viamdevrc <<-EOS
+		cat > ~/.aegondevrc <<-EOS
 		eval "\$(/usr/local/bin/brew shellenv)"
 		export LIBRARY_PATH=/usr/local/lib
 		EOS
@@ -106,14 +106,14 @@ do_darwin(){
 }
 
 mod_profiles(){
-	if [[ "$VIAM_MOD_PROFILES" == "0" || "$VIAM_MOD_PROFILES" == "false" ]]; then
+	if [[ "$AEGON_MOD_PROFILES" == "0" || "$AEGON_MOD_PROFILES" == "false" ]]; then
 		return
 	fi
 	# Add dev environment variables to shells
-	test -f ~/.bash_profile && ( grep -q viamdevrc ~/.bash_profile || echo "source ~/.viamdevrc" >> ~/.bash_profile )
-	test -f ~/.bashrc && ( grep -q viamdevrc ~/.bashrc || echo "source ~/.viamdevrc" >> ~/.bashrc )
-	test -f ~/.zprofile && ( grep -q viamdevrc ~/.zprofile || echo "source ~/.viamdevrc" >> ~/.zprofile )
-	test -f ~/.zshrc && ( grep -q viamdevrc ~/.zshrc || echo "source ~/.viamdevrc" >> ~/.zshrc )
+	test -f ~/.bash_profile && ( grep -q aegondevrc ~/.bash_profile || echo "source ~/.aegondevrc" >> ~/.bash_profile )
+	test -f ~/.bashrc && ( grep -q aegondevrc ~/.bashrc || echo "source ~/.aegondevrc" >> ~/.bashrc )
+	test -f ~/.zprofile && ( grep -q aegondevrc ~/.zprofile || echo "source ~/.aegondevrc" >> ~/.zprofile )
+	test -f ~/.zshrc && ( grep -q aegondevrc ~/.zshrc || echo "source ~/.aegondevrc" >> ~/.zshrc )
 	return 0
 }
 
@@ -129,8 +129,8 @@ do_mise(){
 	# Some tools like canon that are now managed by mise were previously
 	# installed with brew or the system package manager, so engineers are used to
 	# having them available in their PATH. Fully activate mise shell integration
-	# as part of the viam dev environment so that workflow stays the same.
-	echo 'eval "$(~/.local/bin/mise activate)"' >> ~/.viamdevrc
+	# as part of the aegon dev environment so that workflow stays the same.
+	echo 'eval "$(~/.local/bin/mise activate)"' >> ~/.aegondevrc
 
 	# Turn on mise auto update. 7 days is the default but specify it here so it's
 	# easier to find and stays the same even it's changed upstream.
@@ -149,16 +149,16 @@ do_brew(){
 	brew --version > /dev/null 2>&1 || bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" || exit 1
 
 	# Has to be after the install so the brew eval can run
-	source ~/.viamdevrc
+	source ~/.aegondevrc
 
-	brew trust viamrobotics/brews
+	brew trust aegonrobotics/brews
 	brew bundle -v --file=- <<-EOS
-	# viam tap
-	tap  "viamrobotics/brews"
+	# aegon tap
+	tap  "aegonrobotics/brews"
 
 	# unpinned
 	brew "pkg-config"
-	brew "viamrobotics/brews/nlopt-static"
+	brew "aegonrobotics/brews/nlopt-static"
 	brew "x264", args: ["build-from-source"]
 	EOS
 
@@ -188,5 +188,5 @@ elif [ "$(uname)" == "Darwin" ]; then
 fi
 
 echo -e "\033[0;32m""Dev environment setup is complete!""\033[0m"
-test -n "$NO_PROFILE" || echo -e "Don't forget to restart your shell, or execute: ""\033[41m""source ~/.viamdevrc""\033[0m"
+test -n "$NO_PROFILE" || echo -e "Don't forget to restart your shell, or execute: ""\033[41m""source ~/.aegondevrc""\033[0m"
 exit 0

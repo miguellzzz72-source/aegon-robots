@@ -70,7 +70,7 @@ func DatasetCreateAction(ctx context.Context, cmd *cli.Command, args datasetCrea
 	if err != nil {
 		return err
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -81,7 +81,7 @@ func DatasetCreateAction(ctx context.Context, cmd *cli.Command, args datasetCrea
 }
 
 // createDataset creates a dataset with the a dataset ID.
-func (c *viamClient) createDataset(orgID, datasetName string, datasetType datasetpb.DatasetType) error {
+func (c *aegonClient) createDataset(orgID, datasetName string, datasetType datasetpb.DatasetType) error {
 	resp, err := c.datasetClient.CreateDataset(context.Background(),
 		&datasetpb.CreateDatasetRequest{OrganizationId: orgID, Name: datasetName, Type: &datasetType})
 	if err != nil {
@@ -98,7 +98,7 @@ type datasetRenameArgs struct {
 
 // DatasetRenameAction is the corresponding action for 'dataset rename'.
 func DatasetRenameAction(ctx context.Context, cmd *cli.Command, args datasetRenameArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -109,7 +109,7 @@ func DatasetRenameAction(ctx context.Context, cmd *cli.Command, args datasetRena
 }
 
 // renameDataset renames an existing datasetID with the newDatasetName.
-func (c *viamClient) renameDataset(datasetID, newDatasetName string) error {
+func (c *aegonClient) renameDataset(datasetID, newDatasetName string) error {
 	_, err := c.datasetClient.RenameDataset(context.Background(),
 		&datasetpb.RenameDatasetRequest{Id: datasetID, Name: newDatasetName})
 	if err != nil {
@@ -130,7 +130,7 @@ func DatasetMergeAction(ctx context.Context, cmd *cli.Command, args datasetMerge
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID to merge datasets")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -138,7 +138,7 @@ func DatasetMergeAction(ctx context.Context, cmd *cli.Command, args datasetMerge
 }
 
 // mergeDatasets merges multiple datasets into a new dataset with the specified name.
-func (c *viamClient) mergeDatasets(orgID, newDatasetName string, datasetIDs []string) error {
+func (c *aegonClient) mergeDatasets(orgID, newDatasetName string, datasetIDs []string) error {
 	// Use the dataset service client to call MergeDatasets
 	// Note: This will fail until the MergeDatasetsRequest/Response types are implemented in the backend
 	resp, err := c.datasetClient.MergeDatasets(context.Background(), &datasetpb.MergeDatasetsRequest{
@@ -161,7 +161,7 @@ type datasetListArgs struct {
 
 // DatasetListAction is the corresponding action for 'dataset list'.
 func DatasetListAction(ctx context.Context, cmd *cli.Command, args datasetListArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -182,7 +182,7 @@ func DatasetListAction(ctx context.Context, cmd *cli.Command, args datasetListAr
 }
 
 // listDatasetByIDs list all datasets by ID.
-func (c *viamClient) listDatasetByIDs(datasetIDs []string) error {
+func (c *aegonClient) listDatasetByIDs(datasetIDs []string) error {
 	resp, err := c.datasetClient.ListDatasetsByIDs(context.Background(),
 		&datasetpb.ListDatasetsByIDsRequest{Ids: datasetIDs})
 	if err != nil {
@@ -195,7 +195,7 @@ func (c *viamClient) listDatasetByIDs(datasetIDs []string) error {
 }
 
 // listDatasetByOrg list all datasets for the specified org ID.
-func (c *viamClient) listDatasetByOrg(orgID string) error {
+func (c *aegonClient) listDatasetByOrg(orgID string) error {
 	resp, err := c.datasetClient.ListDatasetsByOrganizationID(context.Background(),
 		&datasetpb.ListDatasetsByOrganizationIDRequest{OrganizationId: orgID})
 	if err != nil {
@@ -207,7 +207,7 @@ func (c *viamClient) listDatasetByOrg(orgID string) error {
 	return nil
 }
 
-func (c *viamClient) printDataset(dataset *datasetpb.Dataset) {
+func (c *aegonClient) printDataset(dataset *datasetpb.Dataset) {
 	printf(c.c.Root().Writer, "\t%s (ID: %s, Organization ID: %s, Type: %s)",
 		dataset.GetName(), dataset.GetId(), dataset.GetOrganizationId(), formatDatasetType(dataset.GetType()))
 }
@@ -218,7 +218,7 @@ type datasetDeleteArgs struct {
 
 // DatasetDeleteAction is the corresponding action for 'dataset delete'.
 func DatasetDeleteAction(ctx context.Context, cmd *cli.Command, args datasetDeleteArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -229,7 +229,7 @@ func DatasetDeleteAction(ctx context.Context, cmd *cli.Command, args datasetDele
 }
 
 // deleteDataset deletes a dataset with the specified ID.
-func (c *viamClient) deleteDataset(datasetID string) error {
+func (c *aegonClient) deleteDataset(datasetID string) error {
 	_, err := c.datasetClient.DeleteDataset(context.Background(),
 		&datasetpb.DeleteDatasetRequest{Id: datasetID})
 	if err != nil {
@@ -253,7 +253,7 @@ type datasetDownloadArgs struct {
 
 // DatasetDownloadAction is the corresponding action for 'dataset export'.
 func DatasetDownloadAction(ctx context.Context, cmd *cli.Command, args datasetDownloadArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -281,7 +281,7 @@ func DatasetDownloadAction(ctx context.Context, cmd *cli.Command, args datasetDo
 
 // lookupDatasetType resolves a dataset ID to its proto DatasetType, returning
 // an error if the dataset does not exist.
-func (c *viamClient) lookupDatasetType(ctx context.Context, datasetID string) (datasetpb.DatasetType, error) {
+func (c *aegonClient) lookupDatasetType(ctx context.Context, datasetID string) (datasetpb.DatasetType, error) {
 	resp, err := c.datasetClient.ListDatasetsByIDs(ctx, &datasetpb.ListDatasetsByIDsRequest{Ids: []string{datasetID}})
 	if err != nil {
 		return 0, errors.Wrapf(err, "error looking up dataset %s", datasetID)
@@ -293,7 +293,7 @@ func (c *viamClient) lookupDatasetType(ctx context.Context, datasetID string) (d
 }
 
 // downloadDataset downloads a dataset with the specified ID.
-func (c *viamClient) downloadDataset(
+func (c *aegonClient) downloadDataset(
 	ctx context.Context, dst, datasetID string, onlyJSONLines, forceLinuxPath bool, parallelDownloads, timeout uint,
 ) error {
 	var datasetFile *os.File

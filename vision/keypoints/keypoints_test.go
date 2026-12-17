@@ -7,7 +7,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func generateRandomKeypoint(max int) image.Point { //nolint: revive

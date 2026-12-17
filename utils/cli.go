@@ -25,7 +25,7 @@ type CLIConfig struct {
 
 // GetCLICachePath returns the path to the cached CLI config.
 func GetCLICachePath() string {
-	return filepath.Join(ViamDotDir, "cached_cli_config.json")
+	return filepath.Join(AegonDotDir, "cached_cli_config.json")
 }
 
 // ParseBaseURL parses a base URL and returns the parsed URL and any necessary dial options.
@@ -107,7 +107,7 @@ func ConfigFromPath(configPath string) (*CLIConfig, error) {
 	data, err := os.ReadFile(configPath)
 	if err != nil {
 		if os.IsNotExist(err) {
-			return nil, fmt.Errorf("no cached CLI credentials found at %q, run 'viam login' first", configPath)
+			return nil, fmt.Errorf("no cached CLI credentials found at %q, run 'aegon login' first", configPath)
 		}
 		return nil, fmt.Errorf("failed to read CLI config: %w", err)
 	}

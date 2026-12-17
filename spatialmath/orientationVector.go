@@ -8,7 +8,7 @@ import (
 	"github.com/golang/geo/r3"
 	"gonum.org/v1/gonum/num/quat"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // orientationVectorPoleRadius is how close OZ must be to +/-1 in order to use pole math for computing theta.

@@ -2,7 +2,7 @@
 
 package web
 
-import "go.viam.com/rdk/gostream"
+import "go.aegonrobots.com/rdk/gostream"
 
 // options configures a web service.
 type options struct {

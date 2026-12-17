@@ -6,8 +6,8 @@ import (
 
 	boardpb "go.viam.com/api/component/board/v1"
 
-	"go.viam.com/rdk/components/board"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // Board is an injected board.

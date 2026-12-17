@@ -13,25 +13,25 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/logging"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
-// redirectViamDotDir points the on-disk JWT cache at a temp dir for the duration of a test.
-func redirectViamDotDir(t *testing.T) {
+// redirectAegonDotDir points the on-disk JWT cache at a temp dir for the duration of a test.
+func redirectAegonDotDir(t *testing.T) {
 	t.Helper()
-	orig := rutils.ViamDotDir
-	rutils.ViamDotDir = t.TempDir()
-	t.Cleanup(func() { rutils.ViamDotDir = orig })
+	orig := rutils.AegonDotDir
+	rutils.AegonDotDir = t.TempDir()
+	t.Cleanup(func() { rutils.AegonDotDir = orig })
 }
 
 // TestJWTCache exercises the on-disk JWT cache helpers directly (no network).
 func TestJWTCache(t *testing.T) {
-	redirectViamDotDir(t)
+	redirectAegonDotDir(t)
 
 	const (
 		partID = "part-abc"
-		host   = "app.viam.com:443"
+		host   = "app.aegonrobots.com:443"
 		token  = "the-jwt-token"
 	)
 
@@ -144,7 +144,7 @@ func robotSecretDialOpts(entity, secret string) []rpc.DialOption {
 // rejected cached token costs one failed RPC before the fallback connection re-authenticates and
 // refreshes the cache.
 func TestCreateConnection(t *testing.T) {
-	redirectViamDotDir(t)
+	redirectAegonDotDir(t)
 
 	logger := logging.NewTestLogger(t)
 	ctx := context.Background()
@@ -213,7 +213,7 @@ func TestCreateConnection(t *testing.T) {
 // minting is broken and no token was ever cached, there is nothing to fall back to, so the dial itself
 // errors. Once minting returns, a fresh dial succeeds and populates the cache.
 func TestCreateConnectionNoCacheOnBrokenAuth(t *testing.T) {
-	redirectViamDotDir(t)
+	redirectAegonDotDir(t)
 
 	logger := logging.NewTestLogger(t)
 	ctx := context.Background()

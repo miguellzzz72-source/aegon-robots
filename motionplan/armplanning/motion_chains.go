@@ -3,8 +3,8 @@ package armplanning
 import (
 	"errors"
 
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 type motionChains struct {

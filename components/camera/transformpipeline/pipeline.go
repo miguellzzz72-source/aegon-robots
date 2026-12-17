@@ -11,16 +11,16 @@ import (
 	"github.com/pkg/errors"
 	"go.viam.com/utils/trace"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/gostream"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/rimage/transform"
-	"go.viam.com/rdk/robot"
-	camerautils "go.viam.com/rdk/robot/web/stream/camera"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/robot"
+	camerautils "go.aegonrobots.com/rdk/robot/web/stream/camera"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 var model = resource.DefaultModelFamily.WithModel("transform")

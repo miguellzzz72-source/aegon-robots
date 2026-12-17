@@ -11,8 +11,8 @@ import (
 	"github.com/pion/mediadevices/pkg/codec/x264"
 	"github.com/pion/mediadevices/pkg/prop"
 
-	ourcodec "go.viam.com/rdk/gostream/codec"
-	"go.viam.com/rdk/logging"
+	ourcodec "go.aegonrobots.com/rdk/gostream/codec"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // Workaround for pion/mediadevices#707: pion's x264 wrapper doesn't update

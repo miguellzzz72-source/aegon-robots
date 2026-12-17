@@ -12,22 +12,22 @@ import (
 	"go.viam.com/utils/testutils"
 
 	// TODO(RSDK-7884): change everything that depends on this import to a mock.
-	"go.viam.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/arm"
 	// TODO(RSDK-7884): change everything that depends on this import to a mock.
-	"go.viam.com/rdk/components/arm/fake"
+	"go.aegonrobots.com/rdk/components/arm/fake"
 	// TODO(RSDK-7884): change everything that depends on this import to a mock.
-	"go.viam.com/rdk/components/base"
-	"go.viam.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/camera"
 	// TODO(RSDK-7884): change everything that depends on this import to a mock.
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/components/movementsensor"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/examples/customresources/apis/gizmoapi"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	rtestutils "go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/robottestutils"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	rtestutils "go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 type someTypeWithWeakAndStrongDeps struct {

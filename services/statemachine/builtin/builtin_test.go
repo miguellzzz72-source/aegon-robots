@@ -11,12 +11,12 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/testutils"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/generic"
-	"go.viam.com/rdk/services/statemachine"
-	"go.viam.com/rdk/services/task"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/generic"
+	"go.aegonrobots.com/rdk/services/statemachine"
+	"go.aegonrobots.com/rdk/services/task"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 // controlledTask is an inject task whose executions block until released.

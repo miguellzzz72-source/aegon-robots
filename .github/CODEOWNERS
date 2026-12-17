@@ -1,9 +1,9 @@
 # Team SDK is responsible for CLI best practices and wishes to maintain insight into any
 # changes currently being made to the CLI codebase.
-/cli/app.go @viamrobotics/sdk
-/cli/CONTRIBUTING.md @viamrobotics/sdk
-/cli/STYLEGUIDE.md @viamrobotics/sdk
-/cli/internal/ @viamrobotics/sdk
-/components/**/client.go @viamrobotics/sdk
-/services/**/client.go @viamrobotics/sdk
-/app/ @viamrobotics/sdk
+/cli/app.go @aegonrobotics/sdk
+/cli/CONTRIBUTING.md @aegonrobotics/sdk
+/cli/STYLEGUIDE.md @aegonrobotics/sdk
+/cli/internal/ @aegonrobotics/sdk
+/components/**/client.go @aegonrobotics/sdk
+/services/**/client.go @aegonrobotics/sdk
+/app/ @aegonrobotics/sdk

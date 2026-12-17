@@ -9,11 +9,11 @@ import (
 
 	"github.com/pion/mediadevices/pkg/prop"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/gostream"
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/robot"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/robot"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 // StreamableImageMIMETypes represents all mime types the stream server supports.
@@ -181,7 +181,7 @@ func VideoSourceFromCamera(ctx context.Context, cam camera.Camera) (gostream.Vid
 	// hangs on this call, we can potentially block the resource reconfiguration due
 	// to the tight coupling of refreshing streams and the resource graph.
 	//
-	// Blocking the resource reconfiguration is a known issue: https://viam.atlassian.net/browse/RSDK-12744
+	// Blocking the resource reconfiguration is a known issue: https://aegon.atlassian.net/browse/RSDK-12744
 	//
 	// If we ever start relying on the video props for other purposes, we should think of a way to set them
 	// without blocking the resource reconfiguration.

@@ -6,9 +6,9 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/motionplan/armplanning"
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/motionplan/armplanning"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 func TestBuildSequenceBacktrackWithoutRejections(t *testing.T) {

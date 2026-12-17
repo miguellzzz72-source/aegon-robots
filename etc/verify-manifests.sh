@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Verify that published viam-server manifests advertise the sha256 of the object
+# Verify that published aegon-server manifests advertise the sha256 of the object
 # their upload-path actually points at.
 #
 # A manifest and the binary it describes are published by two separate gsutil mv
@@ -11,7 +11,7 @@
 # re-reads the result. When they disagree -- or when concurrent runs interleave
 # the two moves -- the bucket is left with a manifest describing a binary nobody
 # can download, and every agent targeting that version rejects its download and
-# retries forever (see viam-agent v1.0.1 windows, viamrobotics/agent#280).
+# retries forever (see aegon-agent v1.0.1 windows, aegonrobotics/agent#280).
 #
 # This never consults a local build. It answers "is the bucket self-consistent?"
 # rather than "does the bucket match me?", which is what makes it meaningful
@@ -21,9 +21,9 @@
 
 set -euo pipefail
 
-BUCKET="packages.viam.com"
-MANIFEST_DIR="apps/viam-subsystems"
-PREFIX="$MANIFEST_DIR/viam-server-"
+BUCKET="packages.aegonrobots.com"
+MANIFEST_DIR="apps/aegon-subsystems"
+PREFIX="$MANIFEST_DIR/aegon-server-"
 BASE_URL="https://storage.googleapis.com"
 PLATFORMS="x86_64|aarch64|windows-x86_64|darwin-aarch64"
 
@@ -36,7 +36,7 @@ Usage:
   verify-manifests.sh --count 0                  every release manifest
   verify-manifests.sh --count 0 --include-prerelease   ... plus -dev./-rc
 
-Names are basenames within gs://packages.viam.com/apps/viam-subsystems/. The
+Names are basenames within gs://packages.aegonrobots.com/apps/aegon-subsystems/. The
 publishing workflow passes the manifests it just moved, so every run that
 publishes re-reads what it published.
 
@@ -129,12 +129,12 @@ else
 		# which are different sets of artifacts.
 		escaped=$(printf '%s' "$version_filter" | sed 's/\./\\./g')
 		candidates=$(list_objects "$PREFIX$version_filter-" | cut -f2 |
-			grep -E "/viam-server-${escaped}-($PLATFORMS)\.json$" | sort || true)
+			grep -E "/aegon-server-${escaped}-($PLATFORMS)\.json$" | sort || true)
 	else
 		# Newest first by mtime rather than by version: a clobbered manifest gets
 		# a fresh mtime, so the recently-written window is where a race shows up.
 		# (Name order would not do: the bucket still holds pre-semver
-		# viam-server-<timestamp>-* manifests that sort ahead of every v*.)
+		# aegon-server-<timestamp>-* manifests that sort ahead of every v*.)
 		candidates=$(list_objects "$PREFIX" | sort -r | cut -f2)
 		if [ "$include_prerelease" != true ]; then
 			candidates=$(printf '%s\n' "$candidates" | grep -v -e '-dev\.' -e '-rc' || true)

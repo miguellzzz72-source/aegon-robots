@@ -17,13 +17,13 @@ import (
 	pb "go.viam.com/api/component/board/v1"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/components/board"
-	"go.viam.com/rdk/components/board/genericlinux/buses"
-	"go.viam.com/rdk/components/board/mcp3008helper"
-	"go.viam.com/rdk/components/board/pinwrappers"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/components/board/genericlinux/buses"
+	"go.aegonrobots.com/rdk/components/board/mcp3008helper"
+	"go.aegonrobots.com/rdk/components/board/pinwrappers"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // RegisterBoard registers a sysfs based board of the given model.

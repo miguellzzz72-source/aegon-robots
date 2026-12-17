@@ -8,17 +8,17 @@ import (
 	"github.com/pkg/errors"
 	"go.viam.com/utils/trace"
 
-	"go.viam.com/rdk/components/camera/rtppassthrough"
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/gostream"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/rimage/depthadapter"
-	"go.viam.com/rdk/rimage/transform"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/camera/rtppassthrough"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage/depthadapter"
+	"go.aegonrobots.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // FromVideoSource is DEPRECATED!!! Please implement cameras according to the camera.Camera interface.

@@ -11,9 +11,9 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/statemachine"
-	"go.viam.com/rdk/services/task"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/statemachine"
+	"go.aegonrobots.com/rdk/services/task"
 )
 
 const (

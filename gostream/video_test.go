@@ -9,7 +9,7 @@ import (
 	"github.com/pion/mediadevices/pkg/prop"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/gostream"
 )
 
 func TestReaderClose(t *testing.T) {

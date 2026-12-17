@@ -19,9 +19,9 @@ on:
 
 env:
   # Empty unless both the user and key are set; Go treats an empty GOPROXY as unset and uses its default proxy.
-  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@viam.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
+  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@aegon.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
   NDK_ZIP: android-ndk-r26-linux.zip
-  TARGET: bin/viam-server-${{ inputs.release_type }}-android-aarch64
+  TARGET: bin/aegon-server-${{ inputs.release_type }}-android-aarch64
 
 jobs:
   droid-build:
@@ -43,7 +43,7 @@ jobs:
       with:
         go-version-file: go.mod
         cache: false
-    - uses: viamrobotics/rdk/.github/actions/go-cache@main
+    - uses: aegonrobotics/rdk/.github/actions/go-cache@main
 
     - id: cache-ndk
       uses: actions/cache@v4
@@ -63,7 +63,7 @@ jobs:
 
     - uses: actions/upload-artifact@v4
       with:
-        name: viam-server-android
+        name: aegon-server-android
         path: ${{ env.TARGET }}
 
     - name: Authorize GCP Upload
@@ -76,4 +76,4 @@ jobs:
       with:
         headers: "cache-control: no-cache"
         path: ${{ env.TARGET }}
-        destination: 'packages.viam.com/apps/viam-server/'
+        destination: 'packages.aegonrobots.com/apps/aegon-server/'

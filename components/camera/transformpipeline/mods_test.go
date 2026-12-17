@@ -9,11 +9,11 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/artifact"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/components/camera/fake"
-	"go.viam.com/rdk/gostream"
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/components/camera/fake"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestCrop(t *testing.T) {

@@ -11,7 +11,7 @@ import (
 	"github.com/pion/mediadevices/pkg/prop"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage"
 )
 
 // WrappedImage wraps an image.Image and includes a bool flag to track release status.

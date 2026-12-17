@@ -8,14 +8,14 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestPlaceholderReplacement(t *testing.T) {
 	homeDir, _ := os.UserHomeDir()
-	viamPackagesDir := filepath.Join(homeDir, ".viam", "packages")
+	aegonPackagesDir := filepath.Join(homeDir, ".aegon", "packages")
 	t.Run("package placeholder replacement", func(t *testing.T) {
 		cfg := &config.Config{
 			Components: []resource.Config{
@@ -73,9 +73,9 @@ func TestPlaceholderReplacement(t *testing.T) {
 		}
 		err := cfg.ReplacePlaceholders()
 		test.That(t, err, test.ShouldBeNil)
-		dirForMlModel := cfg.Packages[0].LocalDataDirectory(viamPackagesDir)
-		dirForModule := cfg.Packages[1].LocalDataDirectory(viamPackagesDir)
-		dirForArchive := cfg.Packages[2].LocalDataDirectory(viamPackagesDir)
+		dirForMlModel := cfg.Packages[0].LocalDataDirectory(aegonPackagesDir)
+		dirForModule := cfg.Packages[1].LocalDataDirectory(aegonPackagesDir)
+		dirForArchive := cfg.Packages[2].LocalDataDirectory(aegonPackagesDir)
 		// components
 		attrMap := cfg.Components[0].Attributes
 		test.That(t, attrMap["should_equal_1"], test.ShouldResemble, attrMap["should_equal_2"])
@@ -186,7 +186,7 @@ func TestPlaceholderReplacement(t *testing.T) {
 		test.That(t, fmt.Sprint(err), test.ShouldNotContainSubstring, "chicken")
 
 		test.That(t, cfg.Components[0].Attributes["a"], test.ShouldResemble,
-			fmt.Sprintf("%s/${invalidplaceholder}", cfg.Packages[0].LocalDataDirectory(viamPackagesDir)))
+			fmt.Sprintf("%s/${invalidplaceholder}", cfg.Packages[0].LocalDataDirectory(aegonPackagesDir)))
 	})
 	t.Run("environment variable placeholder replacement", func(t *testing.T) {
 		// test success
@@ -216,12 +216,12 @@ func TestPlaceholderReplacement(t *testing.T) {
 			Components: []resource.Config{
 				{
 					Attributes: utils.AttributeMap{
-						"a": "${environment.VIAM_UNDEFINED_TEST_VAR}",
+						"a": "${environment.AEGON_UNDEFINED_TEST_VAR}",
 					},
 				},
 			},
 		}
 		err = cfg.ReplacePlaceholders()
-		test.That(t, fmt.Sprint(err), test.ShouldContainSubstring, "VIAM_UNDEFINED_TEST_VAR")
+		test.That(t, fmt.Sprint(err), test.ShouldContainSubstring, "AEGON_UNDEFINED_TEST_VAR")
 	})
 }

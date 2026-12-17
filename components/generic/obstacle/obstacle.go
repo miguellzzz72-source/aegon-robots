@@ -7,11 +7,11 @@ import (
 	"fmt"
 	"strings"
 
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // Model is the model of a static obstacle. Its "geometries" attribute lists geometry configs in the

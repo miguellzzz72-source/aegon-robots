@@ -10,16 +10,16 @@ import (
 )
 
 // CLI profiles allow a user to run commands with a specific API key without having to
-// log out and log back in. A profile is added with `viam profiles add`, updated with
-// `viam profiles udpate`, etc. Once a profile is added, a command can be run using a
+// log out and log back in. A profile is added with `aegon profiles add`, updated with
+// `aegon profiles udpate`, etc. Once a profile is added, a command can be run using a
 // profile by using the `--profile {profile name}` global flag.
 //
 // If one wants to use a profile for an entire shell session without having to specify it
-// each time, the user can set the `VIAM_CLI_PROFILE_NAME` env var. The CLI will then use
+// each time, the user can set the `AEGON_CLI_PROFILE_NAME` env var. The CLI will then use
 // that env var to find a profile, provided the global flag is not set. To override the env
 // var without unsetting it, simply use the `--disable-profiles` flag.
 
-const profileEnvVar = "VIAM_CLI_PROFILE_NAME"
+const profileEnvVar = "AEGON_CLI_PROFILE_NAME"
 
 type addOrUpdateProfileArgs struct {
 	ProfileName string

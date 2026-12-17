@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"time"
 
-	arm "go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/services/motion/builtin/streaming/diagnostics"
+	arm "go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/services/motion/builtin/streaming/diagnostics"
 )
 
 type armStream struct {

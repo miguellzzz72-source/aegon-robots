@@ -6,8 +6,8 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 func TestDoCommand(t *testing.T) {

@@ -12,10 +12,10 @@ import (
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 
-	pc "go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/rimage"
-	"go.viam.com/rdk/rimage/transform"
-	"go.viam.com/rdk/utils"
+	pc "go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // Setting a global here is dangerous and doesn't work in parallel.

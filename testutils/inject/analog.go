@@ -3,7 +3,7 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/components/board"
 )
 
 // Analog is an injected analog pin.

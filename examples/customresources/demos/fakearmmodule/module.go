@@ -3,10 +3,10 @@
 package main
 
 import (
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/components/arm/fake"
-	"go.viam.com/rdk/module"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/arm/fake"
+	"go.aegonrobots.com/rdk/module"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 var myModel = resource.NewModel("acme", "demo", "fakearm")

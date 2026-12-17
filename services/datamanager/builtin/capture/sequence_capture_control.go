@@ -8,7 +8,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"go.viam.com/rdk/services/datamanager"
+	"go.aegonrobots.com/rdk/services/datamanager"
 )
 
 // openSequenceKey is the comparable identity of an open sequence, derived from canonicalized

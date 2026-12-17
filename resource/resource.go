@@ -27,9 +27,9 @@ import (
 	"github.com/pkg/errors"
 	commonpb "go.viam.com/api/common/v1"
 
-	"go.viam.com/rdk/cloud"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/cloud"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // Placeholder definitions for a few known constants.
@@ -85,7 +85,7 @@ type Resource interface {
 	Close(ctx context.Context) error
 }
 
-// BuiltInResource represents a non-modular resource built into viam-server.
+// BuiltInResource represents a non-modular resource built into aegon-server.
 type BuiltInResource interface {
 	// BuiltInReconfigure is used to allow existing resources temporarily continue using the now-deprecated Resource.Reconfigure.
 	BuiltInReconfigure(ctx context.Context, deps Dependencies, conf Config) error
@@ -196,8 +196,8 @@ func ContainsReservedCharacter(val string) error {
 //
 // For more information, see the [Readings method docs].
 //
-// [sensor component docs]: https://docs.viam.com/reference/apis/components/sensor/
-// [Readings method docs]: https://docs.viam.com/reference/apis/components/sensor/#getreadings
+// [sensor component docs]: https://docs.aegonrobots.com/reference/apis/components/sensor/
+// [Readings method docs]: https://docs.aegonrobots.com/reference/apis/components/sensor/#getreadings
 type Sensor interface {
 	// Readings return data specific to the type of sensor and can be of any type.
 	Readings(ctx context.Context, extra map[string]interface{}) (map[string]interface{}, error)

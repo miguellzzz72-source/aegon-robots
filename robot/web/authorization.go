@@ -10,15 +10,15 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/config"
-	rdkgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/config"
+	rdkgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // exemptMethodPrefixes are gRPC service namespaces that are connection plumbing
 // (authentication handshakes, WebRTC signaling, and reflection) rather than
-// viam-server endpoints. Enforcing user_permissions on them could prevent clients
+// aegon-server endpoints. Enforcing user_permissions on them could prevent clients
 // from authenticating.
 var exemptMethodPrefixes = []string{
 	"/proto.rpc.v1.",
@@ -169,7 +169,7 @@ func (ra *userPermsAuthorizer) permsFor(id rdkgrpc.Identity) permSet {
 	return ra.defaultPerms
 }
 
-// ownPermsFor returns the permissions of a caller labeled in viam-proxy-caller metadata:
+// ownPermsFor returns the permissions of a caller labeled in aegon-proxy-caller metadata:
 // only its own entry, or nil if it has none. A labeled caller never authenticated to this machine,
 // so the default user's permissions do not apply to it.
 func (ra *userPermsAuthorizer) ownPermsFor(id rdkgrpc.Identity) permSet {
@@ -246,7 +246,7 @@ func (ra *userPermsAuthorizer) authorizeCaller(
 }
 
 // proxyCallKey returns the machine and caller parts of the stats key for a call carrying
-// viam-proxy-caller metadata, or false if the call carries none. The caller is the first label,
+// aegon-proxy-caller metadata, or false if the call carries none. The caller is the first label,
 // the one that started the chain; a label without its own user_permissions entry is counted as
 // unknown, since labels are set by the client.
 func (ra *userPermsAuthorizer) proxyCallKey(caller rdkgrpc.Caller) (proxyCallKey, bool) {
@@ -282,7 +282,7 @@ func (svc *webService) proxyCallResource(resourceName string) string {
 	return resourceName
 }
 
-// recordProxyCall counts a user_permissions decision on a call, if it carries viam-proxy-caller
+// recordProxyCall counts a user_permissions decision on a call, if it carries aegon-proxy-caller
 // metadata.
 func (svc *webService) recordProxyCall(
 	ctx context.Context, ra *userPermsAuthorizer, caller rdkgrpc.Caller, resourceName string, allowed bool,

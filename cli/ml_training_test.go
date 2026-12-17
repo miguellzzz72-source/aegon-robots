@@ -10,11 +10,11 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/grpc"
 
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestManagedTrainingRejectsRegistryFramework(t *testing.T) {
-	_, err := (&viamClient{}).mlSubmitTrainingJob(
+	_, err := (&aegonClient{}).mlSubmitTrainingJob(
 		"dataset", "org", "model", "version", string(ModelTypeObjectDetection), string(ModelFrameworkRegistry), []string{"cat"},
 	)
 	test.That(t, err, test.ShouldNotBeNil)
@@ -24,7 +24,7 @@ func TestManagedTrainingRejectsRegistryFramework(t *testing.T) {
 func TestValidateRegistryModuleResources(t *testing.T) {
 	t.Run("registry with model triples", func(t *testing.T) {
 		err := validateRegistryModuleResources(mlTrainingFlagFramework, string(ModelFrameworkRegistry), []string{
-			"viam-labs:arm-policy:policy",
+			"aegon-labs:arm-policy:policy",
 			"acme:mod:model",
 		})
 		test.That(t, err, test.ShouldBeNil)
@@ -64,7 +64,7 @@ func TestCreateMetadataAcceptsRobotPolicy(t *testing.T) {
 
 func TestCreateMetadataRegistryResources(t *testing.T) {
 	metadata, err := createMetadata(false, string(ModelTypeObjectDetection), string(ModelFrameworkRegistry), "", "private", []string{
-		"viam-labs:arm-policy:policy",
+		"aegon-labs:arm-policy:policy",
 		"acme:mod:model",
 	})
 	test.That(t, err, test.ShouldBeNil)
@@ -74,7 +74,7 @@ func TestCreateMetadataRegistryResources(t *testing.T) {
 	test.That(t, metadataStruct.Fields[modelFrameworkKey].GetStringValue(), test.ShouldEqual, string(ModelFrameworkRegistry))
 	values := metadataStruct.Fields[deploymentModularResourcesKey].GetListValue().GetValues()
 	test.That(t, values, test.ShouldHaveLength, 2)
-	test.That(t, values[0].GetStringValue(), test.ShouldEqual, "viam-labs:arm-policy:policy")
+	test.That(t, values[0].GetStringValue(), test.ShouldEqual, "aegon-labs:arm-policy:policy")
 	test.That(t, values[1].GetStringValue(), test.ShouldEqual, "acme:mod:model")
 
 	metadata, err = createMetadata(false, "", string(ModelFrameworkTFLite), "", "", nil)
@@ -100,14 +100,14 @@ func TestPackageUploadRegistryMetadata(t *testing.T) {
 		Type:           string(PackageTypeMLModel),
 		ModelFramework: string(ModelFrameworkRegistry),
 		ModelType:      string(ModelTypeObjectDetection),
-		ModuleResource: []string{"viam-labs:arm-policy:policy"},
+		ModuleResource: []string{"aegon-labs:arm-policy:policy"},
 	}
 	test.That(t, validatePackageUploadRequest(nil, args), test.ShouldBeNil)
 	metadata := packageUploadMetadata(args)
 	test.That(t, metadata.Fields["model_framework"].GetStringValue(), test.ShouldEqual, string(ModelFrameworkRegistry))
 	values := metadata.Fields[deploymentModularResourcesKey].GetListValue().GetValues()
 	test.That(t, values, test.ShouldHaveLength, 1)
-	test.That(t, values[0].GetStringValue(), test.ShouldEqual, "viam-labs:arm-policy:policy")
+	test.That(t, values[0].GetStringValue(), test.ShouldEqual, "aegon-labs:arm-policy:policy")
 
 	tflite := packageUploadMetadata(packageUploadArgs{ModelFramework: string(ModelFrameworkTFLite)})
 	_, ok := tflite.Fields[deploymentModularResourcesKey]
@@ -152,12 +152,12 @@ func TestUpdateTrainingScriptModuleResources(t *testing.T) {
 
 	err = client.updateTrainingScript(
 		context.Background(), "org", "script", "private", "", "",
-		string(ModelFrameworkRegistry), []string{"viam-labs:arm-policy:policy"},
+		string(ModelFrameworkRegistry), []string{"aegon-labs:arm-policy:policy"},
 	)
 	test.That(t, err, test.ShouldBeNil)
 	meta := got.GetUpdateMlTrainingMetadata()
 	test.That(t, meta.GetModelFramework(), test.ShouldEqual, mltrainingpb.ModelFramework_MODEL_FRAMEWORK_REGISTRY)
-	test.That(t, meta.GetDeploymentModularResources(), test.ShouldResemble, []string{"viam-labs:arm-policy:policy"})
+	test.That(t, meta.GetDeploymentModularResources(), test.ShouldResemble, []string{"aegon-labs:arm-policy:policy"})
 	test.That(t, meta.GetModelType(), test.ShouldEqual, mltrainingpb.ModelType_MODEL_TYPE_OBJECT_DETECTION)
 	test.That(t, meta.GetDraft(), test.ShouldBeTrue)
 
@@ -170,7 +170,7 @@ func TestUpdateTrainingScriptModuleResources(t *testing.T) {
 
 	err = client.updateTrainingScript(
 		context.Background(), "org", "script", "private", "", "",
-		"", []string{"viam-labs:arm-policy:policy"},
+		"", []string{"aegon-labs:arm-policy:policy"},
 	)
 	test.That(t, err, test.ShouldNotBeNil)
 	test.That(t, err.Error(), test.ShouldContainSubstring, "--module-resource requires --framework registry")
@@ -178,12 +178,12 @@ func TestUpdateTrainingScriptModuleResources(t *testing.T) {
 	item.GetMlTrainingMetadata().ModelFramework = mltrainingpb.ModelFramework_MODEL_FRAMEWORK_REGISTRY
 	err = client.updateTrainingScript(
 		context.Background(), "org", "script", "private", "", "",
-		"", []string{"viam-labs:arm-policy:policy"},
+		"", []string{"aegon-labs:arm-policy:policy"},
 	)
 	test.That(t, err, test.ShouldBeNil)
 	meta = got.GetUpdateMlTrainingMetadata()
 	test.That(t, meta.GetModelFramework(), test.ShouldEqual, mltrainingpb.ModelFramework_MODEL_FRAMEWORK_REGISTRY)
-	test.That(t, meta.GetDeploymentModularResources(), test.ShouldResemble, []string{"viam-labs:arm-policy:policy"})
+	test.That(t, meta.GetDeploymentModularResources(), test.ShouldResemble, []string{"aegon-labs:arm-policy:policy"})
 	test.That(t, meta.GetModelType(), test.ShouldEqual, mltrainingpb.ModelType_MODEL_TYPE_OBJECT_DETECTION)
 	test.That(t, meta.GetDraft(), test.ShouldBeTrue)
 }

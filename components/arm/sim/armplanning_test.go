@@ -1,6 +1,6 @@
 //go:build !windows && !no_cgo
 
-// TestMoveToPosition exercises the integration with go.viam.com/rdk/motionplan/armplanning,
+// TestMoveToPosition exercises the integration with go.aegonrobots.com/rdk/motionplan/armplanning,
 // which itself depends on nlopt for inverse kinematics. nlopt is cgo-required, so this
 // test only runs under the cgo build.
 
@@ -13,10 +13,10 @@ import (
 	"github.com/golang/geo/r3"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 func TestMoveToPosition(t *testing.T) {

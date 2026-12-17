@@ -36,32 +36,32 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/cloud"
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/components/gantry"
-	"go.viam.com/rdk/components/gripper"
-	"go.viam.com/rdk/components/sensor"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/ftdc"
-	"go.viam.com/rdk/ftdc/sys"
-	icloud "go.viam.com/rdk/internal/cloud"
-	"go.viam.com/rdk/internal/otlpfile"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/operation"
-	"go.viam.com/rdk/pointcloud"
-	rprotoutils "go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/client"
-	"go.viam.com/rdk/robot/framesystem"
-	"go.viam.com/rdk/robot/jobmanager"
-	"go.viam.com/rdk/robot/packages"
-	"go.viam.com/rdk/robot/web"
-	weboptions "go.viam.com/rdk/robot/web/options"
-	"go.viam.com/rdk/services/datamanager"
-	"go.viam.com/rdk/session"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/cloud"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/gantry"
+	"go.aegonrobots.com/rdk/components/gripper"
+	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/ftdc"
+	"go.aegonrobots.com/rdk/ftdc/sys"
+	icloud "go.aegonrobots.com/rdk/internal/cloud"
+	"go.aegonrobots.com/rdk/internal/otlpfile"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/pointcloud"
+	rprotoutils "go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/client"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	"go.aegonrobots.com/rdk/robot/jobmanager"
+	"go.aegonrobots.com/rdk/robot/packages"
+	"go.aegonrobots.com/rdk/robot/web"
+	weboptions "go.aegonrobots.com/rdk/robot/web/options"
+	"go.aegonrobots.com/rdk/services/datamanager"
+	"go.aegonrobots.com/rdk/session"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 const localConfigPartID = "local-config"
@@ -86,7 +86,7 @@ func init() {
 			otelresource.NewWithAttributes(
 				semconv.SchemaURL,
 				semconv.ServiceName("rdk"),
-				semconv.ServiceNamespace("viam.com"),
+				semconv.ServiceNamespace("aegonrobots.com"),
 			),
 		),
 	)
@@ -95,7 +95,7 @@ func init() {
 // localRobot satisfies robot.LocalRobot and defers most
 // logic to its manager.
 type localRobot struct {
-	// TODO: replace all usage of [utils.ViamDotDir] with this configurable value.
+	// TODO: replace all usage of [utils.AegonDotDir] with this configurable value.
 	homeDir string
 
 	manager       *resourceManager
@@ -579,23 +579,23 @@ func newWithResources(
 		// - Guarantee that the `rpcServer` is initialized (enough) when the web service is
 		//   constructed to get a valid copy of its stats object (for the schema's sake). Even if
 		//   the web service has not been "started".
-		ftdcDir := ftdc.DefaultDirectory(utils.ViamDotDir, partID)
+		ftdcDir := ftdc.DefaultDirectory(utils.AegonDotDir, partID)
 		ftdcLogger := logger.Sublogger("ftdc")
 		ftdcWorker = ftdc.NewWithUploader(ftdcDir, conn, partID, ftdcLogger)
 		if statser, err := sys.NewSelfSysUsageStatser(); err == nil {
-			ftdcWorker.Add("proc.viam-server", statser)
+			ftdcWorker.Add("proc.aegon-server", statser)
 		}
 		if statser, err := sys.NewNetUsageStatser(); err == nil {
 			ftdcWorker.Add("net", statser)
 		}
 	}
 
-	homeDir := utils.ViamDotDir
-	if rOpts.viamHomeDir != "" {
-		homeDir = rOpts.viamHomeDir
+	homeDir := utils.AegonDotDir
+	if rOpts.aegonHomeDir != "" {
+		homeDir = rOpts.aegonHomeDir
 	}
 	// Derive the packages dir from this robot's home dir (rather than the global
-	// config.DefaultPackagesDir) so that WithViamHomeDir fully isolates package storage in tests.
+	// config.DefaultPackagesDir) so that WithAegonHomeDir fully isolates package storage in tests.
 	packagesDir := filepath.Join(homeDir, config.PackagesDirName)
 
 	closeCtx, cancel := context.WithCancel(ctx)
@@ -1609,7 +1609,7 @@ func (r *localRobot) getLocalFrameSystemParts(ctx context.Context) ([]*reference
 			}
 		} else {
 			// All resources should have a `Geometries` method. Naturally, they're allowed to leave
-			// it unimplemented. This log implies programmer error within the viam-server. For
+			// it unimplemented. This log implies programmer error within the aegon-server. For
 			// example, sensors do not seem to be `Shaped`.
 			logger.Debugw("Resource missing `Geometries` method.",
 				"ResType", resType, "ResObjectType", fmt.Sprintf("%T", rawRes))
@@ -1920,7 +1920,7 @@ func (r *localRobot) reconfigure(ctx context.Context, newConfig *config.Config, 
 
 	// For local tarball modules, we create synthetic versions for package management. The `localRobot` keeps track of these because
 	// config reader would overwrite if we just stored it in config. Here, we copy the synthetic version from the `localRobot` into the
-	// appropriate `config.Module` object inside the `cfg.Modules` slice. Thus, when a local tarball module is reloaded, the viam-server
+	// appropriate `config.Module` object inside the `cfg.Modules` slice. Thus, when a local tarball module is reloaded, the aegon-server
 	// can unpack it into a fresh directory rather than reusing the previous one.
 	//
 	// This is done before diffing so that local modules in newConfig will not cause a diff if nothing has changed.
@@ -2647,8 +2647,8 @@ var maintenanceProbeTimeout = 10 * time.Second
 //   - Probe fails to dial/call: reconfigure blocked
 //   - Response says Allowed=true: reconfigure allowed
 //   - Response says Allowed=false: reconfigure blocked
-//   - Response has no MaintenanceStatus (older viam-server): reconfigure allowed with an
-//     error log saying upgrade viam-server
+//   - Response has no MaintenanceStatus (older aegon-server): reconfigure allowed with an
+//     error log saying upgrade aegon-server
 //
 // A cached client is used where possible.
 func (r *localRobot) reconfigureAllowedFollowPart(ctx context.Context, ref *config.FollowPartRef) (bool, error) {
@@ -2668,7 +2668,7 @@ func (r *localRobot) reconfigureAllowedFollowPart(ctx context.Context, ref *conf
 	}
 	if mStatus.MaintenanceStatus == nil {
 		r.logger.CErrorw(ctx,
-			"follow_part reported no MaintenanceStatus; the followed viam-server is likely "+
+			"follow_part reported no MaintenanceStatus; the followed aegon-server is likely "+
 				"an older build that does not report maintenance status and should be upgraded. "+
 				"Treating as allowed", "address", ref.Address)
 		return true, nil
@@ -2773,7 +2773,7 @@ func (r *localRobot) RestartAllowed() bool {
 	}
 
 	// The error return is insignificant here; any reconfigureAllowed errors will be logged
-	// in the main reconfigure method. We do not want to log them every time viam-agent hits
+	// in the main reconfigure method. We do not want to log them every time aegon-agent hits
 	// the restart_allowed endpoint.
 	//
 	//nolint:errcheck

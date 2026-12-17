@@ -5,11 +5,11 @@ on:
 
 env:
   # Empty unless both the user and key are set; Go treats an empty GOPROXY as unset and uses its default proxy.
-  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@viam.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
+  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@aegon.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
 
 jobs:
   generate_and_run_module:
-    if: github.repository_owner == 'viamrobotics'
+    if: github.repository_owner == 'aegonrobotics'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: true
@@ -51,11 +51,11 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - uses: viamrobotics/rdk/.github/actions/go-cache@main
+      - uses: aegonrobotics/rdk/.github/actions/go-cache@main
 
       - name: Run module generator
         run: |
-          go run ./cli/viam --debug module generate \
+          go run ./cli/aegon --debug module generate \
           --name "my-module" \
           --language "${{ matrix.language }}" \
           --public-namespace "my-org" \
@@ -66,7 +66,7 @@ jobs:
       - name: Run module
         run: |
           cd my-module
-          ./run.sh /tmp/viam.sock &
+          ./run.sh /tmp/aegon.sock &
           PID=$!
           sleep 5
           if ps -p $PID > /dev/null; then

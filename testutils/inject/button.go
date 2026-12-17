@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/components/button"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/button"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // Button implements button.Button for testing.

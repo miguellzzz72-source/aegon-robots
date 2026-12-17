@@ -6,7 +6,7 @@ import (
 
 	"go.viam.com/utils/rpc"
 
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // CloudConnectionService is an implementation of the cloud.ConnectionService interface used for testing.

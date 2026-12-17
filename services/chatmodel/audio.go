@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"go.viam.com/rdk/components/audioout"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/audioout"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // Defaults for audio whose MIME type does not say its rate or channel count. They match the

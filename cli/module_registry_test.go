@@ -13,8 +13,8 @@ import (
 	v1 "go.viam.com/api/app/v1"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestUpdateModelsAction(t *testing.T) {
@@ -636,7 +636,7 @@ func TestParseMetaJSONWithBrandingFields(t *testing.T) {
 			tempDir := t.TempDir()
 			metaPath := filepath.Join(tempDir, "meta.json")
 			meta := ModuleManifest{
-				Schema:      "https://dl.viam.dev/module.schema.json",
+				Schema:      "https://dl.aegonrobots.dev/module.schema.json",
 				ModuleID:    "test-namespace:test-module",
 				Visibility:  moduleVisibilityPublic,
 				URL:         "https://github.com/test-org/test-repo",

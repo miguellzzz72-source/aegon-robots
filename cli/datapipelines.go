@@ -39,7 +39,7 @@ func DatapipelineListAction(ctx context.Context, cmd *cli.Command, args datapipe
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID to list data pipelines")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -78,7 +78,7 @@ func DatapipelineCreateAction(ctx context.Context, cmd *cli.Command, args datapi
 	if args.OrgID == "" {
 		return errors.New("must provide an organization ID to create a data pipeline")
 	}
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -117,7 +117,7 @@ type datapipelineRenameArgs struct {
 
 // DatapipelineRenameAction renames an existing data pipeline.
 func DatapipelineRenameAction(ctx context.Context, cmd *cli.Command, args datapipelineRenameArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -140,7 +140,7 @@ type datapipelineDeleteArgs struct {
 
 // DatapipelineDeleteAction deletes a data pipeline.
 func DatapipelineDeleteAction(ctx context.Context, cmd *cli.Command, args datapipelineDeleteArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -162,7 +162,7 @@ type datapipelineDescribeArgs struct {
 
 // DatapipelineDescribeAction describes a data pipeline and its status.
 func DatapipelineDescribeAction(ctx context.Context, cmd *cli.Command, args datapipelineDescribeArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -225,7 +225,7 @@ type datapipelineEnableArgs struct {
 
 // DatapipelineEnableAction enables a data pipeline.
 func DatapipelineEnableAction(ctx context.Context, cmd *cli.Command, args datapipelineEnableArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -247,7 +247,7 @@ type datapipelineDisableArgs struct {
 
 // DatapipelineDisableAction disables a data pipeline.
 func DatapipelineDisableAction(ctx context.Context, cmd *cli.Command, args datapipelineDisableArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
@@ -350,7 +350,7 @@ func (o *orderedJSON5) UnmarshalJSON(raw []byte) error {
 
 // resolvePipelineIDByName looks up a data pipeline by name within the given org and returns its ID.
 // Pipeline names are unique within an org, so the first match is the only match.
-func (c *viamClient) resolvePipelineIDByName(ctx context.Context, orgID, name string) (string, error) {
+func (c *aegonClient) resolvePipelineIDByName(ctx context.Context, orgID, name string) (string, error) {
 	resp, err := c.datapipelinesClient.ListDataPipelines(ctx, &datapipelinespb.ListDataPipelinesRequest{
 		OrganizationId: orgID,
 	})

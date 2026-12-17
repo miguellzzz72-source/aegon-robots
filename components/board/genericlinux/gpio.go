@@ -14,8 +14,8 @@ import (
 	"github.com/pkg/errors"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/components/board"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 const noPin = 0xFFFFFFFF // noPin is the uint32 version of -1. A pin with this offset has no GPIO
@@ -88,7 +88,7 @@ func (pin *gpioPin) openGpioFd(isInput bool) error {
 	// value in Set(), below, if this is an output pin.
 	// NOTE: we could pass in extra flags to configure the pin to be open-source or open-drain, but
 	// we haven't done that yet, and we instead go with whatever the default on the board is.
-	line, err := chip.OpenLine(pin.offset, 0, direction, "viam-gpio")
+	line, err := chip.OpenLine(pin.offset, 0, direction, "aegon-gpio")
 	if err != nil {
 		return pin.wrapError(err)
 	}

@@ -3,6 +3,6 @@ package register
 
 import (
 	// for servos.
-	_ "go.viam.com/rdk/components/servo/fake"
-	_ "go.viam.com/rdk/components/servo/gpio"
+	_ "go.aegonrobots.com/rdk/components/servo/fake"
+	_ "go.aegonrobots.com/rdk/components/servo/gpio"
 )

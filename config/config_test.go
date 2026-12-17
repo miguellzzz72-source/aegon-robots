@@ -22,19 +22,19 @@ import (
 	"go.viam.com/utils/pexec"
 	"go.viam.com/utils/rpc"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/components/base"
-	"go.viam.com/rdk/components/board"
-	fakeboard "go.viam.com/rdk/components/board/fake"
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/components/encoder/incremental"
-	fakemotor "go.viam.com/rdk/components/motor/fake"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/spatialmath"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/board"
+	fakeboard "go.aegonrobots.com/rdk/components/board/fake"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/components/encoder/incremental"
+	fakemotor "go.aegonrobots.com/rdk/components/motor/fake"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/spatialmath"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 func TestConfigRobot(t *testing.T) {
@@ -613,7 +613,7 @@ ph2C/7IgjA==
 		Auth:      remoteAuth,
 	}
 	remoteDiffManager := config.Remote{
-		ManagedBy: "viam",
+		ManagedBy: "aegon",
 		Auth:      remoteAuth,
 	}
 	noCloudCfg := &config.Config{Remotes: []config.Remote{}}
@@ -903,7 +903,7 @@ func TestPackageConfig(t *testing.T) {
 				Package: "my_org/my_module",
 				Version: "1.2",
 			},
-			expectedRealFilePath: filepath.Join(rutils.ViamDotDir, "packages", "data", "module", "my_org-my_module-1_2"),
+			expectedRealFilePath: filepath.Join(rutils.AegonDotDir, "packages", "data", "module", "my_org-my_module-1_2"),
 		},
 		{
 			config: config.PackageConfig{
@@ -912,7 +912,7 @@ func TestPackageConfig(t *testing.T) {
 				Package: "my_org/my_ml_model",
 				Version: "latest",
 			},
-			expectedRealFilePath: filepath.Join(rutils.ViamDotDir, "packages", "data", "ml_model", "my_org-my_ml_model-latest"),
+			expectedRealFilePath: filepath.Join(rutils.AegonDotDir, "packages", "data", "ml_model", "my_org-my_ml_model-latest"),
 		},
 		{
 			config: config.PackageConfig{
@@ -921,7 +921,7 @@ func TestPackageConfig(t *testing.T) {
 				Package: "my_org/my_slam_map",
 				Version: "latest",
 			},
-			expectedRealFilePath: filepath.Join(rutils.ViamDotDir, "packages", "data", "slam_map", "my_org-my_slam_map-latest"),
+			expectedRealFilePath: filepath.Join(rutils.AegonDotDir, "packages", "data", "slam_map", "my_org-my_slam_map-latest"),
 		},
 		{
 			config: config.PackageConfig{
@@ -950,7 +950,7 @@ func TestPackageConfig(t *testing.T) {
 			continue
 		}
 		test.That(t, err, test.ShouldBeNil)
-		actualFilepath := pt.config.LocalDataDirectory(filepath.Join(rutils.ViamDotDir, "packages"))
+		actualFilepath := pt.config.LocalDataDirectory(filepath.Join(rutils.AegonDotDir, "packages"))
 		test.That(t, actualFilepath, test.ShouldEqual, pt.expectedRealFilePath)
 	}
 }

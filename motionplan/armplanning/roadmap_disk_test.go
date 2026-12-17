@@ -7,7 +7,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 func TestRoadmapDiskRoundTrip(t *testing.T) {

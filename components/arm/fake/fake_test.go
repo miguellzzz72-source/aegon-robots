@@ -7,11 +7,11 @@ import (
 
 	"go.viam.com/test"
 
-	models3d "go.viam.com/rdk/components/arm/fake/3d_models"
-	"go.viam.com/rdk/components/arm/kinematics"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
+	models3d "go.aegonrobots.com/rdk/components/arm/fake/3d_models"
+	"go.aegonrobots.com/rdk/components/arm/kinematics"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 func TestJointPositions(t *testing.T) {

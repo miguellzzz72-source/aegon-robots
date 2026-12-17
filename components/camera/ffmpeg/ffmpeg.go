@@ -13,13 +13,13 @@ import (
 	"sync/atomic"
 
 	ffmpeg "github.com/u2takey/ffmpeg-go"
-	viamutils "go.viam.com/utils"
+	aegonutils "go.viam.com/utils"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/gostream"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rimage/transform"
 )
 
 // Config is the attribute struct for ffmpeg cameras.
@@ -128,7 +128,7 @@ func NewFFMPEGCamera(ctx context.Context, conf *Config, logger logging.Logger) (
 	// - The robot reconfigure goroutine. All reconfigures are processed as a `Close` followed by
 	//   `NewFFMPEGCamera`.
 	ffCam.activeBackgroundWorkers.Add(1)
-	viamutils.ManagedGo(func() {
+	aegonutils.ManagedGo(func() {
 		for {
 			select {
 			case <-cancelableCtx.Done():
@@ -171,7 +171,7 @@ func NewFFMPEGCamera(ctx context.Context, conf *Config, logger logging.Logger) (
 	gotFirstFrame := make(chan struct{})
 
 	ffCam.activeBackgroundWorkers.Add(1)
-	viamutils.ManagedGo(func() {
+	aegonutils.ManagedGo(func() {
 		for {
 			if cancelableCtx.Err() != nil {
 				return
@@ -215,8 +215,8 @@ func NewFFMPEGCamera(ctx context.Context, conf *Config, logger logging.Logger) (
 
 func (fc *ffmpegCamera) Close(ctx context.Context) error {
 	fc.cancelFunc()
-	viamutils.UncheckedError(fc.inClose())
-	viamutils.UncheckedError(fc.outClose())
+	aegonutils.UncheckedError(fc.inClose())
+	aegonutils.UncheckedError(fc.outClose())
 	fc.activeBackgroundWorkers.Wait()
 	return nil
 }

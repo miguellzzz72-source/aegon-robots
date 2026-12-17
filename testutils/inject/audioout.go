@@ -3,9 +3,9 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/components/audioout"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/audioout"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // AudioOut is an injected AudioOut.

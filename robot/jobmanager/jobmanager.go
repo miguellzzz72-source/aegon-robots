@@ -24,17 +24,17 @@ import (
 	"google.golang.org/grpc/metadata"
 	reflectpb "google.golang.org/grpc/reflection/grpc_reflection_v1alpha"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	rutils "go.viam.com/rdk/utils"
-	"go.viam.com/rdk/utils/ssync"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	rutils "go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils/ssync"
 )
 
 const (
 	// componentServiceIndex is an index for the desired component or service within the
-	// viam service notation. For example, viam.component.movementsensor.v1.MovementSensorService
+	// aegon service notation. For example, aegon.component.movementsensor.v1.MovementSensorService
 	// has movementsensor as its second index in a dot separated slice, which is the resource
 	// the job manager will be looking for.
 	componentServiceIndex int = 2
@@ -131,7 +131,7 @@ func New(
 	}()
 
 	dialAddr := "unix:" + parentAddr.UnixAddr
-	if use, _ := rutils.OnlyUseViamTCPSockets(); use {
+	if use, _ := rutils.OnlyUseAegonTCPSockets(); use {
 		dialAddr = parentAddr.TCPAddr
 	}
 	conn, err := grpc.Dial(robotContext, dialAddr, jobLogger)

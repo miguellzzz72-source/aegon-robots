@@ -3,9 +3,9 @@ package x264
 import (
 	"math"
 
-	"go.viam.com/rdk/gostream"
-	"go.viam.com/rdk/gostream/codec"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/gostream/codec"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 const (

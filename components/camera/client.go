@@ -25,18 +25,18 @@ import (
 	"go.viam.com/utils/trace"
 	"golang.org/x/exp/slices"
 
-	"go.viam.com/rdk/components/camera/rtppassthrough"
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/gostream"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/rimage/transform"
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/camera/rtppassthrough"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rimage/transform"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 var (
@@ -430,7 +430,7 @@ func (c *client) SubscribeRTP(
 		return rtppassthrough.NilSubscription, ErrNoPeerConnection
 	}
 
-	// Calling `AddStream(streamId)` on the remote viam-server/module will eventually result in
+	// Calling `AddStream(streamId)` on the remote aegon-server/module will eventually result in
 	// invoking a local `PeerConnection.OnTrack(streamId, rtpReceiver)` callback. In this callback
 	// we set up the goroutine to read video data from the remote side and copy those packets
 	// upstream.
@@ -678,13 +678,13 @@ func (c *client) Unsubscribe(ctx context.Context, id rtppassthrough.Subscription
 
 func (c *client) trackName() string {
 	// if c.conn is a *grpc.SharedConn then, this is being used for communication between a
-	// viam-server and module. The viam-server will have one SharedConn and the module will have a
+	// aegon-server and module. The aegon-server will have one SharedConn and the module will have a
 	// different one.
 	//
 	// When asking a module to start a video stream, we create a track name with the full resource
 	// name (i.e: rdk:components:camera/foo).
 	//
-	// Modules talking back to the viam-server for a camera stream should use the "short
+	// Modules talking back to the aegon-server for a camera stream should use the "short
 	// name"/`SDPTrackName` (i.e: `foo`).
 	if sc, ok := c.conn.(*grpc.SharedConn); ok && sc.IsConnectedToModule() {
 		return c.Name().String()

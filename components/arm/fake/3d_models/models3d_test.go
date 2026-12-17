@@ -5,8 +5,8 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/arm/kinematics"
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/components/arm/kinematics"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 func TestAttachVisuals(t *testing.T) {

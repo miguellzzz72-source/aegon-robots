@@ -33,48 +33,48 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/cloud"
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/components/arm/fake"
-	"go.viam.com/rdk/components/base"
-	"go.viam.com/rdk/components/board"
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/components/encoder"
-	fakeencoder "go.viam.com/rdk/components/encoder/fake"
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/components/gripper"
-	"go.viam.com/rdk/components/motor"
-	fakemotor "go.viam.com/rdk/components/motor/fake"
-	"go.viam.com/rdk/components/movementsensor"
-	_ "go.viam.com/rdk/components/register"
-	"go.viam.com/rdk/components/sensor"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/examples/customresources/apis/gizmoapi"
-	"go.viam.com/rdk/examples/customresources/apis/summationapi"
-	rgrpc "go.viam.com/rdk/grpc"
-	internalcloud "go.viam.com/rdk/internal/cloud"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/client"
-	"go.viam.com/rdk/robot/packages"
-	putils "go.viam.com/rdk/robot/packages/testutils"
-	weboptions "go.viam.com/rdk/robot/web/options"
-	"go.viam.com/rdk/services/datamanager"
-	"go.viam.com/rdk/services/datamanager/builtin"
-	genericservice "go.viam.com/rdk/services/generic"
-	"go.viam.com/rdk/services/motion"
-	"go.viam.com/rdk/services/navigation"
-	_ "go.viam.com/rdk/services/register"
-	"go.viam.com/rdk/services/shell"
-	"go.viam.com/rdk/services/slam"
-	"go.viam.com/rdk/spatialmath"
-	rtestutils "go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/testutils/robottestutils"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/cloud"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/arm/fake"
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/components/encoder"
+	fakeencoder "go.aegonrobots.com/rdk/components/encoder/fake"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/components/gripper"
+	"go.aegonrobots.com/rdk/components/motor"
+	fakemotor "go.aegonrobots.com/rdk/components/motor/fake"
+	"go.aegonrobots.com/rdk/components/movementsensor"
+	_ "go.aegonrobots.com/rdk/components/register"
+	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/gizmoapi"
+	"go.aegonrobots.com/rdk/examples/customresources/apis/summationapi"
+	rgrpc "go.aegonrobots.com/rdk/grpc"
+	internalcloud "go.aegonrobots.com/rdk/internal/cloud"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/client"
+	"go.aegonrobots.com/rdk/robot/packages"
+	putils "go.aegonrobots.com/rdk/robot/packages/testutils"
+	weboptions "go.aegonrobots.com/rdk/robot/web/options"
+	"go.aegonrobots.com/rdk/services/datamanager"
+	"go.aegonrobots.com/rdk/services/datamanager/builtin"
+	genericservice "go.aegonrobots.com/rdk/services/generic"
+	"go.aegonrobots.com/rdk/services/motion"
+	"go.aegonrobots.com/rdk/services/navigation"
+	_ "go.aegonrobots.com/rdk/services/register"
+	"go.aegonrobots.com/rdk/services/shell"
+	"go.aegonrobots.com/rdk/services/slam"
+	"go.aegonrobots.com/rdk/spatialmath"
+	rtestutils "go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 var fakeModel = resource.DefaultModelFamily.WithModel("fake")
@@ -777,7 +777,7 @@ func TestStopAll(t *testing.T) {
 	go func() {
 		<-channel
 		for _, opid := range r.OperationManager().All() {
-			if opid.Method == "/viam.component.arm.v1.ArmService/DoCommand" {
+			if opid.Method == "/aegon.component.arm.v1.ArmService/DoCommand" {
 				foundOPID = true
 				stopAllErrCh <- r.StopAll(ctx, nil)
 			}
@@ -840,11 +840,11 @@ func TestStopAllDoesNotCancelOwnContext(t *testing.T) {
 	r := setupLocalRobot(t, context.Background(), cfg, logger)
 
 	// Simulate an in-flight move that StopAll should cancel.
-	otherOpCtx, cleanupOther := r.OperationManager().Create(context.Background(), "/viam.component.arm.v1.ArmService/Move", nil)
+	otherOpCtx, cleanupOther := r.OperationManager().Create(context.Background(), "/aegon.component.arm.v1.ArmService/Move", nil)
 	defer cleanupOther()
 
 	// Simulate RobotService.StopAll: the interceptor attaches an op and passes that ctx.
-	stopAllOpCtx, cleanupStopAll := r.OperationManager().Create(context.Background(), "/viam.robot.v1.RobotService/StopAll", nil)
+	stopAllOpCtx, cleanupStopAll := r.OperationManager().Create(context.Background(), "/aegon.robot.v1.RobotService/StopAll", nil)
 	defer cleanupStopAll()
 
 	err = r.StopAll(stopAllOpCtx, nil)
@@ -1398,9 +1398,9 @@ func TestConfigPackages(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	defer utils.UncheckedErrorFunc(fakePackageServer.Shutdown)
 
-	// Isolate package storage to a temp home dir (via WithViamHomeDir below) so this test
+	// Isolate package storage to a temp home dir (via WithAegonHomeDir below) so this test
 	// doesn't touch the real home directory. Packages are stored under <homeDir>/packages.
-	viamHomeDir := t.TempDir()
+	aegonHomeDir := t.TempDir()
 
 	robotConfig := &config.Config{
 		Packages: []config.PackageConfig{
@@ -1415,7 +1415,7 @@ func TestConfigPackages(t *testing.T) {
 		},
 	}
 
-	r := setupLocalRobot(t, ctx, robotConfig, logger, WithViamHomeDir(viamHomeDir))
+	r := setupLocalRobot(t, ctx, robotConfig, logger, WithAegonHomeDir(aegonHomeDir))
 
 	_, err = r.PackageManager().PackagePath("some-name-1")
 	test.That(t, err, test.ShouldEqual, packages.ErrPackageMissing)
@@ -1443,7 +1443,7 @@ func TestConfigPackages(t *testing.T) {
 	fakePackageServer.StorePackage(robotConfig2.Packages...)
 	r.Reconfigure(ctx, robotConfig2)
 
-	packagesDir := path.Join(viamHomeDir, config.PackagesDirName)
+	packagesDir := path.Join(aegonHomeDir, config.PackagesDirName)
 	path1, err := r.PackageManager().PackagePath("some-name-1")
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, path1, test.ShouldEqual, path.Join(packagesDir, "data", "ml_model", "package-1-v1"))
@@ -1496,7 +1496,7 @@ func TestMachineStatusPackages(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	defer utils.UncheckedErrorFunc(fakePackageServer.Shutdown)
 
-	viamHomeDir := t.TempDir()
+	aegonHomeDir := t.TempDir()
 
 	robotConfig := &config.Config{
 		Packages: []config.PackageConfig{
@@ -1532,7 +1532,7 @@ func TestMachineStatusPackages(t *testing.T) {
 	}
 	fakePackageServer.StorePackage(robotConfig.Packages...)
 
-	r := setupLocalRobot(t, ctx, robotConfig, logger, WithViamHomeDir(viamHomeDir))
+	r := setupLocalRobot(t, ctx, robotConfig, logger, WithAegonHomeDir(aegonHomeDir))
 
 	// The three cloud packages downloaded successfully and the local tarball module was
 	// unpacked as a synthetic package; expect a Ready status with fully-populated fields
@@ -1659,7 +1659,7 @@ read <&3
 exit 0
 `, listenerPort)
 
-	r := setupLocalRobot(t, ctx, &config.Config{}, logger, WithViamHomeDir(t.TempDir()))
+	r := setupLocalRobot(t, ctx, &config.Config{}, logger, WithAegonHomeDir(t.TempDir()))
 
 	cfg := &config.Config{
 		Modules: []config.Module{
@@ -2096,7 +2096,7 @@ func TestSlowShutdownTicker(t *testing.T) {
 	ctx := context.Background()
 	logger, logs := logging.NewObservedTestLogger(t)
 
-	t.Setenv("VIAM_TESTMODULE_SLOW_CLOSE", "5s")
+	t.Setenv("AEGON_TESTMODULE_SLOW_CLOSE", "5s")
 	slowModel := resource.NewModel("rdk", "test", "slow")
 	testPath := rtestutils.BuildTempModule(t, "module/testmodule")
 	cfg := &config.Config{
@@ -4949,7 +4949,7 @@ func TestModuleLogging(t *testing.T) {
 	test.That(t, resp["trace_id"], test.ShouldNotEqual, traceID)
 }
 
-func TestModuleCanGetViamClientInfo(t *testing.T) {
+func TestModuleCanGetAegonClientInfo(t *testing.T) {
 	logger := logging.NewTestLogger(t)
 	logger.SetLevel(logging.INFO)
 	helperModel := resource.NewModel("rdk", "test", "helper")
@@ -4981,10 +4981,10 @@ func TestModuleCanGetViamClientInfo(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 
 	md := make(metadata.MD)
-	md.Append("viam_client", t.Name())
+	md.Append("aegon_client", t.Name())
 	ctx = metadata.NewOutgoingContext(ctx, md)
-	resp, err := res.DoCommand(ctx, map[string]interface{}{"command": "get_viam_client_info"})
-	test.That(t, resp["viam_client_info"], test.ShouldEqual, t.Name())
+	resp, err := res.DoCommand(ctx, map[string]interface{}{"command": "get_aegon_client_info"})
+	test.That(t, resp["aegon_client_info"], test.ShouldEqual, t.Name())
 	test.That(t, err, test.ShouldBeNil)
 }
 
@@ -5918,7 +5918,7 @@ exit 0
 		}
 	}
 	module := config.Module{Name: "tarball-module", Type: config.ModuleTypeLocal, ExePath: tarballPath}
-	r := setupLocalRobot(t, ctx, newConfig("rev1"), logger, WithViamHomeDir(t.TempDir()))
+	r := setupLocalRobot(t, ctx, newConfig("rev1"), logger, WithAegonHomeDir(t.TempDir()))
 
 	reconfigureDone := make(chan struct{})
 	go func() {
@@ -6101,8 +6101,8 @@ func TestRemovingOfflineRemotes(t *testing.T) {
 	wg.Wait()
 }
 
-// TestModuleNamePassing asserts that module names are passed from viam-server -> module
-// properly. Such that incoming requests from module -> viam-server identify themselves. And can be
+// TestModuleNamePassing asserts that module names are passed from aegon-server -> module
+// properly. Such that incoming requests from module -> aegon-server identify themselves. And can be
 // observed on contexts via `[r]grpc.GetModuleName(ctx)`.
 func TestModuleNamePassing(t *testing.T) {
 	logger := logging.NewTestLogger(t)
@@ -6399,10 +6399,10 @@ func TestReconfigureTracing(t *testing.T) {
 		trace.SetProvider(t.Context())
 
 		r := setupLocalRobot(t, context.Background(), emptyCfg, logger).(*localRobot)
-		viamHome := r.homeDir
+		aegonHome := r.homeDir
 
 		test.That(t, r.traceClients.Load(), test.ShouldBeNil)
-		tracePath := filepath.Join(viamHome, "trace")
+		tracePath := filepath.Join(aegonHome, "trace")
 		_, err := os.Stat(tracePath)
 		test.That(t, os.IsNotExist(err), test.ShouldBeTrue)
 
@@ -6555,7 +6555,7 @@ func TestUserPermissionsHotReconfiguration(t *testing.T) {
 					Permissions: []config.Permission{
 						{
 							Resources:      []string{"_machine"},
-							AllowedMethods: []string{"/viam.robot.v1.RobotService/GetMachineStatus"},
+							AllowedMethods: []string{"/aegon.robot.v1.RobotService/GetMachineStatus"},
 						},
 					},
 				},
@@ -6575,7 +6575,7 @@ func TestUserPermissionsHotReconfiguration(t *testing.T) {
 func TestPackageManagerForModule(t *testing.T) {
 	ctx := context.Background()
 	logger := logging.NewTestLogger(t)
-	r := setupLocalRobot(t, ctx, &config.Config{}, logger, WithViamHomeDir(t.TempDir())).(*localRobot)
+	r := setupLocalRobot(t, ctx, &config.Config{}, logger, WithAegonHomeDir(t.TempDir())).(*localRobot)
 
 	// The app names registry module packages differently from the module itself.
 	pkgs := []config.PackageConfig{

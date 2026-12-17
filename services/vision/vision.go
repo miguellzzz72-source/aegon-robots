@@ -2,7 +2,7 @@
 // (like detection, segmentation, tracking, etc) that usually only require a camera or image input.
 // For more information, see the [vision service docs].
 //
-// [vision service docs]: https://docs.viam.com/reference/services/vision/
+// [vision service docs]: https://docs.aegonrobots.com/reference/services/vision/
 package vision
 
 import (
@@ -10,15 +10,15 @@ import (
 
 	servicepb "go.viam.com/api/service/vision/v1"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	viz "go.viam.com/rdk/vision"
-	"go.viam.com/rdk/vision/classification"
-	"go.viam.com/rdk/vision/detection3d"
-	"go.viam.com/rdk/vision/objectdetection"
-	"go.viam.com/rdk/vision/viscapture"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	viz "go.aegonrobots.com/rdk/vision"
+	"go.aegonrobots.com/rdk/vision/classification"
+	"go.aegonrobots.com/rdk/vision/detection3d"
+	"go.aegonrobots.com/rdk/vision/objectdetection"
+	"go.aegonrobots.com/rdk/vision/viscapture"
 )
 
 func init() {
@@ -62,7 +62,7 @@ func init() {
 //
 // Detections example:
 //
-//	 // add "go.viam.com/rdk/utils" to imports to use this code snippet
+//	 // add "go.aegonrobots.com/rdk/utils" to imports to use this code snippet
 //
 //		myCam, err := camera.FromProvider(machine, "my_camera")
 //		if err != nil {
@@ -108,7 +108,7 @@ func init() {
 //
 // Classifications example:
 //
-//	 // add "go.viam.com/rdk/utils" to imports to use this code snippet
+//	 // add "go.aegonrobots.com/rdk/utils" to imports to use this code snippet
 //
 //		myCam, err := camera.FromProvider(machine, "my_camera")
 //		if err != nil {
@@ -190,13 +190,13 @@ func init() {
 //
 // For more information, see the [CaptureAllFromCamera method docs].
 //
-// [vision service docs]: https://docs.viam.com/reference/apis/services/vision/
-// [DetectionsFromCamera method docs]: https://docs.viam.com/reference/apis/services/vision/#getdetectionsfromcamera
-// [Detections method docs]: https://docs.viam.com/reference/apis/services/vision/#getdetections
-// [ClassificationsFromCamera method docs]: https://docs.viam.com/reference/apis/services/vision/#getclassificationsfromcamera
-// [Classifications method docs]: https://docs.viam.com/reference/apis/services/vision/#getclassifications
-// [GetObjectPointClouds method docs]: https://docs.viam.com/reference/apis/services/vision/#getobjectpointclouds
-// [CaptureAllFromCamera method docs]: https://docs.viam.com/reference/apis/services/vision/#captureallfromcamera
+// [vision service docs]: https://docs.aegonrobots.com/reference/apis/services/vision/
+// [DetectionsFromCamera method docs]: https://docs.aegonrobots.com/reference/apis/services/vision/#getdetectionsfromcamera
+// [Detections method docs]: https://docs.aegonrobots.com/reference/apis/services/vision/#getdetections
+// [ClassificationsFromCamera method docs]: https://docs.aegonrobots.com/reference/apis/services/vision/#getclassificationsfromcamera
+// [Classifications method docs]: https://docs.aegonrobots.com/reference/apis/services/vision/#getclassifications
+// [GetObjectPointClouds method docs]: https://docs.aegonrobots.com/reference/apis/services/vision/#getobjectpointclouds
+// [CaptureAllFromCamera method docs]: https://docs.aegonrobots.com/reference/apis/services/vision/#captureallfromcamera
 type Service interface {
 	resource.Resource
 	// DetectionsFromCamera returns a list of detections from the next image from a specified camera using a configured detector.

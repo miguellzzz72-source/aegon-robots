@@ -8,7 +8,7 @@ import (
 	"go.viam.com/test"
 	"google.golang.org/grpc/metadata"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 func TestCreateFromIncomingContextWithoutOpid(t *testing.T) {

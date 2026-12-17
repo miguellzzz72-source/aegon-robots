@@ -11,8 +11,8 @@ import (
 	"github.com/kylelemons/godebug/pretty"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/cloud"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/cloud"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // NewUnimplementedResource returns a resource that has all methods

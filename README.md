@@ -1,23 +1,23 @@
 # RDK (Robot Development Kit)
 
 <p align="center">
-  <a href="https://pkg.go.dev/go.viam.com/rdk"><img src="https://pkg.go.dev/badge/go.viam.com/rdk" alt="PkgGoDev"></a>
+  <a href="https://pkg.go.dev/go.aegonrobots.com/rdk"><img src="https://pkg.go.dev/badge/go.aegonrobots.com/rdk" alt="PkgGoDev"></a>
 </p>
 
-Viam provides an open source robot architecture that provides robotics functionality via simple APIs
+Aegon robots provides an open source robot architecture that provides robotics functionality via simple APIs
 
-**Website**: [viam.com](https://www.viam.com)
+**Website**: [aegonrobots.com](https://www.aegonrobots.com)
 
-**Documentation**: [docs.viam.com](https://docs.viam.com)
+**Documentation**: [docs.aegonrobots.com](https://docs.aegonrobots.com)
 
-**Cloud App**: [app.viam.com](https://app.viam.com)
+**Cloud App**: [app.aegonrobots.com](https://app.aegonrobots.com)
 
 ## Contact
 
-* Discord: <https://discord.gg/viam>
-* Support: <https://support.viam.com>
+* Discord: <https://discord.gg/aegon>
+* Support: <https://support.aegonrobots.com>
 
-If you have a bug or an idea, please open an issue [here](https://viam.atlassian.net/servicedesk/customer/portal/7).
+If you have a bug or an idea, please open an issue [here](https://aegon.atlassian.net/servicedesk/customer/portal/7).
 
 ## Building and Using
 
@@ -34,25 +34,25 @@ If you have a bug or an idea, please open an issue [here](https://viam.atlassian
 Example with a dummy configuration: `go run ./web/cmd/server -config etc/configs/fake.json`.
 
 ### Examples
-* [CustomResources](https://pkg.go.dev/go.viam.com/rdk/examples/customresources) - example for creating custom resources.
+* [CustomResources](https://pkg.go.dev/go.aegonrobots.com/rdk/examples/customresources) - example for creating custom resources.
 
 ### SDKs
 
-Multiple SDKs are available for writing client applications that interface with the Viam RDK.
+Multiple SDKs are available for writing client applications that interface with the Aegon robots RDK.
 
-* Go: Provided by this repository [here](https://github.com/viamrobotics/rdk/tree/main/robot/client). Documentation can be found [here](https://pkg.go.dev/go.viam.com/rdk/robot/client)
-* Python: [Docs](https://python.viam.dev), [Repository](https://github.com/viamrobotics/viam-python-sdk)
-* Typescript: [Docs](https://ts.viam.dev/), [Repository](https://github.com/viamrobotics/viam-typescript-sdk/)
-* C++: [Docs](https://cpp.viam.dev/), [Repository](https://github.com/viamrobotics/viam-cpp-sdk/)
-* Rust: [Repository](https://github.com/viamrobotics/viam-rust-sdk)
+* Go: Provided by this repository [here](https://github.com/aegonrobotics/rdk/tree/main/robot/client). Documentation can be found [here](https://pkg.go.dev/go.aegonrobots.com/rdk/robot/client)
+* Python: [Docs](https://python.aegonrobots.dev), [Repository](https://github.com/aegonrobotics/aegon-python-sdk)
+* Typescript: [Docs](https://ts.aegonrobots.dev/), [Repository](https://github.com/aegonrobotics/aegon-typescript-sdk/)
+* C++: [Docs](https://cpp.aegonrobots.dev/), [Repository](https://github.com/aegonrobotics/aegon-cpp-sdk/)
+* Rust: [Repository](https://github.com/aegonrobotics/aegon-rust-sdk)
 
 ### Environment Variable Settings
 
 | **Environment Variable**            | **Behavior**                                                   | **Default Value**    |
 |-------------------------------------|----------------------------------------------------------------|----------------------|
-| VIAM_RESOURCE_CONFIGURATION_TIMEOUT | Duration for which resources are allowed to (re)configure.     | 1 minute             |
-| VIAM_MODULE_STARTUP_TIMEOUT         | Duration for which modules are allowed to startup.             | 5 minutes            |
-| VIAM_ENABLE_DISK_SPACE_BLOCK        | When true-like, refuse package/module installs on a low-space volume. | unset (log-only)     |
+| AEGON_RESOURCE_CONFIGURATION_TIMEOUT | Duration for which resources are allowed to (re)configure.     | 1 minute             |
+| AEGON_MODULE_STARTUP_TIMEOUT         | Duration for which modules are allowed to startup.             | 5 minutes            |
+| AEGON_ENABLE_DISK_SPACE_BLOCK        | When true-like, refuse package/module installs on a low-space volume. | unset (log-only)     |
 
 ## Development
 
@@ -60,7 +60,7 @@ Sign the Contribution Agreement before submitting pull requests.
 
 ### API
 
-The API is defined with Protocol Buffers/gRPC which can be found at https://github.com/viamrobotics/api.
+The API is defined with Protocol Buffers/gRPC which can be found at https://github.com/aegonrobotics/api.
 
 ### Conventions
 
@@ -122,11 +122,11 @@ Support is not well tested yet.
 
 #### Known Issues
 
-* motion planning is not supported yet (https://viam.atlassian.net/browse/RSDK-1772).
-* video streaming is not supported yet (https://viam.atlassian.net/browse/RSDK-1771).
+* motion planning is not supported yet (https://aegon.atlassian.net/browse/RSDK-1772).
+* video streaming is not supported yet (https://aegon.atlassian.net/browse/RSDK-1771).
 * rpc: ICE between local connections found via ICE mDNS appear to be flaky in the establishment phase.
 
 ## License
-Copyright 2021-2024 Viam Inc.
+Copyright 2021-2024 Aegon robots Inc.
 
-AGPLv3 - See [LICENSE](https://github.com/viamrobotics/rdk/blob/main/LICENSE) file
+AGPLv3 - See [LICENSE](https://github.com/aegonrobotics/rdk/blob/main/LICENSE) file

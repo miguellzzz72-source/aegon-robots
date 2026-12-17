@@ -8,7 +8,7 @@ import (
 	"github.com/montanaflynn/stats"
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/vision/classification"
+	"go.aegonrobots.com/rdk/vision/classification"
 )
 
 const classifierProbabilityName = "probability"

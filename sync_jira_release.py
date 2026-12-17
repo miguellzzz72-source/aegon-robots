@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 GitHub to Jira Release Sync
-Syncs a specific release from viamrobotics/rdk to Jira RSDK project
+Syncs a specific release from aegonrobotics/rdk to Jira RSDK project
 
 Usage:
     python sync_jira_release.py 0.42.0
@@ -19,7 +19,7 @@ import sys
 import requests
 
 # Configuration
-GITHUB_REPO = "viamrobotics/rdk"
+GITHUB_REPO = "aegonrobotics/rdk"
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
 JIRA_BASE_URL = os.getenv("JIRA_BASE_URL")
 JIRA_EMAIL = os.getenv("JIRA_EMAIL")

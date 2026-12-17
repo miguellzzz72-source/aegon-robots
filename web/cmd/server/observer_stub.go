@@ -2,7 +2,7 @@
 
 package main
 
-import "go.viam.com/rdk/logging"
+import "go.aegonrobots.com/rdk/logging"
 
 // setupCameraObserver is a no-op on non-Darwin platforms.
 // Camera hot-plug detection via AVFoundation observers is only supported on macOS.

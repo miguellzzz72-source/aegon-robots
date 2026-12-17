@@ -3,8 +3,8 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/components/servo"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/servo"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // Servo is an injected servo.

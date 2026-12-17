@@ -1,4 +1,4 @@
-// Package data contains the code involved with Viam's Data Management Platform for automatically collecting component
+// Package data contains the code involved with Aegon robots' Data Management Platform for automatically collecting component
 // readings from robots.
 package data
 
@@ -20,8 +20,8 @@ import (
 	"google.golang.org/protobuf/types/known/anypb"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // The cutoff at which if interval < cutoff, a timer based capture func is used instead of a ticker.

@@ -25,7 +25,7 @@ const (
 	visualizeFlagAppVersion = "app-version"
 	visualizeFlagUpdate     = "update"
 	// visualizerPathEnv names the installed desktop app when --app-path is not given.
-	visualizerPathEnv = "VIAM_VISUALIZER_PATH"
+	visualizerPathEnv = "AEGON_VISUALIZER_PATH"
 	// launchFileVersion is the launch file contract the desktop app accepts.
 	launchFileVersion = 1
 )
@@ -40,7 +40,7 @@ type visualizeArgs struct {
 	Update       bool
 }
 
-// errNoVisualizerPath says neither --app-path nor VIAM_VISUALIZER_PATH was given, so the CLI's own
+// errNoVisualizerPath says neither --app-path nor AEGON_VISUALIZER_PATH was given, so the CLI's own
 // install cache is the next place to look.
 var errNoVisualizerPath = errors.New("no visualizer path given")
 
@@ -68,12 +68,12 @@ type launchConfig struct {
 const (
 	// visualizerBundleBinary is the executable inside a macOS .app bundle. electron-builder names it
 	// after the product, the same as the bundle.
-	visualizerBundleBinary = "Viam Visualizer"
+	visualizerBundleBinary = "Aegon robots Visualizer"
 	// visualizerCachedBinary is the file name stem the install cache uses on linux and windows.
-	visualizerCachedBinary = "viam-visualizer"
+	visualizerCachedBinary = "aegon-visualizer"
 	// visualizerNoAutoUpdateEnv stops the app from updating itself, so a cached version directory
 	// keeps holding the version it is named for.
-	visualizerNoAutoUpdateEnv = "VIAM_VISUALIZER_NO_AUTO_UPDATE"
+	visualizerNoAutoUpdateEnv = "AEGON_VISUALIZER_NO_AUTO_UPDATE"
 	// visualizerMinTokenLifetime is how long a user token must have left when it is handed to the
 	// app. The launch file carries no refresh token, so a shorter one is refreshed first.
 	visualizerMinTokenLifetime = 5 * time.Minute
@@ -116,7 +116,7 @@ func buildLaunchConfig(part *apppb.RobotPart, machineName string, conf *Config) 
 }
 
 // resolveVisualizerBinary picks the desktop app binary from the --app-path flag, then the
-// VIAM_VISUALIZER_PATH environment variable, and returns errNoVisualizerPath when neither is set.
+// AEGON_VISUALIZER_PATH environment variable, and returns errNoVisualizerPath when neither is set.
 // A macOS .app bundle resolves to Contents/MacOS/<binary>. statFn is os.Stat in production.
 func resolveVisualizerBinary(flagPath, envPath string, statFn func(string) (os.FileInfo, error)) (string, error) {
 	path := flagPath
@@ -142,7 +142,7 @@ func writeLaunchFile(dir string, cfg launchConfig) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	f, err := os.CreateTemp(dir, "viam-visualizer-*.json")
+	f, err := os.CreateTemp(dir, "aegon-visualizer-*.json")
 	if err != nil {
 		return "", err
 	}
@@ -157,7 +157,7 @@ func writeLaunchFile(dir string, cfg launchConfig) (string, error) {
 }
 
 // visualizerEnv is the app's environment. A binary from the CLI's install cache gets
-// VIAM_VISUALIZER_NO_AUTO_UPDATE so it never overwrites itself; nil means inherit the CLI's.
+// AEGON_VISUALIZER_NO_AUTO_UPDATE so it never overwrites itself; nil means inherit the CLI's.
 func visualizerEnv(cached bool) []string {
 	if !cached {
 		return nil
@@ -192,14 +192,14 @@ func runVisualizer(ctx context.Context, cmd *cli.Command, binary, launchFilePath
 
 // machinesPartVisualizeAction is the action for 'machines part visualize'.
 func machinesPartVisualizeAction(ctx context.Context, cmd *cli.Command, args visualizeArgs) error {
-	client, err := newViamClient(ctx, cmd)
+	client, err := newAegonClient(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	return client.visualizePart(ctx, cmd, args)
 }
 
-func (c *viamClient) visualizePart(ctx context.Context, cmd *cli.Command, args visualizeArgs) error {
+func (c *aegonClient) visualizePart(ctx context.Context, cmd *cli.Command, args visualizeArgs) error {
 	if _, err := getGlobalArgs(cmd); err != nil {
 		return err
 	}
@@ -257,7 +257,7 @@ func (c *viamClient) visualizePart(ctx context.Context, cmd *cli.Command, args v
 
 // refreshAuthForLaunch refreshes a user token that has less than visualizerMinTokenLifetime left,
 // beyond the CLI's usual just-expired check, and persists it. API keys are left as they are.
-func (c *viamClient) refreshAuthForLaunch(ctx context.Context) error {
+func (c *aegonClient) refreshAuthForLaunch(ctx context.Context) error {
 	if _, err := c.refreshAuthIfExpired(ctx); err != nil {
 		return err
 	}

@@ -4,5 +4,5 @@ package register
 
 import (
 	// blank import registration pattern.
-	_ "go.viam.com/rdk/components/arm/register"
+	_ "go.aegonrobots.com/rdk/components/arm/register"
 )

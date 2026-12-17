@@ -6,7 +6,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/services/motion"
+	"go.aegonrobots.com/rdk/services/motion"
 )
 
 func TestMoveOptionsFromMap(t *testing.T) {

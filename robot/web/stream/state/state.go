@@ -14,12 +14,12 @@ import (
 	"go.uber.org/multierr"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/components/camera/rtppassthrough"
-	"go.viam.com/rdk/gostream"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/robot"
-	camerautils "go.viam.com/rdk/robot/web/stream/camera"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/components/camera/rtppassthrough"
+	"go.aegonrobots.com/rdk/gostream"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/robot"
+	camerautils "go.aegonrobots.com/rdk/robot/web/stream/camera"
 )
 
 // ErrClosed indicates that the StreamState is already closed.

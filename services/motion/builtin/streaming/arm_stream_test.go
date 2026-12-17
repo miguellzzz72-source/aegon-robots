@@ -8,7 +8,7 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/services/motion/builtin/streaming/diagnostics"
+	"go.aegonrobots.com/rdk/services/motion/builtin/streaming/diagnostics"
 )
 
 func testPVAT(trajectoryTime time.Duration) pvat {

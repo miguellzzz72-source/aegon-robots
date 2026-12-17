@@ -11,15 +11,15 @@ import (
 	"github.com/google/uuid"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/base"
-	"go.viam.com/rdk/components/base/fake"
-	"go.viam.com/rdk/components/input"
-	"go.viam.com/rdk/components/input/webgamepad"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/baseremotecontrol/builtin"
-	"go.viam.com/rdk/session"
-	"go.viam.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/base/fake"
+	"go.aegonrobots.com/rdk/components/input"
+	"go.aegonrobots.com/rdk/components/input/webgamepad"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/baseremotecontrol/builtin"
+	"go.aegonrobots.com/rdk/session"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 func TestSafetyMonitoring(t *testing.T) {

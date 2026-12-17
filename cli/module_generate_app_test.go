@@ -46,7 +46,7 @@ func TestAppTemplateCompiles(t *testing.T) {
 	goModPath := filepath.Join(appPath, "go.mod")
 	goMod, err := os.ReadFile(goModPath)
 	test.That(t, err, test.ShouldBeNil)
-	goMod = append(goMod, []byte(fmt.Sprintf("\nreplace go.viam.com/rdk => %s\n", rdkRoot))...)
+	goMod = append(goMod, []byte(fmt.Sprintf("\nreplace go.aegonrobots.com/rdk => %s\n", rdkRoot))...)
 	err = os.WriteFile(goModPath, goMod, 0o644)
 	test.That(t, err, test.ShouldBeNil)
 

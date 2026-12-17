@@ -8,8 +8,8 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/app"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/app"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 type mockClient struct {

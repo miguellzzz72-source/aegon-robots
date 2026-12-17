@@ -16,16 +16,16 @@ import (
 // testETWProvider copies ServerETW but gives the trace session a name unique to
 // this process and moment. Session names are global to the machine, so reusing
 // ServerETW.SessionName collides with a leftover session -- or with a real
-// viam-server -- and logman then fails with 0x803000aa.
+// aegon-server -- and logman then fails with 0x803000aa.
 func testETWProvider() ETWProvider {
 	p := ServerETW
-	p.SessionName = fmt.Sprintf("viam-test-trace-%d-%d", os.Getpid(), time.Now().UnixNano())
+	p.SessionName = fmt.Sprintf("aegon-test-trace-%d-%d", os.Getpid(), time.Now().UnixNano())
 	return p
 }
 
 func TestWindowsNulls(t *testing.T) {
 	logger := NewLogger("nulls")
-	RegisterEventLogger(logger, "viam-server")
+	RegisterEventLogger(logger, "aegon-server")
 	logger.Info("this \x00 is a null")
 	err := logger.Sync()
 	test.That(t, err, test.ShouldBeNil)
@@ -57,7 +57,7 @@ func TestETWAppenderLifecycle(t *testing.T) {
 	g, err := guid.FromString(ServerETW.ProviderGUID)
 	test.That(t, err, test.ShouldBeNil)
 
-	provider, err := etw.NewProviderWithID("viam-server-test", g, nil)
+	provider, err := etw.NewProviderWithID("aegon-server-test", g, nil)
 	test.That(t, err, test.ShouldBeNil)
 
 	a := &etwAppender{provider: provider, session: nil}

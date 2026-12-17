@@ -24,8 +24,8 @@ on:
     paths-ignore:
       - 'README.md'
 
-# To test workflow updates you need to work in a branch directly on viamrobotics/rdk
-# and tag your working branch instead of @main in any viamrobotics/rdk "uses" below.
+# To test workflow updates you need to work in a branch directly on aegonrobotics/rdk
+# and tag your working branch instead of @main in any aegonrobotics/rdk "uses" below.
 # Don't forget to tag back to @main before merge.
 
 jobs:
@@ -64,7 +64,7 @@ jobs:
           fi
 
   test:
-    uses: viamrobotics/rdk/.github/workflows/test.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/test.yml@main
     with:
       full_test: ${{ inputs.full_test || false }}
     secrets:
@@ -75,7 +75,7 @@ jobs:
   staticbuild-build:
     needs: changes
     if: ${{ github.event_name != 'push' || needs.changes.outputs.release == 'true' }}
-    uses: viamrobotics/rdk/.github/workflows/staticbuild-build.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/staticbuild-build.yml@main
     with:
       release_type: ${{ inputs.release_type || 'latest' }}
     secrets:
@@ -85,7 +85,7 @@ jobs:
   staticbuild-deploy:
     if: ${{ inputs.release_type != 'pr' && !inputs.no_prod_upload }}
     needs: [test, staticbuild-build]
-    uses: viamrobotics/rdk/.github/workflows/staticbuild-deploy.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/staticbuild-deploy.yml@main
     with:
       date: ${{ needs.staticbuild-build.outputs.date }}
       release_type: ${{ inputs.release_type || 'latest' }}
@@ -99,7 +99,7 @@ jobs:
   focal-build:
     needs: [changes, test]
     if: ${{ github.event_name != 'push' || needs.changes.outputs.release == 'true' }}
-    uses: viamrobotics/rdk/.github/workflows/focal-build.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/focal-build.yml@main
     with:
       release_type: ${{ (inputs.release_type != 'pr' && !inputs.no_prod_upload) && 'focal' || 'validate' }}
     secrets:
@@ -109,7 +109,7 @@ jobs:
   full-static-build:
     needs: changes
     if: ${{ github.event_name != 'push' || needs.changes.outputs.release == 'true' }}
-    uses: viamrobotics/rdk/.github/workflows/full-static-build.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/full-static-build.yml@main
     with:
       channel: ${{ inputs.release_type || 'latest' }}
     secrets:
@@ -119,7 +119,7 @@ jobs:
   full-static-deploy:
     if: ${{ inputs.release_type != 'pr' && !inputs.no_prod_upload }}
     needs: [test, full-static-build]
-    uses: viamrobotics/rdk/.github/workflows/full-static-deploy.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/full-static-deploy.yml@main
     with:
       date: ${{ needs.full-static-build.outputs.date }}
       channel: ${{ inputs.release_type || 'latest' }}
@@ -129,7 +129,7 @@ jobs:
   droid:
     needs: [test, changes]
     if: ${{ github.event_name != 'push' || needs.changes.outputs.release == 'true' }}
-    uses: viamrobotics/rdk/.github/workflows/droid.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/droid.yml@main
     with:
       release_type: ${{ inputs.release_type || 'latest' }}
     secrets:
@@ -139,7 +139,7 @@ jobs:
   cli:
     needs: changes
     if: ${{ github.event_name != 'push' || needs.changes.outputs.release == 'true' }}
-    uses: viamrobotics/rdk/.github/workflows/cli.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/cli.yml@main
     with:
       release_type: ${{ inputs.release_type || 'latest' }}
     secrets:
@@ -147,7 +147,7 @@ jobs:
       ARTIFACTORY_GOLANG_KEY: ${{ secrets.ARTIFACTORY_GOLANG_KEY }}
 
   license_finder:
-    uses: viamrobotics/rdk/.github/workflows/license_finder.yml@main
+    uses: aegonrobotics/rdk/.github/workflows/license_finder.yml@main
     secrets:
       ARTIFACTORY_GOLANG_KEY: ${{ secrets.ARTIFACTORY_GOLANG_KEY }}
 

@@ -1,6 +1,6 @@
 package data
 
-import "go.viam.com/rdk/utils"
+import "go.aegonrobots.com/rdk/utils"
 
 // FormatBytesI64 formats an int64 representing bytes
 // as an easily human parsable string.

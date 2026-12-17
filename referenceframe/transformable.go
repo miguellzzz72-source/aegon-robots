@@ -9,7 +9,7 @@ import (
 	"go.viam.com/utils/protoutils"
 	"google.golang.org/protobuf/encoding/protojson"
 
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // Transformable is an interface to describe elements that can be transformed by the frame system.

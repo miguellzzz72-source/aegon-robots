@@ -6,9 +6,9 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/datamanager"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/datamanager"
 )
 
 // collectorMetadata identifies a collector by resource short name, method params, and (API, method).

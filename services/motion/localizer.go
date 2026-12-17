@@ -7,10 +7,10 @@ import (
 	geo "github.com/kellydunn/golang-geo"
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/components/movementsensor"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/services/slam"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/components/movementsensor"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/services/slam"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // SLAMOrientationAdjustment is needed because a SLAM map pose has orientation of OZ=1, Theta=0 when the rover is intended to be pointing

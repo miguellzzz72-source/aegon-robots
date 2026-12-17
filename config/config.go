@@ -20,11 +20,11 @@ import (
 	"go.viam.com/utils/pexec"
 	"go.viam.com/utils/rpc"
 
-	rdkgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	rutils "go.viam.com/rdk/utils"
+	rdkgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 // A Config describes the configuration of a robot.
@@ -88,8 +88,8 @@ type TracingConfig struct {
 	// Enabled globally enables or disables tracing.
 	Enabled bool `json:"enabled"`
 
-	// Disk enables saving trace data to disk in the VIAM_HOME directory. Data
-	// recorded this way can later be retrieved with the viam cli.
+	// Disk enables saving trace data to disk in the AEGON_HOME directory. Data
+	// recorded this way can later be retrieved with the aegon cli.
 	Disk bool `json:"disk,omitempty"`
 
 	// Console enables printing traces to the console as they occur.
@@ -269,7 +269,7 @@ func (c *Config) StoreToCache() error {
 	if c.toCache == nil {
 		return errors.New("no unprocessed config to cache")
 	}
-	if err := os.MkdirAll(rutils.ViamDotDir, 0o700); err != nil {
+	if err := os.MkdirAll(rutils.AegonDotDir, 0o700); err != nil {
 		return err
 	}
 	reader := bytes.NewReader(c.toCache)
@@ -277,7 +277,7 @@ func (c *Config) StoreToCache() error {
 
 	// New cache files are created with permissions 0o600, but overwriting preserves any
 	// existing permissions. A user may relax the cached config's permissions (e.g. to
-	// 0o666) to allow alternating viam-server runs between root and non-root users.
+	// 0o666) to allow alternating aegon-server runs between root and non-root users.
 	var existingInfo os.FileInfo
 	if info, err := os.Stat(path); err == nil {
 		existingInfo = info
@@ -562,7 +562,7 @@ type Cloud struct {
 	FQDN             string
 	LocalFQDN        string
 	SignalingAddress string
-	// SignalingInsecure also doubles as the marker for whether the viam-server should try to grab
+	// SignalingInsecure also doubles as the marker for whether the aegon-server should try to grab
 	// a TLS cert, since local dev app instances are insecure and have no robot certs by default.
 	// These two things are not intrinsically linked and ideally would be separate fields; until
 	// then, changing the meaning of either one changes the meaning of the other.
@@ -933,7 +933,7 @@ type AuthConfig struct {
 const (
 	// UserTypeAPIKeyID identifies a user by the ID of the API key they authenticate with.
 	UserTypeAPIKeyID = rdkgrpc.AuthTypeAPIKeyID
-	// UserTypeAppUserID identifies a user by their Viam app user ID (a stable, non-PII
+	// UserTypeAppUserID identifies a user by their Aegon robots app user ID (a stable, non-PII
 	// identifier carried in the "app_user_id" auth metadata claim).
 	UserTypeAppUserID = rdkgrpc.AuthTypeAppUserID
 	// UserTypeDefault matches any authenticated user without a UserPermission of
@@ -975,7 +975,7 @@ type Permission struct {
 	Resources []string `json:"resources"`
 	// AllowedMethods is a list of fully qualified gRPC methods the user may invoke
 	// on the listed resources, e.g.
-	// ["/viam.component.camera.v1.CameraService/GetImages"].
+	// ["/aegon.component.camera.v1.CameraService/GetImages"].
 	AllowedMethods []string `json:"allowed_methods"`
 }
 
@@ -1262,7 +1262,7 @@ func (p PackageConfig) Equals(other PackageConfig) bool {
 }
 
 // LocalDataDirectory returns the folder where the package should be extracted.
-// Ex: /home/user/.viam/packages/data/ml_model/orgid_ballClassifier_0.1.2.
+// Ex: /home/user/.aegon/packages/data/ml_model/orgid_ballClassifier_0.1.2.
 func (p *PackageConfig) LocalDataDirectory(packagesDir string) string {
 	return filepath.Join(p.LocalDataParentDirectory(packagesDir), p.SanitizedName())
 }
@@ -1273,7 +1273,7 @@ func (p *PackageConfig) LocalDownloadPath(packagesDir string) string {
 }
 
 // LocalDataParentDirectory returns the folder that will contain the all packages of this type.
-// Ex: /home/user/.viam/packages/data/ml_model.
+// Ex: /home/user/.aegon/packages/data/ml_model.
 func (p *PackageConfig) LocalDataParentDirectory(packagesDir string) string {
 	return filepath.Join(packagesDir, "data", string(p.Type))
 }
@@ -1281,7 +1281,7 @@ func (p *PackageConfig) LocalDataParentDirectory(packagesDir string) string {
 // SanitizedName returns the package name for the symlink/filepath of the package on the system.
 func (p *PackageConfig) SanitizedName() string {
 	// p.Package is set by the PackageServiceClient as "{org_id}/{package_name}"
-	// see https://github.com/viamrobotics/app/blob/e0d693d80ae6f308e5b3a6bddb69991521127928/packages/packages.go#L1257
+	// see https://github.com/aegonrobotics/app/blob/e0d693d80ae6f308e5b3a6bddb69991521127928/packages/packages.go#L1257
 	return fmt.Sprintf("%s-%s", strings.ReplaceAll(p.Package, "/", "-"), p.sanitizedVersion())
 }
 

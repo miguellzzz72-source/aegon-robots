@@ -3,5 +3,5 @@ package register
 
 import (
 	// for buttons.
-	_ "go.viam.com/rdk/components/button/fake"
+	_ "go.aegonrobots.com/rdk/components/button/fake"
 )

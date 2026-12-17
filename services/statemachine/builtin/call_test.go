@@ -7,8 +7,8 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/generic"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/generic"
 )
 
 type moveRequest struct {

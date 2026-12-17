@@ -6,11 +6,11 @@ import (
 	"sync"
 	"time"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/motionplan/armplanning"
-	"go.viam.com/rdk/motionplan/ik"
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/motionplan/armplanning"
+	"go.aegonrobots.com/rdk/motionplan/ik"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 // IKInspectCell describes a single IK solution emitted from one seed, scored and validated the

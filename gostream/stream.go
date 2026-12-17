@@ -15,10 +15,10 @@ import (
 	"github.com/viamrobotics/webrtc/v3"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/gostream/codec"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/rimage"
-	utils2 "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/gostream/codec"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/rimage"
+	utils2 "go.aegonrobots.com/rdk/utils"
 )
 
 const (

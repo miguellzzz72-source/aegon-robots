@@ -12,8 +12,8 @@ import (
 	"github.com/pkg/errors"
 	"go.uber.org/multierr"
 
-	"go.viam.com/rdk/ftdc"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/ftdc"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // NodeNotFoundError is returned when a name and API combination is not found, when a simple name is not

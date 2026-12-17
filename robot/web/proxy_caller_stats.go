@@ -8,28 +8,28 @@ import (
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/metric"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/utils/ssync"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/utils/ssync"
 )
 
 const (
-	// ProxyCallerRequestsMetric counts calls carrying viam-proxy-caller metadata that user_permissions
+	// ProxyCallerRequestsMetric counts calls carrying aegon-proxy-caller metadata that user_permissions
 	// allowed or rejected, labeled by the calling machine, the originating caller, the resource, and
 	// the decision.
-	ProxyCallerRequestsMetric = "viam.proxy_caller.requests"
+	ProxyCallerRequestsMetric = "aegon.proxy_caller.requests"
 
 	// ProxyCallerMachineAttribute is the identity of the calling machine.
-	ProxyCallerMachineAttribute = attribute.Key("viam.proxy_caller.machine")
-	// ProxyCallerCallerAttribute is the first viam-proxy-caller label: the caller that started the
+	ProxyCallerMachineAttribute = attribute.Key("aegon.proxy_caller.machine")
+	// ProxyCallerCallerAttribute is the first aegon-proxy-caller label: the caller that started the
 	// chain of calls.
-	ProxyCallerCallerAttribute = attribute.Key("viam.proxy_caller.caller")
+	ProxyCallerCallerAttribute = attribute.Key("aegon.proxy_caller.caller")
 	// ProxyCallerDecisionAttribute is "allowed" or "rejected".
-	ProxyCallerDecisionAttribute = attribute.Key("viam.proxy_caller.decision")
+	ProxyCallerDecisionAttribute = attribute.Key("aegon.proxy_caller.decision")
 
 	// unknownProxyCallKey replaces a caller label or resource name that is not known to this
 	// machine.
 	unknownProxyCallKey = "unknown"
-	// invalidProxyCallKey is the caller of a call whose viam-proxy-caller metadata did not parse.
+	// invalidProxyCallKey is the caller of a call whose aegon-proxy-caller metadata did not parse.
 	invalidProxyCallKey = "invalid"
 	// anyResourceProxyCallKey is the resource of a stream rejected before its first message, which
 	// names the resource, arrives.
@@ -54,7 +54,7 @@ type proxyCallSeries struct {
 	allowed bool
 }
 
-// ProxyCallerStats counts calls carrying viam-proxy-caller metadata that user_permissions allowed
+// ProxyCallerStats counts calls carrying aegon-proxy-caller metadata that user_permissions allowed
 // or rejected, for FTDC and OTel.
 type ProxyCallerStats struct {
 	logger logging.Logger
@@ -73,8 +73,8 @@ type ProxyCallerStats struct {
 // the global MeterProvider, which records nothing unless OTLP metrics export is configured.
 func newProxyCallerStats(logger logging.Logger) *ProxyCallerStats {
 	s := &ProxyCallerStats{logger: logger}
-	requests, err := otel.Meter("go.viam.com/rdk/robot/web").Int64Counter(ProxyCallerRequestsMetric,
-		metric.WithDescription("Calls carrying viam-proxy-caller metadata allowed or rejected by user_permissions."))
+	requests, err := otel.Meter("go.aegonrobots.com/rdk/robot/web").Int64Counter(ProxyCallerRequestsMetric,
+		metric.WithDescription("Calls carrying aegon-proxy-caller metadata allowed or rejected by user_permissions."))
 	if err != nil {
 		logger.Warnw("Failed to create proxy caller metric", "metric", ProxyCallerRequestsMetric, "err", err)
 		return s

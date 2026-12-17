@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // gatewayResultDescription is the Description value set on a PacketLossResult for the router probe.

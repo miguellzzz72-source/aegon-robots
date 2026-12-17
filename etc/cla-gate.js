@@ -33,7 +33,7 @@ async function findOutsiders(github, repo, pr, isTrusted) {
 async function gateStatus(github, repo, pr, isTrusted) {
   const outsiders = await findOutsiders(github, repo, pr, isTrusted);
   if (outsiders.length === 0) {
-    return { state: 'success', description: 'All committers are viamrobotics members or trusted bots' };
+    return { state: 'success', description: 'All committers are aegonrobotics members or trusted bots' };
   }
   const { data } = await github.rest.repos.getCombinedStatusForRef({ ...repo, ref: pr.head.sha, per_page: 100 });
   const cla = data.statuses.find((s) => s.context === 'license/cla');

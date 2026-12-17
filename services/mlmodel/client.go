@@ -6,10 +6,10 @@ import (
 	pb "go.viam.com/api/service/mlmodel/v1"
 	"go.viam.com/utils/rpc"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/ml"
-	rprotoutils "go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/ml"
+	rprotoutils "go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // client implements MLModelServiceClient.

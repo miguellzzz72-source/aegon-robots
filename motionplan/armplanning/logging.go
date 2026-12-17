@@ -3,7 +3,7 @@ package armplanning
 import (
 	"testing"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // newChattyMotionPlanTestLogger returns a logger that suppresses most of the logging output. Motion

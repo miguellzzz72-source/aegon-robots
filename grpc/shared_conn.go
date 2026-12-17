@@ -17,8 +17,8 @@ import (
 	"golang.org/x/exp/maps"
 	googlegrpc "google.golang.org/grpc"
 
-	"go.viam.com/rdk/logging"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 // OnTrackCB is the signature of the OnTrack callback function
@@ -27,7 +27,7 @@ type OnTrackCB func(tr *webrtc.TrackRemote, r *webrtc.RTPReceiver)
 
 // SharedConn wraps both a GRPC connection & (optionally) a peer connection & controls access to both.
 //
-// The following describes the SharedConn lifetime for viam-server's modmanager communicating with
+// The following describes the SharedConn lifetime for aegon-server's modmanager communicating with
 // modules it has spawned.
 //
 // For modules, the grpc connection is over a Unix socket. The WebRTC `PeerConnection` is made
@@ -85,16 +85,16 @@ type SharedConn struct {
 	onTrackCBByTrackNameMu sync.Mutex
 	onTrackCBByTrackName   map[string]OnTrackCB
 
-	// isConnectedToViamServer identifies whether this SharedConn is running inside a viam-server
-	// talking to a module, or a module talking to a viam-server. We use this to determine whether
+	// isConnectedToAegonServer identifies whether this SharedConn is running inside a aegon-server
+	// talking to a module, or a module talking to a aegon-server. We use this to determine whether
 	// to use long names or short names for PeerConnection video (or audio) track names.
-	isConnectedToViamServer bool
+	isConnectedToAegonServer bool
 
 	logger logging.Logger
 }
 
 // NewSharedConnForModule acts as a constructor for `SharedConn` for modules that are communicating
-// back to their parent viam-server.
+// back to their parent aegon-server.
 func NewSharedConnForModule(grpcConn rpc.ClientConn, peerConn *webrtc.PeerConnection, logger logging.Logger) *SharedConn {
 	// We must be passed a ready connection.
 	pcReady := make(chan struct{})
@@ -107,7 +107,7 @@ func NewSharedConnForModule(grpcConn rpc.ClientConn, peerConn *webrtc.PeerConnec
 		// We were passed in a ready connection. Only create this for when `Close` is called.
 		peerConnFailed:          make(chan struct{}),
 		onTrackCBByTrackName:    make(map[string]OnTrackCB),
-		isConnectedToViamServer: true,
+		isConnectedToAegonServer: true,
 		logger:                  logger,
 	}
 	ret.grpcConn.ReplaceConn(grpcConn)
@@ -129,15 +129,15 @@ func NewSharedConnForModule(grpcConn rpc.ClientConn, peerConn *webrtc.PeerConnec
 
 // IsConnectedToModule returns whether this shared conn is being used to communicate with a module.
 func (sc *SharedConn) IsConnectedToModule() bool {
-	return !sc.isConnectedToViamServer
+	return !sc.isConnectedToAegonServer
 }
 
-// IsConnectedToViamServer returns whether this shared conn is being used to communicate with a
-// viam-server. Note this implies the client is running within a module process. Typical
+// IsConnectedToAegonServer returns whether this shared conn is being used to communicate with a
+// aegon-server. Note this implies the client is running within a module process. Typical
 // clients/remote connections are a pure webrtc connection. As opposed to a frankenstein tcp/unix
 // socket + webrtc connection.
-func (sc *SharedConn) IsConnectedToViamServer() bool {
-	return sc.isConnectedToViamServer
+func (sc *SharedConn) IsConnectedToAegonServer() bool {
+	return sc.isConnectedToAegonServer
 }
 
 // Invoke forwards to the underlying GRPC Connection.
@@ -199,7 +199,7 @@ func (sc *SharedConn) PeerConn() *webrtc.PeerConnection {
 	return ret
 }
 
-// ResetConn acts as a constructor for `SharedConn` inside the viam-server (not modules). ResetConn
+// ResetConn acts as a constructor for `SharedConn` inside the aegon-server (not modules). ResetConn
 // replaces the underlying connection objects in addition to some other initialization.
 //
 // The first call to `ResetConn` is guaranteed to happen before any access to connection objects

@@ -1,7 +1,7 @@
 // Package input provides human input, such as buttons, switches, knobs, gamepads, joysticks, keyboards, mice, etc.
 // For more information, see the [input controller component docs].
 //
-// [input controller component docs]: https://docs.viam.com/reference/components/input-controller/
+// [input controller component docs]: https://docs.aegonrobots.com/reference/components/input-controller/
 package input
 
 import (
@@ -10,9 +10,9 @@ import (
 
 	pb "go.viam.com/api/component/inputcontroller/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {
@@ -93,10 +93,10 @@ func AsSub(r Controller) resource.Sub { return resource.AsSub(API, r) }
 //
 // For more information, see the [RegisterControlCallback method docs].
 //
-// [input controller component docs]: https://docs.viam.com/reference/apis/components/input-controller/
-// [Controls method docs]: https://docs.viam.com/reference/apis/components/input-controller/#getcontrols
-// [Events method docs]: https://docs.viam.com/reference/apis/components/input-controller/#getevents
-// [RegisterControlCallback method docs]: https://docs.viam.com/reference/apis/components/input-controller/#registercontrolcallback
+// [input controller component docs]: https://docs.aegonrobots.com/reference/apis/components/input-controller/
+// [Controls method docs]: https://docs.aegonrobots.com/reference/apis/components/input-controller/#getcontrols
+// [Events method docs]: https://docs.aegonrobots.com/reference/apis/components/input-controller/#getevents
+// [RegisterControlCallback method docs]: https://docs.aegonrobots.com/reference/apis/components/input-controller/#registercontrolcallback
 type Controller interface {
 	resource.Resource
 

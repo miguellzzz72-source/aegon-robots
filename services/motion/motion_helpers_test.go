@@ -8,9 +8,9 @@ import (
 	"github.com/pkg/errors"
 	"go.viam.com/test"
 
-	_ "go.viam.com/rdk/components/register"
-	"go.viam.com/rdk/services/motion"
-	injectmotion "go.viam.com/rdk/testutils/inject/motion"
+	_ "go.aegonrobots.com/rdk/components/register"
+	"go.aegonrobots.com/rdk/services/motion"
+	injectmotion "go.aegonrobots.com/rdk/testutils/inject/motion"
 )
 
 func TestPollHistoryUntilSuccessOrError(t *testing.T) {

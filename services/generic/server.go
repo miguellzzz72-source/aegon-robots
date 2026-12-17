@@ -8,9 +8,9 @@ import (
 	genericpb "go.viam.com/api/service/generic/v1"
 	"go.viam.com/utils/protoutils"
 
-	"go.viam.com/rdk/logging"
-	rprotoutils "go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/logging"
+	rprotoutils "go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // serviceServer implements the resource.Generic service.

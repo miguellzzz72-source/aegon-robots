@@ -20,14 +20,14 @@ import (
 	"github.com/Masterminds/semver/v3"
 	"github.com/pkg/errors"
 
-	rutils "go.viam.com/rdk/utils"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 const (
-	// visualizerReleaseAPI lists releases of viamrobotics/visualization; "/latest" gives the newest.
-	visualizerReleaseAPI = "https://api.github.com/repos/viamrobotics/visualization/releases"
+	// visualizerReleaseAPI lists releases of aegonrobotics/visualization; "/latest" gives the newest.
+	visualizerReleaseAPI = "https://api.github.com/repos/aegonrobotics/visualization/releases"
 	// visualizerDownloadBase is where release assets live: <base>/v<version>/<asset>.
-	visualizerDownloadBase  = "https://github.com/viamrobotics/visualization/releases/download"
+	visualizerDownloadBase  = "https://github.com/aegonrobotics/visualization/releases/download"
 	visualizerChecksumsFile = "checksums.txt"
 	// visualizerUpdateCheckInterval throttles the "newer version available" hint.
 	visualizerUpdateCheckInterval = time.Hour
@@ -36,7 +36,7 @@ const (
 // visualizerInstallOptions carries everything ensureVisualizer needs, so tests can point it at a
 // temp root and an httptest server.
 type visualizerInstallOptions struct {
-	// root is the cache directory, ~/.viam/visualizer in production.
+	// root is the cache directory, ~/.aegon/visualizer in production.
 	root string
 	// version pins a release ("1.2.3", no leading v). Empty means the latest installed, else the
 	// latest release.
@@ -68,9 +68,9 @@ func defaultVisualizerInstallOptions(out io.Writer, version string, update bool)
 	}
 }
 
-// visualizerCacheRoot is ~/.viam/visualizer.
+// visualizerCacheRoot is ~/.aegon/visualizer.
 func visualizerCacheRoot() string {
-	return filepath.Join(rutils.ViamDotDir, "visualizer")
+	return filepath.Join(rutils.AegonDotDir, "visualizer")
 }
 
 const (
@@ -177,7 +177,7 @@ func (opts visualizerInstallOptions) maybeHintUpdate(ctx context.Context, instal
 		return
 	}
 	if versionNewer(latest, installed) {
-		fmt.Fprintf(opts.out, "A newer Viam Visualizer (%s) is available. Run with --update to install it.\n", latest) //nolint:errcheck
+		fmt.Fprintf(opts.out, "A newer Aegon robots Visualizer (%s) is available. Run with --update to install it.\n", latest) //nolint:errcheck
 	}
 }
 
@@ -190,21 +190,21 @@ func latestReleaseVersion(ctx context.Context, client *http.Client, apiURL strin
 	req.Header.Set("Accept", "application/vnd.github+json")
 	resp, err := client.Do(req)
 	if err != nil {
-		return "", errors.Wrap(err, "looking up latest Viam Visualizer release")
+		return "", errors.Wrap(err, "looking up latest Aegon robots Visualizer release")
 	}
 	defer resp.Body.Close() //nolint:errcheck
 	if resp.StatusCode != http.StatusOK {
-		return "", errors.Errorf("looking up latest Viam Visualizer release: unexpected status %s", resp.Status)
+		return "", errors.Errorf("looking up latest Aegon robots Visualizer release: unexpected status %s", resp.Status)
 	}
 	var release struct {
 		TagName string `json:"tag_name"`
 	}
 	if err := json.NewDecoder(resp.Body).Decode(&release); err != nil {
-		return "", errors.Wrap(err, "decoding latest Viam Visualizer release")
+		return "", errors.Wrap(err, "decoding latest Aegon robots Visualizer release")
 	}
 	version := strings.TrimPrefix(release.TagName, "v")
 	if version == "" {
-		return "", errors.New("latest Viam Visualizer release has no tag_name")
+		return "", errors.New("latest Aegon robots Visualizer release has no tag_name")
 	}
 	return version, nil
 }
@@ -243,7 +243,7 @@ func installVisualizerRelease(ctx context.Context, opts visualizerInstallOptions
 	if err != nil {
 		return "", err
 	}
-	fmt.Fprintf(opts.out, "Downloading Viam Visualizer %s (%s)...\n", version, asset) //nolint:errcheck
+	fmt.Fprintf(opts.out, "Downloading Aegon robots Visualizer %s (%s)...\n", version, asset) //nolint:errcheck
 	if err := os.MkdirAll(opts.root, 0o750); err != nil {
 		return "", err
 	}
@@ -284,7 +284,7 @@ func installVisualizerRelease(ctx context.Context, opts visualizerInstallOptions
 	if err := os.Rename(tmpDir, finalDir); err != nil {
 		return "", err
 	}
-	fmt.Fprintf(opts.out, "Installed Viam Visualizer %s\n", version) //nolint:errcheck
+	fmt.Fprintf(opts.out, "Installed Aegon robots Visualizer %s\n", version) //nolint:errcheck
 	return installedVisualizerBinary(opts.root, version, opts.goos), nil
 }
 

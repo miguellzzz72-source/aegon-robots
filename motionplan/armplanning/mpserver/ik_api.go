@@ -3,8 +3,8 @@ package mpserver
 import (
 	"context"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/motionplan/armplanning"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan/armplanning"
 )
 
 // Solution contains information regarding an nlopt IK solution.

@@ -2,7 +2,7 @@
 //
 // Transforms are added, updated and removed with the `DoAdd`, `DoUpdate` and `DoRemove`
 // DoCommands. Nothing is persisted: the store starts with the transforms listed in its config, if
-// any, and everything added since is lost when viam-server restarts or the resource is rebuilt.
+// any, and everything added since is lost when aegon-server restarts or the resource is rebuilt.
 //
 // The model has to be added to a machine's config; it is not a default service. Machine-wide name
 // uniqueness leaves room for only one default service, because every default service is named
@@ -20,9 +20,9 @@ import (
 	commonpb "go.viam.com/api/common/v1"
 	"google.golang.org/protobuf/proto"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/worldstatestore"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/worldstatestore"
 )
 
 // defaultBacklogSlack is how many unread changes a stream may hold beyond the size of the store

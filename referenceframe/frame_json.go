@@ -8,8 +8,8 @@ import (
 
 	"github.com/golang/geo/r3"
 
-	spatial "go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // The following are joint types we treat as constants.

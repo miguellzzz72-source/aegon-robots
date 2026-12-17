@@ -6,7 +6,7 @@ import (
 
 	"github.com/golang/geo/r3"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // LabelVoxels performs voxel plane labeling

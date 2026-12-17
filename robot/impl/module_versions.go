@@ -9,12 +9,12 @@ import (
 	apppb "go.viam.com/api/app/v1"
 	"google.golang.org/protobuf/types/known/durationpb"
 
-	"go.viam.com/rdk/config"
-	modulestatus "go.viam.com/rdk/module/status"
+	"go.aegonrobots.com/rdk/config"
+	modulestatus "go.aegonrobots.com/rdk/module/status"
 )
 
 // localVersion is reported for local modules, which have no package version. This includes
-// registry modules that app sends as local because `viam module reload` set a local path for them.
+// registry modules that app sends as local because `aegon module reload` set a local path for them.
 // Changes show up as config changes (such as a new reload_time) followed by a restart.
 const localVersion = "local"
 

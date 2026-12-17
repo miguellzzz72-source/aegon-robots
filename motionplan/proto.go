@@ -5,8 +5,8 @@ import (
 
 	motionpb "go.viam.com/api/service/motion/v1"
 
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // FrameSystemPosesToProto converts a referenceframe.FrameSystemPoses to its representation in protobuf.

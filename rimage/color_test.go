@@ -12,7 +12,7 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/artifact"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 func _checkAllDifferent(t *testing.T, colors []Color) {
@@ -50,7 +50,7 @@ func _checkAllClose(t *testing.T, colors []Color, maxDistance float64) {
 func _testColorFailure(t *testing.T, a, b Color, threshold float64, comparison string) {
 	t.Helper()
 	d := a.distanceDebug(b, true)
-	t.Fatalf("%v(%s) %v(%s) difference should be %s %f, but is %f https://www.viam.com/color.html?#1=%s&2=%s",
+	t.Fatalf("%v(%s) %v(%s) difference should be %s %f, but is %f https://www.aegonrobots.com/color.html?#1=%s&2=%s",
 		a, a.Hex(), b, b.Hex(), comparison, threshold, d, a.Hex(), b.Hex())
 }
 

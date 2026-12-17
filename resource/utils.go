@@ -82,20 +82,20 @@ var (
 // resource name and (for authorization) falls under machine-wide "_machine" grants
 // rather than being scoped to the resource it actually addresses.
 var resourceNameOverrides = map[string]map[string]*resourceNamer{
-	"viam.component.inputcontroller.v1.InputControllerService": {
+	"aegon.component.inputcontroller.v1.InputControllerService": {
 		"GetControls":  &controllerServiceResourceNamer,
 		"GetEvents":    &controllerServiceResourceNamer,
 		"StreamEvents": &controllerServiceResourceNamer,
 		"TriggerEvent": &controllerServiceResourceNamer,
 	},
-	"viam.component.board.v1.BoardService": {
+	"aegon.component.board.v1.BoardService": {
 		"ReadAnalogReader":         &boardServiceResourceNamer,
 		"GetDigitalInterruptValue": &boardServiceResourceNamer,
 	},
-	"viam.component.audioout.v1.AudioOutService": {
+	"aegon.component.audioout.v1.AudioOutService": {
 		"PlayStream": &audioOutServiceResourceNamer,
 	},
-	"viam.service.shell.v1.ShellService": {
+	"aegon.service.shell.v1.ShellService": {
 		"CopyFilesToMachine":   &shellCopyFilesResourceNamer,
 		"CopyFilesFromMachine": &shellCopyFilesResourceNamer,
 	},

@@ -23,10 +23,10 @@ import (
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	viamgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/worldstatestore"
+	aegongrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/worldstatestore"
 )
 
 // event pairs a transform with the updated fields to send alongside it in a DoCommand list item.
@@ -718,7 +718,7 @@ func TestOverGRPC(t *testing.T) {
 	go rpcServer.Serve(listener)
 	defer rpcServer.Stop()
 
-	conn, err := viamgrpc.Dial(ctx, listener.Addr().String(), logger)
+	conn, err := aegongrpc.Dial(ctx, listener.Addr().String(), logger)
 	test.That(t, err, test.ShouldBeNil)
 	defer func() { test.That(t, conn.Close(), test.ShouldBeNil) }()
 	client, err := worldstatestore.NewClientFromConn(ctx, conn, "", name, logger)

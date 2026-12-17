@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"slices"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/datamanager"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/datamanager"
 )
 
 // collectorUpdate describes one pending change to the collectors map.

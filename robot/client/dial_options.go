@@ -167,7 +167,7 @@ func WithForceRelay() DialOption {
 
 // WithTurnURI returns a DialOption which filters the signaling server's TURN
 // list down to the server whose parsed URI matches uri (e.g.
-// "turn:turn.viam.com:443"). Has no effect when ForceP2P is set, since TURN
+// "turn:turn.aegonrobots.com:443"). Has no effect when ForceP2P is set, since TURN
 // servers are stripped in that case.
 //
 // Note: this sets only its own field, layering on top of any WithWebRTCOptions.

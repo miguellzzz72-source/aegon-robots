@@ -9,20 +9,20 @@ import (
 	"go.viam.com/utils/testutils"
 
 	// TODO(RSDK-7884): change everything that depends on this import to a mock.
-	"go.viam.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/components/arm"
 	// TODO(RSDK-7884): change everything that depends on this import to a mock.
-	"go.viam.com/rdk/components/arm/fake"
-	"go.viam.com/rdk/components/sensor"
-	"go.viam.com/rdk/config"
-	internalcloud "go.viam.com/rdk/internal/cloud"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/datamanager"
-	"go.viam.com/rdk/services/datamanager/builtin"
+	"go.aegonrobots.com/rdk/components/arm/fake"
+	"go.aegonrobots.com/rdk/components/sensor"
+	"go.aegonrobots.com/rdk/config"
+	internalcloud "go.aegonrobots.com/rdk/internal/cloud"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/datamanager"
+	"go.aegonrobots.com/rdk/services/datamanager/builtin"
 	// TODO(RSDK-7884): change all referenced resources to mocks.
-	rdktestutils "go.viam.com/rdk/testutils"
-	"go.viam.com/rdk/testutils/robottestutils"
-	"go.viam.com/rdk/utils"
+	rdktestutils "go.aegonrobots.com/rdk/testutils"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestRemoteRobotsGold(t *testing.T) {

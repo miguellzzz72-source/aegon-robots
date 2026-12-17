@@ -10,7 +10,7 @@ import (
 	"github.com/golang/geo/r3"
 	commonpb "go.viam.com/api/common/v1"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // capsule is a collision geometry that represents a capsule, it has a pose and a radius that fully define it.

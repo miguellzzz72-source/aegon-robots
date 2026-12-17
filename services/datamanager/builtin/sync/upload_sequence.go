@@ -11,8 +11,8 @@ import (
 	datapb "go.viam.com/api/app/data/v1"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 // syncSequence uploads a .seq file via CreateSequence, using exponentialRetry for transient errors.

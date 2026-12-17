@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // SingleSessionDiagnostics collects the diagnostics of one arm-streaming session.

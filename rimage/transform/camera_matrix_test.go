@@ -9,8 +9,8 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/artifact"
 
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/rimage"
 )
 
 func TestPC1(t *testing.T) {

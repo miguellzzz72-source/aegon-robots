@@ -6,9 +6,9 @@ import (
 
 	"go.viam.com/utils/rpc"
 
-	pb "go.viam.com/rdk/examples/customresources/apis/proto/api/service/summation/v1"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	pb "go.aegonrobots.com/rdk/examples/customresources/apis/proto/api/service/summation/v1"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // API is the full API definition.

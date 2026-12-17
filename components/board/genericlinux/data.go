@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"go.viam.com/rdk/logging"
-	rdkutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	rdkutils "go.aegonrobots.com/rdk/utils"
 )
 
 // adapted from https://github.com/NVIDIA/jetson-gpio (MIT License)

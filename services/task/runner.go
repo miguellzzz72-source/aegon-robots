@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // RunFunc is the single blocking method a task author writes. It reports

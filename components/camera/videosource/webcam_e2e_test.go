@@ -9,11 +9,11 @@ import (
 	pb "go.viam.com/api/component/camera/v1"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/components/camera/videosource"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/testutils/vcamera"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/components/camera/videosource"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/testutils/vcamera"
 )
 
 func findWebcam(t *testing.T, webcams []*pb.Webcam, name string) *pb.Webcam {

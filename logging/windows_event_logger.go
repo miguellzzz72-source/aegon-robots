@@ -27,7 +27,7 @@ type eventLogger struct {
 func getMessage(entry zapcore.Entry, fields []zapcore.Field) string {
 	const maxLength = 10
 	toPrint := make([]string, 0, maxLength)
-	// We use UTC such that logs from different `viam-server`s can have their logs compared without
+	// We use UTC such that logs from different `aegon-server`s can have their logs compared without
 	// needing them to be configured in the same timezone.
 	toPrint = append(toPrint, entry.Time.UTC().Format(DefaultTimeFormatStr))
 	toPrint = append(toPrint, strings.ToUpper(entry.Level.String()))

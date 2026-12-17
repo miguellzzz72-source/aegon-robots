@@ -15,10 +15,10 @@ import (
 	"github.com/charmbracelet/x/xpty"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/shell"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/shell"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 func init() {
@@ -49,10 +49,10 @@ type builtIn struct {
 }
 
 // DoCommand answers environment queries a client cannot resolve on its own,
-// e.g. the CLI asking where this machine's VIAM_HOME is before placing files.
+// e.g. the CLI asking where this machine's AEGON_HOME is before placing files.
 func (svc *builtIn) DoCommand(ctx context.Context, cmd map[string]interface{}) (map[string]interface{}, error) {
-	if _, ok := cmd[shell.GetViamHomeCommand]; ok {
-		return map[string]interface{}{shell.ViamHomeKey: rutils.ViamDotDir}, nil
+	if _, ok := cmd[shell.GetAegonHomeCommand]; ok {
+		return map[string]interface{}{shell.AegonHomeKey: rutils.AegonDotDir}, nil
 	}
 	return nil, resource.ErrDoUnimplemented
 }

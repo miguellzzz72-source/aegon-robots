@@ -8,8 +8,8 @@ import (
 	"go.viam.com/test"
 	"go.viam.com/utils/artifact"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/rimage"
 )
 
 func TestLoadORBConfiguration(t *testing.T) {

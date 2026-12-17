@@ -13,9 +13,9 @@ import (
 	pb "go.viam.com/api/service/statemachine/v1"
 	"google.golang.org/protobuf/types/known/durationpb"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/services/task"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/services/task"
 )
 
 func init() {

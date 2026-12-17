@@ -6,9 +6,9 @@ import (
 
 	pb "go.viam.com/api/component/button/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 func init() {
@@ -53,8 +53,8 @@ func AsSub(r Button) resource.Sub { return resource.AsSub(API, r) }
 //
 // For more information, see the [Push method docs].
 //
-// [Button component docs]: https://docs.viam.com/reference/apis/components/button/
-// [Push method docs]: https://docs.viam.com/reference/apis/components/button/#push
+// [Button component docs]: https://docs.aegonrobots.com/reference/apis/components/button/
+// [Push method docs]: https://docs.aegonrobots.com/reference/apis/components/button/#push
 type Button interface {
 	resource.Resource
 

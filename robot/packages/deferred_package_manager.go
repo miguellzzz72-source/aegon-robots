@@ -18,9 +18,9 @@ import (
 	pb "go.viam.com/api/app/packages/v1"
 	goutils "go.viam.com/utils"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 type deferredPackageManager struct {
@@ -76,7 +76,7 @@ func NewDeferredPackageManager(
 }
 
 // Sync syncs packages and removes any not in the list from the local file system.
-// If there are packages missing on the local fs, this will wait while attempting to establish a connection to app.viam.
+// If there are packages missing on the local fs, this will wait while attempting to establish a connection to app.aegon.
 //
 // Sync is the core state-setting operation of the package manager so if we sync with one manager,
 // all subsequent operations should use the same manager until the next sync.
@@ -164,7 +164,7 @@ func (m *deferredPackageManager) getManagerForSync(ctx context.Context, packages
 func (m *deferredPackageManager) createCloudManager(ctx context.Context) (ManagerSyncer, error) {
 	client, err := m.establishConnection(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("failed to a establish connection to app.viam: %w", err)
+		return nil, fmt.Errorf("failed to a establish connection to app.aegon: %w", err)
 	}
 	return NewCloudManager(
 		m.cloudManagerArgs.cloudConfig,

@@ -5,7 +5,7 @@ import (
 	"maps"
 	"slices"
 
-	"go.viam.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/referenceframe"
 )
 
 // freezeFrames returns a clone of fs in which each named frame is a 0-DoF static frame at its pose

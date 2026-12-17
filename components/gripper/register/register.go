@@ -3,5 +3,5 @@ package register
 
 import (
 	// for grippers.
-	_ "go.viam.com/rdk/components/gripper/fake"
+	_ "go.aegonrobots.com/rdk/components/gripper/fake"
 )

@@ -8,8 +8,8 @@ import (
 	"github.com/golang/geo/r3"
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/rimage"
 )
 
 // ParallelProjection to pointclouds are done in a naive way that don't take any camera parameters into account.

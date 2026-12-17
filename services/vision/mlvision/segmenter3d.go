@@ -4,8 +4,8 @@ import (
 	"errors"
 	"sync"
 
-	"go.viam.com/rdk/services/mlmodel"
-	"go.viam.com/rdk/vision/segmentation"
+	"go.aegonrobots.com/rdk/services/mlmodel"
+	"go.aegonrobots.com/rdk/vision/segmentation"
 )
 
 // TODO: RSDK-2665, build 3D segmenter from ML models.

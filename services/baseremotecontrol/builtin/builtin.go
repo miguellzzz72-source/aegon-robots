@@ -12,12 +12,12 @@ import (
 	"github.com/pkg/errors"
 	vutils "go.viam.com/utils"
 
-	"go.viam.com/rdk/components/base"
-	"go.viam.com/rdk/components/input"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/services/baseremotecontrol"
-	"go.viam.com/rdk/session"
+	"go.aegonrobots.com/rdk/components/base"
+	"go.aegonrobots.com/rdk/components/input"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/services/baseremotecontrol"
+	"go.aegonrobots.com/rdk/session"
 )
 
 // Constants for the system including the max speed and angle (TBD: allow to be set as config vars)

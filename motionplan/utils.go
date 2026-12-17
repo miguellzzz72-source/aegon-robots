@@ -3,8 +3,8 @@ package motionplan
 import (
 	"math"
 
-	"go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // CalculateStepCount will determine the number of steps which should be used to get from the seed to the goal.

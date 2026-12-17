@@ -7,7 +7,7 @@ import (
 	"github.com/golang/geo/r3"
 	"go.viam.com/test"
 
-	spatial "go.viam.com/rdk/spatialmath"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
 )
 
 func TestSqNormMetric(t *testing.T) {

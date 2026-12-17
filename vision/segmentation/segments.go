@@ -5,9 +5,9 @@ import (
 
 	"github.com/golang/geo/r3"
 
-	pc "go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/utils"
-	"go.viam.com/rdk/vision"
+	pc "go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/vision"
 )
 
 // Segments is a struct for keeping track of the individual objects of a point cloud as they are being built.

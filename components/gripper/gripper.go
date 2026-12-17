@@ -1,7 +1,7 @@
 // Package gripper defines a robotic gripper.
 // For more information, see the [gripper component docs].
 //
-// [gripper component docs]: https://docs.viam.com/reference/components/gripper/
+// [gripper component docs]: https://docs.aegonrobots.com/reference/components/gripper/
 package gripper
 
 import (
@@ -9,12 +9,12 @@ import (
 
 	pb "go.viam.com/api/component/gripper/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/framesystem"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 func init() {
@@ -112,9 +112,9 @@ type Properties struct {
 //	// Check whether the gripper supports SetPercentOpen and PercentOpen.
 //	props, err := myGripper.Properties(context.Background(), nil)
 //
-// [gripper component docs]: https://docs.viam.com/reference/apis/components/gripper/
-// [Open method docs]: https://docs.viam.com/reference/apis/components/gripper/#open
-// [Grab method docs]: https://docs.viam.com/reference/apis/components/gripper/#grab
+// [gripper component docs]: https://docs.aegonrobots.com/reference/apis/components/gripper/
+// [Open method docs]: https://docs.aegonrobots.com/reference/apis/components/gripper/#open
+// [Grab method docs]: https://docs.aegonrobots.com/reference/apis/components/gripper/#grab
 type Gripper interface {
 	resource.Resource
 	resource.Shaped

@@ -7,8 +7,8 @@ import (
 	"github.com/golang/geo/r3"
 	"go.viam.com/test"
 
-	spatial "go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // randomFrameSystemInputs draws inputs for every frame of the frame system that takes any.

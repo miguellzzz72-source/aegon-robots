@@ -15,10 +15,10 @@ import (
 	"go.viam.com/utils/rpc"
 	"google.golang.org/grpc/connectivity"
 
-	"go.viam.com/rdk/logging"
-	rutils "go.viam.com/rdk/utils"
-	"go.viam.com/rdk/utils/contextutils"
-	"go.viam.com/rdk/web/networkcheck"
+	"go.aegonrobots.com/rdk/logging"
+	rutils "go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils/contextutils"
+	"go.aegonrobots.com/rdk/web/networkcheck"
 )
 
 // AppConn maintains an underlying client connection meant to be used globally to connect to App. The `AppConn` constructor repeatedly
@@ -87,7 +87,7 @@ func NewAppConn(ctx context.Context, appAddress, partID string, cloudCreds rpc.D
 	)
 
 	appConn.activeBackgroundWorkers.Add(func(ctx context.Context) {
-		// Upon failing to dial app.viam.com, run DNS and packet loss checks asynchronously
+		// Upon failing to dial app.aegonrobots.com, run DNS and packet loss checks asynchronously
 		// to reveal more network information.
 		networkcheck.TestDNS(ctx, logger, false /* non-verbose to only log failures */)
 		networkcheck.TestPacketLoss(ctx, logger, false /* non-verbose to only log failures */)
@@ -120,7 +120,7 @@ func NewAppConn(ctx context.Context, appAddress, partID string, cloudCreds rpc.D
 }
 
 func jwtInfo(partID, host string) (string, string) {
-	cacheDir := filepath.Join(rutils.ViamDotDir, "grpc")
+	cacheDir := filepath.Join(rutils.AegonDotDir, "grpc")
 	jwtFilename := base64.RawURLEncoding.EncodeToString([]byte(partID + "_" + host))
 	jwtPath := filepath.Join(cacheDir, jwtFilename+".jwt")
 
@@ -136,9 +136,9 @@ func jwtCacheWrite(partID, host, jwt string) error {
 	}
 
 	// NOTE(benjirewis): This AtomicStore can fail on Windows if someone already has the
-	// file open (this viam-server process will not have the cache file open for reading at
+	// file open (this aegon-server process will not have the cache file open for reading at
 	// this point in the code). If that failure happens, the JWT token will not be cached
-	// until the next lifetime of viam-server. This could leave us without a JWT token if
+	// until the next lifetime of aegon-server. This could leave us without a JWT token if
 	// app's authentication system is down at the same time. This is an edge we are willing
 	// to accept.
 	return rutils.AtomicStoreCleanup(jwtPath, strings.NewReader(jwt), "*.jwt.tmp")

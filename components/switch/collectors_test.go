@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	toggleswitch "go.viam.com/rdk/components/switch"
-	datatu "go.viam.com/rdk/data/testutils"
-	"go.viam.com/rdk/testutils/inject"
+	toggleswitch "go.aegonrobots.com/rdk/components/switch"
+	datatu "go.aegonrobots.com/rdk/data/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 const (

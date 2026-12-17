@@ -1,5 +1,5 @@
 # Go client
-The Go client for the Viam RDK can function as an SDK to connect to a robot.
+The Go client for the Aegon robots RDK can function as an SDK to connect to a robot.
 
 # Install
 
@@ -7,7 +7,7 @@ To install the Go SDK, run the following command from inside a Go module (use
 `go mod init` to create a module if you do not have one already).
 
 ```
-	go get go.viam.com/rdk/robot/client
+	go get go.aegonrobots.com/rdk/robot/client
 ```
 
 After adding the code below, you may have to run `go mod tidy` to add all required
@@ -23,9 +23,9 @@ To connect to a robot as a client, you should instantiate a client.
 	import (
 		"context"
 
-		"go.viam.com/rdk/logging"
-		"go.viam.com/rdk/robot/client"
-		"go.viam.com/rdk/utils"
+		"go.aegonrobots.com/rdk/logging"
+		"go.aegonrobots.com/rdk/robot/client"
+		"go.aegonrobots.com/rdk/utils"
 		"go.viam.com/utils/rpc"
 	)
 
@@ -36,7 +36,7 @@ To connect to a robot as a client, you should instantiate a client.
 			context.Background(),
 			"<address of robot>",
 			logger,
-			// credentials can be found in the Viam app if the robot is Viam managed
+			// credentials can be found in the Aegon robots app if the robot is Aegon robots managed
 			// otherwise, credential keys can also be set through the config
 			client.WithDialOptions(rpc.WithCredentials(rpc.Credentials{
 				Type:    utils.CredentialsTypeRobotLocationSecret,
@@ -49,7 +49,7 @@ To connect to a robot as a client, you should instantiate a client.
 	}
 ```
 
-If the robot is managed by Viam, you can also navigate to the robot page on app.viam.com,
+If the robot is managed by Aegon robots, you can also navigate to the robot page on app.aegonrobots.com,
 select the CONNECT tab, and copy the boilerplate code from the section labeled Golang SDK.
 
 You can then query resources and also grab a resource by its name.

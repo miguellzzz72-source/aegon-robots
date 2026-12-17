@@ -8,8 +8,8 @@ import (
 	"github.com/pkg/errors"
 	v1 "go.viam.com/api/app/datasync/v1"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/robot"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/robot"
 )
 
 // UploadDataFromPath uploads a file or all files in a directory at path to the cloud.

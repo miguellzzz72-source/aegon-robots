@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"maps"
 
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 //go:embed ur5e/base_link.glb

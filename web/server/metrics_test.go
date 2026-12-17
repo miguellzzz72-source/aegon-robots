@@ -16,8 +16,8 @@ import (
 	healthpb "google.golang.org/grpc/health/grpc_health_v1"
 	"google.golang.org/grpc/test/bufconn"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 func TestSetupMetricsExport(t *testing.T) {

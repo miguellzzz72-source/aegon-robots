@@ -9,8 +9,8 @@ import (
 	"go.viam.com/test"
 	vprotoutils "go.viam.com/utils/protoutils"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/services/motion"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/services/motion"
 )
 
 func TestNewStreamOptionsOverrides(t *testing.T) {

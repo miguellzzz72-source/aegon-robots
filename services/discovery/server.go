@@ -8,10 +8,10 @@ import (
 	pb "go.viam.com/api/service/discovery/v1"
 	"go.viam.com/utils/trace"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/protoutils"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/protoutils"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // serviceServer implements the DiscoveryService from the discovery proto.

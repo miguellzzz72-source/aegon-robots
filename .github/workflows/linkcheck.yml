@@ -11,7 +11,7 @@ on:
     - cron: "47 10 * * 1"
 env:
   # Empty unless both the user and key are set; Go treats an empty GOPROXY as unset and uses its default proxy.
-  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@viam.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
+  GOPROXY: ${{ vars.ARTIFACTORY_GOLANG_USER && secrets.ARTIFACTORY_GOLANG_KEY && format('https://{0}:{1}@aegon.jfrog.io/artifactory/api/go/golang', vars.ARTIFACTORY_GOLANG_USER, secrets.ARTIFACTORY_GOLANG_KEY) || '' }}
 
 jobs:
   htmltest:
@@ -36,7 +36,7 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - uses: viamrobotics/rdk/.github/actions/go-cache@main
+      - uses: aegonrobotics/rdk/.github/actions/go-cache@main
       - name: Install doc2go
         run: go install go.abhg.dev/doc2go@latest
       - name: Generate API reference
@@ -72,7 +72,7 @@ jobs:
           project: DOCS
           issuetype: Bug
           summary: Broken link detected in RDK
-          description: "For more info see https://github.com/viamrobotics/rdk/actions/runs/${{ env.GITHUB_RUN_ID }}."
+          description: "For more info see https://github.com/aegonrobotics/rdk/actions/runs/${{ env.GITHUB_RUN_ID }}."
       - name: Log created Jira issue
         if: failure()
         run: echo "Issue ${{ steps.create.outputs.issue }} was created"

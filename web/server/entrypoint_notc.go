@@ -3,7 +3,7 @@
 package server
 
 import (
-	robotimpl "go.viam.com/rdk/robot/impl"
+	robotimpl "go.aegonrobots.com/rdk/robot/impl"
 )
 
 func createRobotOptions() []robotimpl.Option {

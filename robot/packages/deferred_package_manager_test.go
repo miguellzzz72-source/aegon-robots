@@ -9,9 +9,9 @@ import (
 	pb "go.viam.com/api/app/packages/v1"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	putils "go.viam.com/rdk/robot/packages/testutils"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	putils "go.aegonrobots.com/rdk/robot/packages/testutils"
 )
 
 func TestDeferredPackageManager(t *testing.T) {

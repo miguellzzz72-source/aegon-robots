@@ -27,18 +27,18 @@ import (
 	"go.viam.com/utils/trace"
 	"google.golang.org/grpc"
 
-	"go.viam.com/rdk/components/camera/rtppassthrough"
+	"go.aegonrobots.com/rdk/components/camera/rtppassthrough"
 	// Register component APIs.
-	_ "go.viam.com/rdk/components/register_apis"
-	rgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/operation"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot/client"
+	_ "go.aegonrobots.com/rdk/components/register_apis"
+	rgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/client"
 	// Register service APIs.
-	_ "go.viam.com/rdk/services/register_apis"
-	rutils "go.viam.com/rdk/utils"
-	"go.viam.com/rdk/utils/contextutils/metadata"
+	_ "go.aegonrobots.com/rdk/services/register_apis"
+	rutils "go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils/contextutils/metadata"
 )
 
 const (
@@ -49,13 +49,13 @@ const (
 	// Linux allows for a max length of 107 but to simplify this code, we truncate to the macOS limit of 103.
 	socketMaxAddressLength int = 103
 	rtpBufferSize          int = 512
-	// https://viam.atlassian.net/browse/RSDK-7347
-	// https://viam.atlassian.net/browse/RSDK-7521
+	// https://aegon.atlassian.net/browse/RSDK-7347
+	// https://aegon.atlassian.net/browse/RSDK-7521
 	// maxSupportedWebRTCTRacks is the max number of WebRTC tracks that can be supported given wihout hitting the sctp SDP message size limit.
 	maxSupportedWebRTCTRacks = 9
 
 	// NoModuleParentEnvVar indicates whether there is a parent for a module being started.
-	NoModuleParentEnvVar = "VIAM_NO_MODULE_PARENT"
+	NoModuleParentEnvVar = "AEGON_NO_MODULE_PARENT"
 )
 
 // CreateSocketAddress returns a socket address of the form parentDir/desiredName.sock
@@ -104,7 +104,7 @@ type localResource struct {
 // Module represents an external resource module that services components/services.
 type Module struct {
 	// The name of the module as per the robot config. This value is communicated via the
-	// `VIAM_MODULE_NAME` env var.
+	// `AEGON_MODULE_NAME` env var.
 	name string
 	// mu protects high level operations. Specifically, reconfiguring resources, removing resources and shutdown.
 	mu sync.Mutex
@@ -168,19 +168,19 @@ func NewModule(ctx context.Context, address string, logger logging.Logger) (*Mod
 	unaries := []grpc.UnaryServerInterceptor{
 		rgrpc.EnsureTimeoutUnaryServerInterceptor,
 		opMgr.UnaryServerInterceptor,
-		client.ViamClientInfoUnaryServerInterceptor,
-		metadata.ViamClientToServerMetadataUnaryServerInterceptor,
+		client.AegonClientInfoUnaryServerInterceptor,
+		metadata.AegonClientToServerMetadataUnaryServerInterceptor,
 	}
 	streams := []grpc.StreamServerInterceptor{
 		opMgr.StreamServerInterceptor,
-		metadata.ViamClientToServerMetadataStreamServerInterceptor,
+		metadata.AegonClientToServerMetadataStreamServerInterceptor,
 	}
 
 	cancelCtx, cancel := context.WithCancel(context.Background())
 
 	// If the env variable does not exist, the empty string is returned.
-	modName, _ := os.LookupEnv("VIAM_MODULE_NAME")
-	tracingEnabledStr, _ := os.LookupEnv(rutils.ViamModuleTracingEnvVar)
+	modName, _ := os.LookupEnv("AEGON_MODULE_NAME")
+	tracingEnabledStr, _ := os.LookupEnv(rutils.AegonModuleTracingEnvVar)
 	tracingEnabled := !slices.Contains([]string{"", "0", "false"}, tracingEnabledStr)
 
 	m := &Module{
@@ -211,9 +211,9 @@ func NewModule(ctx context.Context, address string, logger logging.Logger) (*Mod
 			sdktrace.WithResource(
 				otelresource.NewWithAttributes(
 					semconv.SchemaURL,
-					attribute.String("viam.module.name", modName),
+					attribute.String("aegon.module.name", modName),
 					semconv.ServiceName(modName),
-					semconv.ServiceNamespace("viam.com"),
+					semconv.ServiceNamespace("aegonrobots.com"),
 					semconv.ServerAddress(address),
 				),
 			),
@@ -281,7 +281,7 @@ func (m *Module) Start(ctx context.Context) error {
 	}
 	if prot == "unix" {
 		// If we are listening via a Unix socket, update the restrictions on the created sock
-		// file to allow viam-server to access it. viam-server sometimes runs as a different
+		// file to allow aegon-server to access it. aegon-server sometimes runs as a different
 		// user than a module (e.g. if the module uses `sudo` to switch users in its
 		// entrypoint script).
 		//nolint:gosec
@@ -364,7 +364,7 @@ func (m *Module) connectParent(ctx context.Context) error {
 		client.WithDisableSessions(),
 		// These options are already automatically applied to unix domain socket connections (see [rpc.dial]),
 		// adding these for TCP mode as well. This is because:
-		// - The parent viam-server's module parent server does not spin up a signaling service
+		// - The parent aegon-server's module parent server does not spin up a signaling service
 		// - Connections to the parent are always insecure
 		client.WithDialOptions(rpc.WithForceDirectGRPC(), rpc.WithInsecure()),
 	}
@@ -372,7 +372,7 @@ func (m *Module) connectParent(ctx context.Context) error {
 		connectOptions = append(connectOptions, m.parentClientOptions...)
 	}
 
-	// Modules compiled against newer SDKs may be running against older `viam-server`s that do not
+	// Modules compiled against newer SDKs may be running against older `aegon-server`s that do not
 	// provide the module name as an env variable.
 	if m.name != "" {
 		connectOptions = append(connectOptions, client.WithModName(m.name))
@@ -394,7 +394,7 @@ func (m *Module) connectParent(ctx context.Context) error {
 }
 
 // RegisterParentConnectionChangeHandler is used to register a function to run whenever the connection
-// back to the viam-server has changed.
+// back to the aegon-server has changed.
 func (m *Module) RegisterParentConnectionChangeHandler(f func(rc *client.RobotClient)) {
 	m.mu.Lock()
 	defer m.mu.Unlock()

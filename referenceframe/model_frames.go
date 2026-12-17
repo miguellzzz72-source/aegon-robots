@@ -5,8 +5,8 @@ import (
 
 	"github.com/pkg/errors"
 
-	spatial "go.viam.com/rdk/spatialmath"
-	"go.viam.com/rdk/utils"
+	spatial "go.aegonrobots.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // configFromFrames describes a model that was built from frames in code the way a kinematics

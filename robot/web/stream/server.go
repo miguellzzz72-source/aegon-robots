@@ -15,15 +15,15 @@ import (
 	"go.viam.com/utils/rpc"
 	"go.viam.com/utils/trace"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/gostream"
-	rdkgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	camerautils "go.viam.com/rdk/robot/web/stream/camera"
-	"go.viam.com/rdk/robot/web/stream/state"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/gostream"
+	rdkgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	camerautils "go.aegonrobots.com/rdk/robot/web/stream/camera"
+	"go.aegonrobots.com/rdk/robot/web/stream/state"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 const (
@@ -962,7 +962,7 @@ func removeStreamsOnPCDisconnect(server *Server, pc *webrtc.PeerConnection, peer
 				errs = multierr.Combine(errs, ps.streamState.Decrement())
 			}
 			// We don't want to log this if the streamState was closed (as it only happens if
-			// viam-server is terminating)
+			// aegon-server is terminating)
 			if errs != nil && !errors.Is(errs, state.ErrClosed) {
 				server.logger.Errorw("error(s) stopping the streamState", "errs", errs)
 			}

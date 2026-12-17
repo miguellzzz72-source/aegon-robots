@@ -6,10 +6,10 @@ import (
 
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/components/button"
-	"go.viam.com/rdk/components/button/fake"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/button"
+	"go.aegonrobots.com/rdk/components/button/fake"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 func TestPush(t *testing.T) {

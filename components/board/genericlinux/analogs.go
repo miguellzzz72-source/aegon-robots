@@ -9,9 +9,9 @@ import (
 	"github.com/pkg/errors"
 	"go.viam.com/utils"
 
-	"go.viam.com/rdk/components/board"
-	"go.viam.com/rdk/components/board/pinwrappers"
-	"go.viam.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/components/board"
+	"go.aegonrobots.com/rdk/components/board/pinwrappers"
+	"go.aegonrobots.com/rdk/grpc"
 )
 
 type wrappedAnalogReader struct {

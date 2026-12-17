@@ -29,6 +29,6 @@ go.work.sum
 bin
 *tar.gz
 
-# Viam reload files
-.VIAM_RELOAD_ARCHIVE.tar.gz
+# Aegon robots reload files
+.AEGON_RELOAD_ARCHIVE.tar.gz
 reload-*/

@@ -3,9 +3,9 @@ package main
 import (
 	"context"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	{{.ResourceSubtypeAlias}} "go.viam.com/rdk/{{.ResourceType}}s/{{.ResourceSubtype}}"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	{{.ResourceSubtypeAlias}} "go.aegonrobots.com/rdk/{{.ResourceType}}s/{{.ResourceSubtype}}"
 
 	"{{.ModuleLowercase}}"
 )

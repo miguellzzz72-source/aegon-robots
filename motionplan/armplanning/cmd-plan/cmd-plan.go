@@ -40,16 +40,16 @@ import (
 	"go.viam.com/utils/perf"
 	"go.viam.com/utils/trace"
 
-	"go.viam.com/rdk/cli"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/motionplan"
-	"go.viam.com/rdk/motionplan/armplanning"
-	"go.viam.com/rdk/motionplan/armplanning/mpserver"
-	"go.viam.com/rdk/motionplan/armplanning/viz"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/client"
-	"go.viam.com/rdk/robot/framesystem"
+	"go.aegonrobots.com/rdk/cli"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/motionplan"
+	"go.aegonrobots.com/rdk/motionplan/armplanning"
+	"go.aegonrobots.com/rdk/motionplan/armplanning/mpserver"
+	"go.aegonrobots.com/rdk/motionplan/armplanning/viz"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/client"
+	"go.aegonrobots.com/rdk/robot/framesystem"
 )
 
 func main() {
@@ -222,7 +222,7 @@ func realMain() error {
 	// export MOTION_ROADMAP_CACHE_DIR="" to disable.
 	if _, ok := os.LookupEnv("MOTION_ROADMAP_CACHE_DIR"); !ok {
 		if cacheDir, err := os.UserCacheDir(); err == nil {
-			utils.UncheckedError(os.Setenv("MOTION_ROADMAP_CACHE_DIR", filepath.Join(cacheDir, "viam-motion-roadmap")))
+			utils.UncheckedError(os.Setenv("MOTION_ROADMAP_CACHE_DIR", filepath.Join(cacheDir, "aegon-motion-roadmap")))
 		}
 	}
 
@@ -1096,11 +1096,9 @@ func sortedFrameNames(inputs referenceframe.FrameSystemInputs) []string {
 func visualize(
 	ctx context.Context, req *armplanning.PlanRequest, plan motionplan.Plan, logger logging.Logger, showPoses bool,
 ) error {
-	return viz.Visualize(ctx, req, plan, viz.Options{
-		ClearScene:    true,
-		ShowShadows:   showPoses,
-		ColorByMotion: true,
-	}, logger)
+	opts := viz.NewDefaultOptions()
+	opts.ShowShadows = showPoses
+	return viz.Visualize(ctx, req, plan, opts, logger)
 }
 
 func getFullTrajectoryByComponent(plan motionplan.Plan) map[string][][]referenceframe.Input {

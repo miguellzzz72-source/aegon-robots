@@ -7,7 +7,7 @@ import (
 
 	"github.com/fogleman/gg"
 
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 type (

@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	datatu "go.viam.com/rdk/data/testutils"
-	shell "go.viam.com/rdk/services/shell"
-	"go.viam.com/rdk/testutils/inject"
+	datatu "go.aegonrobots.com/rdk/data/testutils"
+	shell "go.aegonrobots.com/rdk/services/shell"
+	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
 const (

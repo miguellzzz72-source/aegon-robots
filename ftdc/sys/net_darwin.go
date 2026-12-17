@@ -5,7 +5,7 @@ package sys
 import (
 	"errors"
 
-	"go.viam.com/rdk/ftdc"
+	"go.aegonrobots.com/rdk/ftdc"
 )
 
 // Network stats are not collected on darwin. gopsutil's darwin implementation shells out to

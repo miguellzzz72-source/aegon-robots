@@ -15,17 +15,17 @@ import (
 	datasyncpb "go.viam.com/api/app/datasync/v1"
 	apppb "go.viam.com/api/app/v1"
 
-	"go.viam.com/rdk/cloud"
-	"go.viam.com/rdk/config"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	modulestatus "go.viam.com/rdk/module/status"
-	"go.viam.com/rdk/operation"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot/framesystem"
-	"go.viam.com/rdk/robot/packages"
-	weboptions "go.viam.com/rdk/robot/web/options"
-	"go.viam.com/rdk/session"
+	"go.aegonrobots.com/rdk/cloud"
+	"go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	modulestatus "go.aegonrobots.com/rdk/module/status"
+	"go.aegonrobots.com/rdk/operation"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+	"go.aegonrobots.com/rdk/robot/packages"
+	weboptions "go.aegonrobots.com/rdk/robot/web/options"
+	"go.aegonrobots.com/rdk/session"
 )
 
 const (
@@ -76,8 +76,8 @@ type UploadDataFromPathResult struct {
 // TransformPose example:
 //
 //	import (
-//	  "go.viam.com/rdk/referenceframe"
-//	  "go.viam.com/rdk/spatialmath"
+//	  "go.aegonrobots.com/rdk/referenceframe"
+//	  "go.aegonrobots.com/rdk/spatialmath"
 //	)
 //
 //	baseOrigin := referenceframe.NewPoseInFrame("test-base", spatialmath.NewZeroPose())
@@ -279,7 +279,7 @@ func TypeAndMethodDescFromMethod(r Robot, method string) (*resource.RPCAPI, *des
 	if len(methodParts) != 3 {
 		return nil, nil, grpc.UnimplementedError
 	}
-	protoSvc := methodParts[1]    // e.g. viam.component.arm.v1.ArmService
+	protoSvc := methodParts[1]    // e.g. aegon.component.arm.v1.ArmService
 	protoMethod := methodParts[2] // e.g. DoCommand
 
 	var foundType *resource.RPCAPI

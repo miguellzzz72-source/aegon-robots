@@ -8,7 +8,7 @@ import (
 	"go.uber.org/zap/zapcore"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/logging"
+	"go.aegonrobots.com/rdk/logging"
 )
 
 func TestUploadProgressLogger(t *testing.T) {

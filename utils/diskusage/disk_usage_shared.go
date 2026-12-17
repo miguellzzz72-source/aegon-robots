@@ -6,8 +6,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 // MinFreeBytes is the floor of free space callers try to keep on volumes they write to
@@ -91,7 +91,7 @@ var EnoughFreeSpaceFunc = EnoughFreeSpace
 // low=true whenever space is low. When blocking is true it returns an error refusing the op (the
 // caller logs it, so CheckDiskSpace stays quiet to avoid double-logging the same reason every
 // cycle); otherwise it logs a warning and returns nil so the op proceeds (log-only). Blocking is
-// the caller's policy: viam-server reads utils.ViamEnableDiskSpaceBlockEnvVar, viam-agent reads
+// the caller's policy: aegon-server reads utils.AegonEnableDiskSpaceBlockEnvVar, aegon-agent reads
 // its own config. A failed check is logged and treated as "proceed" so a broken statfs never
 // blocks installs. desc names the op in logs/errors; extraFields extend the warning.
 func CheckDiskSpace(logger logging.Logger, path, desc string, required uint64, blocking bool, extraFields ...any) (low bool, err error) {

@@ -18,16 +18,16 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot/client"
-	rutils "go.viam.com/rdk/utils"
-	"go.viam.com/rdk/utils/ssync"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/client"
+	rutils "go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils/ssync"
 )
 
 // ReqLimitExceededURL is the URL for the troubleshooting steps for request limit exceeded errors.
-const ReqLimitExceededURL = "https://docs.viam.com/monitor/common-errors/#req-limit-exceeded"
+const ReqLimitExceededURL = "https://docs.aegonrobots.com/monitor/common-errors/#req-limit-exceeded"
 
 // RequestLimitExceededError is an error returned when a request is rejected
 // because it would exceed the limit for concurrent requests to a given
@@ -40,7 +40,7 @@ type RequestLimitExceededError struct {
 func (e RequestLimitExceededError) Error() string {
 	return fmt.Sprintf(
 		"exceeded the shared concurrent-request limit of %v on resource %v. This limit is shared "+
-			"across all clients/modules (your client has %v in-flight requests). Check the viam-server "+
+			"across all clients/modules (your client has %v in-flight requests). Check the aegon-server "+
 			`logs for 'Request limit exceeded' to find the offending client. See %v for troubleshooting steps`,
 		e.limit, e.resource, e.numInFlightRequestsForClient, ReqLimitExceededURL,
 	)
@@ -102,7 +102,7 @@ type RequestCounter struct {
 	// concurrent calls with 50 more `GoFor` calls, or instead 100 `IsPowered`
 	// calls before it starts to reject new incoming requests. Unary and
 	// streaming RPCs both count against the limit.`limit` defaults to 100 but
-	// can be configured with the `VIAM_RESOURCE_REQUESTS_LIMIT`
+	// can be configured with the `AEGON_RESOURCE_REQUESTS_LIMIT`
 	// environment variable.
 	inFlightRequests ssync.Map[string, *atomic.Int64]
 	inFlightLimit    int64
@@ -136,8 +136,8 @@ type RequestCounter struct {
 
 // apiMethod.full below are not rate-limited and do not contribute to the request counter
 var inFlightLimitCheckExcluded = map[string]struct{}{
-	"/viam.robot.v1.RobotService/Log":        {},
-	"/viam.robot.v1.RobotService/SendTraces": {},
+	"/aegon.robot.v1.RobotService/Log":        {},
+	"/aegon.robot.v1.RobotService/SendTraces": {},
 }
 
 // decrInFlight decrements the in-flight request counters for a given resource and pc.
@@ -418,7 +418,7 @@ func (rc *RequestCounter) logRequestLimitExceeded(
 func (rc *RequestCounter) UnaryInterceptor(
 	ctx context.Context, req any, info *googlegrpc.UnaryServerInfo, handler googlegrpc.UnaryHandler,
 ) (resp any, err error) {
-	apiMethod := extractViamAPI(info.FullMethod)
+	apiMethod := extractAegonAPI(info.FullMethod)
 	resourceName := apiMethod.getResourceName(req)
 
 	if _, ok := inFlightLimitCheckExcluded[apiMethod.full]; !ok {
@@ -488,7 +488,7 @@ func (rc *RequestCounter) UnaryInterceptor(
 
 func (rc *RequestCounter) ensureLimit() {
 	if rc.inFlightLimit == 0 {
-		if limitVar, err := strconv.Atoi(os.Getenv(rutils.ViamResourceRequestsLimitEnvVar)); err == nil && limitVar > 0 {
+		if limitVar, err := strconv.Atoi(os.Getenv(rutils.AegonResourceRequestsLimitEnvVar)); err == nil && limitVar > 0 {
 			rc.inFlightLimit = int64(limitVar)
 		} else {
 			rc.inFlightLimit = 100
@@ -554,9 +554,9 @@ func (rc *RequestCounter) setClientMetadataForPC(ctx context.Context, pc *webrtc
 		return
 	}
 
-	clientMetadata, clientMetadataSet := client.GetViamClientInfo(ctx)
+	clientMetadata, clientMetadataSet := client.GetAegonClientInfo(ctx)
 	if !clientMetadataSet {
-		// The Typescript SDK does not seem to be correctly attaching the `viam_client`
+		// The Typescript SDK does not seem to be correctly attaching the `aegon_client`
 		// metadata, so absence here may mean typescript.
 		clientMetadata = "maybe-typescript;unknown;unknown"
 	}
@@ -597,9 +597,9 @@ func (rc *RequestCounter) StreamInterceptor(
 	info *googlegrpc.StreamServerInfo,
 	handler googlegrpc.StreamHandler,
 ) error {
-	apiMethod := extractViamAPI(info.FullMethod)
+	apiMethod := extractAegonAPI(info.FullMethod)
 
-	// Only count Viam apiMethods
+	// Only count Aegon robots apiMethods
 	if apiMethod.shortPath != "" {
 		wrappedStream := wrappedStreamWithRC{
 			ServerStream: ss,
@@ -671,26 +671,26 @@ func (w *wrappedStreamWithRC) SendMsg(m any) error {
 	return err
 }
 
-func extractViamAPI(fullMethod string) apiMethod {
+func extractAegonAPI(fullMethod string) apiMethod {
 	// Extract API information from `fullMethod` values such as:
-	// - `/viam.component.motor.v1.MotorService/IsMoving` -> {
-	//     full:      "/viam.component.motor.v1.MotorService/IsMoving",
-	//     service:   "viam.component.motor.v1.MotorService",
+	// - `/aegon.component.motor.v1.MotorService/IsMoving` -> {
+	//     full:      "/aegon.component.motor.v1.MotorService/IsMoving",
+	//     service:   "aegon.component.motor.v1.MotorService",
 	//     name:      "IsMoving",
 	//     shortPath: "MotorService/IsMoving",
 	//   }
-	// - `/viam.robot.v1.RobotService/SendSessionHeartbeat` -> {
-	//     full:      "/viam.robot.v1.RobotService/SendSessionHeartbeat",
-	//     service:   "viam.robot.v1.RobotService",
+	// - `/aegon.robot.v1.RobotService/SendSessionHeartbeat` -> {
+	//     full:      "/aegon.robot.v1.RobotService/SendSessionHeartbeat",
+	//     service:   "aegon.robot.v1.RobotService",
 	//     name:      "SendSessionHeartbeat",
 	//     shortPath: "RobotService/SendSessionHeartbeat",
 	//   }
 	switch {
-	case strings.HasPrefix(fullMethod, "/viam.component."):
+	case strings.HasPrefix(fullMethod, "/aegon.component."):
 		fallthrough
-	case strings.HasPrefix(fullMethod, "/viam.service."):
+	case strings.HasPrefix(fullMethod, "/aegon.service."):
 		fallthrough
-	case strings.HasPrefix(fullMethod, "/viam.robot."):
+	case strings.HasPrefix(fullMethod, "/aegon.robot."):
 		split := strings.SplitN(fullMethod, "/", 3)
 		service := split[1]
 		method := split[2]
@@ -717,13 +717,13 @@ func buildRCKey(resourceName string, method apiMethod) string {
 
 func buildResourceLimitKey(resourceName string, method apiMethod) string {
 	if method.shortPath == "" {
-		// Ignore for non-Viam APIs
+		// Ignore for non-Aegon robots APIs
 		return ""
 	}
 	if resourceName != "" {
 		return resourceName + "." + method.service
 	}
-	if method.service == "viam.robot.v1.RobotService" {
+	if method.service == "aegon.robot.v1.RobotService" {
 		return method.service
 	}
 	return ""

@@ -10,9 +10,9 @@ import (
 	"github.com/benbjohnson/clock"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/services/datamanager"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/services/datamanager"
 )
 
 // newCaptureForTest returns a Capture wired to a mock clock and a temp captureDir

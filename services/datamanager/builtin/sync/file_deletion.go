@@ -11,9 +11,9 @@ import (
 	"github.com/benbjohnson/clock"
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/utils/diskusage"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/utils/diskusage"
 )
 
 var errAtSizeThreshold = errors.New("capture directory has reached or exceeded disk usage threshold for deletion")

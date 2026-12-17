@@ -5,16 +5,16 @@ import (
 	"context"
 	"math/rand"
 
-	"go.viam.com/rdk/components/generic"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot/client"
+	"go.aegonrobots.com/rdk/components/generic"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot/client"
 )
 
 func main() {
 	logger := logging.NewLogger("client")
 
-	// Connect to the default localhost port for viam-server.
+	// Connect to the default localhost port for aegon-server.
 	robot, err := client.New(
 		context.Background(),
 		"localhost:8080",

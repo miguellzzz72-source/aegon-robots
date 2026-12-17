@@ -1,4 +1,4 @@
-# Minimal Focal toolchain image for building RDK's semi-static viam-server.
+# Minimal Focal toolchain image for building RDK's semi-static aegon-server.
 FROM ubuntu:focal
 
 ENV DEBIAN_FRONTEND=noninteractive

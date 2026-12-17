@@ -17,10 +17,10 @@ type arbitraryMetadataContextKey struct{}
 // arbitraryMetadataKeyPrefix helps differentiate between metadata keys provided by the user and those for internal use.
 // It is automatically prefixed to all arbitrary keys before serialization and removed after deserialization to avoid conflicting
 // with internal metadata.
-const arbitraryMetadataKeyPrefix = "viam-metadata-"
+const arbitraryMetadataKeyPrefix = "aegon-metadata-"
 
-// ViamMD is a mapping from metadata keys to values.
-type ViamMD map[string]string
+// AegonMD is a mapping from metadata keys to values.
+type AegonMD map[string]string
 
 // Set returns a new derived context containing the key-value pairs as metadata.
 func Set(ctx context.Context, kv ...string) context.Context {
@@ -28,10 +28,10 @@ func Set(ctx context.Context, kv ...string) context.Context {
 		return ctx
 	}
 
-	var md ViamMD
+	var md AegonMD
 	var ok bool
 	if md, ok = FromContext(ctx); !ok {
-		md = make(ViamMD)
+		md = make(AegonMD)
 	}
 	for i := 0; i+1 < len(kv); i += 2 {
 		md[kv[i]] = kv[i+1]
@@ -41,7 +41,7 @@ func Set(ctx context.Context, kv ...string) context.Context {
 
 // Get returns the metadata value associated with the provided key, if found.
 func Get(ctx context.Context, key string) (string, bool) {
-	if md, ok := ctx.Value(arbitraryMetadataContextKey{}).(ViamMD); ok {
+	if md, ok := ctx.Value(arbitraryMetadataContextKey{}).(AegonMD); ok {
 		if v, ok := md[key]; ok {
 			return v, true
 		}
@@ -55,7 +55,7 @@ func Delete(ctx context.Context, keys ...string) context.Context {
 		return ctx
 	}
 
-	var md ViamMD
+	var md AegonMD
 	var ok bool
 	if md, ok = FromContext(ctx); ok {
 		for _, key := range keys {
@@ -68,7 +68,7 @@ func Delete(ctx context.Context, keys ...string) context.Context {
 
 // FromContext returns a clone of the metadata map in the context.
 func FromContext(ctx context.Context) (map[string]string, bool) {
-	if md, ok := ctx.Value(arbitraryMetadataContextKey{}).(ViamMD); ok {
+	if md, ok := ctx.Value(arbitraryMetadataContextKey{}).(AegonMD); ok {
 		return maps.Clone(md), true
 	}
 	return nil, false
@@ -77,7 +77,7 @@ func FromContext(ctx context.Context) (map[string]string, bool) {
 // All returns an iterator of the metadata keys and values.
 func All(ctx context.Context) iter.Seq2[string, string] {
 	return func(yield func(string, string) bool) {
-		if md, ok := ctx.Value(arbitraryMetadataContextKey{}).(ViamMD); ok {
+		if md, ok := ctx.Value(arbitraryMetadataContextKey{}).(AegonMD); ok {
 			for k, v := range md {
 				if !yield(k, v) {
 					return
@@ -87,9 +87,9 @@ func All(ctx context.Context) iter.Seq2[string, string] {
 	}
 }
 
-// ViamClientToServerMetadataUnaryClientInterceptor converts the metadata map in the context to our wire format and adds it with
+// AegonClientToServerMetadataUnaryClientInterceptor converts the metadata map in the context to our wire format and adds it with
 // metadata.AppendToOutgoingContext.
-func ViamClientToServerMetadataUnaryClientInterceptor(
+func AegonClientToServerMetadataUnaryClientInterceptor(
 	ctx context.Context,
 	method string,
 	req, reply interface{},
@@ -97,7 +97,7 @@ func ViamClientToServerMetadataUnaryClientInterceptor(
 	invoker grpc.UnaryInvoker,
 	opts ...grpc.CallOption,
 ) error {
-	if md, ok := ctx.Value(arbitraryMetadataContextKey{}).(ViamMD); ok {
+	if md, ok := ctx.Value(arbitraryMetadataContextKey{}).(AegonMD); ok {
 		kvPairs := make([]string, 0, len(md))
 		for k, v := range md {
 			kvPairs = append(kvPairs, arbitraryMetadataKeyPrefix+k, v)
@@ -109,9 +109,9 @@ func ViamClientToServerMetadataUnaryClientInterceptor(
 	return invoker(ctx, method, req, reply, cc, opts...)
 }
 
-// ViamClientToServerMetadataStreamClientInterceptor converts the metadata map in the context to our wire format and adds it with
+// AegonClientToServerMetadataStreamClientInterceptor converts the metadata map in the context to our wire format and adds it with
 // // metadata.AppendToOutgoingContext.
-func ViamClientToServerMetadataStreamClientInterceptor(
+func AegonClientToServerMetadataStreamClientInterceptor(
 	ctx context.Context,
 	desc *grpc.StreamDesc,
 	cc *grpc.ClientConn,
@@ -119,7 +119,7 @@ func ViamClientToServerMetadataStreamClientInterceptor(
 	streamer grpc.Streamer,
 	opts ...grpc.CallOption,
 ) (grpc.ClientStream, error) {
-	if md, ok := ctx.Value(arbitraryMetadataContextKey{}).(ViamMD); ok {
+	if md, ok := ctx.Value(arbitraryMetadataContextKey{}).(AegonMD); ok {
 		kvPairs := make([]string, 0, len(md))
 		for k, v := range md {
 			kvPairs = append(kvPairs, arbitraryMetadataKeyPrefix+k, v)
@@ -131,9 +131,9 @@ func ViamClientToServerMetadataStreamClientInterceptor(
 	return streamer(ctx, desc, cc, method, opts...)
 }
 
-// ViamClientToServerMetadataUnaryServerInterceptor retrieves the metadata map using metadata.FromIncomingContext and converts from
+// AegonClientToServerMetadataUnaryServerInterceptor retrieves the metadata map using metadata.FromIncomingContext and converts from
 // it from our wire format the local format.
-func ViamClientToServerMetadataUnaryServerInterceptor(
+func AegonClientToServerMetadataUnaryServerInterceptor(
 	ctx context.Context,
 	req any,
 	info *grpc.UnaryServerInfo,
@@ -157,9 +157,9 @@ func ViamClientToServerMetadataUnaryServerInterceptor(
 	return handler(ctx, req)
 }
 
-// ViamClientToServerMetadataStreamServerInterceptor retrieves the metadata map using metadata.FromIncomingContext and converts from
+// AegonClientToServerMetadataStreamServerInterceptor retrieves the metadata map using metadata.FromIncomingContext and converts from
 // it from our wire format the local format.
-func ViamClientToServerMetadataStreamServerInterceptor(
+func AegonClientToServerMetadataStreamServerInterceptor(
 	srv interface{},
 	ss grpc.ServerStream,
 	info *grpc.StreamServerInfo,

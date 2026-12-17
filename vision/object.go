@@ -6,9 +6,9 @@ import (
 
 	commonpb "go.viam.com/api/common/v1"
 
-	pc "go.viam.com/rdk/pointcloud"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/spatialmath"
+	pc "go.aegonrobots.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 // Object extends PointCloud with respective metadata, like the center coordinate.

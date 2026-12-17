@@ -9,13 +9,13 @@ import (
 	"strings"
 	"time"
 
-	"go.viam.com/rdk/components/arm"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/services/motion"
-	"go.viam.com/rdk/services/motion/builtin/streaming"
-	"go.viam.com/rdk/services/motion/builtin/streaming/diagnostics"
-	"go.viam.com/rdk/utils"
-	"go.viam.com/rdk/utils/contextutils/metadata"
+	"go.aegonrobots.com/rdk/components/arm"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/services/motion"
+	"go.aegonrobots.com/rdk/services/motion/builtin/streaming"
+	"go.aegonrobots.com/rdk/services/motion/builtin/streaming/diagnostics"
+	"go.aegonrobots.com/rdk/utils"
+	"go.aegonrobots.com/rdk/utils/contextutils/metadata"
 )
 
 const (

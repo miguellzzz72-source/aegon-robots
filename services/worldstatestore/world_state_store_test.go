@@ -10,7 +10,7 @@ import (
 	pb "go.viam.com/api/service/worldstatestore/v1"
 	"go.viam.com/test"
 
-	"go.viam.com/rdk/services/worldstatestore"
+	"go.aegonrobots.com/rdk/services/worldstatestore"
 )
 
 func TestTransformChangeStream(t *testing.T) {

@@ -40,24 +40,24 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.viam.com/rdk/cloud"
-	robotconfig "go.viam.com/rdk/config"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/robot/client"
-	robotimpl "go.viam.com/rdk/robot/impl"
-	"go.viam.com/rdk/services/shell"
-	_ "go.viam.com/rdk/services/shell/register"
-	shelltestutils "go.viam.com/rdk/services/shell/testutils"
-	"go.viam.com/rdk/testutils/inject"
-	"go.viam.com/rdk/testutils/robottestutils"
-	"go.viam.com/rdk/testutils/robottestutils/serverutils"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/cloud"
+	robotconfig "go.aegonrobots.com/rdk/config"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/client"
+	robotimpl "go.aegonrobots.com/rdk/robot/impl"
+	"go.aegonrobots.com/rdk/services/shell"
+	_ "go.aegonrobots.com/rdk/services/shell/register"
+	shelltestutils "go.aegonrobots.com/rdk/services/shell/testutils"
+	"go.aegonrobots.com/rdk/testutils/inject"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
+	"go.aegonrobots.com/rdk/testutils/robottestutils/serverutils"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 var (
-	testEmail     = "grogu@viam.com"
+	testEmail     = "grogu@aegonrobots.com"
 	testToken     = "thisistheway"
 	testKeyID     = "testkeyid"
 	testKeyCrypto = "testkeycrypto"
@@ -145,13 +145,13 @@ func newTestContext(t *testing.T, flags map[string]any) *cli.Command {
 	return buildTestCmd(out, errOut, flags)
 }
 
-// setup creates a new cli.Command and viamClient with fake auth and the passed
+// setup creates a new cli.Command and aegonClient with fake auth and the passed
 // in AppServiceClient and DataServiceClient. It also returns testWriters that capture Stdout and
 // Stdin.
 func setup(asc apppb.AppServiceClient, dataClient datapb.DataServiceClient,
 	buildClient buildpb.BuildServiceClient, defaultFlags map[string]any,
 	authMethod string, cliArgs ...string,
-) (*cli.Command, *viamClient, *testWriter, *testWriter) {
+) (*cli.Command, *aegonClient, *testWriter, *testWriter) {
 	out := &testWriter{}
 	errOut := &testWriter{}
 
@@ -180,7 +180,7 @@ func setup(asc apppb.AppServiceClient, dataClient datapb.DataServiceClient,
 		}
 	}
 
-	ac := &viamClient{
+	ac := &aegonClient{
 		client:      asc,
 		conf:        conf,
 		c:           cCtx,
@@ -202,7 +202,7 @@ func setupWithRunningPart(
 	authMethod string,
 	partFQDN string,
 	cliArgs ...string,
-) (*cli.Command, *viamClient, *testWriter, *testWriter) {
+) (*cli.Command, *aegonClient, *testWriter, *testWriter) {
 	t.Helper()
 
 	cfg := &robotconfig.Config{
@@ -234,7 +234,7 @@ func setupWithRunningPartConfig(
 	partFQDN string,
 	cfg *robotconfig.Config,
 	cliArgs ...string,
-) (*cli.Command, *viamClient, robot.LocalRobot, *testWriter, *testWriter) {
+) (*cli.Command, *aegonClient, robot.LocalRobot, *testWriter, *testWriter) {
 	t.Helper()
 
 	cCtx, ac, out, errOut := setup(asc, dataClient, buildClient, defaultFlags, authMethod, cliArgs...)
@@ -356,7 +356,7 @@ func TestGetBillingConfigAction(t *testing.T) {
 				Country:       "United States",
 			},
 			LogoUrl:             "https://logo.com",
-			BillingDashboardUrl: "https://app.viam.dev/my-dashboard",
+			BillingDashboardUrl: "https://app.aegonrobots.dev/my-dashboard",
 		}, nil
 	}
 
@@ -371,7 +371,7 @@ func TestGetBillingConfigAction(t *testing.T) {
 
 	test.That(t, out.messages[0], test.ShouldContainSubstring, "Billing config for organization")
 	test.That(t, out.messages[1], test.ShouldContainSubstring, "Support Email: test-email@mail.com")
-	test.That(t, out.messages[2], test.ShouldContainSubstring, "Billing Dashboard URL: https://app.viam.dev/my-dashboard")
+	test.That(t, out.messages[2], test.ShouldContainSubstring, "Billing Dashboard URL: https://app.aegonrobots.dev/my-dashboard")
 	test.That(t, out.messages[3], test.ShouldContainSubstring, "Logo URL: https://logo.com")
 	test.That(t, out.messages[5], test.ShouldContainSubstring, "--- Billing Address --- ")
 	test.That(t, out.messages[6], test.ShouldContainSubstring, "1234 Main St")
@@ -682,18 +682,18 @@ func TestDataExportTabularAction(t *testing.T) {
 
 func TestBaseURLParsing(t *testing.T) {
 	// Test basic parsing
-	url, rpcOpts, err := utils.ParseBaseURL("https://app.viam.com:443", false)
+	url, rpcOpts, err := utils.ParseBaseURL("https://app.aegonrobots.com:443", false)
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, url.Port(), test.ShouldEqual, "443")
 	test.That(t, url.Scheme, test.ShouldEqual, "https")
-	test.That(t, url.Hostname(), test.ShouldEqual, "app.viam.com")
+	test.That(t, url.Hostname(), test.ShouldEqual, "app.aegonrobots.com")
 	test.That(t, rpcOpts, test.ShouldBeNil)
 
 	// Test parsing without a port
-	url, _, err = utils.ParseBaseURL("https://app.viam.com", false)
+	url, _, err = utils.ParseBaseURL("https://app.aegonrobots.com", false)
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, url.Port(), test.ShouldEqual, "443")
-	test.That(t, url.Hostname(), test.ShouldEqual, "app.viam.com")
+	test.That(t, url.Hostname(), test.ShouldEqual, "app.aegonrobots.com")
 
 	// Test parsing locally
 	url, rpcOpts, err = utils.ParseBaseURL("http://127.0.0.1:8081", false)
@@ -711,10 +711,10 @@ func TestBaseURLParsing(t *testing.T) {
 	test.That(t, rpcOpts, test.ShouldHaveLength, 2)
 
 	// Test no scheme remote
-	url, _, err = utils.ParseBaseURL("app.viam.com", false)
+	url, _, err = utils.ParseBaseURL("app.aegonrobots.com", false)
 	test.That(t, err, test.ShouldBeNil)
 	test.That(t, url.Scheme, test.ShouldEqual, "https")
-	test.That(t, url.Hostname(), test.ShouldEqual, "app.viam.com")
+	test.That(t, url.Hostname(), test.ShouldEqual, "app.aegonrobots.com")
 
 	// Test invalid url
 	_, _, err = utils.ParseBaseURL(":5", false)
@@ -738,14 +738,14 @@ func TestLogEntryFieldsToString(t *testing.T) {
 		f3, err := logging.FieldToProto(zapcore.Field{
 			Key:       "facts",
 			Type:      zapcore.ReflectType,
-			Interface: map[string]string{"app.viam": "cool", "cli": "cooler"},
+			Interface: map[string]string{"app.aegon": "cool", "cli": "cooler"},
 		})
 		test.That(t, err, test.ShouldBeNil)
 		fields := []*structpb.Struct{
 			f1, f2, f3,
 		}
 
-		expected := `{"key1": "value1", "key2": 123, "facts": map[app.viam:cool cli:cooler]}`
+		expected := `{"key1": "value1", "key2": 123, "facts": map[app.aegon:cool cli:cooler]}`
 		result, err := logEntryFieldsToString(fields)
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, result, test.ShouldEqual, expected)
@@ -1352,12 +1352,12 @@ func TestMachinesPartHistoryAction(t *testing.T) {
 				{
 					Part:     partID,
 					When:     timestamppb.New(ts1),
-					EditedBy: &apppb.AuthenticatorInfo{Value: "alice@viam.com"},
+					EditedBy: &apppb.AuthenticatorInfo{Value: "alice@aegonrobots.com"},
 				},
 				{
 					Part:     partID,
 					When:     timestamppb.New(ts2),
-					EditedBy: &apppb.AuthenticatorInfo{Value: "bob@viam.com"},
+					EditedBy: &apppb.AuthenticatorInfo{Value: "bob@aegonrobots.com"},
 				},
 			},
 		}, nil
@@ -1384,18 +1384,18 @@ func TestMachinesPartHistoryAction(t *testing.T) {
 		test.That(t, len(errOut.messages), test.ShouldEqual, 0)
 		test.That(t, len(out.messages), test.ShouldEqual, 2)
 		test.That(t, out.messages[0], test.ShouldContainSubstring, "[1]")
-		test.That(t, out.messages[0], test.ShouldContainSubstring, "alice@viam.com")
+		test.That(t, out.messages[0], test.ShouldContainSubstring, "alice@aegonrobots.com")
 		test.That(t, out.messages[1], test.ShouldContainSubstring, "[2]")
-		test.That(t, out.messages[1], test.ShouldContainSubstring, "bob@viam.com")
+		test.That(t, out.messages[1], test.ShouldContainSubstring, "bob@aegonrobots.com")
 	})
 
 	t.Run("filter by email", func(t *testing.T) {
 		cCtx, ac, out, errOut := setup(asc, nil, nil, nil, "token")
-		err := ac.machinesPartHistoryAction(context.Background(), cCtx, machinesPartHistoryArgs{Part: partID, FilterByEmail: "alice@viam.com"})
+		err := ac.machinesPartHistoryAction(context.Background(), cCtx, machinesPartHistoryArgs{Part: partID, FilterByEmail: "alice@aegonrobots.com"})
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, len(errOut.messages), test.ShouldEqual, 0)
 		test.That(t, len(out.messages), test.ShouldEqual, 1)
-		test.That(t, out.messages[0], test.ShouldContainSubstring, "alice@viam.com")
+		test.That(t, out.messages[0], test.ShouldContainSubstring, "alice@aegonrobots.com")
 	})
 
 	t.Run("empty history", func(t *testing.T) {
@@ -1472,14 +1472,14 @@ func TestMachinesPartHistoryAction(t *testing.T) {
 			if in.GetPageToken() == "" {
 				return &apppb.GetRobotPartHistoryResponse{
 					History: []*apppb.RobotPartHistoryEntry{
-						{Part: partID, When: timestamppb.New(ts1), EditedBy: &apppb.AuthenticatorInfo{Value: "alice@viam.com"}},
+						{Part: partID, When: timestamppb.New(ts1), EditedBy: &apppb.AuthenticatorInfo{Value: "alice@aegonrobots.com"}},
 					},
 					NextPageToken: "page-2",
 				}, nil
 			}
 			return &apppb.GetRobotPartHistoryResponse{
 				History: []*apppb.RobotPartHistoryEntry{
-					{Part: partID, When: timestamppb.New(ts2), EditedBy: &apppb.AuthenticatorInfo{Value: "bob@viam.com"}},
+					{Part: partID, When: timestamppb.New(ts2), EditedBy: &apppb.AuthenticatorInfo{Value: "bob@aegonrobots.com"}},
 				},
 			}, nil
 		},
@@ -1493,21 +1493,21 @@ func TestMachinesPartHistoryAction(t *testing.T) {
 		test.That(t, len(errOut.messages), test.ShouldEqual, 0)
 		test.That(t, tokensSeen, test.ShouldResemble, []string{"", "page-2"})
 		test.That(t, len(out.messages), test.ShouldEqual, 2)
-		test.That(t, out.messages[0], test.ShouldContainSubstring, "alice@viam.com")
-		test.That(t, out.messages[1], test.ShouldContainSubstring, "bob@viam.com")
+		test.That(t, out.messages[0], test.ShouldContainSubstring, "alice@aegonrobots.com")
+		test.That(t, out.messages[1], test.ShouldContainSubstring, "bob@aegonrobots.com")
 	})
 
 	t.Run("a filtered listing keeps paging and numbers matches contiguously", func(t *testing.T) {
 		cCtx, ac, out, errOut := setup(pagedAsc, nil, nil, nil, "token")
 		tokensSeen = nil
 		err := ac.machinesPartHistoryAction(context.Background(), cCtx,
-			machinesPartHistoryArgs{Part: partID, FilterByEmail: "bob@viam.com"})
+			machinesPartHistoryArgs{Part: partID, FilterByEmail: "bob@aegonrobots.com"})
 		test.That(t, err, test.ShouldBeNil)
 		test.That(t, len(errOut.messages), test.ShouldEqual, 0)
 		test.That(t, tokensSeen, test.ShouldResemble, []string{"", "page-2"})
 		test.That(t, len(out.messages), test.ShouldEqual, 1)
 		test.That(t, out.messages[0], test.ShouldContainSubstring, "[1]")
-		test.That(t, out.messages[0], test.ShouldContainSubstring, "bob@viam.com")
+		test.That(t, out.messages[0], test.ShouldContainSubstring, "bob@aegonrobots.com")
 	})
 
 	t.Run("an empty page ends the walk even with a token", func(t *testing.T) {
@@ -1537,7 +1537,7 @@ func TestMachinesPartHistoryAction(t *testing.T) {
 		test.That(t, len(errOut.messages), test.ShouldEqual, 0)
 		test.That(t, tokensSeen, test.ShouldResemble, []string{""})
 		test.That(t, len(out.messages), test.ShouldEqual, 2)
-		test.That(t, out.messages[0], test.ShouldContainSubstring, "alice@viam.com")
+		test.That(t, out.messages[0], test.ShouldContainSubstring, "alice@aegonrobots.com")
 		test.That(t, out.messages[1], test.ShouldContainSubstring, "stopped at --count=1")
 	})
 }
@@ -1783,8 +1783,8 @@ func TestFragmentActions(t *testing.T) {
 				test.That(t, in.Id, test.ShouldEqual, fragmentID)
 				return &apppb.GetFragmentHistoryResponse{
 					History: []*apppb.FragmentHistoryEntry{
-						{Revision: "3", EditedOn: timestamppb.New(ts), EditedBy: &apppb.AuthenticatorInfo{Value: "alice@viam.com"}},
-						{Revision: "2", EditedOn: timestamppb.New(ts.Add(-time.Hour)), EditedBy: &apppb.AuthenticatorInfo{Value: "bob@viam.com"}},
+						{Revision: "3", EditedOn: timestamppb.New(ts), EditedBy: &apppb.AuthenticatorInfo{Value: "alice@aegonrobots.com"}},
+						{Revision: "2", EditedOn: timestamppb.New(ts.Add(-time.Hour)), EditedBy: &apppb.AuthenticatorInfo{Value: "bob@aegonrobots.com"}},
 					},
 				}, nil
 			},
@@ -1796,7 +1796,7 @@ func TestFragmentActions(t *testing.T) {
 		joined := strings.Join(out.messages, "")
 		test.That(t, joined, test.ShouldContainSubstring, "REVISION")
 		test.That(t, joined, test.ShouldContainSubstring, "EDITED BY")
-		test.That(t, joined, test.ShouldContainSubstring, "alice@viam.com")
+		test.That(t, joined, test.ShouldContainSubstring, "alice@aegonrobots.com")
 		test.That(t, joined, test.ShouldContainSubstring, "2026-01-15T10:00:00Z")
 		// The confusing "[1] revision 3" counter is gone; the revision number stands on its own.
 		test.That(t, joined, test.ShouldNotContainSubstring, "[1]")
@@ -1925,31 +1925,31 @@ func TestShellFileCopy(t *testing.T) {
 	}
 
 	t.Run("no arguments or files", func(t *testing.T) {
-		cCtx, viamClient, _, _ := setup(asc, nil, nil, partFlags, "token")
+		cCtx, aegonClient, _, _ := setup(asc, nil, nil, partFlags, "token")
 		test.That(t,
-			viamClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
+			aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
 			test.ShouldEqual, errNoFiles)
 	})
 
 	t.Run("one file path is insufficient", func(t *testing.T) {
 		args := []string{"machine:path"}
-		cCtx, viamClient, _, _ := setup(asc, nil, nil, partFlags, "token", args...)
+		cCtx, aegonClient, _, _ := setup(asc, nil, nil, partFlags, "token", args...)
 		test.That(t,
-			viamClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
+			aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
 			test.ShouldEqual, errLastArgOfFromMissing)
 
 		args = []string{"path"}
-		cCtx, viamClient, _, _ = setup(asc, nil, nil, partFlags, "token", args...)
+		cCtx, aegonClient, _, _ = setup(asc, nil, nil, partFlags, "token", args...)
 		test.That(t,
-			viamClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
+			aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
 			test.ShouldEqual, errLastArgOfToMissing)
 	})
 
 	t.Run("from has wrong path prefixes", func(t *testing.T) {
 		args := []string{"machine:path", "path2", "machine:path3", "destination"}
-		cCtx, viamClient, _, _ := setup(asc, nil, nil, partFlags, "token", args...)
+		cCtx, aegonClient, _, _ := setup(asc, nil, nil, partFlags, "token", args...)
 		test.That(t,
-			viamClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
+			aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
 			test.ShouldHaveSameTypeAs, copyFromPathInvalidError{})
 	})
 
@@ -1964,19 +1964,19 @@ func TestShellFileCopy(t *testing.T) {
 
 		tempDir := t.TempDir()
 		args := []string{tfs.SingleFileNested, fmt.Sprintf("machine:%s", tempDir)}
-		cCtx, viamClient, _, errOut := setupWithRunningPart(
+		cCtx, aegonClient, _, errOut := setupWithRunningPart(
 			t, asc, nil, nil, partFlags, "token", partFqdn, args...,
 		)
 
 		var dials int
-		viamClient.dialOverride = func(
+		aegonClient.dialOverride = func(
 			ctx context.Context, fqdn string, rpcOpts []rpc.DialOption, logger logging.Logger,
 		) (*client.RobotClient, error) {
 			dials++
 			return nil, status.Error(codes.NotFound, "host appears to be offline; ensure machine is online and try again")
 		}
 
-		err := viamClient.machinesPartCopyFilesAction(context.Background(), cCtx,
+		err := aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx,
 			parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, err.Error(), test.ShouldContainSubstring,
@@ -1997,21 +1997,21 @@ func TestShellFileCopy(t *testing.T) {
 
 		tempDir := t.TempDir()
 		args := []string{tfs.SingleFileNested, fmt.Sprintf("machine:%s", tempDir)}
-		cCtx, viamClient, _, _ := setupWithRunningPart(
+		cCtx, aegonClient, _, _ := setupWithRunningPart(
 			t, asc, nil, nil, partFlags, "token", partFqdn, args...,
 		)
-		viamClient.authFlow = newCLIAuthFlow(io.Discard, true)
-		viamClient.conf.Auth = expiredToken(refreshSrv.URL)
+		aegonClient.authFlow = newCLIAuthFlow(io.Discard, true)
+		aegonClient.conf.Auth = expiredToken(refreshSrv.URL)
 
 		var dials int
-		viamClient.dialOverride = func(
+		aegonClient.dialOverride = func(
 			ctx context.Context, fqdn string, rpcOpts []rpc.DialOption, logger logging.Logger,
 		) (*client.RobotClient, error) {
 			dials++
 			return nil, errors.New("should not dial after a logout")
 		}
 
-		err := viamClient.machinesPartCopyFilesAction(context.Background(), cCtx,
+		err := aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx,
 			parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger)
 		test.That(t, err, test.ShouldNotBeNil)
 		test.That(t, errors.Is(err, errLoggedOut), test.ShouldBeTrue)
@@ -2025,11 +2025,11 @@ func TestShellFileCopy(t *testing.T) {
 			tempDir := t.TempDir()
 
 			args := []string{fmt.Sprintf("machine:%s", tfs.SingleFileNested), tempDir}
-			cCtx, viamClient, _, _ := setupWithRunningPart(
+			cCtx, aegonClient, _, _ := setupWithRunningPart(
 				t, asc, nil, nil, partFlags, "token", partFqdn, args...,
 			)
 			test.That(t,
-				viamClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
+				aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
 				test.ShouldBeNil)
 
 			rd, err := os.ReadFile(filepath.Join(tempDir, filepath.Base(tfs.SingleFileNested)))
@@ -2042,11 +2042,11 @@ func TestShellFileCopy(t *testing.T) {
 			t.Chdir(tempDir)
 
 			args := []string{fmt.Sprintf("machine:%s", tfs.SingleFileNested), "foo"}
-			cCtx, viamClient, _, _ := setupWithRunningPart(
+			cCtx, aegonClient, _, _ := setupWithRunningPart(
 				t, asc, nil, nil, partFlags, "token", partFqdn, args...,
 			)
 			test.That(t,
-				viamClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
+				aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
 				test.ShouldBeNil)
 
 			rd, err := os.ReadFile(filepath.Join(tempDir, "foo"))
@@ -2060,10 +2060,10 @@ func TestShellFileCopy(t *testing.T) {
 			args := []string{fmt.Sprintf("machine:%s", tfs.Root), tempDir}
 
 			t.Log("without recursion set")
-			cCtx, viamClient, _, _ := setupWithRunningPart(
+			cCtx, aegonClient, _, _ := setupWithRunningPart(
 				t, asc, nil, nil, partFlags, "token", partFqdn, args...,
 			)
-			err := viamClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger)
+			err := aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger)
 			test.That(t, errors.Is(err, errDirectoryCopyRequestNoRecursion), test.ShouldBeTrue)
 			_, err = os.ReadFile(filepath.Join(tempDir, filepath.Base(tfs.SingleFileNested)))
 			test.That(t, errors.Is(err, fs.ErrNotExist), test.ShouldBeTrue)
@@ -2072,11 +2072,11 @@ func TestShellFileCopy(t *testing.T) {
 			partFlagsCopy := make(map[string]any, len(partFlags))
 			maps.Copy(partFlagsCopy, partFlags)
 			partFlagsCopy["recursive"] = true
-			cCtx, viamClient, _, _ = setupWithRunningPart(
+			cCtx, aegonClient, _, _ = setupWithRunningPart(
 				t, asc, nil, nil, partFlagsCopy, "token", partFqdn, args...,
 			)
 			test.That(t,
-				viamClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
+				aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
 				test.ShouldBeNil)
 			test.That(t, shelltestutils.DirectoryContentsEqual(tfs.Root, filepath.Join(tempDir, filepath.Base(tfs.Root))), test.ShouldBeNil)
 		})
@@ -2092,11 +2092,11 @@ func TestShellFileCopy(t *testing.T) {
 			partFlagsCopy := make(map[string]any, len(partFlags))
 			maps.Copy(partFlagsCopy, partFlags)
 			partFlagsCopy["recursive"] = true
-			cCtx, viamClient, _, _ := setupWithRunningPart(
+			cCtx, aegonClient, _, _ := setupWithRunningPart(
 				t, asc, nil, nil, partFlagsCopy, "token", partFqdn, args...,
 			)
 			test.That(t,
-				viamClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
+				aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
 				test.ShouldBeNil)
 
 			rd, err := os.ReadFile(filepath.Join(tempDir, filepath.Base(tfs.SingleFileNested)))
@@ -2129,11 +2129,11 @@ func TestShellFileCopy(t *testing.T) {
 					maps.Copy(partFlagsCopy, partFlags)
 					partFlagsCopy["recursive"] = true
 					partFlagsCopy["preserve"] = preserve
-					cCtx, viamClient, _, _ := setupWithRunningPart(
+					cCtx, aegonClient, _, _ := setupWithRunningPart(
 						t, asc, nil, nil, partFlagsCopy, "token", partFqdn, args...,
 					)
 					test.That(t,
-						viamClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
+						aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
 						test.ShouldBeNil)
 					test.That(t, shelltestutils.DirectoryContentsEqual(tfs.Root, filepath.Join(tempDir, filepath.Base(tfs.Root))), test.ShouldBeNil)
 
@@ -2158,11 +2158,11 @@ func TestShellFileCopy(t *testing.T) {
 			tempDir := t.TempDir()
 
 			args := []string{tfs.SingleFileNested, fmt.Sprintf("machine:%s", tempDir)}
-			cCtx, viamClient, _, _ := setupWithRunningPart(
+			cCtx, aegonClient, _, _ := setupWithRunningPart(
 				t, asc, nil, nil, partFlags, "token", partFqdn, args...,
 			)
 			test.That(t,
-				viamClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
+				aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
 				test.ShouldBeNil)
 
 			rd, err := os.ReadFile(filepath.Join(tempDir, filepath.Base(tfs.SingleFileNested)))
@@ -2177,11 +2177,11 @@ func TestShellFileCopy(t *testing.T) {
 			randomPath := filepath.Join(homeDir, randomName)
 			defer os.Remove(randomPath)
 			args := []string{tfs.SingleFileNested, fmt.Sprintf("machine:%s", randomName)}
-			cCtx, viamClient, _, _ := setupWithRunningPart(
+			cCtx, aegonClient, _, _ := setupWithRunningPart(
 				t, asc, nil, nil, partFlags, "token", partFqdn, args...,
 			)
 			test.That(t,
-				viamClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
+				aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
 				test.ShouldBeNil)
 
 			rd, err := os.ReadFile(randomPath)
@@ -2195,10 +2195,10 @@ func TestShellFileCopy(t *testing.T) {
 			args := []string{tfs.Root, fmt.Sprintf("machine:%s", tempDir)}
 
 			t.Log("without recursion set")
-			cCtx, viamClient, _, _ := setupWithRunningPart(
+			cCtx, aegonClient, _, _ := setupWithRunningPart(
 				t, asc, nil, nil, partFlags, "token", partFqdn, args...,
 			)
-			err := viamClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger)
+			err := aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger)
 			test.That(t, errors.Is(err, errDirectoryCopyRequestNoRecursion), test.ShouldBeTrue)
 			_, err = os.ReadFile(filepath.Join(tempDir, filepath.Base(tfs.SingleFileNested)))
 			test.That(t, errors.Is(err, fs.ErrNotExist), test.ShouldBeTrue)
@@ -2207,11 +2207,11 @@ func TestShellFileCopy(t *testing.T) {
 			partFlagsCopy := make(map[string]any, len(partFlags))
 			maps.Copy(partFlagsCopy, partFlags)
 			partFlagsCopy["recursive"] = true
-			cCtx, viamClient, _, _ = setupWithRunningPart(
+			cCtx, aegonClient, _, _ = setupWithRunningPart(
 				t, asc, nil, nil, partFlagsCopy, "token", partFqdn, args...,
 			)
 			test.That(t,
-				viamClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
+				aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
 				test.ShouldBeNil)
 			test.That(t, shelltestutils.DirectoryContentsEqual(tfs.Root, filepath.Join(tempDir, filepath.Base(tfs.Root))), test.ShouldBeNil)
 		})
@@ -2227,11 +2227,11 @@ func TestShellFileCopy(t *testing.T) {
 			partFlagsCopy := make(map[string]any, len(partFlags))
 			maps.Copy(partFlagsCopy, partFlags)
 			partFlagsCopy["recursive"] = true
-			cCtx, viamClient, _, _ := setupWithRunningPart(
+			cCtx, aegonClient, _, _ := setupWithRunningPart(
 				t, asc, nil, nil, partFlagsCopy, "token", partFqdn, args...,
 			)
 			test.That(t,
-				viamClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
+				aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
 				test.ShouldBeNil)
 
 			rd, err := os.ReadFile(filepath.Join(tempDir, filepath.Base(tfs.SingleFileNested)))
@@ -2264,11 +2264,11 @@ func TestShellFileCopy(t *testing.T) {
 					maps.Copy(partFlagsCopy, partFlags)
 					partFlagsCopy["recursive"] = true
 					partFlagsCopy["preserve"] = preserve
-					cCtx, viamClient, _, _ := setupWithRunningPart(
+					cCtx, aegonClient, _, _ := setupWithRunningPart(
 						t, asc, nil, nil, partFlagsCopy, "token", partFqdn, args...,
 					)
 					test.That(t,
-						viamClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
+						aegonClient.machinesPartCopyFilesAction(context.Background(), cCtx, parseStructFromCtx[machinesPartCopyFilesArgs](cCtx), logger),
 						test.ShouldBeNil)
 					test.That(t, shelltestutils.DirectoryContentsEqual(tfs.Root, filepath.Join(tempDir, filepath.Base(tfs.Root))), test.ShouldBeNil)
 
@@ -2336,9 +2336,9 @@ func TestShellGetFTDC(t *testing.T) {
 
 	t.Run("too many arguments", func(t *testing.T) {
 		args := []string{"foo", "bar"}
-		cCtx, viamClient, _, _ := setup(asc, nil, nil, partFlags, "token", args...)
+		cCtx, aegonClient, _, _ := setup(asc, nil, nil, partFlags, "token", args...)
 		test.That(t,
-			viamClient.machinesPartGetFTDCAction(context.Background(), cCtx, parseStructFromCtx[machinesPartGetFTDCArgs](cCtx), true, logger),
+			aegonClient.machinesPartGetFTDCAction(context.Background(), cCtx, parseStructFromCtx[machinesPartGetFTDCArgs](cCtx), true, logger),
 			test.ShouldBeError, wrongNumArgsError{2, 0, 1})
 	})
 
@@ -2354,11 +2354,11 @@ func TestShellGetFTDC(t *testing.T) {
 		})
 
 		args := []string{tempDir}
-		cCtx, viamClient, _, _ := setupWithRunningPart(
+		cCtx, aegonClient, _, _ := setupWithRunningPart(
 			t, asc, nil, nil, partFlags, "token", partFqdn, args...,
 		)
 		test.That(t,
-			viamClient.machinesPartGetFTDCAction(context.Background(), cCtx, parseStructFromCtx[machinesPartGetFTDCArgs](cCtx), true, logger),
+			aegonClient.machinesPartGetFTDCAction(context.Background(), cCtx, parseStructFromCtx[machinesPartGetFTDCArgs](cCtx), true, logger),
 			test.ShouldNotBeNil)
 
 		entries, err := os.ReadDir(tempDir)
@@ -2389,11 +2389,11 @@ func TestShellGetFTDC(t *testing.T) {
 			} else {
 				targetPath = "."
 			}
-			cCtx, viamClient, _, _ := setupWithRunningPart(
+			cCtx, aegonClient, _, _ := setupWithRunningPart(
 				t, asc, nil, nil, partFlags, "token", partFqdn, args...,
 			)
 			test.That(t,
-				viamClient.machinesPartGetFTDCAction(context.Background(), cCtx, parseStructFromCtx[machinesPartGetFTDCArgs](cCtx), true, logger),
+				aegonClient.machinesPartGetFTDCAction(context.Background(), cCtx, parseStructFromCtx[machinesPartGetFTDCArgs](cCtx), true, logger),
 				test.ShouldBeNil)
 
 			entries, err := os.ReadDir(filepath.Join(targetPath, partID))
@@ -2414,33 +2414,33 @@ func TestShellGetFTDC(t *testing.T) {
 		})
 	})
 
-	// The CLI cannot know where the machine keeps VIAM_HOME, so by default it asks the
+	// The CLI cannot know where the machine keeps AEGON_HOME, so by default it asks the
 	// machine to resolve it. Leaving ftdcPath at its real default and pointing this
-	// process's VIAM_HOME at a directory outside any user's home stands in for an agent
+	// process's AEGON_HOME at a directory outside any user's home stands in for an agent
 	// install, where the two diverge.
 	t.Run("ftdc data lives outside the home directory", func(t *testing.T) {
 		// Use a short temp dir (not t.TempDir, whose Windows path is long) because
-		// redirecting ViamDotDir also relocates the module socket dir on Windows, and the
+		// redirecting AegonDotDir also relocates the module socket dir on Windows, and the
 		// unix socket path has a 103-char OS limit (see module.CreateSocketAddress).
 		//nolint: usetesting
-		viamHome, err := os.MkdirTemp("", "vds")
+		aegonHome, err := os.MkdirTemp("", "vds")
 		test.That(t, err, test.ShouldBeNil)
-		t.Cleanup(func() { goutils.UncheckedError(os.RemoveAll(viamHome)) })
+		t.Cleanup(func() { goutils.UncheckedError(os.RemoveAll(aegonHome)) })
 
-		partFtdcPath := filepath.Join(viamHome, ftdcRelativePath, partID)
+		partFtdcPath := filepath.Join(aegonHome, ftdcRelativePath, partID)
 		test.That(t, os.MkdirAll(partFtdcPath, 0o750), test.ShouldBeNil)
 		test.That(t, os.WriteFile(filepath.Join(partFtdcPath, "foo"), nil, 0o640), test.ShouldBeNil)
 
-		origViamDotDir := utils.ViamDotDir
-		utils.ViamDotDir = viamHome
-		t.Cleanup(func() { utils.ViamDotDir = origViamDotDir })
+		origAegonDotDir := utils.AegonDotDir
+		utils.AegonDotDir = aegonHome
+		t.Cleanup(func() { utils.AegonDotDir = origAegonDotDir })
 
 		targetPath := t.TempDir()
-		cCtx, viamClient, _, _ := setupWithRunningPart(
+		cCtx, aegonClient, _, _ := setupWithRunningPart(
 			t, asc, nil, nil, partFlags, "token", partFqdn, targetPath,
 		)
 		test.That(t,
-			viamClient.machinesPartGetFTDCAction(context.Background(), cCtx, parseStructFromCtx[machinesPartGetFTDCArgs](cCtx), true, logger),
+			aegonClient.machinesPartGetFTDCAction(context.Background(), cCtx, parseStructFromCtx[machinesPartGetFTDCArgs](cCtx), true, logger),
 			test.ShouldBeNil)
 
 		entries, err := os.ReadDir(filepath.Join(targetPath, partID))
@@ -2450,47 +2450,47 @@ func TestShellGetFTDC(t *testing.T) {
 	})
 }
 
-func TestLegacyViamHomePath(t *testing.T) {
+func TestLegacyAegonHomePath(t *testing.T) {
 	// paths rooted at the prefix get a legacy candidate for machines whose
-	// viam-server is too old to expand it
-	legacy, ok := legacyViamHomePath("$VIAM_HOME/diagnostics.data/abc123")
+	// aegon-server is too old to expand it
+	legacy, ok := legacyAegonHomePath("$AEGON_HOME/diagnostics.data/abc123")
 	test.That(t, ok, test.ShouldBeTrue)
-	test.That(t, legacy, test.ShouldEqual, "~/.viam/diagnostics.data/abc123")
+	test.That(t, legacy, test.ShouldEqual, "~/.aegon/diagnostics.data/abc123")
 
-	// an explicit --viam-home-dir, or a path a test has redirected, has no legacy form
-	_, ok = legacyViamHomePath("/opt/viam/trace/abc123")
+	// an explicit --aegon-home-dir, or a path a test has redirected, has no legacy form
+	_, ok = legacyAegonHomePath("/opt/aegon/trace/abc123")
 	test.That(t, ok, test.ShouldBeFalse)
 }
 
-func TestMachineViamHome(t *testing.T) {
+func TestMachineAegonHome(t *testing.T) {
 	logger := logging.NewTestLogger(t)
 	partFqdn := uuid.NewString()
 	asc := &inject.AppServiceClient{}
 
-	t.Run("machine reports its VIAM_HOME", func(t *testing.T) {
-		// the "machine" is in-process, so its shell service reports this process's ViamDotDir
+	t.Run("machine reports its AEGON_HOME", func(t *testing.T) {
+		// the "machine" is in-process, so its shell service reports this process's AegonDotDir
 		cCtx, vc, _, _ := setupWithRunningPart(t, asc, nil, nil, nil, "token", partFqdn)
 		shellSvc, robotClient, err := vc.connectToShellServiceFqdn(context.Background(), partFqdn, false, logger)
 		test.That(t, err, test.ShouldBeNil)
 		defer func() {
 			test.That(t, robotClient.Close(context.Background()), test.ShouldBeNil)
 		}()
-		test.That(t, vc.machineViamHome(context.Background(), cCtx, shellSvc),
-			test.ShouldEqual, utils.ViamDotDir)
+		test.That(t, vc.machineAegonHome(context.Background(), cCtx, shellSvc),
+			test.ShouldEqual, utils.AegonDotDir)
 	})
 
 	t.Run("--home override skips asking the machine", func(t *testing.T) {
 		cCtx, vc, _, _ := setup(asc, nil, nil, map[string]any{moduleFlagHomeDir: "/home/pi"}, "token")
 		// a nil shellSvc proves the override resolves without consulting the machine
-		test.That(t, vc.machineViamHome(context.Background(), cCtx, nil),
-			test.ShouldEqual, "/home/pi/.viam")
+		test.That(t, vc.machineAegonHome(context.Background(), cCtx, nil),
+			test.ShouldEqual, "/home/pi/.aegon")
 	})
 
 	t.Run("unreachable machine falls back to the legacy home with a warning", func(t *testing.T) {
 		cCtx, vc, _, errOut := setup(asc, nil, nil, nil, "token")
-		test.That(t, vc.machineViamHome(context.Background(), cCtx, nil),
-			test.ShouldEqual, legacyViamHomeDir)
-		test.That(t, strings.Join(errOut.messages, ""), test.ShouldContainSubstring, "did not report its VIAM_HOME")
+		test.That(t, vc.machineAegonHome(context.Background(), cCtx, nil),
+			test.ShouldEqual, legacyAegonHomeDir)
+		test.That(t, strings.Join(errOut.messages, ""), test.ShouldContainSubstring, "did not report its AEGON_HOME")
 	})
 }
 
@@ -3109,27 +3109,27 @@ func TestAPIToGRPCServiceName(t *testing.T) {
 		{
 			name:     "simple component camera",
 			api:      resource.APINamespaceRDK.WithComponentType("camera"),
-			expected: "viam.component.camera.v1.CameraService",
+			expected: "aegon.component.camera.v1.CameraService",
 		},
 		{
 			name:     "simple component arm",
 			api:      resource.APINamespaceRDK.WithComponentType("arm"),
-			expected: "viam.component.arm.v1.ArmService",
+			expected: "aegon.component.arm.v1.ArmService",
 		},
 		{
 			name:     "compound component movement_sensor",
 			api:      resource.APINamespaceRDK.WithComponentType("movement_sensor"),
-			expected: "viam.component.movementsensor.v1.MovementSensorService",
+			expected: "aegon.component.movementsensor.v1.MovementSensorService",
 		},
 		{
 			name:     "compound component input_controller",
 			api:      resource.APINamespaceRDK.WithComponentType("input_controller"),
-			expected: "viam.component.inputcontroller.v1.InputControllerService",
+			expected: "aegon.component.inputcontroller.v1.InputControllerService",
 		},
 		{
 			name:     "simple service vision",
 			api:      resource.APINamespaceRDK.WithServiceType("vision"),
-			expected: "viam.service.vision.v1.VisionService",
+			expected: "aegon.service.vision.v1.VisionService",
 		},
 	}
 
@@ -3148,7 +3148,7 @@ func TestIsShortMethodName(t *testing.T) {
 	}{
 		{"DoCommand", true},
 		{"GetPosition", true},
-		{"viam.component.camera.v1.CameraService.DoCommand", false},
+		{"aegon.component.camera.v1.CameraService.DoCommand", false},
 		{"CameraService.DoCommand", false},
 		{"CameraService/DoCommand", false},
 	}
@@ -3245,7 +3245,7 @@ func TestCLIUpdateAction(t *testing.T) {
 
 	// Test that binaryURL returns a valid URL with correct OS/arch and .exe for Windows
 	actualURL := binaryURL()
-	test.That(t, actualURL, test.ShouldContainSubstring, "https://storage.googleapis.com/packages.viam.com/apps/viam-cli/viam-cli-stable-")
+	test.That(t, actualURL, test.ShouldContainSubstring, "https://storage.googleapis.com/packages.aegonrobots.com/apps/aegon-cli/aegon-cli-stable-")
 	test.That(t, actualURL, test.ShouldContainSubstring, runtime.GOOS)
 	test.That(t, actualURL, test.ShouldContainSubstring, runtime.GOARCH)
 	if runtime.GOOS == osWindows {
@@ -3265,7 +3265,7 @@ func TestCLIUpdateAction(t *testing.T) {
 	// Create temp directory for download
 	tempDir := t.TempDir()
 
-	filename := "/viam-cli-stable"
+	filename := "/aegon-cli-stable"
 	if runtime.GOOS == osWindows {
 		filename += ".exe"
 	}
@@ -3274,7 +3274,7 @@ func TestCLIUpdateAction(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 
 	// downloadBinaryIntoDir creates a file with a fixed name pattern, not the URL filename
-	expectedFileName := "viam-cli-update"
+	expectedFileName := "aegon-cli-update"
 	if runtime.GOOS == osWindows {
 		expectedFileName += ".exe"
 	}
@@ -3340,8 +3340,8 @@ func TestIsRunningAptBinary(t *testing.T) {
 		wantIsApt bool
 		wantErr   bool
 	}{
-		{name: "owned by viam-cli", out: "viam-cli: /usr/bin/viam\n", wantIsApt: true},
-		{name: "owned by another package", out: "coreutils: /usr/bin/viam\n"},
+		{name: "owned by aegon-cli", out: "aegon-cli: /usr/bin/aegon\n", wantIsApt: true},
+		{name: "owned by another package", out: "coreutils: /usr/bin/aegon\n"},
 		{name: "dpkg not installed", err: exec.ErrNotFound},
 		{name: "path not owned by any package", err: exitErr},
 		{name: "unexpected dpkg failure", err: errors.New("boom"), wantErr: true},

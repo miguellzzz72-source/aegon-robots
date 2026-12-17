@@ -5,8 +5,8 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/rimage"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/rimage"
 )
 
 // ColorDetectorConfig specifies the fields necessary for creating a color detector.

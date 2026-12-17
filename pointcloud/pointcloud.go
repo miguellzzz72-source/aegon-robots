@@ -16,7 +16,7 @@ import (
 	"go.viam.com/utils"
 	"gonum.org/v1/gonum/mat"
 
-	"go.viam.com/rdk/spatialmath"
+	"go.aegonrobots.com/rdk/spatialmath"
 )
 
 const numThreadsPointCloud = 8

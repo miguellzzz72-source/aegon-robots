@@ -1,7 +1,7 @@
 version: "2"
 run:
   build-tags:
-    - viam_rdk_cgo_have_cxx20_rt
+    - aegon_rdk_cgo_have_cxx20_rt
   modules-download-mode: readonly
   tests: true
 linters:
@@ -164,7 +164,7 @@ formatters:
       sections:
         - standard
         - default
-        - prefix(go.viam.com/rdk)
+        - prefix(go.aegonrobots.com/rdk)
     gofumpt:
       extra-rules: true
   exclusions:

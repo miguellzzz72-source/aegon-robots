@@ -3,7 +3,7 @@ name: Claude Jira Implementation
 # Triggered by Jira webhook via middleware that calls GitHub repository_dispatch API.
 # Expected payload:
 #   curl -X POST -H "Authorization: token $GITHUB_PAT" \
-#     https://api.github.com/repos/viamrobotics/rdk/dispatches \
+#     https://api.github.com/repos/aegonrobotics/rdk/dispatches \
 #     -d '{
 #       "event_type": "jira-ticket",
 #       "client_payload": {
@@ -58,10 +58,10 @@ jobs:
       contents: write
       pull-requests: write
       id-token: write
-    # viamrobotics/claude-ci-workflows@v2.5.0
-    uses: viamrobotics/claude-ci-workflows/.github/workflows/claude-jira.yml@9f3b405100d2d08744f4c6fe7e1406678dbb9e1a
+    # aegonrobotics/claude-ci-workflows@v2.5.0
+    uses: aegonrobotics/claude-ci-workflows/.github/workflows/claude-jira.yml@9f3b405100d2d08744f4c6fe7e1406678dbb9e1a
     with:
-      container: ghcr.io/viamrobotics/rdk-devenv:amd64-cache
+      container: ghcr.io/aegonrobotics/rdk-devenv:amd64-cache
       ticket_id: ${{ github.event.client_payload.ticket_id || inputs.ticket_id }}
       summary: ${{ github.event.client_payload.summary || inputs.summary }}
       description: ${{ github.event.client_payload.description || inputs.description }}
@@ -78,7 +78,7 @@ jobs:
         - If a test or lint command fails more than twice on the same issue, commit what you have, create the PR, and note the unresolved issue in the PR description.
         - Add the `safe to test` label to the PR after creation so CI can run: `gh pr edit <number> --add-label "safe to test"`.
       extra_system_prompt: >-
-        This is a Go project (go.viam.com/rdk).
+        This is a Go project (go.aegonrobots.com/rdk).
         Verify with `make lint-go` and `make test-go`. The rdk-devenv container has Go tooling pre-installed.
         Do NOT modify generated protobuf code (files ending in `.pb.go` or under `*/pb/` directories).
         Jira ticket IDs use the RSDK prefix (e.g., RSDK-123). Use this in branch names: claude/RSDK-123.
@@ -92,7 +92,7 @@ jobs:
   # Comment this run's URL (the Claude output log) on the flaky-test PR just opened.
   link-workflow-run:
     needs: call-jira
-    if: always() && github.repository_owner == 'viamrobotics'
+    if: always() && github.repository_owner == 'aegonrobotics'
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write

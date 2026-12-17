@@ -16,19 +16,19 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/components/audioin"
-	"go.viam.com/rdk/config"
-	rgrpc "go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/testutils/robottestutils"
-	rutils "go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/audioin"
+	"go.aegonrobots.com/rdk/config"
+	rgrpc "go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/testutils/robottestutils"
+	rutils "go.aegonrobots.com/rdk/utils"
 )
 
 // TestProxyCallerChain asserts that in a chain A → B → C each member hop (forward_caller set)
 // appends its caller to the chain it received, a hop with full access drops the chain, and C
 // allows a call only if every caller in the chain may make it. A client cannot gain another
-// user's rights on C by sending that user's viam-proxy-caller label to A: A appends the client itself after it.
+// user's rights on C by sending that user's aegon-proxy-caller label to A: A appends the client itself after it.
 func TestProxyCallerChain(t *testing.T) {
 	logger := logging.NewTestLogger(t)
 	ctx := context.Background()

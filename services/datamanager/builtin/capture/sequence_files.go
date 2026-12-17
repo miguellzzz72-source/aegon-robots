@@ -6,8 +6,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"go.viam.com/rdk/data"
-	"go.viam.com/rdk/services/datamanager"
+	"go.aegonrobots.com/rdk/data"
+	"go.aegonrobots.com/rdk/services/datamanager"
 )
 
 func sequencesPath(captureDir string) string {

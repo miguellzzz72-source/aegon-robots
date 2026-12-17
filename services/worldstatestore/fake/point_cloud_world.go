@@ -8,7 +8,7 @@ import (
 	commonpb "go.viam.com/api/common/v1"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.viam.com/rdk/pointcloud"
+	"go.aegonrobots.com/rdk/pointcloud"
 )
 
 var pointcloudUUID = "pointcloud-001"

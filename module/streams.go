@@ -12,9 +12,9 @@ import (
 	"go.viam.com/utils"
 	"golang.org/x/exp/maps"
 
-	"go.viam.com/rdk/components/camera/rtppassthrough"
-	"go.viam.com/rdk/module/trace"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/camera/rtppassthrough"
+	"go.aegonrobots.com/rdk/module/trace"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // errMaxSupportedWebRTCTrackLimit is the error returned when the MaxSupportedWebRTCTRacks limit is
@@ -41,7 +41,7 @@ func (m *Module) ListStreams(ctx context.Context, req *streampb.ListStreamsReque
 
 // AddStream adds a stream.
 // Returns an error if:
-// 1. there is no WebRTC peer connection with viam-sever
+// 1. there is no WebRTC peer connection with aegon-sever
 // 2. resource doesn't exist
 // 3. the resource doesn't implement rtppassthrough.Source,
 // 4. there are already the max number of supported tracks on the peer connection
@@ -112,7 +112,7 @@ func (m *Module) AddStream(ctx context.Context, req *streampb.AddStreamRequest) 
 		case <-m.shutdownCtx.Done():
 			msg = "module closing calling RemoveTrack"
 		}
-		// remove the track from the peer connection so that viam-server clients know that the stream has terminated
+		// remove the track from the peer connection so that aegon-server clients know that the stream has terminated
 		m.registerMu.Lock()
 		defer m.registerMu.Unlock()
 		m.logger.Debugw(msg, "name", name.String(), "subID", sub.ID.String())

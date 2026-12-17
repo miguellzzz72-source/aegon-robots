@@ -9,8 +9,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/session"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/session"
 )
 
 type opidKeyType string
@@ -19,7 +19,7 @@ const opidKey = opidKeyType("opid")
 
 var methodPrefixesToFilter = [...]string{
 	"/proto.rpc.webrtc.v1.SignalingService",
-	"/viam.robot.v1.RobotService/StreamStatus",
+	"/aegon.robot.v1.RobotService/StreamStatus",
 	"/grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo",
 }
 

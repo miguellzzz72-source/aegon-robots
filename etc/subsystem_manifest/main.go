@@ -15,7 +15,7 @@ import (
 )
 
 const (
-	viamServer   = "viam-server"
+	aegonServer   = "aegon-server"
 	linuxAmd64   = "linux/amd64"
 	linuxArm64   = "linux/arm64"
 	linuxArm32v7 = "linux/arm32v7"
@@ -30,7 +30,7 @@ type substemManifest struct {
 }
 
 func main() {
-	subsystem := flag.String("subsystem", viamServer, "subsystem type") // default to viam-server
+	subsystem := flag.String("subsystem", aegonServer, "subsystem type") // default to aegon-server
 	binaryPath := flag.String("binary-path", "", "path to subsystem binary")
 	uploadPath := flag.String("upload-path", "", "path where this binary will be stored in gcs")
 	outputPath := flag.String("output-path", "", "path where this manifest json file will be written")
@@ -49,7 +49,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("failed to calculate binary sha: %v", err)
 	}
-	platform, err := osArchToViamPlatform(*arch)
+	platform, err := osArchToAegonPlatform(*arch)
 	if err != nil {
 		log.Fatalf("failed to get platform: %v", err)
 	}
@@ -90,7 +90,7 @@ func sha256sum(path string) (string, error) {
 	return fmt.Sprintf("%x", h.Sum(nil)), nil
 }
 
-func osArchToViamPlatform(arch string) (string, error) {
+func osArchToAegonPlatform(arch string) (string, error) {
 	switch arch {
 	case "x86_64":
 		return linuxAmd64, nil

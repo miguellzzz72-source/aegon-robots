@@ -1,7 +1,7 @@
 name: CLA Gate
 
 # Posts the required `cla/gate` commit status: success when the PR author and every committer are
-# viamrobotics members or trusted bots, otherwise a copy of `license/cla`. Dispatch backfills open PRs.
+# aegonrobotics members or trusted bots, otherwise a copy of `license/cla`. Dispatch backfills open PRs.
 
 on:
   pull_request_target:
@@ -26,7 +26,7 @@ concurrency:
 jobs:
   cla-gate:
     if: >-
-      github.repository_owner == 'viamrobotics' &&
+      github.repository_owner == 'aegonrobotics' &&
       (github.event_name != 'status' || github.event.context == 'license/cla')
     runs-on: ubuntu-latest
     permissions:

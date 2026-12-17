@@ -14,13 +14,13 @@ import (
 	"github.com/pkg/errors"
 	"go.viam.com/utils/trace"
 
-	"go.viam.com/rdk/components/camera"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/resource"
-	"go.viam.com/rdk/robot"
-	"go.viam.com/rdk/services/mlmodel"
-	"go.viam.com/rdk/services/vision"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/components/camera"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/resource"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/services/mlmodel"
+	"go.aegonrobots.com/rdk/services/vision"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 var model = resource.DefaultModelFamily.WithModel("mlmodel")

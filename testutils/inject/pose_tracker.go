@@ -3,9 +3,9 @@ package inject
 import (
 	"context"
 
-	"go.viam.com/rdk/components/posetracker"
-	"go.viam.com/rdk/referenceframe"
-	"go.viam.com/rdk/resource"
+	"go.aegonrobots.com/rdk/components/posetracker"
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/resource"
 )
 
 // PoseTracker is an injected pose tracker.

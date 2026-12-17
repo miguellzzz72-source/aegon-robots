@@ -21,10 +21,10 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.viam.com/rdk/config/testutils"
-	"go.viam.com/rdk/grpc"
-	"go.viam.com/rdk/logging"
-	"go.viam.com/rdk/utils"
+	"go.aegonrobots.com/rdk/config/testutils"
+	"go.aegonrobots.com/rdk/grpc"
+	"go.aegonrobots.com/rdk/logging"
+	"go.aegonrobots.com/rdk/utils"
 )
 
 func TestFromReader(t *testing.T) {
@@ -464,7 +464,7 @@ func TestStoreToCache(t *testing.T) {
 		LocalFQDN:        "localFqdn",
 		TLSCertificate:   "cert",
 		TLSPrivateKey:    "key",
-		AppAddress:       "https://app.viam.dev:443",
+		AppAddress:       "https://app.aegonrobots.dev:443",
 		LocationID:       "the-location",
 		PrimaryOrgID:     "the-primary-org",
 		MachineID:        "the-machine",
