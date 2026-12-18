@@ -1,3 +1,5 @@
+//go:build !no_cgo
+
 // Package x264 contains the x264 video codec.
 package x264
 

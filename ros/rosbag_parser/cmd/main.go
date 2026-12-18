@@ -1,3 +1,5 @@
+//go:build !no_cgo
+
 // Package main is a rosbag parser.
 package main
 

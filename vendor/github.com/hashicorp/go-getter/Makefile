@@ -1,0 +1,3 @@
+lint:
+	go vet ./...
+	go build .

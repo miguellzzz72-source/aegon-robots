@@ -1,0 +1,99 @@
+// Package testutilsext is purely for test utilities that may access other packages
+// in the codebase that tend to use testutils.
+package testutilsext
+
+import (
+	"context"
+	"fmt"
+	"net/http"
+	"os"
+	"runtime"
+	"time"
+
+	"github.com/edaniels/golog"
+	"go.uber.org/goleak"
+	"google.golang.org/api/option"
+	"google.golang.org/api/transport"
+
+	"go.aegonrobots.com/utils"
+	"go.aegonrobots.com/utils/artifact"
+	"go.aegonrobots.com/utils/testutils"
+)
+
+// VerifyTestMainOpt is a type used to configure the behavior of
+// [VerifyTestMain].
+type VerifyTestMainOpt func(*verifyTestMainOpts)
+
+type verifyTestMainOpts struct {
+	disableGoleak bool
+	leakOpts      []goleak.Option
+}
+
+// WithLeakOpt applies the provided [goleak.Option] to the goroutine leak
+// detection performed by [VerifyTestMain].
+func WithLeakOpt(opt goleak.Option) VerifyTestMainOpt {
+	return func(opts *verifyTestMainOpts) {
+		opts.leakOpts = append(opts.leakOpts, opt)
+	}
+}
+
+// WithDisableGoleak disables goleak in the current package.
+func WithDisableGoleak() VerifyTestMainOpt {
+	return func(opts *verifyTestMainOpts) {
+		opts.disableGoleak = true
+	}
+}
+
+// VerifyTestMain preforms various runtime checks on code that tests run.
+func VerifyTestMain(m goleak.TestingM, opts ...VerifyTestMainOpt) {
+	tmOpts := &verifyTestMainOpts{}
+	for _, o := range opts {
+		o(tmOpts)
+	}
+
+	func() {
+		// workaround https://github.com/googleapis/google-cloud-go/issues/5430
+		httpClient := &http.Client{Transport: http.DefaultTransport.(*http.Transport).Clone()}
+		defer httpClient.CloseIdleConnections()
+
+		//nolint:errcheck
+		_, _ = transport.Creds(context.Background(), option.WithHTTPClient(httpClient))
+
+		t := time.NewTimer(100 * time.Millisecond)
+		defer t.Stop()
+		for {
+			select {
+			case <-t.C:
+				return
+			default:
+				runtime.Gosched()
+			}
+		}
+	}()
+
+	var currentGoroutines goleak.Option
+	if !tmOpts.disableGoleak {
+		currentGoroutines = goleak.IgnoreCurrent()
+	}
+
+	cache, err := artifact.GlobalCache()
+	if err != nil {
+		golog.Global().Fatalw("error opening artifact", "error", err)
+	}
+	exitCode := m.Run()
+	testutils.Teardown()
+	if err := cache.Close(); err != nil {
+		golog.Global().Errorw("error closing artifact", "error", err)
+	}
+	if exitCode != 0 {
+		os.Exit(exitCode)
+	}
+	if !tmOpts.disableGoleak {
+		leakOpts := tmOpts.leakOpts
+		leakOpts = append(leakOpts, currentGoroutines)
+		if err := utils.FindGoroutineLeaks(leakOpts...); err != nil {
+			fmt.Fprintf(os.Stderr, "goleak: Errors on successful test run: %v\n", err)
+			os.Exit(1)
+		}
+	}
+}

@@ -1,3 +1,5 @@
+//go:build !no_cgo
+
 // Given at least 4 corresponding points, and the intrinsic matrices of both cameras, computes
 // the rigid transform (rotation + translation) that would be the extrinsic transformation
 // from camera 1 to camera 2.

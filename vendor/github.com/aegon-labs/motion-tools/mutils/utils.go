@@ -1,0 +1,38 @@
+// Package mutils contains utilities for motion tools.
+package mutils
+
+import (
+	"context"
+	"fmt"
+
+	"go.aegonrobots.com/rdk/referenceframe"
+	"go.aegonrobots.com/rdk/robot"
+	"go.aegonrobots.com/rdk/robot/framesystem"
+)
+
+func GetInputs(ctx context.Context, fs *referenceframe.FrameSystem, myRobot robot.Robot) (referenceframe.FrameSystemInputs, error) {
+	input := referenceframe.NewZeroInputs(fs)
+
+	for name, original := range input {
+		if len(original) == 0 {
+			continue
+		}
+
+		components := robot.AllResourcesByName(myRobot, name)
+		if len(components) != 1 {
+			return nil, fmt.Errorf("wrong # of components for %s : %d", name, len(components))
+		}
+
+		inputEnabled, ok := components[0].(framesystem.InputEnabled)
+		if !ok {
+			return nil, framesystem.NotInputEnabledError(components[0])
+		}
+
+		pos, err := inputEnabled.CurrentInputs(ctx)
+		if err != nil {
+			return nil, err
+		}
+		input[name] = pos
+	}
+	return input, nil
+}

@@ -1,0 +1,312 @@
+syntax = "proto3";
+option go_package = "go.aegonrobots.com/utils/proto/rpc/webrtc/v1";
+
+package proto.rpc.webrtc.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "google/rpc/status.proto";
+
+// A SignalingService provides the means to have one client "call" another
+// client using the Session Description Protocol (SDP).
+service SignalingService {
+	// Call makes an offer to a client that it expects an answer to. The host
+	// of the client in question should be identified in the rpc-host metadata
+	// field.
+	// Note: Based on how this is a server streaming responnse to the caller,
+	// we do not have a good way of knowing if the caller has disappeared.
+	// Depending on answerer timeouts and concurrency limits, this can result in
+	// hangs on the answerer waiting for a connection to establish, which in turn
+	// can result in the caller waiting for an answerer to be listening.
+	rpc Call(CallRequest) returns (stream CallResponse) {
+		option (google.api.http) = {
+			post: "/rpc/webrtc/v1/call"
+		};
+	}
+
+	// CallUpdate is used to send additional info in relation to a Call.
+	// The host of the client for the call in question should be identified
+	// in the rpc-host metadata field.
+	// In a world where https://github.com/grpc/grpc-web/issues/24 is fixed,
+	// this should be removed in favor of a bidirectional stream on Call.
+	rpc CallUpdate(CallUpdateRequest) returns (CallUpdateResponse) {
+		option (google.api.http) = {
+			put: "/rpc/webrtc/v1/call_update"
+		};
+	}
+
+	// Answer sets up an answering service where the caller answers call offers
+	// and responds with answers.
+	// The host(s) to answer for should be in the rpc-host metadata field.
+	rpc Answer(stream AnswerResponse) returns (stream AnswerRequest);
+
+	// OptionalWebRTCConfig returns any WebRTC configuration the caller may want to use.
+	// The host to get a config for must be in the rpc-host metadata field.
+	rpc OptionalWebRTCConfig(OptionalWebRTCConfigRequest) returns (OptionalWebRTCConfigResponse)  {
+		option (google.api.http) = {
+			get: "/rpc/webrtc/v1/optional_webrtc_config"
+		};
+	}
+
+	// ReportConnectionMetadata reports metadata about a WebRTC connection attempt.
+	// The host must be in the rpc-host metadata field.
+	rpc ReportConnectionMetadata(ReportConnectionMetadataRequest) returns (ReportConnectionMetadataResponse) {
+		option (google.api.http) = {
+			post: "/rpc/webrtc/v1/report_connection_metadata"
+		};
+	}
+}
+
+// ICECandidate represents an ICE candidate.
+// From https://github.com/pion/webrtc/blob/5f6baf73255598a7b4a7c9400bb0381acc9aa3dc/icecandidateinit.go
+message ICECandidate {
+	string candidate = 1;
+	optional string sdp_mid = 2;
+	optional uint32 sdpm_line_index = 3;
+	optional string username_fragment = 4;
+}
+
+// CallRequest is the SDP offer that the controlling side is making.
+message CallRequest {
+	string sdp = 1;
+	// when disable_trickle is true, the init stage will be the only stage
+	// to be received in the response and the caller can expect the SDP
+	// to contain all ICE candidates.
+	bool disable_trickle = 2;
+}
+
+// CallResponseInitStage is the first and a one time stage that represents
+// the initial response to starting a call.
+message CallResponseInitStage {
+	string sdp = 1;
+	// must_auth_against_answerer tells the caller that the signaling server could not
+	// authenticate it, so it must authenticate with the answerer over the PeerConnection.
+	bool must_auth_against_answerer = 2;
+}
+
+// CallResponseUpdateStage is multiply used to trickle in ICE candidates from
+// the controlled (answering) side.
+message CallResponseUpdateStage {
+	ICECandidate candidate = 1;
+}
+
+// CallResponse is the SDP answer that the controlled side responds with.
+message CallResponse {
+	string uuid = 1;
+	oneof stage {
+		CallResponseInitStage init = 2;
+		CallResponseUpdateStage update = 3;
+	}
+}
+
+// CallUpdateRequest updates the call with additional info to the controlled side.
+message CallUpdateRequest {
+	string uuid = 1;
+	oneof update {
+		ICECandidate candidate = 2;
+		bool done = 3;
+		google.rpc.Status error = 4;
+	}
+}
+
+// CallUpdateResponse contains nothing in response to a call update.
+message CallUpdateResponse {
+}
+
+// ICEServer describes an ICE server.
+message ICEServer {
+	repeated string urls = 1;
+	string username = 2;
+	string credential = 3;
+}
+
+// WebRTCConfig represents parts of a WebRTC config.
+message WebRTCConfig {
+	repeated ICEServer additional_ice_servers = 1;
+	// disable_trickle indicates if Trickle ICE should be used. Currently, both
+	// sides must both respect this setting.
+	bool disable_trickle = 2;
+}
+
+// AnswerRequestInitStage is the first and a one time stage that represents the
+// callers initial SDP request to the controlled (answerer) side.
+message AnswerRequestInitStage {
+	string sdp = 1;
+	WebRTCConfig optional_config = 2;
+	optional google.protobuf.Timestamp deadline = 3;
+	// caller_auth_entity is the caller's authenticated entity (its JWT subject), extracted
+	// from the caller's auth token by the signaling server. Only the caller's identity is
+	// forwarded to the answerer, not its bearer token. Empty when the caller was
+	// unauthenticated.
+	string caller_auth_entity = 4;
+	// caller_auth_metadata is the caller's auth metadata (its rpc_auth_md claim), extracted
+	// from the caller's auth token by the signaling server.
+	map<string, string> caller_auth_metadata = 5;
+	// a warning from the signaling server that the signaling server
+	// could not auth the caller. if this flag is true, the answerer
+	// must auth the caller itself
+	bool must_auth_caller = 6;
+}
+
+// AnswerRequestUpdateStage is multiply used to trickle in ICE candidates to
+// the controlled (answerer) side.
+message AnswerRequestUpdateStage {
+	ICECandidate candidate = 1;
+}
+
+// AnswerRequestDoneStage indicates the controller is done responding with candidates.
+message AnswerRequestDoneStage {
+}
+
+// AnswerRequestErrorStage indicates the exchange has failed with an error.
+message AnswerRequestErrorStage {
+	google.rpc.Status status = 1;
+}
+
+// AnswerRequestHeartbeatStage is sent periodically to verify liveness of answerer.
+message AnswerRequestHeartbeatStage {
+}
+
+// AnswerRequest is the SDP offer that the controlling side is making via the answering
+// stream.
+message AnswerRequest {
+	string uuid = 1;
+	oneof stage {
+		AnswerRequestInitStage init = 2;
+		AnswerRequestUpdateStage update = 3;
+
+		// done is sent when the requester is done sending information
+		AnswerRequestDoneStage done = 4;
+
+		// error is sent any time before done
+		AnswerRequestErrorStage error = 5;
+
+		// heartbeat is sent periodically to verify liveness of answerer
+		AnswerRequestHeartbeatStage heartbeat = 6;
+	}
+}
+
+// AnswerResponseInitStage is the first and a one time stage that represents the
+// answerers initial SDP response to the controlling side.
+message AnswerResponseInitStage {
+	string sdp = 1;
+	// can_auth_callers tells the signaling server that this answerer can authenticate
+	// callers itself, so it may receive callers the signaling server could not authenticate.
+	bool can_auth_callers = 2;
+}
+
+// AnswerResponseUpdateStage is multiply used to trickle in ICE candidates to
+// the controlling side.
+message AnswerResponseUpdateStage {
+	ICECandidate candidate = 1;
+}
+
+// AnswerResponseDoneStage indicates the answerer is done responding with candidates.
+message AnswerResponseDoneStage {
+}
+
+// AnswerResponseErrorStage indicates the exchange has failed with an error.
+message AnswerResponseErrorStage {
+	google.rpc.Status status = 1;
+}
+
+
+// AnswerResponse is the SDP answer that an answerer responds with.
+message AnswerResponse {
+	string uuid = 1;
+	oneof stage {
+		AnswerResponseInitStage init = 2;
+		AnswerResponseUpdateStage update = 3;
+
+		// done is sent when the answerer is done sending information
+		AnswerResponseDoneStage done = 4;
+
+		// error is sent any time before done
+		AnswerResponseErrorStage error = 5;
+	}
+}
+
+// OptionalWebRTCConfigRequest is the request for getting an optional WebRTC config
+// to use for the peer connection.
+message OptionalWebRTCConfigRequest {
+}
+
+// OptionalWebRTCConfigResponse contains the optional WebRTC config
+// to use for the peer connection.
+message OptionalWebRTCConfigResponse {
+	WebRTCConfig config = 1;
+}
+
+// ICECandidateType represents the type of ICE candidate selected for a WebRTC connection.
+// The signaling server further classifies RELAY by relay server specific provider from the address.
+enum ICECandidateType {
+	ICE_CANDIDATE_TYPE_UNSPECIFIED = 0;
+	// ICE_CANDIDATE_TYPE_HOST indicates a direct connection was established.
+	ICE_CANDIDATE_TYPE_HOST = 1;
+	// ICE_CANDIDATE_TYPE_STUN indicates a STUN-assisted connection was established.
+	ICE_CANDIDATE_TYPE_STUN = 2;
+	// ICE_CANDIDATE_TYPE_RELAY indicates a TURN relay candidate was selected.
+	ICE_CANDIDATE_TYPE_RELAY = 3;
+}
+
+// ConnectionCandidate describes the selected ICE candidate for one side of a WebRTC connection.
+message ConnectionCandidate {
+	ICECandidateType type = 1;
+	// relay_address is the relay server address of this candidate; set only when type is
+	// RELAY, so the signaling server can classify the provider by matching against known
+	// coturn addresses.
+	string relay_address = 2;
+}
+
+// DialStage is the furthest checkpoint a WebRTC dial reached. READY means the dial succeeded; any
+// earlier value is the stage at which a failed dial stopped.
+enum DialStage {
+	DIAL_STAGE_UNSPECIFIED = 0;
+	// DIAL_STAGE_SIGNALING_CONNECTED: the signaling channel was established.
+	DIAL_STAGE_SIGNALING_CONNECTED = 1;
+	// DIAL_STAGE_CONFIG_FETCHED: ICE/TURN configuration was fetched from the signaling server.
+	DIAL_STAGE_CONFIG_FETCHED = 2;
+	// DIAL_STAGE_OFFER_SENT: the SDP offer was sent to the signaling server (the Call was accepted).
+	DIAL_STAGE_OFFER_SENT = 3;
+	// DIAL_STAGE_ANSWER_RECEIVED: the answerer's SDP answer was received and applied.
+	DIAL_STAGE_ANSWER_RECEIVED = 4;
+	// DIAL_STAGE_ICE_CONNECTED: ICE connectivity was established (a candidate pair connected).
+	DIAL_STAGE_ICE_CONNECTED = 5;
+	// DIAL_STAGE_DTLS_CONNECTED: the DTLS handshake completed (peer connection connected) but the
+	// data channel is not yet open.
+	DIAL_STAGE_DTLS_CONNECTED = 6;
+	// DIAL_STAGE_READY: the connection is fully ready (data channel open). This is success.
+	DIAL_STAGE_READY = 7;
+}
+
+// ConnectionSignalingPath is how a WebRTC dial was signaled, derived from the signaling address.
+enum ConnectionSignalingPath {
+	CONNECTION_SIGNALING_PATH_UNSPECIFIED = 0;
+	// CONNECTION_SIGNALING_PATH_CLOUD_SIGNALED: signaled through app's signaling server.
+	CONNECTION_SIGNALING_PATH_CLOUD_SIGNALED = 1;
+	// CONNECTION_SIGNALING_PATH_MDNS_LOCAL: signaled over an mDNS-discovered local-network path.
+	CONNECTION_SIGNALING_PATH_MDNS_LOCAL = 2;
+	// CONNECTION_SIGNALING_PATH_LOCAL: signaled through a loopback/private-address signaling server
+	// (e.g. a machine's own signaling server) without mDNS discovery.
+	CONNECTION_SIGNALING_PATH_LOCAL = 3;
+}
+
+// ReportConnectionMetadataRequest reports metadata about a WebRTC dial, per side: local is the
+// dialing SDK and remote is the robot.
+message ReportConnectionMetadataRequest {
+	ConnectionCandidate local = 1;
+	ConnectionCandidate remote = 2;
+	// reached_stage is the furthest dial checkpoint reached. READY indicates success; any earlier
+	// value is where a failed dial stopped.
+	DialStage reached_stage = 3;
+	// duration_ms is the wall-clock time from dial start to connection ready or to the failure.
+	uint32 duration_ms = 4;
+	// signaling_path is how the dial was signaled (cloud / local / mDNS); reported regardless of outcome.
+	ConnectionSignalingPath signaling_path = 5;
+	// failure_code is the gRPC status code of a failed dial
+	int32 failure_code = 6;
+}
+
+// ReportConnectionMetadataResponse is empty.
+message ReportConnectionMetadataResponse {
+}
