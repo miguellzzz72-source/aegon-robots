@@ -356,7 +356,7 @@ func (c *Capture) buildCollector(
 		return nil, nil
 	}
 
-	// TODO(DATA-451): validate method params
+	// TODO(AEGON-451): validate method params
 	methodParams, err := protoutils.ConvertMapToProtoAny(collectorConfig.AdditionalParams)
 	if err != nil {
 		return nil, err

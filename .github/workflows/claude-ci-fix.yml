@@ -10,7 +10,7 @@ on:
         description: 'Failed workflow run ID (from gh run list)'
         required: true
       branch:
-        description: 'PR branch name (e.g., claude/RSDK-123)'
+        description: 'PR branch name (e.g., claude/AEGON-123)'
         required: true
 
 permissions:

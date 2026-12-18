@@ -38,10 +38,10 @@ var errTestCloudConnection = errors.New("cloud connection error")
 // useShortPropertiesInitTimeout lowers the property-initialization timeout so tests exercising
 // failure-to-initialize paths fail quickly. The original value is restored via t.Cleanup so that
 // subsequent tests in the package run with the production timeout, as the package-level var is
-// shared (RSDK-14334). tabularDataByFilterTimeout is deliberately left at its production value:
+// shared (AEGON-14334). tabularDataByFilterTimeout is deliberately left at its production value:
 // the failure paths time out via initializePropertiesTimeout regardless, whereas shortening the
 // per-call deadline makes any single slow TabularDataByFilter call fail a test under CI load
-// (RSDK-14821).
+// (AEGON-14821).
 func useShortPropertiesInitTimeout(t *testing.T) {
 	t.Helper()
 	origInitializePropertiesTimeout := initializePropertiesTimeout

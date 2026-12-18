@@ -11,14 +11,14 @@ import (
 	"go.aegonrobots.com/utils"
 	"go.aegonrobots.com/utils/testutils"
 
-	// TODO(RSDK-7884): change everything that depends on this import to a mock.
+	// TODO(AEGON-7884): change everything that depends on this import to a mock.
 	"go.aegonrobots.com/rdk/components/arm"
-	// TODO(RSDK-7884): change everything that depends on this import to a mock.
+	// TODO(AEGON-7884): change everything that depends on this import to a mock.
 	"go.aegonrobots.com/rdk/components/arm/fake"
-	// TODO(RSDK-7884): change everything that depends on this import to a mock.
+	// TODO(AEGON-7884): change everything that depends on this import to a mock.
 	"go.aegonrobots.com/rdk/components/base"
 	"go.aegonrobots.com/rdk/components/camera"
-	// TODO(RSDK-7884): change everything that depends on this import to a mock.
+	// TODO(AEGON-7884): change everything that depends on this import to a mock.
 	"go.aegonrobots.com/rdk/components/generic"
 	"go.aegonrobots.com/rdk/components/movementsensor"
 	"go.aegonrobots.com/rdk/config"

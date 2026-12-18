@@ -544,7 +544,7 @@ func (server *Server) AddNewStreams(ctx context.Context) error {
 
 	for name, src := range sources {
 		if runtime.GOOS == "windows" {
-			// TODO(RSDK-1771): support video on windows
+			// TODO(AEGON-1771): support video on windows
 			server.logger.Warn("video streaming not supported on Windows yet")
 			break
 		}
@@ -615,7 +615,7 @@ func (server *Server) newStreamConfig(ctx context.Context, name string) gostream
 	// Attempt to look up the framerate for the camera. If the framerate is not available, we'll
 	// end up with a framerate of 0. This is fine as gostream will default to 30fps in this case.
 	//
-	// TODO(RSDK-9079) Add reliable framerate fetcher for stream videosources
+	// TODO(AEGON-9079) Add reliable framerate fetcher for stream videosources
 	framerate, err := server.getFramerateFromCamera(ctx, name)
 	if err != nil {
 		server.logger.Debugf("error getting framerate from camera %q: %v", name, err)

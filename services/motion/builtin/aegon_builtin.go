@@ -607,10 +607,10 @@ func (ms *builtIn) plan(
 	}
 
 	// re-evaluate goal poses to be in the frame of World
-	// TODO (RSDK-8847) : this is a workaround to help account for us not yet being able to properly synchronize simultaneous motion across
+	// TODO (AEGON-8847) : this is a workaround to help account for us not yet being able to properly synchronize simultaneous motion across
 	// multiple components. If we are moving component1, mounted on arm2, to a goal in frame of component2, which is mounted on arm2, then
 	// passing that raw poseInFrame will certainly result in a plan which moves arm1 and arm2. We cannot guarantee that this plan is
-	// collision-free until RSDK-8847 is complete. By transforming goals to world, only one arm should move for such a plan.
+	// collision-free until AEGON-8847 is complete. By transforming goals to world, only one arm should move for such a plan.
 	worldWaypoints := []*armplanning.PlanState{}
 	solvingFrame := referenceframe.World
 	for _, wp := range waypoints {

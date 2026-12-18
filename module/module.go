@@ -49,8 +49,8 @@ const (
 	// Linux allows for a max length of 107 but to simplify this code, we truncate to the macOS limit of 103.
 	socketMaxAddressLength int = 103
 	rtpBufferSize          int = 512
-	// https://aegon.atlassian.net/browse/RSDK-7347
-	// https://aegon.atlassian.net/browse/RSDK-7521
+	// AEGON-7347
+	// AEGON-7521
 	// maxSupportedWebRTCTRacks is the max number of WebRTC tracks that can be supported given wihout hitting the sctp SDP message size limit.
 	maxSupportedWebRTCTRacks = 9
 
@@ -163,7 +163,7 @@ func NewModuleFromArgs(ctx context.Context) (*Module, error) {
 // NewModule returns the basic module framework/structure. Use ModularMain and NewModuleFromArgs unless
 // you really know what you're doing.
 func NewModule(ctx context.Context, address string, logger logging.Logger) (*Module, error) {
-	// TODO(PRODUCT-343): session support likely means interceptors here
+	// TODO(AEGON-343): session support likely means interceptors here
 	opMgr := operation.NewManager(logger)
 	unaries := []grpc.UnaryServerInterceptor{
 		rgrpc.EnsureTimeoutUnaryServerInterceptor,
@@ -358,7 +358,7 @@ func (m *Module) connectParent(ctx context.Context) error {
 	// tries to recursively connect to the parent.
 	clientLogger := logging.NewLogger("networking.module-connection")
 	clientLogger.SetLevel(m.logger.GetLevel())
-	// TODO(PRODUCT-343): add session support to modules
+	// TODO(AEGON-343): add session support to modules
 
 	connectOptions := []client.RobotClientOption{
 		client.WithDisableSessions(),

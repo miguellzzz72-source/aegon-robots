@@ -26,7 +26,7 @@ import (
 )
 
 func TestFullResourceNameCollision(t *testing.T) {
-	// Asserts the following as features of RSDK-11267/RSDK-11268:
+	// Asserts the following as features of AEGON-11267/AEGON-11268:
 	// - Duplicately-named local resources are not reachable through an SDK
 	// - Duplicately-named remote resources are not reachable through an SDK
 	// - Local resources with the same full name as a remote resource are "preferred"

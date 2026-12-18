@@ -73,7 +73,7 @@ type module struct {
 
 // dial will Dial the module and replace the underlying connection (if it exists) in m.conn.
 func (m *module) dial() error {
-	// TODO(PRODUCT-343): session support probably means interceptors here
+	// TODO(AEGON-343): session support probably means interceptors here
 	var err error
 	addrToDial := m.addr
 	if !rutils.TCPRegex.MatchString(addrToDial) {
@@ -140,7 +140,7 @@ func (m *module) checkReady(ctx context.Context, parentAddr string) error {
 	}
 
 	req := &pb.ReadyRequest{
-		ParentAddress:    legacyParentAddr, //nolint:staticcheck // RSDK-14540
+		ParentAddress:    legacyParentAddr, //nolint:staticcheck // AEGON-14540
 		RawParentAddress: parentAddr,
 	}
 
@@ -396,7 +396,7 @@ func (m *module) stopProcess() error {
 
 // stopManagedProcess stops p without touching the module's restart handler.
 func stopManagedProcess(p pexec.ManagedProcess) error {
-	// TODO(RSDK-2551): stop ignoring exit status 143 once Python modules handle
+	// TODO(AEGON-2551): stop ignoring exit status 143 once Python modules handle
 	// SIGTERM correctly.
 	// Also ignore if error is that the process no longer exists.
 	if err := p.Stop(); err != nil {

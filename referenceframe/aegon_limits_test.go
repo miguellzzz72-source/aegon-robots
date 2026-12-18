@@ -234,7 +234,7 @@ func TestSetJointLimitsErrors(t *testing.T) {
 
 		_, err := SetJointLimits(cfg, map[string]JointLimits{"j1": {MaxVelocity: ptr(1.0)}})
 		test.That(t, err, test.ShouldNotBeNil)
-		test.That(t, err.Error(), test.ShouldContainSubstring, "RSDK-14232")
+		test.That(t, err.Error(), test.ShouldContainSubstring, "AEGON-14232")
 	})
 }
 

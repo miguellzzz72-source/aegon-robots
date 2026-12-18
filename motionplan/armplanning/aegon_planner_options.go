@@ -58,7 +58,7 @@ func NewBasicPlannerOptions() *PlannerOptions {
 	opt.GoalMetricType = motionplan.SquaredNorm
 	opt.ConfigurationDistanceMetric = motionplan.FSConfigurationL2DistanceMetric
 
-	// TODO: RSDK-6079 this should be properly used, and deduplicated with defaultEpsilon, InputIdentDist, etc.
+	// TODO: AEGON-6079 this should be properly used, and deduplicated with defaultEpsilon, InputIdentDist, etc.
 	opt.GoalThreshold = 0.1
 	// Set defaults
 	opt.MaxSolutions = defaultSolutionsToSeed

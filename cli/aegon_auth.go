@@ -724,7 +724,7 @@ func (c *aegonClient) prepareDialInner(
 	}
 	if t, ok := c.conf.Auth.(*token); ok {
 		if t.TokenType == tokenTypeUserOAuthToken {
-			// TODO(RSDK-12818): mDNS connections cannot handle fusion-auth tokens
+			// TODO(AEGON-12818): mDNS connections cannot handle fusion-auth tokens
 			rpcOpts = append(rpcOpts, rpc.WithDialMulticastDNSOptions(rpc.DialMulticastDNSOptions{Disable: true}))
 		}
 	}

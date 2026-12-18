@@ -399,7 +399,7 @@ var (
 		"aegonrobots.com",
 	}
 
-	// TODO(RSDK-10657): Attempt raw IPs of STUN server URLs in the event that DNS
+	// TODO(AEGON-10657): Attempt raw IPs of STUN server URLs in the event that DNS
 	// resolution does not work.
 	stunServerURLsToTestUDP = []string{
 		"global.stun.twilio.com:3478",
@@ -651,7 +651,7 @@ func sendUDPBindRequest(
 	if !exists {
 		ipAddr, err := net.ResolveIPAddr("ip", stunServerHost)
 		if err != nil {
-			// TODO(RSDK-10657): Attempt raw IPs of STUN server URLs in the event that DNS
+			// TODO(AEGON-10657): Attempt raw IPs of STUN server URLs in the event that DNS
 			// resolution does not work.
 			errorString := fmt.Sprintf("error resolving address: %v", err.Error())
 			stunResponse.ErrorString = &errorString
@@ -819,7 +819,7 @@ func sendTCPBindRequest(
 
 	tcpAddr, err := net.ResolveTCPAddr("tcp", stunServerURLToTest)
 	if err != nil {
-		// TODO(RSDK-10657): Attempt raw IPs of STUN server URLs in the event that DNS
+		// TODO(AEGON-10657): Attempt raw IPs of STUN server URLs in the event that DNS
 		// resolution does not work.
 		errorString := fmt.Sprintf("error resolving address: %v", err.Error())
 		stunResponse.ErrorString = &errorString

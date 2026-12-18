@@ -166,8 +166,8 @@ func BuildTempModuleWithOpts(tb testing.TB, modDir, variant, ldflags string) str
 	builder.Dir = utils.ResolveFile(modDir)
 	out, err := builder.CombinedOutput()
 	// NOTE (Nick S): Workaround for the tickets below:
-	// https://aegon.atlassian.net/browse/RSDK-7145
-	// https://aegon.atlassian.net/browse/RSDK-7144
+	// AEGON-7145
+	// AEGON-7144
 	// Don't fail build if platform has known compile warnings (due to C deps)
 	isPlatformWithKnownCompileWarnings := runtime.GOARCH == "arm" || runtime.GOOS == osDarwin
 	hasCompilerWarnings := len(out) != 0
@@ -199,7 +199,7 @@ func BuildTempModuleWithFirstRun(tb testing.TB, modDir string) string {
 	}
 
 	for _, cp := range []copyOp{
-		// TODO(RSDK-9151): Having a `meta.json` in the testmodule directory results in
+		// TODO(AEGON-9151): Having a `meta.json` in the testmodule directory results in
 		// unintended behavior changes across our test suite. To avoid this, we name the
 		// file `first_run_meta.json` in the source test module directory and rename it in the
 		// destination directory that contains the built executable. This is fine for now

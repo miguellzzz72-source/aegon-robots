@@ -7,7 +7,7 @@ name: Claude Jira Implementation
 #     -d '{
 #       "event_type": "jira-ticket",
 #       "client_payload": {
-#         "ticket_id": "RSDK-123",
+#         "ticket_id": "AEGON-123",
 #         "summary": "...",
 #         "description": "...",
 #         "task_complexity": "medium",
@@ -22,7 +22,7 @@ on:
   workflow_dispatch:
     inputs:
       ticket_id:
-        description: 'Jira ticket ID (e.g., RSDK-123)'
+        description: 'Jira ticket ID (e.g., AEGON-123)'
         required: true
       summary:
         description: 'Ticket summary'
@@ -81,7 +81,7 @@ jobs:
         This is a Go project (go.aegonrobots.com/rdk).
         Verify with `make lint-go` and `make test-go`. The rdk-devenv container has Go tooling pre-installed.
         Do NOT modify generated protobuf code (files ending in `.pb.go` or under `*/pb/` directories).
-        Jira ticket IDs use the RSDK prefix (e.g., RSDK-123). Use this in branch names: claude/RSDK-123.
+        Jira ticket IDs use the AEGON prefix (e.g., AEGON-123). Use this in branch names: claude/AEGON-123.
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       CI_GITHUB_APP_ID: ${{ secrets.CI_GITHUB_APP_ID }}

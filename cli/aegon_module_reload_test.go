@@ -571,7 +571,7 @@ func TestMutateModuleConfig(t *testing.T) {
 
 	for _, enabled := range []bool{true, false} {
 		t.Run(fmt.Sprintf("cloud_removes_stale_reload_path_enabled_%v", enabled), func(t *testing.T) {
-			// RSDK-14666: a reload_path left by reload-local must be removed so the machine runs the
+			// AEGON-14666: a reload_path left by reload-local must be removed so the machine runs the
 			// cloud build, and no explicit restart is requested since the cloud flow has no restart step.
 			cfg := cfgWithModules(t, []map[string]any{{
 				"type":           string(rdkConfig.ModuleTypeRegistry),

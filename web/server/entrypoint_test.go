@@ -299,7 +299,7 @@ func TestMachineState(t *testing.T) {
 
 func TestMachineStateNoResources(t *testing.T) {
 	t.Parallel()
-	// Regression test for RSDK-10166. Ensure that starting a robot with no resources will
+	// Regression test for AEGON-10166. Ensure that starting a robot with no resources will
 	// still allow moving from initializing -> running state.
 
 	logger := logging.NewTestLogger(t)
@@ -400,7 +400,7 @@ func TestTunnelE2E(t *testing.T) {
 		test.That(t, n, test.ShouldEqual, len(tunnelMsg))
 	}()
 
-	// Use robottestutils helpers to avoid the TOCTOU port-bind race (RSDK-13776).
+	// Use robottestutils helpers to avoid the TOCTOU port-bind race (AEGON-13776).
 	cfg := &config.Config{
 		Network: config.NetworkConfig{
 			NetworkConfigData: config.NetworkConfigData{
@@ -487,7 +487,7 @@ func TestTunnelE2E(t *testing.T) {
 	wg.Wait()
 }
 
-// This is a regression test for RSDK-13456, which fixes a bug
+// This is a regression test for AEGON-13456, which fixes a bug
 // where aegon-server would not enable debug logging on startup if
 // debug: true was present in the config, but the config was file-based
 func TestDebugLogAppliesAtStartup(t *testing.T) {

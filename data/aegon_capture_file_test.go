@@ -396,7 +396,7 @@ func TestCaptureFileLifecycle(t *testing.T) {
 
 // TestCloseIsIdempotent ensures repeated Close calls return nil rather than
 // "file already closed" errors, so callers retrying after a transient failure
-// can recover (RSDK-14184).
+// can recover (AEGON-14184).
 func TestCloseIsIdempotent(t *testing.T) {
 	t.Run("close after successful close returns nil", func(t *testing.T) {
 		dir := t.TempDir()
@@ -408,7 +408,7 @@ func TestCloseIsIdempotent(t *testing.T) {
 
 	t.Run("close after failed rename returns nil", func(t *testing.T) {
 		if runtime.GOOS == "windows" {
-			t.Skip("renames a file this process holds open, which Windows disallows (RSDK-14833)")
+			t.Skip("renames a file this process holds open, which Windows disallows (AEGON-14833)")
 		}
 		dir := t.TempDir()
 		f, err := NewCaptureFile(dir, &v1.DataCaptureMetadata{})

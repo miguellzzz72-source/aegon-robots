@@ -255,7 +255,7 @@ func TestWebWithAuth(t *testing.T) {
 					entityName = options.LocalFQDN
 				}
 
-				// TODO(RSDK-4473) Reenable WebRTC when we figure out why multiple
+				// TODO(AEGON-4473) Reenable WebRTC when we figure out why multiple
 				// WebRTC connections across unix sockets can create deadlock in CI.
 				conn, err := rgrpc.Dial(context.Background(), addr, logger,
 					rpc.WithAllowInsecureWithCredentialsDowngrade(),
@@ -342,7 +342,7 @@ func TestWebWithAuth(t *testing.T) {
 							"key-id-1",
 						)
 						test.That(t, err, test.ShouldBeNil)
-						// TODO(RSDK-4473) Reenable WebRTC when we figure out why multiple
+						// TODO(AEGON-4473) Reenable WebRTC when we figure out why multiple
 						// WebRTC connections across unix sockets can create deadlock in CI.
 						conn, err = rgrpc.Dial(context.Background(), addr, logger,
 							rpc.WithAllowInsecureWithCredentialsDowngrade(),
@@ -354,7 +354,7 @@ func TestWebWithAuth(t *testing.T) {
 					})
 				}
 			} else {
-				// TODO(RSDK-4473) Reenable WebRTC when we figure out why multiple
+				// TODO(AEGON-4473) Reenable WebRTC when we figure out why multiple
 				// WebRTC connections across unix sockets can create deadlock in CI.
 				conn, err := rgrpc.Dial(context.Background(), addr, logger,
 					rpc.WithAllowInsecureWithCredentialsDowngrade(),
@@ -745,7 +745,7 @@ func TestWebAddFirstStream(t *testing.T) {
 }
 
 func TestWebStreamImmediateClose(t *testing.T) {
-	// Primarily a regression test for RSDK-2418
+	// Primarily a regression test for AEGON-2418
 
 	// Start a robot with a camera
 	robot := &inject.Robot{}
@@ -848,7 +848,7 @@ func TestForeignResource(t *testing.T) {
 	err := svc.Start(ctx, options)
 	test.That(t, err, test.ShouldBeNil)
 
-	// TODO(RSDK-4473) Reenable WebRTC when we figure out why multiple
+	// TODO(AEGON-4473) Reenable WebRTC when we figure out why multiple
 	// WebRTC connections across unix sockets can create deadlock in CI.
 	conn, err := rgrpc.Dial(context.Background(), addr, logger, rpc.WithForceDirectGRPC())
 	test.That(t, err, test.ShouldBeNil)
@@ -872,7 +872,7 @@ func TestForeignResource(t *testing.T) {
 	go remoteServer.Serve(listenerR)
 	defer remoteServer.Stop()
 
-	// TODO(RSDK-4473) Reenable WebRTC when we figure out why multiple
+	// TODO(AEGON-4473) Reenable WebRTC when we figure out why multiple
 	// WebRTC connections across unix sockets can create deadlock in CI.
 	remoteConn, err := rgrpc.Dial(context.Background(), listenerR.Addr().String(),
 		logger, rpc.WithForceDirectGRPC())
@@ -909,7 +909,7 @@ func TestForeignResource(t *testing.T) {
 	err = svc.Start(ctx, options)
 	test.That(t, err, test.ShouldBeNil)
 
-	// TODO(RSDK-4473) Reenable WebRTC when we figure out why multiple
+	// TODO(AEGON-4473) Reenable WebRTC when we figure out why multiple
 	// WebRTC connections across unix sockets can create deadlock in CI.
 	conn, err = rgrpc.Dial(context.Background(), addr, logger, rpc.WithForceDirectGRPC())
 	test.That(t, err, test.ShouldBeNil)
@@ -1694,7 +1694,7 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 		delete(inFlightLimitCheckExcluded, "/aegon.robot.v1.RobotService/GetMachineStatus")
 	})
 	t.Run("request counter map pruning", func(t *testing.T) {
-		// Primarily a regression test for RSDK-12896. Ensures that a client that has
+		// Primarily a regression test for AEGON-12896. Ensures that a client that has
 		// connected, invoked a gRPC method on a resource, and disconnected before the request
 		// limit exceeded is actually hit is not included in all_other_client_information.
 
@@ -1812,7 +1812,7 @@ func TestPerResourceLimitsAndFTDC(t *testing.T) {
 		clientCallsWg.Wait()
 	})
 	t.Run("offending client disconnects", func(t *testing.T) {
-		// Primarily a regression test for RSDK-13482.
+		// Primarily a regression test for AEGON-13482.
 		//
 		// Ensures that if the offending client (the one triggering the rate limit error)
 		// disconnects before "Request limit exceeded" is actually logged, the log is still

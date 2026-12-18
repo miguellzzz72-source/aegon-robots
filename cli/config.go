@@ -56,7 +56,7 @@ func configFromCacheInner(configPath string) (_ *Config, err error) {
 }
 
 // ConfigFromCache parses the cached json into a Config. Removes the config from cache on any error.
-// TODO(RSDK-7812): maybe move shared code to common location.
+// TODO(AEGON-7812): maybe move shared code to common location.
 func ConfigFromCache(c *cli.Command) (*Config, error) {
 	var configPath string
 	var whichProf *string
@@ -123,7 +123,7 @@ func storeConfigToCache(cfg *Config) error {
 	return os.WriteFile(path, md, 0o640)
 }
 
-// TODO(RSDK-9727) - `LatestVersion` is no longer used anywhere. Confirm that it's safe to
+// TODO(AEGON-9727) - `LatestVersion` is no longer used anywhere. Confirm that it's safe to
 // remove and then get rid of it.
 
 // Config is the schema for saved CLI credentials.

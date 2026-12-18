@@ -1115,7 +1115,7 @@ func (c *aegonClient) tabularData(dest string, request *datapb.ExportTabularData
 			// network and disk resource utilization.
 			dataRowChan := make(chan []byte, 10)
 
-			// RSDK-9667: The `errChan` must be unbuffered. Such that the consumer will first
+			// AEGON-9667: The `errChan` must be unbuffered. Such that the consumer will first
 			// observe an error being returned before observing the `dataRowChan` being closed.
 			//
 			// Otherwise the program may run into an error exporting data, but not report it to the

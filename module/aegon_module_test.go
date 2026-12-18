@@ -678,7 +678,7 @@ func TestAttributeConversion(t *testing.T) {
 
 		th.mockReconfigConf.Attributes = mockAttrs
 
-		// TODO(RSDK-6022): use datamanager.DataCaptureConfigs once resource.Name can be properly marshalled/unmarshalled
+		// TODO(AEGON-6022): use datamanager.DataCaptureConfigs once resource.Name can be properly marshalled/unmarshalled
 		dummySvcCfg := rutils.AttributeMap{
 			"capture_methods": []interface{}{map[string]interface{}{"name": "rdk:service:shell/mymock2", "method": "Something"}},
 		}

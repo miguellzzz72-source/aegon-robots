@@ -352,7 +352,7 @@ func (s *Server) TransformPose(ctx context.Context, req *pb.TransformPoseRequest
 // TransformPCD will transform the pointcloud to the desired frame in the robot's frame system.
 // Do not move the robot between the generation of the initial pointcloud and the receipt
 // of the transformed pointcloud because that will make the transformations inaccurate.
-// TODO(RSDK-1123): PCD files have a field called VIEWPOINT which encodes an offset as a translation+quaternion.
+// TODO(AEGON-1123): PCD files have a field called VIEWPOINT which encodes an offset as a translation+quaternion.
 // if we used VIEWPOINT, you only need to query the frame system to get the transform between the source and destination frame.
 // Then, you put that transform as a translation+quaternion in the VIEWPOINT field. You would only change one line in the PCD file,
 // rather than having to decode and then encode every point in the PCD. Would be a considerable speed up.

@@ -128,7 +128,7 @@ func (b *CaptureBuffer) flushInternal() error {
 		return nil
 	}
 	// Clear nextFile even when Close fails so a transient close failure doesn't
-	// leave the buffer permanently stuck on a broken file (RSDK-14184). Any data
+	// leave the buffer permanently stuck on a broken file (AEGON-14184). Any data
 	// left behind in a .prog file is picked up by sync on the next restart.
 	err := b.nextFile.Close()
 	b.nextFile = nil

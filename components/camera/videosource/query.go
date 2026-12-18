@@ -92,7 +92,7 @@ func findReaderAndDriver(
 func refreshDrivers() {
 	switch runtime.GOOS {
 	case "linux":
-		// TODO(RSDK-12789): Separate discover() calls from Initialize() calls.
+		// TODO(AEGON-12789): Separate discover() calls from Initialize() calls.
 		// So we can call Initialize() only once, and call discover() as many times as we need.
 		mediadevicescamera.Initialize()
 	case "windows":

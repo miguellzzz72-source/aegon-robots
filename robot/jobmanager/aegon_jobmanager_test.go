@@ -66,7 +66,7 @@ type grpcConn struct {
 
 func (grpcConn) PeerConn() *webrtc.PeerConnection { return nil }
 
-// TestReflectionStreamNotLeaked guards APP-16939: each job invocation opens a reflection stream,
+// TestReflectionStreamNotLeaked guards AEGON-16939: each job invocation opens a reflection stream,
 // and without refClient.Reset() they pile up on the shared conn until it hits MaxConcurrentStreams
 // and jobs stop running. Reverting the Reset makes maxConcurrent climb to `iterations`.
 func TestReflectionStreamNotLeaked(t *testing.T) {

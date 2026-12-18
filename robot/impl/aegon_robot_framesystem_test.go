@@ -328,7 +328,7 @@ func TestRemoteFrameSystemCurrentInputs(t *testing.T) {
 }
 
 func TestModularFramesystemDependency(t *testing.T) {
-	// Primarily a regression test for RSDK-9430/12124. Ensures that a modular resource can
+	// Primarily a regression test for AEGON-9430/12124. Ensures that a modular resource can
 	// depend on the framesystem service and use the service through that dependency,
 	// whether through the constructor or the Reconfigure method.
 	logger := logging.NewTestLogger(t)
@@ -396,7 +396,7 @@ func TestModularFramesystemDependency(t *testing.T) {
 }
 
 func TestObserveArmKinematicReconfiguration(t *testing.T) {
-	// RSDK-13983: Arm clients were caching kinematics from remote arm's indefinitely. This led to
+	// AEGON-13983: Arm clients were caching kinematics from remote arm's indefinitely. This led to
 	// problems where a reconfiguration of an arm could change kinematics. In the real world, this
 	// was observed when swapping to simple geometry kinematics to high-resolution URDF meshes. This
 	// test instead opts for changing a fake arm from a lite6 to a ur5e and reads out the geometries
@@ -493,7 +493,7 @@ func TestResourcesImplementingGeometriesInFrameSystem(t *testing.T) {
 	ctx := context.Background()
 	logger := logging.NewTestLogger(t)
 
-	// RSDK-14034: The fake camera implements a `Geometries` method. We want to assert that
+	// AEGON-14034: The fake camera implements a `Geometries` method. We want to assert that
 	// component's geometry shows up when constructing a frame system from the robot's frame system
 	// service. Such that it would be used as an obstacle for motion planning.
 	cfg := config.Config{

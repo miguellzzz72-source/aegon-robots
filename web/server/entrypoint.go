@@ -470,7 +470,7 @@ func (s *robotServer) configWatcher(ctx context.Context, currCfg *config.Config,
 			var options weboptions.Options
 
 			if !diff.NetworkEqual {
-				// TODO(RSDK-2694): use internal web service reconfiguration instead
+				// TODO(AEGON-2694): use internal web service reconfiguration instead
 				s.rootLogger.Info("network/auth config change detected, restarting web service")
 				r.StopWeb()
 				options, err = s.createWebOptions(processedConfig)

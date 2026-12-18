@@ -12,7 +12,7 @@ import (
 
 // ErrURDFLimitsUnsupported is returned when limits are set on a URDF-backed kinematics document.
 var ErrURDFLimitsUnsupported = fmt.Errorf(
-	"cannot set joint limits on a URDF document; see RSDK-14232",
+	"cannot set joint limits on a URDF document; see AEGON-14232",
 )
 
 // ErrDHJointLimits is returned when limits are set on a model whose joints are DH parameters.
@@ -92,7 +92,7 @@ func (jl JointLimits) validate(id string) error {
 // It returns an error for a URDF-backed document. Go could convert one to SVA, but the C++ and
 // Python SDKs hold kinematics as opaque bytes and cannot, and a helper that quietly does more in
 // one language than the others is worse than one that refuses everywhere. Declaring limits in a
-// URDF is RSDK-14232.
+// URDF is AEGON-14232.
 //
 // Deprecated: narrow the model itself with SimpleModel.NarrowJointLimits. It works on a model
 // read from a URDF too, and what it narrows reaches the typed model and the file bytes alike.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 GitHub to Jira Release Sync
-Syncs a specific release from aegonrobotics/rdk to Jira RSDK project
+Syncs a specific release from aegonrobotics/rdk to Jira AEGON project
 
 Usage:
     python sync_jira_release.py 0.42.0
@@ -24,7 +24,7 @@ GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
 JIRA_BASE_URL = os.getenv("JIRA_BASE_URL")
 JIRA_EMAIL = os.getenv("JIRA_EMAIL")
 JIRA_API_TOKEN = os.getenv("JIRA_API_TOKEN")
-JIRA_PROJECT_KEY = "RSDK"
+JIRA_PROJECT_KEY = "AEGON"
 
 # Validate environment variables
 if not all([GITHUB_TOKEN, JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN]):
@@ -83,7 +83,7 @@ def get_tickets_from_release_notes(tag):
         print(f"⚠️  Warning: Release {tag} has no description/notes")
         return []
     
-    # Extract all RSDK-XXX ticket IDs from the release notes
+    # Extract all AEGON-XXX ticket IDs from the release notes
     pattern = f"{JIRA_PROJECT_KEY}-\\d+"
     tickets = list(set(re.findall(pattern, body, re.IGNORECASE)))
     
@@ -91,7 +91,7 @@ def get_tickets_from_release_notes(tag):
 
 
 def create_jira_version(github_version):
-    """Create version in Jira RSDK project with format 'rdk {version}'"""
+    """Create version in Jira AEGON project with format 'rdk {version}'"""
     # Format as "rdk {version}"
     jira_version_name = f"rdk {github_version}"
     

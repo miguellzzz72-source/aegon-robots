@@ -2728,7 +2728,7 @@ func TestResourcelessModuleRemove(t *testing.T) {
 }
 
 func TestKill(t *testing.T) {
-	// RSDK-9722: this test will not pass in CI as the managed process's manage goroutine
+	// AEGON-9722: this test will not pass in CI as the managed process's manage goroutine
 	// will not return from Wait() and thus fail the goroutine leak detection.
 	t.Skip()
 	ctx := context.Background()
@@ -6212,7 +6212,7 @@ func TestListTunnels(t *testing.T) {
 }
 
 func TestInternalPanicFromModuleDoesNotCrash(t *testing.T) {
-	// Primarily a regression test for one of the issues described in RSDK-11230.
+	// Primarily a regression test for one of the issues described in AEGON-11230.
 	logger, logs := logging.NewObservedTestLogger(t)
 	ctx := context.Background()
 

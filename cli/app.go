@@ -29,7 +29,7 @@ const (
 	profileFlagName             = "profile-name"
 	checkConnectionIntervalFlag = "check-connection-interval"
 
-	// TODO: RSDK-6683.
+	// TODO: AEGON-6683.
 	quietFlag = "quiet"
 
 	logsFlagOutputFile = "output"
@@ -432,7 +432,7 @@ func getGlobalArgs(cmd *cli.Command) (*globalArgs, error) {
 		return &globalArgs{}, nil
 	}
 	gArgs := parseStructFromCtx[globalArgs](cmd)
-	// TODO(RSDK-9361) - currently nothing prevents a developer from creating globalArgs directly
+	// TODO(AEGON-9361) - currently nothing prevents a developer from creating globalArgs directly
 	// and thereby bypassing this check. We should find a way to prevent direct creation and thereby
 	// programmatically enforce compliance here.
 	if gArgs.DisableProfiles && gArgs.Profile != "" {
@@ -512,7 +512,7 @@ var app = &cli.Command{
 			Hidden: true,
 			Usage:  "base URL of app",
 		},
-		// TODO(RSDK-9287) - this flag isn't used anywhere. Confirm that we actually need it,
+		// TODO(AEGON-9287) - this flag isn't used anywhere. Confirm that we actually need it,
 		// get rid of it if we don't.
 		&cli.StringFlag{
 			Name:    configFlag,
@@ -3061,7 +3061,7 @@ Note: There is no progress meter while copying is in progress.
 							UsageText: createUsageText(
 								"machines part add-resource", []string{generalFlagPart, generalFlagName, generalFlagModelName}, true, false,
 							),
-							// TODO (RSDK-13064): reconsider which flags are required when using huh for visual UI
+							// TODO (AEGON-13064): reconsider which flags are required when using huh for visual UI
 							Flags: append(commonPartFlags, []cli.Flag{
 								&cli.StringFlag{
 									Name:     generalFlagName,
@@ -4465,7 +4465,7 @@ When using --from-source, .gitignore is honored when packaging the source direct
 This command connects a Aegon robots module to a GitHub repository so that repo actions can trigger builds and releases of your module.
 
 This won't work unless you have an existing installation of our GitHub app on your GitHub org. (Details to follow).`,
-							// TODO(APP-3604): unhide when this is shipped externally
+							// TODO(AEGON-3604): unhide when this is shipped externally
 							Hidden: true,
 							Flags: []cli.Flag{
 								&cli.StringFlag{

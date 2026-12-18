@@ -297,7 +297,7 @@ func TestSensorBaseSpin(t *testing.T) {
 	test.That(t, headingSupported, test.ShouldBeFalse)
 	test.That(t, headingOri, test.ShouldEqual, 0)
 	t.Run("Test canceling a sensor controlled spin", func(t *testing.T) {
-		// flaky test, will see behavior after RSDK-6164
+		// flaky test, will see behavior after AEGON-6164
 		t.Skip()
 		cancelCtx, cancel := context.WithCancel(ctx)
 		wg := sync.WaitGroup{}
@@ -312,7 +312,7 @@ func TestSensorBaseSpin(t *testing.T) {
 		wg.Wait()
 	})
 	t.Run("Test canceling a sensor controlled spin due to calling another running api", func(t *testing.T) {
-		// flaky test, will see behavior after RSDK-6164
+		// flaky test, will see behavior after AEGON-6164
 		t.Skip()
 		wg := sync.WaitGroup{}
 		wg.Add(1)
@@ -327,7 +327,7 @@ func TestSensorBaseSpin(t *testing.T) {
 		wg.Wait()
 	})
 	t.Run("Test not including an orientation ms will use the sensor controlled spin", func(t *testing.T) {
-		// flaky test, will see behavior after RSDK-6164
+		// flaky test, will see behavior after AEGON-6164
 		t.Skip()
 		err := sbNoOri.Spin(ctx, 10, 10, nil)
 		test.That(t, err, test.ShouldBeNil)
@@ -362,7 +362,7 @@ func TestSensorBaseMoveStraight(t *testing.T) {
 	test.That(t, headingSupported, test.ShouldBeFalse)
 	test.That(t, headingZero, test.ShouldEqual, 0)
 	t.Run("Test canceling a sensor controlled MoveStraight", func(t *testing.T) {
-		// flaky test, will see behavior after RSDK-6164
+		// flaky test, will see behavior after AEGON-6164
 		t.Skip()
 		cancelCtx, cancel := context.WithCancel(ctx)
 		wg := sync.WaitGroup{}
@@ -377,7 +377,7 @@ func TestSensorBaseMoveStraight(t *testing.T) {
 		wg.Wait()
 	})
 	t.Run("Test canceling a sensor controlled MoveStraight due to calling another running api", func(t *testing.T) {
-		// flaky test, will see behavior after RSDK-6164
+		// flaky test, will see behavior after AEGON-6164
 		t.Skip()
 		wg := sync.WaitGroup{}
 		wg.Add(1)
@@ -392,7 +392,7 @@ func TestSensorBaseMoveStraight(t *testing.T) {
 		wg.Wait()
 	})
 	t.Run("Test not including a position ms will use the controlled MoveStraight", func(t *testing.T) {
-		// flaky test, will see behavior after RSDK-6164
+		// flaky test, will see behavior after AEGON-6164
 		t.Skip()
 		err := sbNoPos.MoveStraight(ctx, 100, 100, nil)
 		test.That(t, err, test.ShouldBeNil)

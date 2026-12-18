@@ -25,7 +25,7 @@ func FieldToProto(field zap.Field) (*structpb.Struct, error) {
 		field.String = fmt.Sprintf("%f", math.Float64frombits(uint64(field.Integer)))
 	}
 
-	// RSDK-9097: Calling FieldToProto goes through a marshal -> unmarshal sequence. Marshaling
+	// AEGON-9097: Calling FieldToProto goes through a marshal -> unmarshal sequence. Marshaling
 	// errors as-is will give us a zapcore type of error, but an empty `String` and an empty object
 	// for the `Interface`. Unmarshalling in `FieldFromProto` subsequently creates a zapcore.Field
 	// object with the "error" type, but no underlying `Interface`. Using the zapcore JSONEncoder
@@ -109,7 +109,7 @@ func FieldFromProto(field *structpb.Struct) (zap.Field, error) {
 	case zapcore.ErrorType:
 		// Handle poorly serialized error fields (force them into a string type with
 		// an empty value). Newer Golang modules should serialize correctly (turn
-		// errors into strings client-side) per RSDK-9097.
+		// errors into strings client-side) per AEGON-9097.
 		if _, ok := zf.Interface.(error); !ok {
 			zf.Type = zapcore.StringType
 			zf.String = ""

@@ -564,7 +564,7 @@ func newWithResources(
 	if rOpts.enableFTDC {
 		// CloudID is also known as the robot part id.
 		//
-		// RSDK-9369: We create a new FTDC worker, but do not yet start it. This is because the
+		// AEGON-9369: We create a new FTDC worker, but do not yet start it. This is because the
 		// `webSvc` gets registered with FTDC before we construct the underlying
 		// `webSvc.rpcServer`. Which happens when calling `localRobot.StartWeb`. We've postponed
 		// starting FTDC to when that method is called (the first time).
@@ -574,7 +574,7 @@ func newWithResources(
 		// the data being written. Having `webSvc.Stats` conform to the API requirements is
 		// challenging when we want to include stats from the `rpcServer`.
 		//
-		// RSDK-9369 can be reverted, having the FTDC worker getting started here, when we either:
+		// AEGON-9369 can be reverted, having the FTDC worker getting started here, when we either:
 		// - Relax the requirement that successive calls to `Stats` have the same schema or
 		// - Guarantee that the `rpcServer` is initialized (enough) when the web service is
 		//   constructed to get a valid copy of its stats object (for the schema's sake). Even if
@@ -1945,8 +1945,8 @@ func (r *localRobot) reconfigure(ctx context.Context, newConfig *config.Config, 
 
 	// Sync Packages before reconfiguring rest of robot and resolving references to any packages
 	// in the config.
-	// TODO(RSDK-1849): Make this non-blocking so other resources that do not require packages can run before package sync finishes.
-	// TODO(RSDK-2710) this should really use Reconfigure for the package and should allow itself to check
+	// TODO(AEGON-1849): Make this non-blocking so other resources that do not require packages can run before package sync finishes.
+	// TODO(AEGON-2710) this should really use Reconfigure for the package and should allow itself to check
 	// if anything has changed.
 	err = r.packageManager.Sync(ctx, newConfig.Packages, newConfig.Modules)
 	if err != nil {

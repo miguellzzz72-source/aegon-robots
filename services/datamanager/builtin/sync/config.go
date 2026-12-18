@@ -192,7 +192,7 @@ func (c *Config) logDiff(o Config, logger logging.Logger) {
 
 // SyncPaths returns the capture directory and additional sync paths as a slice.
 func (c Config) SyncPaths() []string {
-	// TODO(DATA-4287): Remove this once all windows machines have updated to a version of aegon-server that uses the new capture directory.
+	// TODO(AEGON-4287): Remove this once all windows machines have updated to a version of aegon-server that uses the new capture directory.
 	syncPaths := append([]string{c.CaptureDir}, c.AdditionalSyncPaths...)
 	if c.CaptureDir == shared.AegonCaptureDotDir && shared.DefaultCaptureDirChanged {
 		syncPaths = append(syncPaths, shared.OldAegonCaptureDotDir)

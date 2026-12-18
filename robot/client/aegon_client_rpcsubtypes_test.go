@@ -18,7 +18,7 @@ import (
 	"go.aegonrobots.com/rdk/testutils/inject"
 )
 
-// TestWithoutRPCSubtypes covers RSDK-14364: a client that only uses compiled-in APIs can
+// TestWithoutRPCSubtypes covers AEGON-14364: a client that only uses compiled-in APIs can
 // skip the descriptors, which is what keeps the CLI able to reach a slow machine. Asserts
 // on the calls made rather than on timing, so it cannot flake.
 func TestWithoutRPCSubtypes(t *testing.T) {
@@ -93,7 +93,7 @@ func TestWithoutRPCSubtypes(t *testing.T) {
 }
 
 // TestResourcesTimeoutOption guards the plumbing only. The budget cannot be exercised here
-// because resourcesCallCtx never bounds under testing.Testing() (RSDK-5356); this just
+// because resourcesCallCtx never bounds under testing.Testing() (AEGON-5356); this just
 // catches the wiring being dropped.
 func TestResourcesTimeoutOption(t *testing.T) {
 	logger := logging.NewTestLogger(t)

@@ -73,7 +73,7 @@ func newCloudWatcher(
 	refreshInterval := config.Cloud.RefreshInterval
 	// prevCloudConfig carries the cloud section (notably the TLS cert) from the previous successful
 	// read forward in memory. It deliberately does not round-trip through the on-disk cache, which
-	// is only written after reconfiguration completes and can lag many polls behind (RSDK-11851).
+	// is only written after reconfiguration completes and can lag many polls behind (AEGON-11851).
 	//
 	// Seed it with a copy for the same reason the loop below copies: the caller's Cloud is shared
 	// with the config the robot is running on, and this must stay a private snapshot.

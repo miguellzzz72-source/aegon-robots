@@ -120,7 +120,7 @@ type Registration[ResourceT Resource, ConfigT any] struct {
 	// AttributeMapConverter is used to convert raw attributes to the resource's native config.
 	AttributeMapConverter AttributeMapConverter[ConfigT]
 
-	// TODO(RSDK-418): remove this legacy constructor once all resources that use it no longer need to receive the entire robot.
+	// TODO(AEGON-418): remove this legacy constructor once all resources that use it no longer need to receive the entire robot.
 	DeprecatedRobotConstructor DeprecatedCreateWithRobot[ResourceT]
 
 	// WeakDependencies is a list of Matchers that find resources on the robot that fit the criteria they are looking for
@@ -347,7 +347,7 @@ func apiIsKinematic(api API) bool {
 // RegisterMultiAPI registers one model that serves one or more APIs. The single constructor is
 // registered under every API (so LookupRegistration finds it for any of them), and the API set is
 // recorded for models serving more than one. It panics on an empty API list, and on a model serving
-// more than one kinematic API, which the frame system cannot yet combine accurately (RSDK-14905).
+// more than one kinematic API, which the frame system cannot yet combine accurately (AEGON-14905).
 //
 // For a model serving more than one API the constructor is wrapped so its result is always a
 // MultiAPIResource. An author may return one struct implementing every API, and the wrapper composes it

@@ -485,7 +485,7 @@ jobs:
 
         echo "Running Windows tests: $(echo "$TEST_TARGET" | wc -l) packages"
 
-        # RSDK-14725:
+        # AEGON-14725:
         #
         # Capture the raw `go test -json` stream to raw.json/err BEFORE gotestsum touches
         # it. We can then upload the raw.json and raw.err files so they can be examined

@@ -320,7 +320,7 @@ func firstReadFromCloud(
 //
 // It never falls back to the on-disk cache: that cache is only written once reconfiguration
 // completes, so during a slow reconfigure it still holds the previous cert, and reading it back
-// would leave the machine reconfiguring forever (RSDK-11851). prevCloudCfg -- the cloud section of
+// would leave the machine reconfiguring forever (AEGON-11851). prevCloudCfg -- the cloud section of
 // the previous successful read, held in memory -- is the only fallback.
 func readFromCloud(
 	ctx context.Context,
@@ -859,7 +859,7 @@ func getFromCloudGRPC(
 	// Agent info is gathered before the timeout starts: it is local work -- on darwin it shells out
 	// to sw_vers -- while the timeout is there to bound the cloud round trip. That timeout is as
 	// short as a second when a cached config exists, so local work charged against it can leave no
-	// time for a request the cloud would have answered (RSDK-14774).
+	// time for a request the cloud would have answered (AEGON-14774).
 	agentInfo, err := getAgentInfo(logger, fillAgentInfo)
 	if err != nil {
 		return nil, errors.WithMessage(err, "error getting agent info")

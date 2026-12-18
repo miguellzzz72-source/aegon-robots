@@ -229,7 +229,7 @@ func (f *CaptureFile) GetPath() string {
 // from .prog to .capture to mark it complete. It is idempotent: calls after the
 // underlying file has been closed (by Close or Delete) return nil, so callers
 // retrying after a failure (e.g. a failed rename) don't hit "file already
-// closed" errors forever (RSDK-14184).
+// closed" errors forever (AEGON-14184).
 func (f *CaptureFile) Close() error {
 	f.lock.Lock()
 	defer f.lock.Unlock()
@@ -327,7 +327,7 @@ func SensorDataFromCaptureFile(f *CaptureFile) ([]*v1.SensorData, error) {
 		next, err := f.ReadNext()
 		if err != nil {
 			// TODO: This swallows errors if the capture file has invalid proto in it
-			// https://aegon.atlassian.net/browse/DATA-3068
+			// AEGON-3068
 			if errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) {
 				break
 			}

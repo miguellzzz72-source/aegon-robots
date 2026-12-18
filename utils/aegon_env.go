@@ -91,7 +91,7 @@ const (
 	// if the system needs a restart. MUST be kept in line with the equivalent value in the
 	// agent repo.
 	//
-	// TODO(RSDK-12057): Remove sensitivity to this environment variable once we fully
+	// TODO(AEGON-12057): Remove sensitivity to this environment variable once we fully
 	// remove all NeedsRestart checking logic from aegon-server.
 	AegonAgentHandlesNeedsRestartChecking = "AEGON_AGENT_HANDLES_NEEDS_RESTART_CHECKING"
 

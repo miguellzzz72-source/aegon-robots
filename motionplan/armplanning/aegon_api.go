@@ -752,7 +752,7 @@ func RequestFromReader(reader io.Reader) (*PlanRequest, motionplan.Plan, error) 
 		}
 	}
 
-	// RSDK-14172: Plan requests can have a nil PlannerOptions. PlanMotion (currently) substitutes
+	// AEGON-14172: Plan requests can have a nil PlannerOptions. PlanMotion (currently) substitutes
 	// in the `NewBasicPlannerOptions`.
 	if req.PlannerOptions == nil {
 		req.PlannerOptions = NewBasicPlannerOptions()

@@ -8,9 +8,9 @@ import (
 	"go.aegonrobots.com/test"
 	"go.aegonrobots.com/utils/testutils"
 
-	// TODO(RSDK-7884): change everything that depends on this import to a mock.
+	// TODO(AEGON-7884): change everything that depends on this import to a mock.
 	"go.aegonrobots.com/rdk/components/arm"
-	// TODO(RSDK-7884): change everything that depends on this import to a mock.
+	// TODO(AEGON-7884): change everything that depends on this import to a mock.
 	"go.aegonrobots.com/rdk/components/arm/fake"
 	"go.aegonrobots.com/rdk/components/sensor"
 	"go.aegonrobots.com/rdk/config"
@@ -19,7 +19,7 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 	"go.aegonrobots.com/rdk/services/datamanager"
 	"go.aegonrobots.com/rdk/services/datamanager/builtin"
-	// TODO(RSDK-7884): change all referenced resources to mocks.
+	// TODO(AEGON-7884): change all referenced resources to mocks.
 	rdktestutils "go.aegonrobots.com/rdk/testutils"
 	"go.aegonrobots.com/rdk/testutils/robottestutils"
 	"go.aegonrobots.com/rdk/utils"
@@ -485,7 +485,7 @@ func TestInferRemoteRobotDependencyAmbiguous(t *testing.T) {
 }
 
 func TestRemoteCaptureMethodsName(t *testing.T) {
-	// Primarily a regression test for RSDK-13349.
+	// Primarily a regression test for AEGON-13349.
 	//
 	// Setup two machines:
 	// - machineA with a sensor "foo"

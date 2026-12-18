@@ -263,7 +263,7 @@ func lifecycleTest(t *testing.T, node *resource.GraphNode, initialDeps []string)
 	_, err = node.Resource()
 	test.That(t, err, test.ShouldNotBeNil)
 	test.That(t, err.Error(), test.ShouldContainSubstring, "not initialized")
-	// TODO(RSDK-7928): we might want to make this transition a node to an "unconfigured"
+	// TODO(AEGON-7928): we might want to make this transition a node to an "unconfigured"
 	// or "removing" state.
 	verifySameState(t, node)
 
@@ -292,7 +292,7 @@ func lifecycleTest(t *testing.T, node *resource.GraphNode, initialDeps []string)
 	_, err = node.Resource()
 	test.That(t, err, test.ShouldNotBeNil)
 	test.That(t, err.Error(), test.ShouldContainSubstring, "not initialized")
-	// TODO(RSDK-7928): we might want to make this transition a node to an "unconfigured"
+	// TODO(AEGON-7928): we might want to make this transition a node to an "unconfigured"
 	// or "removing" state.
 	verifySameState(t, node)
 }

@@ -29,7 +29,7 @@ func TestConfigDebugFlag(t *testing.T) {
 				if expectedDebugEnabled {
 					test.That(t, globalLogger.Level().Enabled(zap.DebugLevel), test.ShouldBeTrue)
 				} else {
-					// Debug must turn back off when no flag requests it (RSDK-13456).
+					// Debug must turn back off when no flag requests it (AEGON-13456).
 					test.That(t, globalLogger.Level().Enabled(zap.DebugLevel), test.ShouldBeFalse)
 				}
 				test.That(t, globalLogger.Level().Enabled(zap.InfoLevel), test.ShouldBeTrue)

@@ -7,6 +7,6 @@ import (
 )
 
 func makeStreamConfig() gostream.StreamConfig {
-	// TODO(RSDK-1771): support video on windows
+	// TODO(AEGON-1771): support video on windows
 	return gostream.StreamConfig{}
 }

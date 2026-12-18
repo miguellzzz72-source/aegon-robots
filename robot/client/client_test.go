@@ -407,7 +407,7 @@ func TestStatusClient(t *testing.T) {
 		}
 	}
 
-	// TODO(RSDK-882): will update this so that this is not necessary
+	// TODO(AEGON-882): will update this so that this is not necessary
 	frameSystemConfigFunc := func(ctx context.Context) (*framesystem.Config, error) {
 		return &framesystem.Config{}, nil
 	}
@@ -980,7 +980,7 @@ func TestClientRefresh(t *testing.T) {
 	})
 }
 
-// TestClientWithoutInitialRefresh covers RSDK-14365: a machine that can be reached but
+// TestClientWithoutInitialRefresh covers AEGON-14365: a machine that can be reached but
 // whose resources can't be enumerated is still usable by callers that don't need them.
 func TestClientWithoutInitialRefresh(t *testing.T) {
 	logger := logging.NewTestLogger(t)
@@ -1036,7 +1036,7 @@ func TestClientDisconnect(t *testing.T) {
 		return robot.MachineStatus{State: robot.StateRunning}, nil
 	}
 
-	// TODO(RSDK-882): will update this so that this is not necessary
+	// TODO(AEGON-882): will update this so that this is not necessary
 	injectRobot.FrameSystemConfigFunc = func(ctx context.Context) (*framesystem.Config, error) {
 		return &framesystem.Config{}, nil
 	}
@@ -1362,7 +1362,7 @@ func TestClientReconnect(t *testing.T) {
 	injectRobot.MachineStatusFunc = func(ctx context.Context) (robot.MachineStatus, error) {
 		return robot.MachineStatus{State: robot.StateRunning}, nil
 	}
-	// TODO(RSDK-882): will update this so that this is not necessary
+	// TODO(AEGON-882): will update this so that this is not necessary
 	injectRobot.FrameSystemConfigFunc = func(ctx context.Context) (*framesystem.Config, error) {
 		return &framesystem.Config{}, nil
 	}
@@ -1861,7 +1861,7 @@ func TestForeignResource(t *testing.T) {
 	injectRobot.MachineStatusFunc = func(_ context.Context) (robot.MachineStatus, error) {
 		return robot.MachineStatus{State: robot.StateRunning}, nil
 	}
-	// TODO(RSDK-882): will update this so that this is not necessary
+	// TODO(AEGON-882): will update this so that this is not necessary
 	injectRobot.FrameSystemConfigFunc = func(ctx context.Context) (*framesystem.Config, error) {
 		return &framesystem.Config{}, nil
 	}
@@ -2009,7 +2009,7 @@ func TestRemoteClientMatch(t *testing.T) {
 		},
 	}
 
-	// TODO(RSDK-882): will update this so that this is not necessary
+	// TODO(AEGON-882): will update this so that this is not necessary
 	injectRobot1.FrameSystemConfigFunc = func(ctx context.Context) (*framesystem.Config, error) {
 		return &framesystem.Config{}, nil
 	}
@@ -2159,7 +2159,7 @@ func TestGetUnknownResource(t *testing.T) {
 		},
 	}
 
-	// TODO(RSDK-882): will update this so that this is not necessary
+	// TODO(AEGON-882): will update this so that this is not necessary
 	injectRobot.FrameSystemConfigFunc = func(ctx context.Context) (*framesystem.Config, error) {
 		return &framesystem.Config{}, nil
 	}
@@ -2260,7 +2260,7 @@ func TestCloudMetadata(t *testing.T) {
 			return robot.MachineStatus{State: robot.StateRunning}, nil
 		},
 	}
-	// TODO(RSDK-882): will update this so that this is not necessary
+	// TODO(AEGON-882): will update this so that this is not necessary
 	injectRobot.FrameSystemConfigFunc = func(ctx context.Context) (*framesystem.Config, error) {
 		return &framesystem.Config{}, nil
 	}
@@ -2688,7 +2688,7 @@ func TestMachineStatus(t *testing.T) {
 					return tc.injectMachineStatus, nil
 				},
 			}
-			// TODO(RSDK-882): will update this so that this is not necessary
+			// TODO(AEGON-882): will update this so that this is not necessary
 			injectRobot.FrameSystemConfigFunc = func(ctx context.Context) (*framesystem.Config, error) {
 				return &framesystem.Config{}, nil
 			}

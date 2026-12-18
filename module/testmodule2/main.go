@@ -19,7 +19,7 @@ import (
 	"go.aegonrobots.com/rdk/resource"
 )
 
-// TODO(RSDK-7044): this entire module is a copy of `module/testmodule` but with
+// TODO(AEGON-7044): this entire module is a copy of `module/testmodule` but with
 // resources in a different namespace. It exists to support tests that require more than
 // one module. It would be better to have a facility to create test modules on demand.
 var (

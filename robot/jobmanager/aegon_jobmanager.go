@@ -177,7 +177,7 @@ func (jm *JobManager) createDescriptorSourceAndgRPCMethod(
 ) (grpcurl.DescriptorSource, *grpcreflect.Client, string, string, error) {
 	refCtx := metadata.NewOutgoingContext(jm.ctx, nil)
 	refClient := grpcreflect.NewClientV1Alpha(refCtx, reflectpb.NewServerReflectionClient(jm.conn))
-	// TODO(RSDK-9718)
+	// TODO(AEGON-9718)
 	// refClient.AllowMissingFileDescriptors()
 	reflSource := grpcurl.DescriptorSourceFromServer(jm.ctx, refClient)
 	descSource := reflSource
@@ -264,7 +264,7 @@ func (jm *JobManager) createJobFunction(jc config.JobConfig, continuous bool) fu
 
 		descSource, refClient, grpcService, grpcMethod, err := jm.createDescriptorSourceAndgRPCMethod(res, jc.Method)
 		// Reset the reflection stream; otherwise each invocation leaks one on the shared jm.conn
-		// until it hits MaxConcurrentStreams and jobs stop running (APP-16939).
+		// until it hits MaxConcurrentStreams and jobs stop running (AEGON-16939).
 		if refClient != nil {
 			defer refClient.Reset()
 		}
@@ -421,7 +421,7 @@ func (jm *JobManager) scheduleJob(jc config.JobConfig, verbose bool) {
 		// queued on the job scheduler, while CRON jobs are tied to the physical clock.
 		t, err := time.ParseDuration(jc.Schedule)
 		if err != nil {
-			// TODO(RSDK-12757): exit if cron job is also invalid. Currently it's stored as an invalid string and validated at NewJob call.
+			// TODO(AEGON-12757): exit if cron job is also invalid. Currently it's stored as an invalid string and validated at NewJob call.
 			withSeconds := len(strings.Split(jc.Schedule, " ")) >= 6
 			jobDefinition = gocron.CronJob(jc.Schedule, withSeconds)
 			jobOptions = append(jobOptions, gocron.WithSingletonMode(gocron.LimitModeReschedule))

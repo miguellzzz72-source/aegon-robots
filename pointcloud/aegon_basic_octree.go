@@ -362,7 +362,7 @@ func (octree *BasicOctree) DistanceFrom(geom spatialmath.Geometry) (float64, err
 }
 
 // EncompassedBy returns true if the given octree is within the given geometry.
-// TODO (RSDK-3743): Implement BasicOctree Geometry functions.
+// TODO (AEGON-3743): Implement BasicOctree Geometry functions.
 func (octree *BasicOctree) EncompassedBy(geom spatialmath.Geometry) (bool, error) {
 	return false, errors.New("not implemented")
 }
@@ -424,7 +424,7 @@ func (octree *BasicOctree) ToPoints(resolution float64) []r3.Vector {
 }
 
 // MarshalJSON marshals JSON from the octree.
-// TODO (RSDK-3743): Implement BasicOctree Geometry functions.
+// TODO (AEGON-3743): Implement BasicOctree Geometry functions.
 func (octree *BasicOctree) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("not implemented")
 }

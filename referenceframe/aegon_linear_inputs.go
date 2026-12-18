@@ -48,7 +48,7 @@ func (li *LinearInputs) GetSchema(fs *FrameSystem) (*LinearInputsSchema, error) 
 		}
 
 		frame := fs.Frame(frameName)
-		// RSDK-14891: Omit 0-DoF frames to surface cases where caller's are not taking care with
+		// AEGON-14891: Omit 0-DoF frames to surface cases where caller's are not taking care with
 		// what frames they are iterating over.
 		if len(frame.DoF()) == 0 {
 			continue
@@ -210,7 +210,7 @@ func (li *LinearInputs) GetLinearizedInputs() []Input {
 // ignore the request if an overwrite has a different DoF than the original. That is considered
 // programmer error.
 func (li *LinearInputs) Put(frameName string, inputs []Input) {
-	// RSDK-14891: Omit 0-DoF frames to surface cases where caller's are not taking care with what
+	// AEGON-14891: Omit 0-DoF frames to surface cases where caller's are not taking care with what
 	// frames they are iterating over.
 	if len(inputs) == 0 {
 		return
@@ -300,7 +300,7 @@ func (li *LinearInputs) ComputePoses(fs *FrameSystem) (FrameSystemPoses, error) 
 	for _, frameName := range fs.FrameNames() {
 		dq, err := fk.get(frameName)
 		if err != nil {
-			// RSDK-14556: NewIncorrectDoFError is created when calling `ComputePoses` on a
+			// AEGON-14556: NewIncorrectDoFError is created when calling `ComputePoses` on a
 			// `GoalState` that specifies goal configurations for some resources, but not
 			// others. When transforming goal configurations to goal poses, we should allow the user
 			// to omit frames that do not need to move.

@@ -20,7 +20,7 @@ import (
 	"go.aegonrobots.com/rdk/config"
 	"go.aegonrobots.com/rdk/logging"
 	"go.aegonrobots.com/rdk/resource"
-	// TODO(RSDK-7884): change everything that depends on this import to a mock.
+	// TODO(AEGON-7884): change everything that depends on this import to a mock.
 	_ "go.aegonrobots.com/rdk/services/datamanager/builtin"
 	rdktestutils "go.aegonrobots.com/rdk/testutils"
 	rutils "go.aegonrobots.com/rdk/utils"

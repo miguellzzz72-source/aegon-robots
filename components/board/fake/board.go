@@ -103,7 +103,7 @@ func (b *Board) processConfig(conf resource.Config) error {
 		return err
 	}
 
-	// TODO(RSDK-2684): we dont configure pins so we just unset them here. not really great behavior.
+	// TODO(AEGON-2684): we dont configure pins so we just unset them here. not really great behavior.
 	b.GPIOPins = map[string]*GPIOPin{}
 
 	stillExists := map[string]struct{}{}

@@ -108,7 +108,7 @@ func (c *client) Stream(
 ) (gostream.VideoStream, error) {
 	ctx, span := trace.StartSpan(ctx, "camera::client::Stream")
 
-	// RSDK-6340: The resource manager closes remote resources when the underlying
+	// AEGON-6340: The resource manager closes remote resources when the underlying
 	// connection goes bad. However, when the connection is re-established, the client
 	// objects these resources represent are not re-initialized/marked "healthy".
 	// `healthyClientCh` helps track these transitions between healthy and unhealthy
@@ -340,7 +340,7 @@ func (c *client) Get3DModels(ctx context.Context, extra map[string]interface{}) 
 	return resp.GetModels(), nil
 }
 
-// TODO(RSDK-6433): This method can be called more than once during a client's lifecycle.
+// TODO(AEGON-6433): This method can be called more than once during a client's lifecycle.
 // For example, consider a case where a remote camera goes offline and then back online.
 // We will call `Close` on the camera client when we detect the disconnection to remove
 // active streams but then reuse the client when the connection is re-established.
@@ -387,7 +387,7 @@ func (c *client) SubscribeRTP(
 ) (rtppassthrough.Subscription, error) {
 	ctx, span := trace.StartSpan(ctx, "camera::client::SubscribeRTP")
 	defer span.End()
-	// RSDK-6340: The resource manager closes remote resources when the underlying
+	// AEGON-6340: The resource manager closes remote resources when the underlying
 	// connection goes bad. However, when the connection is re-established, the client
 	// objects these resources represent are not re-initialized/marked "healthy".
 	// `healthyClientCh` helps track these transitions between healthy and unhealthy

@@ -746,7 +746,7 @@ func (mgr *Manager) ValidateConfig(ctx context.Context, conf resource.Config) ([
 		return nil, nil, err
 	}
 
-	// RSDK-12124: Ignore any dependency that looks like the user is trying to depend on the
+	// AEGON-12124: Ignore any dependency that looks like the user is trying to depend on the
 	// framesystem. That can be done through framesystem.FromDependencies in all golang
 	// modular resources, but users may think it's a required return-value from Validate.
 	var requiredImplicitDeps, optionalImplicitDeps []string

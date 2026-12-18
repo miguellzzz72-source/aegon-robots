@@ -1002,12 +1002,12 @@ func wrapResolveOrg(ctx context.Context, cmd *cli.Command, c *aegonClient, newMo
 	return nil
 }
 
-// TODO(RSDK-9758) - this logic will never be relevant currently because we're now checking if
+// TODO(AEGON-9758) - this logic will never be relevant currently because we're now checking if
 // we're logged in at the first opportunity in `aegon module generate`, and returning an error if
 // not. However, I (ethan) am leaving this logic here because we will likely want to revisit if
 // and how to use it more broadly (not just for `aegon module generate` but for _all_ CLI commands),
 // and because disentangling it immediately may be complicated and delay the current attempt to
-// solve the problems this causes (see RSDK-9452).
+// solve the problems this causes (see AEGON-9452).
 func catchResolveOrgErr(ctx context.Context, cmd *cli.Command, c *aegonClient, newModule *modulegen.ModuleInputs, caughtErr error) error {
 	if strings.Contains(caughtErr.Error(), "not logged in") || strings.Contains(caughtErr.Error(), "error while refreshing token") {
 		originalWriter := cmd.Root().Writer
@@ -1030,7 +1030,7 @@ func catchResolveOrgErr(ctx context.Context, cmd *cli.Command, c *aegonClient, n
 func populateAdditionalInfo(newModule *modulegen.ModuleInputs) {
 	newModule.GeneratedOn = time.Now().UTC()
 	newModule.GeneratorVersion = version
-	// TODO(RSDK-9727) - this is a bit inefficient because `newModule.Resource` is set above in
+	// TODO(AEGON-9727) - this is a bit inefficient because `newModule.Resource` is set above in
 	// `generateModuleAction` based on `ResourceType` and `ResourceSubtype`, which are then
 	// overwritten based on `newModule.Resource`! Unfortunately fixing this is slightly complicated
 	// due to cases where a user didn't pass a `ResourceSubtype`, and so it was set in the `promptUser`

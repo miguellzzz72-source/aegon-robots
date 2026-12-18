@@ -558,7 +558,7 @@ func (w *GraphNode) Close(ctx context.Context) error {
 	// Unlock before calling Close() on underlying resource, since Close() behavior can be unpredictable
 	// and usage of the graph node should not block on the underlying resource being closed.
 	w.mu.Unlock()
-	// TODO(RSDK-7928): we might want to make this transition a node to an "unconfigured"
+	// TODO(AEGON-7928): we might want to make this transition a node to an "unconfigured"
 	// or "removing" state.
 	return current.Close(ctx)
 }
@@ -652,7 +652,7 @@ func (w *GraphNode) status() NodeStatus {
 		err = nil
 	}
 
-	// TODO (RSDK-9550): Node should have the correct notion of its name
+	// TODO (AEGON-9550): Node should have the correct notion of its name
 	return NodeStatus{
 		State:       w.state,
 		LastUpdated: w.transitionedAt,

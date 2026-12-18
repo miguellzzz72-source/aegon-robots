@@ -1307,7 +1307,7 @@ func (c *aegonClient) robotsLogsAction(ctx context.Context, cmd *cli.Command, ar
 		return errors.Wrap(err, "could not get machine")
 	}
 
-	// TODO(RSDK-9727) - this is a little inefficient insofar as a `robot` is created immediately
+	// TODO(AEGON-9727) - this is a little inefficient insofar as a `robot` is created immediately
 	// above and then also again within this `robotParts` call. Might be nice to have a helper
 	// API for getting parts when we already have a `Robot`
 	parts, err := c.robotParts(ctx, orgStr, locStr, robotStr)
@@ -4014,8 +4014,8 @@ func (c *aegonClient) robotsPartLogsAction(ctx context.Context, cmd *cli.Command
 	}
 
 	// Check if both start time and count are provided
-	// TODO: [APP-7415] Enhance LogsForPart API to Support Sorting Options for Log Display Order
-	// TODO: [APP-7450] Implement "Start Time with Count without End Time" Functionality in LogsForPart
+	// TODO: [AEGON-7415] Enhance LogsForPart API to Support Sorting Options for Log Display Order
+	// TODO: [AEGON-7450] Implement "Start Time with Count without End Time" Functionality in LogsForPart
 	if args.Start != "" && args.Count > 0 && args.End == "" {
 		return errors.New("unsupported functionality: specifying both a start time and a count without an end time is not supported. " +
 			"This behavior can be counterintuitive because logs are currently only sorted in descending order. " +
@@ -4032,7 +4032,7 @@ func (c *aegonClient) robotsPartLogsAction(ctx context.Context, cmd *cli.Command
 
 	var header string
 	if orgStr == "" || locStr == "" || robotStr == "" {
-		// TODO(RSDK-9727) - this is a little inefficient insofar as a `part` is created immediately
+		// TODO(AEGON-9727) - this is a little inefficient insofar as a `part` is created immediately
 		// here then also again within this `{tail|print}RobotPartLogs` call. Might be nice to have a
 		// helper API for getting logs from an already-existing `part`
 		part, err := c.robotPart(ctx, orgStr, locStr, robotStr, partStr)
@@ -6003,7 +6003,7 @@ func (c *aegonClient) robotPartLogs(ctx context.Context, orgStr, locStr, robotSt
 	for {
 		resp, err := c.client.GetRobotPartLogs(ctx, &apppb.GetRobotPartLogsRequest{
 			Id:         part.Id,
-			ErrorsOnly: errorsOnly, //nolint:staticcheck // RSDK-14539
+			ErrorsOnly: errorsOnly, //nolint:staticcheck // AEGON-14539
 			PageToken:  &pageToken,
 			Start:      start,
 			End:        end,

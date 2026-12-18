@@ -55,7 +55,7 @@ type InputEnabled interface {
 
 // CheckSingleKinematic errors when more than one of a composite's subs is kinematic (InputEnabled). The
 // frame system handles one kinematic sub per resource; combining several accurately isn't built yet
-// (RSDK-14905).
+// (AEGON-14905).
 func CheckSingleKinematic(name resource.Name, byAPI map[resource.API]resource.Resource) error {
 	var kinematic []resource.API
 	for api, sub := range byAPI {
@@ -456,7 +456,7 @@ func (svc *frameSystemService) TransformPointCloud(ctx context.Context, srcpc po
 // CurrentInputs will get present inputs for a framesystem from a robot and return a map of those inputs, as well as a map of the
 // InputEnabled resources that those inputs came from.
 // Client-side impl at robot/client/client.go CurrentInputs diverges — no proto RPC to forward to.
-// See https://aegon.atlassian.net/browse/RSDK-14393.
+// See AEGON-14393.
 func (svc *frameSystemService) CurrentInputs(ctx context.Context) (referenceframe.FrameSystemInputs, error) {
 	fs, err := NewFromService(ctx, svc, nil)
 	if err != nil {

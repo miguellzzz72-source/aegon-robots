@@ -1066,7 +1066,7 @@ func TestConfigJSONMarshalRoundtrip(t *testing.T) {
 		expected config.Config
 	}
 
-	// TODO(RSDK-9717): Add more test cases around config JSON round-tripping. We're testing
+	// TODO(AEGON-9717): Add more test cases around config JSON round-tripping. We're testing
 	// only a few fields here. It would be great if adding a new field to config.Config
 	// broke this test somehow so we would remember to change (Un)MarhsalJSON methods.
 	for _, tc := range []testcase{

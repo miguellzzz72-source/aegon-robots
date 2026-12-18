@@ -150,7 +150,7 @@ func WeightedSquaredNormDistanceWithOptions(start, end spatial.Pose, cartesianSc
 	return ptDelta + orientDelta
 }
 
-// TODO(RSDK-2557): Writing a PenetrationDepthMetric will allow cbirrt to path along the sides of obstacles rather than terminating
+// TODO(AEGON-2557): Writing a PenetrationDepthMetric will allow cbirrt to path along the sides of obstacles rather than terminating
 // the RRT tree when an obstacle is hit
 
 // FSConfigurationDistance is a fs metric which will sum the abs differences in each input from start to end.

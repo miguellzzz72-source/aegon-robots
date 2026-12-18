@@ -228,7 +228,7 @@ func TestSessionsMixedOwnersNoAuth(t *testing.T) {
 	test.That(t, r.Close(ctx), test.ShouldBeNil)
 }
 
-// TODO(RSDK-890): add explicit auth test once entities are actually unique.
+// TODO(AEGON-890): add explicit auth test once entities are actually unique.
 func TestSessionsMixedOwnersImplicitAuth(t *testing.T) {
 	logger := logging.NewTestLogger(t)
 	stopChMotor1 := make(chan struct{})
@@ -273,7 +273,7 @@ func TestSessionsMixedOwnersImplicitAuth(t *testing.T) {
 	err = r.StartWeb(ctx, options)
 	test.That(t, err, test.ShouldBeNil)
 
-	// TODO(RSDK-890): using WebRTC (the default) gives us an implicit auth entity, for now
+	// TODO(AEGON-890): using WebRTC (the default) gives us an implicit auth entity, for now
 	roboClient1, err := client.New(ctx, addr, logger.Sublogger("client"))
 	test.That(t, err, test.ShouldBeNil)
 

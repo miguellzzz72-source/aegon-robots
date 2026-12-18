@@ -39,7 +39,7 @@ func Dial(ctx context.Context, address string, logger logging.Logger, opts ...rp
 
 // InferSignalingServerAddress returns the appropriate WebRTC signaling server address
 // if it can be detected. Returns the address, if the endpoint is secure, and if found.
-// TODO(RSDK-235):
+// TODO(AEGON-235):
 // remove hard coding of signaling server address and
 // prefer SRV lookup instead.
 func InferSignalingServerAddress(address string) (string, bool, bool) {

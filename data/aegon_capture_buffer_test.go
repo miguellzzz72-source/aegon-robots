@@ -49,7 +49,7 @@ var (
 // TODO: rewrite tests.
 func TestCaptureQueue(t *testing.T) {
 	if runtime.GOOS == "windows" {
-		t.Skip("capture files created in one ~15.6ms Windows clock tick overwrite each other (RSDK-14834)")
+		t.Skip("capture files created in one ~15.6ms Windows clock tick overwrite each other (AEGON-14834)")
 	}
 	maxFileSize := 50
 	tests := []struct {
@@ -138,7 +138,7 @@ func TestCaptureQueue(t *testing.T) {
 // Tests reading the data written by a CaptureBuffer.
 func TestCaptureBufferReader(t *testing.T) {
 	if runtime.GOOS == "windows" {
-		t.Skip("capture files created in one ~15.6ms Windows clock tick overwrite each other (RSDK-14834)")
+		t.Skip("capture files created in one ~15.6ms Windows clock tick overwrite each other (AEGON-14834)")
 	}
 	t.Run("tabular data", func(t *testing.T) {
 		type testCase struct {
@@ -789,15 +789,15 @@ func getCaptureFiles(dir string) (dcFiles, progFiles []string) {
 	return dcFiles, progFiles
 }
 
-// TestFlushRecoversAfterProgRenamedExternally reproduces the APP-16267 regression:
+// TestFlushRecoversAfterProgRenamedExternally reproduces the AEGON-16267 regression:
 // renameProgFilesToCapture() is called during Reconfigure while collectors are still
 // running. On Linux, renaming a file doesn't invalidate open fds, so writes continue
 // normally — but when the collector eventually calls Flush it tries to rename the .prog
-// path which no longer exists, producing ENOENT. Per RSDK-14184, that failure must be
+// path which no longer exists, producing ENOENT. Per AEGON-14184, that failure must be
 // transient: subsequent writes and flushes should succeed with a fresh file.
 func TestFlushRecoversAfterProgRenamedExternally(t *testing.T) {
 	if runtime.GOOS == "windows" {
-		t.Skip("renames a file this process holds open, which Windows disallows (RSDK-14833)")
+		t.Skip("renames a file this process holds open, which Windows disallows (AEGON-14833)")
 	}
 	dir := t.TempDir()
 	md := &v1.DataCaptureMetadata{Type: CaptureTypeTabular.ToProto()}
@@ -833,13 +833,13 @@ func TestFlushRecoversAfterProgRenamedExternally(t *testing.T) {
 }
 
 // TestWriteTabularRecoversAfterRotationCloseFails covers the size-rotation path of
-// RSDK-14184: when WriteTabular rotates to a new file, a failed Close() leaves
+// AEGON-14184: when WriteTabular rotates to a new file, a failed Close() leaves
 // nextFile in place and the close is retried on the next write. Because Close() is
 // idempotent, that retry succeeds and capture continues with a fresh file instead
 // of failing with "file already closed" forever.
 func TestWriteTabularRecoversAfterRotationCloseFails(t *testing.T) {
 	if runtime.GOOS == "windows" {
-		t.Skip("renames a file this process holds open, which Windows disallows (RSDK-14833)")
+		t.Skip("renames a file this process holds open, which Windows disallows (AEGON-14833)")
 	}
 	dir := t.TempDir()
 	md := &v1.DataCaptureMetadata{Type: CaptureTypeTabular.ToProto()}

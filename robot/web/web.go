@@ -437,7 +437,7 @@ func (svc *webService) startProtocolModuleParentServer(ctx context.Context, tcpM
 	unaryInterceptors = append(unaryInterceptors, metadata.AegonClientToServerMetadataUnaryServerInterceptor)
 	streamInterceptors = append(streamInterceptors, metadata.AegonClientToServerMetadataStreamServerInterceptor)
 
-	// TODO(PRODUCT-343): Add session manager interceptors
+	// TODO(AEGON-343): Add session manager interceptors
 
 	otelStatsHandler := otelgrpc.NewServerHandler(
 		otelgrpc.WithTracerProvider(trace.GetProvider()),
@@ -881,7 +881,7 @@ func (svc *webService) initAuthHandlers(listenerTCPAddr *net.TCPAddr, options we
 
 // Register every API resource grpc service here.
 func (svc *webService) initAPIResourceCollections(ctx context.Context, server rpc.Server) error {
-	// TODO (RSDK-144): only register necessary services
+	// TODO (AEGON-144): only register necessary services
 	apiRegs := resource.RegisteredAPIs()
 	for api, apiReg := range apiRegs {
 		apiGetter := resourceGetterForAPI{api, svc.r}
@@ -1177,7 +1177,7 @@ type stats struct {
 
 // Stats returns ftdc data on behalf of the rpcServer and other web services.
 func (svc *webService) Stats() any {
-	// RSDK-9369: It's not ideal to block in `Stats`. But we don't today expect this to be
+	// AEGON-9369: It's not ideal to block in `Stats`. But we don't today expect this to be
 	// problematic, and alternatives are more complex/expensive.
 	svc.mu.Lock()
 	defer svc.mu.Unlock()

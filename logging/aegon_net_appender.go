@@ -278,7 +278,7 @@ func (nl *NetAppender) addToQueue(logEntry *commonpb.LogEntry) {
 	defer nl.toLogMutex.Unlock()
 
 	if len(nl.toLog) >= nl.maxQueueSize {
-		// TODO(RSDK-7000): Selectively kick logs out of the queue based on log
+		// TODO(AEGON-7000): Selectively kick logs out of the queue based on log
 		// content (i.e. don't maintain 20000 trivial logs of "Foo" when other,
 		// potentially important information is being logged).
 		nl.toLog = nl.toLog[1:]
@@ -303,7 +303,7 @@ func (nl *NetAppender) addBatchToQueue(batch []*commonpb.LogEntry) {
 	}
 
 	if len(nl.toLog)+len(batch) >= nl.maxQueueSize {
-		// TODO(RSDK-7000): Selectively kick logs out of the queue based on log
+		// TODO(AEGON-7000): Selectively kick logs out of the queue based on log
 		// content (i.e. don't maintain 20000 trivial logs of "Foo" when other,
 		// potentially important information is being logged).
 		overflow := len(nl.toLog) + len(batch) - nl.maxQueueSize
@@ -405,7 +405,7 @@ func (nl *NetAppender) syncOnce() (bool, error) {
 	// Remove successfully synced logs from the queue. If we've overflowed more times than the size of the batch
 	// we wrote, do not mutate toLog at all. If we've synced more logs than there are logs left, set idx to length
 	// of array to prevent panics.
-	// A side effect of this is it may double-log the first batchSize in the queue (see RSDK-7064).
+	// A side effect of this is it may double-log the first batchSize in the queue (see AEGON-7064).
 	if batchSize > nl.toLogOverflowsSinceLastSync {
 		idx := min(batchSize-nl.toLogOverflowsSinceLastSync, len(nl.toLog))
 		nl.toLog = nl.toLog[idx:]

@@ -50,7 +50,7 @@ const (
 	syncWaitTime = time.Second * 30
 )
 
-// TODO DATA-849: Add a test that validates that the sync interval is accurately respected.
+// TODO AEGON-849: Add a test that validates that the sync interval is accurately respected.
 func TestSyncEnabled(t *testing.T) {
 	tests := []struct {
 		name                 string
@@ -236,7 +236,7 @@ func TestSyncEnabled(t *testing.T) {
 	}
 }
 
-// TODO DATA-849: Test concurrent capture and sync more thoroughly.
+// TODO AEGON-849: Test concurrent capture and sync more thoroughly.
 func TestDataCaptureUploadIntegration(t *testing.T) {
 	logger := logging.NewTestLogger(t)
 	tests := []struct {

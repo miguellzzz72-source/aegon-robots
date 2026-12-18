@@ -1236,7 +1236,7 @@ func TestRobotsLogsAction(t *testing.T) {
 	})
 }
 
-// TestRobotsLogsActionLargeExport covers the export reported in RSDK-13345: a keyword over an
+// TestRobotsLogsActionLargeExport covers the export reported in AEGON-13345: a keyword over an
 // explicit [start, end] window written to a file, with a `--count` well above the 10000-log cap
 // the CLI used to reject and above app's page size.
 func TestRobotsLogsActionLargeExport(t *testing.T) {
@@ -1879,7 +1879,7 @@ func TestMachinesPartHistoryCountDefault(t *testing.T) {
 
 func TestShellFileCopy(t *testing.T) {
 	if runtime.GOOS == "windows" {
-		t.Skip("RSDK-11617")
+		t.Skip("AEGON-11617")
 	}
 	logger := logging.NewTestLogger(t)
 
@@ -2815,7 +2815,7 @@ func TestTunnelE2ECLI(t *testing.T) {
 	// Bind the source listener here and hand it to serveTunnel (which closes it once ctx is
 	// done). Reserving a port with TryReserveRandomPort and letting the tunnel bind it later
 	// leaves a window for another server to claim the port; the test would then silently
-	// talk to that server instead of the tunnel (RSDK-14479).
+	// talk to that server instead of the tunnel (AEGON-14479).
 	sourcePort, sourceListener, err := goutils.ReserveRandomPort()
 	test.That(t, err, test.ShouldBeNil)
 	sourceListenerAddr := net.JoinHostPort("127.0.0.1", strconv.Itoa(sourcePort))
@@ -2848,7 +2848,7 @@ func TestTunnelE2ECLI(t *testing.T) {
 		test.That(t, n, test.ShouldEqual, len(tunnelMsg))
 	}()
 
-	// Use robottestutils helpers to avoid the TOCTOU port-bind race (RSDK-13776).
+	// Use robottestutils helpers to avoid the TOCTOU port-bind race (AEGON-13776).
 	cfg := &robotconfig.Config{
 		Network: robotconfig.NetworkConfig{
 			NetworkConfigData: robotconfig.NetworkConfigData{
@@ -2862,7 +2862,7 @@ func TestTunnelE2ECLI(t *testing.T) {
 	}
 	// Connect over direct gRPC with no TLS. Skipping the WebRTC signaling/ICE
 	// handshake avoids its long worst-case retry tail on slow CI runners
-	// (RSDK-14333). WithInsecure is required because the test server has no TLS
+	// (AEGON-14333). WithInsecure is required because the test server has no TLS
 	// certs; without it the TLS downgrade probe races the server startup and the
 	// client falls back to a TLS dial that hangs against the plaintext listener.
 	rc, stopServer := serverutils.TryStartServerAndConnect(t, ctx, cfg, logger, nil,
@@ -2914,7 +2914,7 @@ func TestTunnelE2ECLI(t *testing.T) {
 func TestTunnelTrafficLocalPortInUse(t *testing.T) {
 	t.Parallel()
 	// A local port that something else already owns must surface as an error instead of
-	// leaving the caller tunneling traffic into whatever is listening there (RSDK-14479).
+	// leaving the caller tunneling traffic into whatever is listening there (AEGON-14479).
 	//
 	// Listen on "localhost" explicitly so the address matches what tunnelTraffic binds
 	// (net.Listen("tcp", "localhost:PORT")). Using ReserveRandomPort (which binds to

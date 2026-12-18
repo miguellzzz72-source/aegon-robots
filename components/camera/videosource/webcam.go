@@ -304,7 +304,7 @@ func isCameraConnected(driver driverutils.Driver) (bool, error) {
 		return false, fmt.Errorf("cannot determine camera status: %w", errNoDriver)
 	}
 
-	// TODO(RSDK-1959): this only works for linux
+	// TODO(AEGON-1959): this only works for linux
 	_, err := driverutils.IsAvailable(driver)
 	return !errors.Is(err, availability.ErrNoDevice), nil
 }

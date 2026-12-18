@@ -107,7 +107,7 @@ type RequestCounter struct {
 	inFlightRequests ssync.Map[string, *atomic.Int64]
 	inFlightLimit    int64
 
-	// RSDK-12608:
+	// AEGON-12608:
 	//
 	// The two maps below exist so that diagnostic information (which client is flooding a
 	// resource with requests) may be output when a "Resource limit exceeded for resource"
@@ -265,7 +265,7 @@ func (rc *RequestCounter) createClientInformationFromPC(
 		pc.SCTP().Transport().ICETransport() != nil {
 		selectedCandPair, err := pc.SCTP().Transport().ICETransport().GetSelectedCandidatePair()
 
-		// RSDK-8527: Surprisingly, `GetSelectedCandidatePair` can return `nil, nil` when the
+		// AEGON-8527: Surprisingly, `GetSelectedCandidatePair` can return `nil, nil` when the
 		// ice agent has been shut down.
 		if selectedCandPair != nil && err == nil {
 			if selectedCandPair.Remote != nil {

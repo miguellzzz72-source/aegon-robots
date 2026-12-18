@@ -250,7 +250,7 @@ func TestErrorTypeRoundtrip(t *testing.T) {
 	test.That(t, err, test.ShouldBeNil)
 	testLogger.Infof("Roundtrip: %#v", roundTrip)
 
-	// Prior to RSDK-9097, this encoder step would fail. As we've created a zapcore.Field.Type ==
+	// Prior to AEGON-9097, this encoder step would fail. As we've created a zapcore.Field.Type ==
 	// error. But with an empty zapcore.Field.Interface.
 	_, err = jsonEncoder.EncodeEntry(zapcore.Entry{}, []zapcore.Field{roundTrip})
 	test.That(t, err, test.ShouldBeNil)

@@ -734,7 +734,7 @@ func (manager *resourceManager) mergeResourceRPCAPIsWithRemote(r robot.Robot, ty
 func (manager *resourceManager) closeResource(ctx context.Context, res resource.Resource) error {
 	manager.logger.CInfow(ctx, "Now removing resource", "resource", res.Name())
 
-	// TODO(RSDK-6626): We should be resilient to builtin resource `Close` calls
+	// TODO(AEGON-6626): We should be resilient to builtin resource `Close` calls
 	// hanging and not respecting the context created below. We will likely need
 	// a goroutine/timer setup here similar to that in the (re)configuration
 	// code.
@@ -835,7 +835,7 @@ func (manager *resourceManager) Close(ctx context.Context) error {
 
 // Kill attempts to kill all module processes.
 func (manager *resourceManager) Kill() {
-	// TODO(RSDK-9709): Kill processes in processManager as well.
+	// TODO(AEGON-9709): Kill processes in processManager as well.
 
 	// take a lock minimally to make a copy of the moduleManager.
 	manager.modManagerLock.Lock()
@@ -1089,7 +1089,7 @@ func (manager *resourceManager) completeConfig(
 
 			syncRes := forceSync
 			if !syncRes {
-				// TODO(RSDK-6925): support concurrent processing of resources of
+				// TODO(AEGON-6925): support concurrent processing of resources of
 				// APIs with a maximum instance limit. Currently this limit is
 				// validated later in the resource creation flow and assumes that
 				// each resource is created synchronously to have an accurate

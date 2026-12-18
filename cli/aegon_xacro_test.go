@@ -110,7 +110,7 @@ func TestExtractPackageName(t *testing.T) {
 
 func TestProcessXacroArgs(t *testing.T) {
 	if runtime.GOOS == "windows" {
-		t.Skip("RSDK-13917")
+		t.Skip("AEGON-13917")
 	}
 	tmpDir := t.TempDir()
 	pkgName := "test_pkg"

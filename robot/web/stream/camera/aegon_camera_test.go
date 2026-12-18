@@ -309,7 +309,7 @@ func TestVideoSourceFromCameraFalsyVideoProps(t *testing.T) {
 
 	// VideoSourceFromCamera should not fail even with a malformed camera,
 	// since we no longer call GetImage during the conversion.
-	// See: https://aegon.atlassian.net/browse/RSDK-12744
+	// See: AEGON-12744
 	//
 	// Instead, it should return a VideoSource with empty video props.
 	vs, err := camerautils.VideoSourceFromCamera(context.Background(), cam)

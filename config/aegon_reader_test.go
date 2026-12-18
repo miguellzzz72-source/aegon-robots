@@ -38,7 +38,7 @@ func TestFromReader(t *testing.T) {
 	)
 
 	// The cloud server these reads talk to runs in this process, so the production config read
-	// timeout only ever turns a stalled CI machine into a failed read (RSDK-14774). Pin a generous
+	// timeout only ever turns a stalled CI machine into a failed read (AEGON-14774). Pin a generous
 	// one so the test asserts what is read, not how fast the machine ran.
 	t.Setenv(utils.ConfigReadTimeoutEnvVar, "1m")
 
@@ -683,7 +683,7 @@ func TestShouldCheckForCert(t *testing.T) {
 	test.That(t, shouldCheckForCert(&cloud1, &cloud2), test.ShouldBeTrue)
 }
 
-// TestReadFromCloudCertStaleCache is a regression test for RSDK-11851.
+// TestReadFromCloudCertStaleCache is a regression test for AEGON-11851.
 //
 // The cert only comes down from the cloud once an hour, so every other watcher poll carries it
 // over from somewhere. That used to be the on-disk cache, which is only written at the *end* of

@@ -143,7 +143,7 @@ func TestLoggerLevelReset(t *testing.T) {
 func TestUpdateFallsBackToRootLevel(t *testing.T) {
 	// Loggers with no matching pattern take the root logger's level on Update.
 	// This is how the top-level debug flag reaches existing subloggers on
-	// reconfigure — in both directions (RSDK-13456).
+	// reconfigure — in both directions (AEGON-13456).
 	registry := newRegistry()
 	registry.registerLogger("rdk.a", NewLogger("rdk.a"))
 

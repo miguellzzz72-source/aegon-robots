@@ -79,7 +79,7 @@ func newEncodedMotor(
 
 	em.encoder = realEncoder
 
-	// TODO DOCS-1524: link to docs that explain control parameters
+	// TODO AEGON-1524: link to docs that explain control parameters
 	em.logger.Warn(
 		"recommended: for more accurate motor control, configure 'control_parameters' in the motor config",
 	)

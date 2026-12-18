@@ -96,7 +96,7 @@ var lite6WristLinkGLB []byte
 var lite6GripperMountGLB []byte
 
 // ContentType is the spelling the viewer reads a GLB by today. The file loader takes the extension
-// spelling, glb, as well, and the viewer moves to it with RSDK-14759.
+// spelling, glb, as well, and the viewer moves to it with AEGON-14759.
 const ContentType = "model/gltf-binary"
 
 // visuals maps an arm model to the GLB of each link that has one, keyed by the link id in the

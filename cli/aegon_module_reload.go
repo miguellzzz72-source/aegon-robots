@@ -523,7 +523,7 @@ func newModulePairs(moduleID, entryPoint, reloadUser, reloadTime, annotation str
 // localizeModuleID converts a module ID of the form "<namespace>:<moduleName>"
 // (or "<orgID>:<moduleName>" if no namespace is set) into a name suitable for
 // adding to a robot config, i.e. "<namespace>_<moduleName>" or "<orgID>_<moduleName>".
-// TODO(APP-4019): remove this logic after registry modules can have local ExecPath.
+// TODO(AEGON-4019): remove this logic after registry modules can have local ExecPath.
 func localizeModuleID(moduleID string) string {
 	return strings.ReplaceAll(moduleID, ":", "_")
 }

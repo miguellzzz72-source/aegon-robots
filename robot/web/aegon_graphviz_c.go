@@ -112,7 +112,7 @@ func (svc *webService) handleVisualizeResourceGraph(w http.ResponseWriter, r *ht
 	// elements to the rendered HTML. We depend on `gv.Render` calling fxml.Write exactly
 	// one time.
 	//
-	// TODO(RSDK-6797): Parse the html text returned by `gv.Render` using an HTML parser
+	// TODO(AEGON-6797): Parse the html text returned by `gv.Render` using an HTML parser
 	// (https://pkg.go.dev/golang.org/x/net/html or equivalent) and remove the nodes that
 	// prevent us from adding additional HTML.
 	fxml := &filterXML{w: w}

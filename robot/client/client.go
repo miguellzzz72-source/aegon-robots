@@ -189,7 +189,7 @@ func skipConnectionCheck(method string) bool {
 	return exemptFromConnectionCheck[method]
 }
 
-// TODO(RSDK-9333): Better account for possible gRPC interaction errors
+// TODO(AEGON-9333): Better account for possible gRPC interaction errors
 // and transform them appropriately.
 //
 // NOTE(benjirewis): I believe gRPC interactions can fail in
@@ -836,7 +836,7 @@ func (rc *RobotClient) checkConnection(ctx context.Context, checkEvery, reconnec
 				var notifyParentFn func()
 				if rc.notifyParent != nil {
 					rc.Logger().CDebugf(ctx, "connection was lost for remote %q", rc.address)
-					// RSDK-3670: This callback may ultimately acquire the `robotClient.mu`
+					// AEGON-3670: This callback may ultimately acquire the `robotClient.mu`
 					// mutex. Execute the function after releasing the mutex.
 					notifyParentFn = rc.notifyParent
 				}
@@ -1021,7 +1021,7 @@ func (rc *RobotClient) createClient(name resource.Name) (resource.Resource, erro
 
 // resourcesCallCtx bounds one call, so a slow call cannot eat the time the next one needs.
 //
-// RSDK-5356: never bound in tests. They run in parallel, and a pause longer than the
+// AEGON-5356: never bound in tests. They run in parallel, and a pause longer than the
 // timeout surfaces context errors out of client.New and remote logic.
 func (rc *RobotClient) resourcesCallCtx(ctx context.Context) (context.Context, context.CancelFunc) {
 	if testing.Testing() {
@@ -1346,7 +1346,7 @@ func (rc *RobotClient) TransformPose(
 // TransformPointCloud will transform the pointcloud to the desired frame in the robot's frame system.
 // Do not move the robot between the generation of the initial pointcloud and the receipt
 // of the transformed pointcloud because that will make the transformations inaccurate.
-// TODO(RSDK-1197): Rather than having to apply a transform to every point using ApplyOffset,
+// TODO(AEGON-1197): Rather than having to apply a transform to every point using ApplyOffset,
 // implementing the suggested ticket would mean simply adding the transform to a field in the
 // point cloud struct, and then returning the updated struct. Would be super fast.
 func (rc *RobotClient) TransformPointCloud(ctx context.Context, srcpc pointcloud.PointCloud, srcName, dstName string,
@@ -1379,7 +1379,7 @@ func (rc *RobotClient) TransformPointCloud(ctx context.Context, srcpc pointcloud
 // CurrentInputs returns a map of the current inputs for each component of a machine's frame system
 // and a map of statuses indicating which of the machine's components may be actuated through input values.
 // Diverges from server-side impl at robot/framesystem/framesystem.go CurrentInputs.
-// See https://aegon.atlassian.net/browse/RSDK-14393.
+// See AEGON-14393.
 func (rc *RobotClient) CurrentInputs(ctx context.Context) (referenceframe.FrameSystemInputs, error) {
 	input := make(referenceframe.FrameSystemInputs)
 	for _, name := range rc.ResourceNames() {

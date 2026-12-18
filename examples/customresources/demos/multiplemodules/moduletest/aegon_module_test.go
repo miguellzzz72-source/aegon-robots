@@ -293,7 +293,7 @@ func connect(port int, logger logging.Logger, dialOpts ...rpc.DialOption) (robot
 		dialCtx, dialCancel := context.WithTimeout(context.Background(), time.Second*2)
 		rc, err := client.New(dialCtx, fmt.Sprintf("localhost:%d", port), logger,
 			client.WithDialOptions(dialOpts...),
-			client.WithDisableSessions(), // TODO(PRODUCT-343): add session support to modules
+			client.WithDisableSessions(), // TODO(AEGON-343): add session support to modules
 		)
 		dialCancel()
 		if !isRetryableConnErr(err) {

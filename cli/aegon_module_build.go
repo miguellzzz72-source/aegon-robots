@@ -1500,7 +1500,7 @@ func reloadModuleActionInner(
 	logger logging.Logger,
 	cloudBuild bool,
 ) error {
-	// TODO(RSDK-9727) it'd be nice for this to be a method on a aegon client rather than taking one as an arg
+	// TODO(AEGON-9727) it'd be nice for this to be a method on a aegon client rather than taking one as an arg
 	partID, err := resolvePartID(args.PartID, args.CloudConfig)
 	if err != nil {
 		return err
@@ -2067,7 +2067,7 @@ func restartModule(
 	restartReq *robot.RestartModuleRequest,
 	logger logging.Logger,
 ) error {
-	// TODO(RSDK-9727) it'd be nice for this to be a method on a aegon client rather than taking one as an arg
+	// TODO(AEGON-9727) it'd be nice for this to be a method on a aegon client rather than taking one as an arg
 	if err := vc.redialApp(ctx); err != nil {
 		return err
 	}
